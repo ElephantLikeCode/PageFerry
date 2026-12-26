@@ -1,7 +1,7 @@
 // Compare by Unicode scalar in the MoonBit core. The source PDF still owns
 // all geometry, and every text fragment is escaped at the DOM boundary.
 function highlightDiff(a,b) {
-  if(a===b||!a||!b)return [esc(a),esc(b),[]];
+  if(a===b||!a||!b||normalizeSpaces(a)===normalizeSpaces(b))return [esc(a),esc(b),[]];
   const {parts,cues}=JSON.parse(project.a.core.comparison(a,b));
   const paint=side=>parts.map(d=>d.same?esc(d[side]):d[side]?"<mark>"+esc(d[side])+"</mark>":"").join("");
   return [paint("before"),paint("after"),cues];
@@ -132,7 +132,7 @@ function refreshSide(){
   $("progress").style.width=100*done/n+"%";
   setText("trackN",kept);
   put("filters",[["all","全部"],["open","待处理"],["risk","需核对 "+risk],["done","已处理"]].map(([m,t])=>
-     '<button data-filter="'+m+'" aria-pressed="'+(mode===m)+'">'+t+'</button>').join(""));
+     '<button data-filter="'+m+'" aria-pressed="'+(mode===m)+'"'+((m==="open"&&done===n||m==="risk"&&!risk||m==="done"&&!done)?" disabled":"")+'>'+t+'</button>').join(""));
   const items=rows.filter(matchesMode);
   const list=$("list");
   put("list",items.length?items.map(listEntry).join(""):'<p class="blank">这个分类中暂无批注。</p>');
@@ -168,7 +168,7 @@ function card(side,row,html){
   return '<section class="paper '+side+'"><div class="paperTop"><div><b>'+(old?"旧版":"新版")+
     '</b>'+(has?' · 第 '+(p+1)+' 页':'')+'</div>'+(has?'<button class="quiet" id="zoom'+side+'">'+icon("area")+'看原页</button>':'')+'</div>'+
     (has?'<button class="crop" id="crop'+side+'" aria-label="展开'+(old?"旧版":"新版")+'原页"><canvas id="canvas'+side+'"></canvas></button>':
-    '<div class="noTarget">'+icon("lens")+'<p>'+(row.status==="unsupported"?"这种标记暂时无法迁移":"没有选定新版位置")+'</p>'+(row.status==="unsupported"?"":'<button class="soft" id="findEmpty">手动找位置</button>')+'</div>')+
+    '<div class="noTarget">'+icon("lens")+'<p>'+(row.status==="unsupported"?"这种标记暂时无法迁移":row.type==="Text"?"请给便签选择一个位置":"没有选定新版位置")+'</p>'+(row.status==="unsupported"?"":'<button class="soft" id="findEmpty">手动找位置</button>')+'</div>')+
     '<div class="excerpt">'+(html||'<span class="quietText">'+(row.type==="Text"?(old?"独立便签 · 内容见下方笔记":has?"已选择便签位置":"请手动放置便签"):old?"未能提取选区文字":"暂缺对应文字")+'</span>')+'</div></section>';
 }
 function noteMarkup(row){

@@ -6,12 +6,16 @@
   "description": "Local web shell for the PageFerry MoonBit library",
   "scripts": {
     "build": "moon build --target js --release && node tools/pack.mjs",
-    "test": "moon test --target js && node --test tests/*.test.mjs",
-    "test:ui": "node tests/ui.mjs"
+    "test": "moon test --target js && moon test --target wasm-gc && moon build --target js --release && node tests/scenarios.mjs --assert",
+    "test:ui": "npm run build && node tools/pack.mjs --qa && node tests/ui.mjs && node tests/notes.mjs && node tests/reflow.mjs && node tests/field.mjs && node tests/limits.mjs",
+    "test:render": "python tests/verify_export.py",
+    "test:audit": "node tools/pack.mjs --qa && node tests/audit.mjs --save && python tests/judge.py --saved"
   },
   "dependencies": {
     "pdf-lib": "1.17.1",
     "pdfjs-dist": "5.6.205"
   },
-  "devDependencies": { "playwright": "1.62.1" }
+  "devDependencies": {
+    "playwright": "1.62.1"
+  }
 }

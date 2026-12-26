@@ -50,18 +50,30 @@ async function restoreSession(file){
 }
 function exportReport(){
   const {a,b,rows}=project;
-  const groups=rows.map((r,k)=>{
+  const dated=new Intl.DateTimeFormat("zh-CN",{year:"numeric",month:"long",day:"numeric"}).format(new Date());
+  const keep=rows.filter(r=>r.action==="keep").length;
+  const skip=rows.filter(r=>r.action==="skip").length;
+  const needed=rows.length-keep-skip;
+  const articles=rows.map((r,k)=>{
     const s=chosen(r);
-    const notes=[r,...r.replies].map(n=>'<p><strong>'+esc(n.author||"未署名")+'</strong> '+esc(n.body||"（无文字笔记）")+'</p>').join("");
-    return '<article><h2>'+(k+1)+' · '+esc(kindTitle(r))+'　'+esc(statusOf(r))+'</h2><p>'+esc(issues[r.manual?"manual":r.reason])+'</p>'+
-     '<blockquote>旧版第 '+(r.page+1)+' 页　'+esc(clipText(a,r.from)||(r.type==="Text"?"独立便签":"没有可提取的文字"))+'</blockquote>'+
-     (s?'<blockquote>新版第 '+rangePages(s)+' 页'+(r.action==="keep"?"":"（仅候选）")+'　'+esc(s.pin?"独立便签（手动放置）":clipText(b,s))+'</blockquote>':"")+notes+
-     (r.body!==r.originalBody?'<p>原笔记　'+esc(r.originalBody)+'</p>':"")+'</article>';
+    const reason=s?.tail?"split":r.manual?(r.type==="Text"?"pinned":"manual"):r.reason;
+    const [old,next]=highlightDiff(clipText(a,r.from),clipText(b,s));
+    const left=headingText(a,r.from,r.label),right=headingText(b,s,r.choices[r.chosen]?.label);
+    const notes=[r,...r.replies].map((n,i)=>'<p class="message"><b>'+(i?"回复 · ":"")+esc(n.author||"未署名")+'</b>　'+esc(n.body||"（无文字笔记）")+'</p>').join("");
+    const indicator=r.action==="keep"?"已确认":r.action==="skip"?"已跳过":"待处理";
+    const flags=r.status==="same"&&!r.manual?"":'<p class="reason">'+esc(issues[reason]||"请查看原页。")+'</p>';
+    const head=(which,page,heading)=>'<small>'+which+' · '+page+' 页'+(heading?"　"+esc(short(heading,50)):"")+'</small>';
+    return '<article class="'+(r.action||"open")+'"><h2><em>'+String(k+1).padStart(2,"0")+'</em>　'+esc(kindTitle(r))+' · '+esc(r.manual?"手动定位":stateNames[r.status])+'<span>'+indicator+'</span></h2>'+flags+
+     '<div class="compare"><div>'+head("旧版",r.page+1,left)+'<p>'+(old||(r.type==="Text"?"独立便签":"请查看原文件中的标记"))+'</p></div>'+
+     '<div>'+(s?head(r.action==="keep"?"新版":"候选",rangePages(s),right)+'<p>'+(s.pin?"手动放置便签":next)+'</p>':'<small>新版</small><p>未定位</p>')+
+     '</div></div>'+notes+(r.body!==r.originalBody?'<p class="message old">原笔记　'+esc(r.originalBody)+'</p>':"")+'</article>';
   });
+  const style='*{box-sizing:border-box}body{margin:42px auto;padding:0 22px;max-width:940px;background:#faf9f3;color:#153b34;font:15px/1.7 system-ui,"Microsoft YaHei",sans-serif;overflow-wrap:anywhere}header{padding-bottom:20px;border-bottom:2px solid #326855}h1,h2,p{margin:0}h1{font-size:31px;letter-spacing:1px;margin:10px 0}small{font-size:13px;color:#506760}header span{display:inline-block;margin:13px 20px 5px 0;padding:4px 4px 0;border-bottom:5px solid #f2cb57}article{padding:22px 0;border-bottom:1px solid #cbd6cd;break-inside:avoid}h2{font-size:17px}em{font-style:normal;color:#788980;font-weight:500}h2 span{float:right;font-weight:600;color:#95521b}.keep h2 span{color:#087154}.skip h2 span{color:#647c6c}.reason{color:#874416;margin-top:8px;font-size:14px}.compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:13px 0}.compare div{background:#fffdf6;border-left:3px solid #eeba38;padding:10px 14px}.compare div+div{border-color:#378768}.compare p,.message{white-space:pre-wrap}mark{background:#f9da83;color:inherit}.compare div+div mark{background:#b4e5ca}.message{margin:5px 0}.old{font-size:13px;color:#65746a}footer{font-size:13px;color:#52675e;margin:20px 0}@media(max-width:540px){.compare{grid-template-columns:1fr}body{margin:18px auto}h1{font-size:24px}}@media print{body{margin:0;color:#142c21;background:white;font-size:11pt}*{print-color-adjust:exact}h2{break-after:avoid}}';
   const report='<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+
-  '<meta http-equiv="Content-Security-Policy" content="default-src \'none\';style-src \'unsafe-inline\'"><title>页渡 · 核对清单</title>'+
-  '<style>body{color:#173932;margin:3em auto;max-width:840px;padding:0 25px;font:16px/1.65 system-ui;overflow-wrap:anywhere}article{border-top:1px solid #abc;margin-top:1.6em;break-inside:avoid}h2{font-size:18px}blockquote,p{white-space:pre-wrap}blockquote{margin:8px 0;padding-left:1em;border-left:4px solid #f6c750}blockquote+blockquote{border-color:#47bd9a}</style>'+
-  '<h1>页渡 · 批注核对清单</h1><p>'+esc(a.file.name)+'　→　'+esc(b.file.name)+'</p><p>共 '+rows.length+' 条，确认 '+rows.filter(r=>r.action==="keep").length+' 条。仅记录文字、页码与核对结果，图形请查看原文件。</p>'+groups.join("")+'</html>';
+    '<meta http-equiv="Content-Security-Policy" content="default-src \'none\';style-src \'unsafe-inline\'"><title>页渡 · 核对清单</title><style>'+style+'</style><body>'+
+    '<header><small>页渡 PageFerry　/　'+esc(dated)+'</small><h1>批注核对清单</h1><p>'+esc(a.file.name)+'　→　'+esc(b.file.name)+'</p>'+
+    '<p><span>共 '+rows.length+' 条</span><span>已确认 '+keep+'</span><span>待处理 '+needed+'</span><span>已跳过 '+skip+'</span></p></header>'+
+    articles.join("")+'<footer>只有“已确认”项目会写入 PDF 副本。未确认的候选仅供复核，图形请查看原页。此清单包含笔记和署名，请谨慎分享。</footer></body></html>';
   saveBlob(report,"text/html;charset=utf-8",fileBase()+"-核对清单.html");
 }
 function exportOptions(){

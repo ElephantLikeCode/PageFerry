@@ -53,7 +53,7 @@ for(const dir of ["standard_fonts","cmaps","wasm"]) {
   }
 }
 const terms=["PageFerry • "+manifest.version,"PDF.js worker has been modified for glyph positions.",
-  ...["LICENSE",pdf+"LICENSE",lib+"LICENSE.md",...licenses].filter(has).map(p=>p+"\n"+source(p))].join("\n\n");
+  ...["LICENSE","THIRD_PARTY_NOTICES.md",pdf+"LICENSE",lib+"LICENSE.md",...licenses].filter(has).map(p=>p+"\n"+source(p))].join("\n\n");
 const assets={
   module:packed(source("_build/js/release/build/bridge/bridge.js")),
   reader:packed(source(pdf+"build/pdf.min.mjs")),

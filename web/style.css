@@ -374,3 +374,14 @@ dialog.wide{width:min(850px,97vw)}
 .insight .cue{font-weight:650}
 .insight b{font-weight:700}
 @media(max-width:760px){.insight{font-size:13px;gap:4px;padding-top:3px}}
+
+#filters button:disabled{background:transparent;color:#88978f;cursor:default}
+#sampleFlag{color:#276652;white-space:nowrap;background:#e1f0e6;font-size:12px;font-weight:700;padding:3px 9px;margin-right:8px;border-radius:7px}
+#swap{width:40px;min-height:40px;border-radius:50%;background:var(--white);border:1px solid var(--line);color:var(--teal)}
+#swap:hover{background:#e3efe7}
+#swap .ic{width:20px;height:20px}
+#swap:not([hidden])+svg{display:none}
+.samples{display:flex;gap:25px;flex-wrap:wrap}
+.pageTabs{justify-content:flex-start}
+.refine:has(.pageTabs){flex-wrap:wrap}
+@media(max-width:760px){.loader{position:relative}.pass:has(#swap:not([hidden])){display:flex;position:absolute;top:50%;right:20px;z-index:2;transform:translateY(-50%) rotate(90deg)}}

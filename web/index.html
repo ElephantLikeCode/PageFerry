@@ -39,10 +39,10 @@
 </symbol></defs></svg>
 <header class="mast"><div class="topline">
 <div class="logo"><svg class="ic" aria-hidden="true"><use href="#i-ferry"/></svg><b>页渡</b><span>PageFerry</span></div>
-<div id="topProject" hidden><span id="topName"></span></div>
+<div id="topProject" hidden><span id="sampleFlag" hidden>内置示例</span><span id="topName"></span></div>
 <div class="toptools">
 <span class="local"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg> 本机处理</span>
-<button class="quiet" id="help" title="使用说明"><svg class="ic" aria-hidden="true"><use href="#i-ask"/></svg><span>使用说明</span></button>
+<button class="quiet" id="help" aria-label="使用说明" title="使用说明"><svg class="ic" aria-hidden="true"><use href="#i-ask"/></svg><span>使用说明</span></button>
 <button class="quiet" hidden id="restart"><svg class="ic" aria-hidden="true"><use href="#i-repeat"/></svg><span>换文件</span></button>
 <button class="primary" hidden id="exportBtn"><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg><span>导出副本</span><b id="trackN">0</b></button>
 </div></div></header>
@@ -101,7 +101,7 @@
 <span id="hintA" class="filehint"><svg class="ic" aria-hidden="true"><use href="#i-tray"/></svg><span>选择文件<span class="dragtip">或拖到这里</span></span></span></button>
 <input type="file" accept=".pdf,application/pdf" id="fileA" aria-label="旧版 PDF" hidden>
 <button hidden class="clear mini" id="removeA" aria-label="移除旧版 PDF"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button></div>
-<div class="pass" aria-hidden="true"><svg viewBox="0 0 54 26" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17Q23 5 47 12M38 4l10 8-11 7"/></svg></div>
+<div class="pass"><button id="swap" class="mini" hidden aria-label="交换新旧 PDF" title="交换新旧 PDF"><svg class="ic" aria-hidden="true"><use href="#i-repeat"/></svg></button><svg aria-hidden="true" viewBox="0 0 54 26" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17Q23 5 47 12M38 4l10 8-11 7"/></svg></div>
 <div class="well" id="wellB">
 <button type="button" class="filePick" id="pickB"><svg class="sheet" aria-hidden="true" viewBox="0 0 76 68" stroke="#213f3a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none">
 <path d="m15 12 34-5 10 10 4 39-45 7z" fill="#a8d6c7" transform="rotate(-1 38 34)"/>
