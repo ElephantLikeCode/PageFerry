@@ -23,6 +23,7 @@ pub(all) struct Review {
   reason : String
   risks : Array[String]
   batch : Bool
+  preselect : Bool
 }
 
 ///|
@@ -79,11 +80,23 @@ pub fn reconcile(claims : Array[Claim]) -> Array[Review] {
         status = if c.dest == "" { "missing" } else { "review" }
       }
     }
+    // Preserve the search result as a lead without treating a reused
+    // passage outside the anchors or a tie as the default destination.
+    let needs_choice = reason == "outside" ||
+      reason == "removed" ||
+      reason == "tie" ||
+      flags.contains("removed") ||
+      flags.contains("outside") ||
+      flags.contains("tie")
+    if needs_choice && status == "same" {
+      status = "review"
+    }
     result.push({
       status,
       reason,
       risks: flags,
       batch: status == "same" && flags.is_empty(),
+      preselect: c.dest != "" && !needs_choice,
     })
   }
   result

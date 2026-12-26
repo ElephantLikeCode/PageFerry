@@ -334,7 +334,10 @@ async function matchBooks(a,b,progress,signal) {
   }
   const reviews=JSON.parse(a.core.reconcile(JSON.stringify(claims)));
   if(reviews?.length!==rows.length)throw Error("核对条数不一致。请重新打开文件。");
-  for(const [i,row] of rows.entries())Object.assign(row,reviews[i]);
+  for(const [i,row] of rows.entries()){
+    Object.assign(row,reviews[i]);
+    if(!row.preselect)row.chosen=-1;
+  }
   progress?.(rows.length,rows.length,"geometry");
   return {a,b,rows};
 }

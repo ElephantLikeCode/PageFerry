@@ -54,3 +54,45 @@ test "manual notes obey a nonzero crop box" {
   assert_eq(note_bounds(b, 6.9, 125.0).length(), 0)
   assert_eq(note_bounds(b, 30.0, 40.0), [20.0, 30, 40, 50])
 }
+
+///|
+test "a removed or ambiguous passage has no default target, even after reclassification" {
+  let c = example_claim("a", "x")
+  let results = reconcile([
+    {
+      ..c,
+      status: "review",
+      reason: "outside",
+      risks: ["weak", "removed", "outside"],
+    },
+    { ..c, status: "review", reason: "weak", risks: ["removed"], },
+    { ..c, status: "review", reason: "tie", },
+    { ..c, dest: "", status: "missing", reason: "removed", },
+  ])
+  for item in results {
+    assert_false(item.batch)
+    assert_false(item.preselect)
+  }
+}
+
+///|
+test "an anchored revision can be shown first but still requires review" {
+  let c = example_claim("a", "x")
+  let results = reconcile([
+    c,
+    {
+      ..c,
+      status: "changed",
+      reason: "slot",
+      exact: false,
+      risks: ["revision"],
+    },
+    { ..c, status: "review", reason: "typography", },
+  ])
+  assert_true(results[0].batch)
+  assert_false(results[1].batch)
+  assert_false(results[2].batch)
+  for item in results {
+    assert_true(item.preselect)
+  }
+}

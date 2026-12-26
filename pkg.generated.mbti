@@ -117,6 +117,7 @@ pub(all) struct Review {
   reason : String
   risks : Array[String]
   batch : Bool
+  preselect : Bool
 }
 
 #derive(@json.ToJson)
