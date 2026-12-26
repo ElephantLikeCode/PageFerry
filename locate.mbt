@@ -25,8 +25,13 @@ fn locate_page(a : Book, b : Book, x : Span) -> Verdict {
   } else {
     None
   }
+  let pool = if hits.length() >= 120 {
+    focused_hits(a, x, b, hits, region)
+  } else {
+    hits
+  }
   let options : Array[Proposal] = []
-  for y in hits {
+  for y in pool {
     let c = context(a, x, b, y)
     let conflict = chapter_conflict(a, x, b, y)
     let penalty = if conflict {
