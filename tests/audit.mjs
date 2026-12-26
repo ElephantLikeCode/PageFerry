@@ -9,7 +9,9 @@ const base="qa/audit/";
 fs.mkdirSync(base,{recursive:true});
 const sets=tags.length?tags:fs.readdirSync(path.join(audit,"fixtures")).filter(s=>s.endsWith(".json")).map(s=>s.slice(0,-5));
 await run(async page=>{
+ let failed=[];
  for(const tag of sets){
+  try{
   const fn=path.join(audit,"fixtures",tag+".json");
   const src=fs.existsSync(fn)?JSON.parse(fs.readFileSync(fn,"utf8")):{old:"fixtures/"+tag+"-old.pdf",new:"fixtures/"+tag+"-new.pdf"};
   const start=performance.now();
@@ -21,5 +23,7 @@ await run(async page=>{
   console.log(tag,data.out.length,dt.toFixed(2)+"s",JSON.stringify(counts));
   fs.writeFileSync(base+tag+".json",JSON.stringify(data.out));
   if(data.pdf)fs.writeFileSync(base+tag+".pdf",Buffer.from(data.pdf,"base64"));
+  }catch(e){console.error(tag,e.message.slice(0,240));failed.push(tag)}
  }
+ if(failed.length)throw Error("Failed sets: "+failed.join(", "));
 });

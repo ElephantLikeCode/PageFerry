@@ -135,16 +135,16 @@ async function verifyCopy(bytes,b,check){
       const wanted=check.filter(item=>item.p===p);
       const before=b.existing.filter(r=>r.page===p).length;
       if(notes.length<before+wanted.length)throw Error("第 "+(p+1)+" 页有批注未能完整写出。");
-      const rest=notes.slice(-wanted.length);
+      const stored=new Map(notes.map(n=>[n.pfName,n]));
       for(let i=0;i<wanted.length;i++){
         const item=wanted[i];
         const itemOK=n=>n&&n.subtype===item.kind&&
           readText(n.contentsObj).replace(/\r\n?/g,"\n")===item.body.replace(/\r\n?/g,"\n")&&
-          (item.quads?n.quadPoints&&item.quads.length===n.quadPoints.length&&
-            item.quads.every((v,k)=>Math.abs(v-n.quadPoints[k])<.035):n.inReplyTo);
-        let match=rest.findIndex(itemOK);
-        if(match<0)throw Error("第 "+(p+1)+" 页的批注回读核对失败。未生成可能不完整的文件。");
-        rest.splice(match,1);
+          (item.quads?n.pfQuad&&item.quads.length===n.pfQuad.length&&
+            item.quads.every((v,k)=>Math.abs(v-n.pfQuad[k])<.0001):n.inReplyTo);
+        const candidate=stored.get(item.name);
+        if(!itemOK(candidate))throw Error("第 "+(p+1)+" 页的批注回读核对失败。未生成可能不完整的文件。");
+        stored.delete(item.name);
       }
       page.cleanup();
     }

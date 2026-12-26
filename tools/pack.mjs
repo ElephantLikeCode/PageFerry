@@ -35,6 +35,14 @@ extend(end+"\n        if (saveLastChar",end+
   "\n        textChunk.pf.push([glyphUnicode,pfStart[4],pfStart[5],pfEnd[4],pfEnd[5],pfStart[2],pfStart[3]]);"+
   "\n        if (saveLastChar");
 extend("str: bidiResult.str,","str: bidiResult.str,\n        pf: textChunk.pf,");
+// PDF.js normalizes markup to axis-aligned boxes for display and does not
+// expose /NM. Preserve the actual eight coordinates and persistent annotation
+// name separately. This also avoids assuming the order of annotations.
+const tag="annotationType: AnnotationType[subtype?.toUpperCase()],";
+extend(tag,tag+"\n      pfName: typeof dict.get('NM')==='string'?stringToPDFString(dict.get('NM')):null,"+
+  "\n      pfSubject: typeof dict.get('Subj')==='string'?stringToPDFString(dict.get('Subj')):'',"+
+  "\n      pfOpacity: typeof dict.get('CA')==='number'?dict.get('CA'):null,"+
+  "\n      pfQuad: (()=>{ const q=dict.getArray('QuadPoints'); return Array.isArray(q)&&q.length%8===0&&q.every(Number.isFinite)?q:null })(),");
 worker="// PageFerry: modified to carry glyph advances alongside text items.\n"+worker;
 const files={}, licenses=[];
 for(const dir of ["standard_fonts","cmaps","wasm"]) {

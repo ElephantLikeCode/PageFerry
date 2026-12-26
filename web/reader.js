@@ -5,7 +5,6 @@ const localizedKind={Highlight:"高亮",Underline:"下划线",StrikeOut:"删除�
   Text:"便签",Ink:"手写",Stamp:"图章",FreeText:"文本框",Circle:"椭圆",Square:"矩形",Line:"直线",
   Caret:"插字符",Polygon:"多边形",PolyLine:"折线",FileAttachment:"附件",Redact:"密文标记"};
 const norm=t=>t.normalize("NFKC").toLowerCase().replace(/[\s\u00ad\u200b\u2060\ufeff]+/gu,"");
-const close=(a,b,x)=>Math.abs(a-b)<=x;
 function viewportBounds(quad){
   let l=Infinity,b=Infinity,r=-Infinity,t=-Infinity;
   for(let i=0;i<quad.length;i+=2){
@@ -116,13 +115,13 @@ function quadFrom(book,s,grid){
 function noteFrom(item,page) {
   const type=item.subtype;
   const colors=item.color?.length===3?Array.from(item.color,x=>x/255):[1,.79,.12];
-  const exact=Array.from(item.quadPoints||[]);
+  const exact=Array.from(item.pfQuad||item.quadPoints||[]);
   const anchored=safeQuad(exact);
   const quad=anchored?exact:item.rect?rectQuad(item.rect):[];
   return {id:item.id,page,type,anchored,quad,color:colors,
-    author:readText(item.titleObj),body:readText(item.contentsObj),subject:readText(item.subjectObj),
+    author:readText(item.titleObj),body:readText(item.contentsObj),subject:tidy(item.pfSubject||readText(item.subjectObj)),
     modified:item.modificationDate||"",created:item.creationDate||"",replyTo:item.inReplyTo||null,
-    opacity:typeof item.opacity==="number"?item.opacity:1,replies:[]};
+    opacity:item.pfOpacity??(typeof item.opacity==="number"?item.opacity:1),replies:[]};
 }
 function traceMark(book,row,map) {
   if(!SUPPORTED.includes(row.type))return "shape";
