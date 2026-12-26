@@ -44,3 +44,7 @@ window.testing.align=async ([a,b,save=false])=>{
     return {out,pdf};
   }finally{await old.destroy();await next.destroy()}
 };
+window.testing.demo=async()=>{
+  const docs=await Promise.all(["demoA","demoB"].map(async key=>to64(await resource(key))));
+  return await testing.align([...docs,true]);
+};
