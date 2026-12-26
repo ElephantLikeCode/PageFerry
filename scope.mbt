@@ -95,3 +95,29 @@ fn shared_run(a : String,b : String) -> Int32 {
   }
   best
 }
+
+///|
+/// A long unique page body is an independent positional witness in manuals
+/// built from repeated templates. Require complete coverage of the selected
+/// span. Marginal furniture may change, but never use page order as proof.
+fn stable_region(a : Book, x : Span, b : Book) -> Span? {
+  let p=a.pages[x.page]
+  let n=p.text.length()
+  if n<90 || n>18000 || p.lines.length()<3 {return None}
+  let left=p.lines[1]
+  let right=p.lines[p.lines.length()-1]
+  for window in [(0,n),(left,n),(0,right),(left,right)] {
+    let (lo,hi)=window
+    if lo>x.start || hi<x.end || hi-lo<84 || (hi-lo)*100<n*74 {continue}
+    let key=cut(p.text,lo,hi)
+    let ys=b.occurrences(key,2)
+    if ys.length()!=1 {continue}
+    let xs=a.occurrences(key,2)
+    if xs.length()!=1 || xs[0].page!=x.page || xs[0].start!=lo {continue}
+    let y=ys[0]
+    if b.pages[y.page].text.length()*7>10*(hi-lo){continue}
+    let delta=y.start-lo
+    return Some({page:y.page,start:x.start+delta,end:x.end+delta})
+  }
+  None
+}

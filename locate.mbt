@@ -11,11 +11,13 @@ pub fn locate(a : Book,b : Book,x : Span) -> Verdict {
   if !a.valid(x) {return refusal("bounds")}
   let q=a.quote(x)
   let hits=b.occurrences(q,120)
+  let region=if hits.length()>1 || (hits.length()==1 && scope_changed(a,x,b,hits[0])) { stable_region(a,x,b) } else { None }
   let options:Array[Proposal]=[]
   for y in hits {
     let c=context(a,x,b,y)
     let penalty=if scope_changed(a,x,b,y) {16} else {0}
-    options.push({to:y,exact:true,text_score:100,context_score:c,score:c-penalty,evidence:"quote"})
+    let stable=region==Some(y)
+    options.push({to:y,exact:true,text_score:100,context_score:c,score:c-penalty+(if stable{32}else{0}),evidence:if stable{"block"}else{"quote"}})
   }
   options.sort_by((l,r)=> r.score.compare(l.score))
   let winners:Array[Proposal]=[]
@@ -32,8 +34,8 @@ pub fn locate(a : Book,b : Book,x : Span) -> Verdict {
     let scarce=q.length()<3
     let weak=top.context_score<(if options.length()>1 {66}else{49})
     let overflow=hits.length()>=120 || copies.length()>=120
-    scope=scope_changed(a,x,b,y)
-    occupied=!overflow && competing_source(a,x,b,y,copies)
+    scope=scope_changed(a,x,b,y) && !(region==Some(y) && a.pages[x.page].line(x.start)>1)
+    occupied=region!=Some(y) && !overflow && competing_source(a,x,b,y,copies)
     if scope {flags.push("scope")}
     if occupied {flags.push("claimed")}
     if overflow {flags.push("many")}
@@ -49,7 +51,16 @@ pub fn locate(a : Book,b : Book,x : Span) -> Verdict {
       let candidate=b.quote(slot)
       let sim=if q.length()<=512 && candidate.length()<=768 {affinity(q,candidate)} else {0}
       let c=context(a,x,b,slot)
-      if (best is None || !clear || c+4>=options[0].context_score) && (c>=56 || sim>=62) {
+      // A retained neighbor with the same pair of flanks can own this
+      // slot already. Check the reverse direction before claiming an edit.
+      let mut owned=false
+      for other in a.occurrences(candidate,8) {
+        if other!=x && a.label(other)==b.label(slot) && context(b,slot,a,other)>=c {
+          owned=true
+          break
+        }
+      }
+      if !owned && (region is None || region!=best) && (best is None || !clear || c+4>=options[0].context_score) && (c>=56 || sim>=62) {
         changed=true
         reason="slot"
         flags.push("revision")

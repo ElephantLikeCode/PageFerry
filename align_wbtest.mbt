@@ -53,3 +53,22 @@ test "invalid ranges and empty books are refused" {
   assert_eq(locate(a,a,{page:-1,start:0,end:2}).status,"missing")
   assert_true(!Book::check({pages:[{text:"a",lines:[0,2]}]}))
 }
+
+
+///|
+test "near-perfect impostor with a different item identifier remains at its own source" {
+  let a=book(["localrentals","ab9/60days","contactthedesk.","outsiderentals","pleaseask.","localrentals","ab8/60days","contactthedesk."])
+  let b=book(["outsiderentals","ab9/60days","contactthedesk.","homedelivery","ab9/30days","checkonline.","localrentals","ab8/60days","contactthedesk."])
+  let v=locate(a,b,a.occurrences("ab9/60days",1)[0])
+  assert_eq(v.status,"changed")
+  assert_eq(b.quote(v.choices[0].to),"ab9/30days")
+}
+
+///|
+test "two flanks directly joined provide deletion evidence" {
+  let a=book(["auniqueblockbefore.","thispartdisappears","therestisidentical."])
+  let b=book(["auniqueblockbefore.","therestisidentical."])
+  let v=locate(a,b,a.occurrences("thispartdisappears",1)[0])
+  assert_eq(v.reason,"removed")
+  assert_eq(v.choices.length(),0)
+}

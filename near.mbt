@@ -51,9 +51,23 @@ fn alternatives(a : Book,x : Span,b : Book,focus : Span?) -> Array[Proposal] {
       let run=shared_run(src_label,label)
       let nearby=match focus {Some(z)=>z.page==y.page;None=>false}
       let c=context(a,x,b,y)
+      // A near-copy already belonging to another source passage is not
+      // evidence of a revision. Preserve a destination supported by both
+      // matching labels. Otherwise require the original neighborhood.
+      let owners=a.occurrences(phrase,4)
+      if !nearby && !same && !owners.is_empty() {continue}
+      let mut reserved=false
+      for owner in owners {
+        if owner!=x && (a.label(owner)==label || context(b,y,a,owner)>=c) {
+          reserved=true
+          break
+        }
+      }
+      if reserved {continue}
+      if !nearby && !same && focus is Some(_) && (run<9 || sim<90 || c<82) {continue}
       if !nearby && !same && c<40 && run<7 {continue}
       if sim<76 && !same && !nearby && c<60 {continue}
-      let score=(if same {25}else{run.min(12)}) + sim*5/10+c*2/10+(if nearby {15}else{0})
+      let score=(if same {25}else{run.min(12)}) + sim*5/10+c*2/10+(if nearby {28}else{0})
       out.push({to:y,exact:false,text_score:sim,context_score:c,score,evidence:"revision"})
       if seen.length()>192 {break}
     }
