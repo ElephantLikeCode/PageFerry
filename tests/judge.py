@@ -4,7 +4,7 @@ from pathlib import Path
 source=Path(os.environ['PF_AUDIT'])
 sys.path.insert(0,str(source/'audit'))
 from score import centers,classify,observe,fitz
-base=Path('qa/audit')
+base=Path('qa')/os.environ.get('PF_RUN','audit')
 stats=collections.Counter()
 results=[]
 def evaluate(tag):
@@ -23,6 +23,11 @@ def evaluate(tag):
     opts={uid(r):r for r in pred}
     assert len(pred)==len(opts),(tag,len(pred),len(opts))
     saved=observe(base/(tag+'.pdf'),known) if '--saved' in sys.argv and (base/(tag+'.pdf')).is_file() else {}
+    assert len(pred)==len(data['rows']), (tag,len(pred),len(data['rows']))
+    if '--saved' in sys.argv:
+        expected={k for k,r in opts.items() if r['status']=='same'}
+        represented=set(saved) & set(opts)
+        assert represented==expected,(tag,"output identities",expected-represented,represented-expected)
     count=collections.Counter()
     for row in data['rows']:
         r=opts.get(row['uid'],{})
@@ -52,3 +57,5 @@ for name in sorted({r['group'] for r in results}):
 if '--saved' in sys.argv:
     bad=[(r['tag'],r['uid'],r['first'],r['written']) for r in results if r['automatic'] and r['written']!='exact']
     print('Written mismatches',len(bad),bad[:8])
+    assert not bad
+    assert not any(r['automatic'] and r['policy']!='auto' for r in results), 'unsafe batch'

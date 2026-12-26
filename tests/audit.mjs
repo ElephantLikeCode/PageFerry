@@ -5,13 +5,14 @@ const audit=process.env.PF_AUDIT;
 const args=process.argv.slice(2);
 const tags=args.filter(x=>!x.startsWith("-"));
 const save=args.includes("--save");
-const base="qa/audit/";
+const base=path.join("qa",process.env.PF_RUN||"audit")+"/";
 fs.mkdirSync(base,{recursive:true});
 const sets=tags.length?tags:fs.readdirSync(path.join(audit,"fixtures")).filter(s=>s.endsWith(".json")).map(s=>s.slice(0,-5));
 await run(async page=>{
  let failed=[];
  for(const tag of sets){
   try{
+  if(save&&fs.existsSync(base+tag+".pdf"))throw Error("Choose a fresh PF_RUN directory for output verification.");
   const fn=path.join(audit,"fixtures",tag+".json");
   const src=fs.existsSync(fn)?JSON.parse(fs.readFileSync(fn,"utf8")):{old:"fixtures/"+tag+"-old.pdf",new:"fixtures/"+tag+"-new.pdf"};
   const start=performance.now();

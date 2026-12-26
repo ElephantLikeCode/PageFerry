@@ -76,3 +76,45 @@ with fitz.open(ctx/"approved.pdf") as approved:
             if center in box:picked.append(w[4])
         assert " ".join(picked)==expected[i], (i,picked)
 print("Review provided surrounding evidence; actual PDF covers only 2 confirmed selections.")
+
+# Extended self-contained workbook: independently find each expected phrase
+# in the revision, locate the written quad and compare character sets.
+workbook=json.loads(Path("examples/desk.json").read_text(encoding="utf8"))
+def covered(page,quads):
+    ids=set()
+    bounds=[q.rect for q in quads]
+    seq=0
+    for block in page.get_text("rawdict")["blocks"]:
+        for line in block.get("lines",[]):
+            for span in line["spans"]:
+                for c in span["chars"]:
+                    seq+=1
+                    if c["c"].isspace():continue
+                    a,b,d,e=c["bbox"]
+                    if any(fitz.Point((a+d)/2,(b+e)/2) in r for r in bounds):ids.add(seq)
+    return ids
+with fitz.open("examples/desk-old.pdf") as old,fitz.open("examples/desk-new.pdf") as new,fitz.open("qa/desk-approved.pdf") as target:
+    assert len(old)==12 and len(new)==len(target)==24
+    seen=set()
+    for i,(topic,q,z) in enumerate(workbook):
+        page=old[i]
+        ref=next(page.annots())
+        choices=[j for j,p in enumerate(new) if p.search_for(z)]
+        assert len(choices)==1,(topic,choices)
+        j=choices[0]
+        assert j not in seen
+        seen.add(j)
+        p=target[j]
+        marks=list(p.annots())
+        assert len(marks)==1,(topic,len(marks))
+        test=marks[0]
+        assert ref.type==test.type
+        for key in ["title","content","subject"]:assert ref.info[key]==test.info[key],key
+        expected=covered(p,p.search_for(z,quads=True))
+        pts=test.vertices
+        actual=covered(p,[fitz.Quad(pts[n:n+4]) for n in range(0,len(pts),4)])
+        assert expected and actual==expected,(topic,len(expected-actual),len(actual-expected))
+    for j,p in enumerate(target):
+        assert p.get_text()==new[j].get_text()
+        if j not in seen:assert not list(p.annots())
+print("12/12 workbook annotations cover the exact revised glyphs. No marks on decoy pages.")

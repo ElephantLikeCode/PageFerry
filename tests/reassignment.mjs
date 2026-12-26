@@ -3,20 +3,8 @@
 // example supplies a positive, a change, and a deletion control.
 import assert from "node:assert/strict";
 import {prepare,resolve} from "../_build/js/release/build/bridge/bridge.js";
-const examples = [
- ["Gallery entry","Reservations last for six days.","Reservations last for nine days."],
- ["School deliveries","Allow up to 30 hours for collection.","Allow up to 18 hours for collection."],
- ["Evening sessions","Customers may modify the booking.","Customers may not modify the booking."],
- ["Returning samples","Attach the original label to the return.","Attach a replacement label to the return."],
- ["Parcel station","Use the left locker for deliveries.","Use the rear locker for deliveries."],
- ["Gift wrap","Price includes a cloth bag.","Price excludes a cloth bag."],
- ["线上预约","预订可在十日内取消。","预订可在三日内取消。"],
- ["寄存须知","取件时需要提供纸质凭证。","取件时无需提供纸质凭证。"],
- ["衣物回收","请将旧衣放在捐赠箱内。","请将旧衣放在服务台旁。"],
- ["领取数量","每个家庭限领六件。","每个家庭限领两件。"],
- ["现场登记","周三受理线下申请。","周四受理线下申请。"],
- ["包装服务","所有门店免费包装。","仅总店免费包装。"]
-];
+import {readFileSync} from "node:fs";
+const examples=JSON.parse(readFileSync(new URL("../examples/desk.json",import.meta.url)));
 const fold=s=>s.normalize("NFKC").toLowerCase().replace(/\s/g,"");
 function page(rows) {
  let text="",lines=[];

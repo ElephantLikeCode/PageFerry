@@ -1,0 +1,240 @@
+{
+  "corpus": "Development audit, curated by author. Not blind. No personal annotations.",
+  "comparator": "maforn/pdf-annotations-transfer e45f454b9ae01a200ecdb03abc631b3fc9f3d240 (default settings)",
+  "pairs": 27,
+  "totals": {
+    "n": 1282,
+    "eligible": 1105,
+    "held": 177,
+    "expected_target": 1266,
+    "first_exact": 1266,
+    "unsafe_eligible": 0,
+    "written_exact": 1105,
+    "written_other": 0
+  },
+  "policies": {
+    "ambiguous": {
+      "n": 1,
+      "eligible": 0,
+      "held": 1,
+      "expected_target": 0,
+      "first_exact": 0,
+      "unsafe_eligible": 0,
+      "written_exact": 0,
+      "written_other": 0
+    },
+    "auto": {
+      "n": 1166,
+      "eligible": 1105,
+      "held": 61,
+      "expected_target": 1166,
+      "first_exact": 1166,
+      "unsafe_eligible": 0,
+      "written_exact": 1105,
+      "written_other": 0
+    },
+    "changed": {
+      "n": 100,
+      "eligible": 0,
+      "held": 100,
+      "expected_target": 100,
+      "first_exact": 100,
+      "unsafe_eligible": 0,
+      "written_exact": 0,
+      "written_other": 0
+    },
+    "deleted": {
+      "n": 15,
+      "eligible": 0,
+      "held": 15,
+      "expected_target": 0,
+      "first_exact": 0,
+      "unsafe_eligible": 0,
+      "written_exact": 0,
+      "written_other": 0
+    }
+  },
+  "groups": {
+    "control-ambiguous": {
+      "n": 1,
+      "eligible": 0,
+      "held": 1,
+      "expected_target": 0,
+      "first_exact": 0,
+      "unsafe_eligible": 0,
+      "written_exact": 0,
+      "written_other": 0
+    },
+    "control-auto": {
+      "n": 12,
+      "eligible": 11,
+      "held": 1,
+      "expected_target": 12,
+      "first_exact": 12,
+      "unsafe_eligible": 0,
+      "written_exact": 11,
+      "written_other": 0
+    },
+    "control-changed": {
+      "n": 8,
+      "eligible": 0,
+      "held": 8,
+      "expected_target": 8,
+      "first_exact": 8,
+      "unsafe_eligible": 0,
+      "written_exact": 0,
+      "written_other": 0
+    },
+    "control-deleted": {
+      "n": 3,
+      "eligible": 0,
+      "held": 3,
+      "expected_target": 0,
+      "first_exact": 0,
+      "unsafe_eligible": 0,
+      "written_exact": 0,
+      "written_other": 0
+    },
+    "fcom-auto": {
+      "n": 5,
+      "eligible": 3,
+      "held": 2,
+      "expected_target": 5,
+      "first_exact": 5,
+      "unsafe_eligible": 0,
+      "written_exact": 3,
+      "written_other": 0
+    },
+    "fresh-keep": {
+      "n": 12,
+      "eligible": 12,
+      "held": 0,
+      "expected_target": 12,
+      "first_exact": 12,
+      "unsafe_eligible": 0,
+      "written_exact": 12,
+      "written_other": 0
+    },
+    "fresh-reassign": {
+      "n": 12,
+      "eligible": 0,
+      "held": 12,
+      "expected_target": 12,
+      "first_exact": 12,
+      "unsafe_eligible": 0,
+      "written_exact": 0,
+      "written_other": 0
+    },
+    "fresh-revise": {
+      "n": 12,
+      "eligible": 0,
+      "held": 12,
+      "expected_target": 12,
+      "first_exact": 12,
+      "unsafe_eligible": 0,
+      "written_exact": 0,
+      "written_other": 0
+    },
+    "fresh-rewrite": {
+      "n": 12,
+      "eligible": 0,
+      "held": 12,
+      "expected_target": 12,
+      "first_exact": 12,
+      "unsafe_eligible": 0,
+      "written_exact": 0,
+      "written_other": 0
+    },
+    "fresh-switch": {
+      "n": 12,
+      "eligible": 12,
+      "held": 0,
+      "expected_target": 12,
+      "first_exact": 12,
+      "unsafe_eligible": 0,
+      "written_exact": 12,
+      "written_other": 0
+    },
+    "held-delete": {
+      "n": 12,
+      "eligible": 0,
+      "held": 12,
+      "expected_target": 0,
+      "first_exact": 0,
+      "unsafe_eligible": 0,
+      "written_exact": 0,
+      "written_other": 0
+    },
+    "held-edited": {
+      "n": 12,
+      "eligible": 0,
+      "held": 12,
+      "expected_target": 12,
+      "first_exact": 12,
+      "unsafe_eligible": 0,
+      "written_exact": 0,
+      "written_other": 0
+    },
+    "held-moved": {
+      "n": 12,
+      "eligible": 12,
+      "held": 0,
+      "expected_target": 12,
+      "first_exact": 12,
+      "unsafe_eligible": 0,
+      "written_exact": 12,
+      "written_other": 0
+    },
+    "held-rewrite": {
+      "n": 12,
+      "eligible": 0,
+      "held": 12,
+      "expected_target": 12,
+      "first_exact": 12,
+      "unsafe_eligible": 0,
+      "written_exact": 0,
+      "written_other": 0
+    },
+    "held-same": {
+      "n": 12,
+      "eligible": 12,
+      "held": 0,
+      "expected_target": 12,
+      "first_exact": 12,
+      "unsafe_eligible": 0,
+      "written_exact": 12,
+      "written_other": 0
+    },
+    "revisions": {
+      "n": 32,
+      "eligible": 0,
+      "held": 32,
+      "expected_target": 32,
+      "first_exact": 32,
+      "unsafe_eligible": 0,
+      "written_exact": 0,
+      "written_other": 0
+    },
+    "unchanged": {
+      "n": 1101,
+      "eligible": 1043,
+      "held": 58,
+      "expected_target": 1101,
+      "first_exact": 1101,
+      "unsafe_eligible": 0,
+      "written_exact": 1043,
+      "written_other": 0
+    }
+  },
+  "public_unchanged_default": {
+    "edge": 60,
+    "exact": 510,
+    "none": 199,
+    "over": 207,
+    "wrong_page": 125
+  },
+  "twelve_default": {
+    "elsewhere": 12
+  },
+  "twelve_confirmed_separate_replay": 12
+}
