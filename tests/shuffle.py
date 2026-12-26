@@ -26,7 +26,7 @@ def under(text,rectangles):
             if any(v in box for box in rectangles):found.append([i,j])
     return found
 def sample(paths):
-    rng=random.Random(261226)
+    rng=random.Random(int(os.getenv("PF_SEED","261226")))
     original=fitz.open()
     target=fitz.open()
     for path in paths:
@@ -119,6 +119,9 @@ def score():
     print(report)
     assert report["total"]["unsafe"]==0
     assert report["total"]["exact"]>0
+    if not os.getenv("PF_STRESS"):
+        assert report["duplicate_pages"]["n"]>0 and report["duplicate_pages"]["batch"]==0
+        assert report["total"]["first_exact"]==report["total"]["n"]
 if __name__=="__main__":
     if sys.argv[1:2]==["check"]:score()
     else:sample(sys.argv[1:] or ["examples/desk-new.pdf","examples/after.pdf"])

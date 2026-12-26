@@ -1,0 +1,76 @@
+{
+  "total": {
+    "n": 367,
+    "first_page": 327,
+    "first_exact": 327,
+    "batch": 231,
+    "exact": 231,
+    "unsafe": 0
+  },
+  "unique_pages": {
+    "n": 292,
+    "first_page": 258,
+    "first_exact": 258,
+    "batch": 231,
+    "exact": 231,
+    "unsafe": 0
+  },
+  "duplicate_pages": {
+    "n": 75,
+    "first_page": 69,
+    "first_exact": 69,
+    "batch": 0,
+    "exact": 0,
+    "unsafe": 0
+  },
+  "by_width": {
+    "2": {
+      "n": 75,
+      "first_page": 37,
+      "first_exact": 37,
+      "batch": 0,
+      "exact": 0,
+      "unsafe": 0
+    },
+    "5": {
+      "n": 75,
+      "first_page": 74,
+      "first_exact": 74,
+      "batch": 60,
+      "exact": 60,
+      "unsafe": 0
+    },
+    "12": {
+      "n": 74,
+      "first_page": 74,
+      "first_exact": 74,
+      "batch": 59,
+      "exact": 59,
+      "unsafe": 0
+    },
+    "24": {
+      "n": 72,
+      "first_page": 72,
+      "first_exact": 72,
+      "batch": 57,
+      "exact": 57,
+      "unsafe": 0
+    },
+    "38": {
+      "n": 71,
+      "first_page": 70,
+      "first_exact": 70,
+      "batch": 55,
+      "exact": 55,
+      "unsafe": 0
+    }
+  },
+  "reasons": {
+    "aligned": 231,
+    "short": 17,
+    "tie": 64,
+    "many": 53,
+    "fragment": 1,
+    "scope": 1
+  }
+}
