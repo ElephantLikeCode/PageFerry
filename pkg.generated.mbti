@@ -6,7 +6,17 @@ import {
 }
 
 // Values
+pub fn compare_text(String, String) -> Comparison
+
 pub fn locate(Book, Book, Span) -> Verdict
+
+pub fn new_quads(FixedArray[Double], Int32, Int32) -> Array[Double]
+
+pub fn note_bounds(FixedArray[Double], Double, Double) -> Array[Double]
+
+pub fn reconcile(Array[Claim]) -> Array[Review]
+
+pub fn select_glyphs(FixedArray[Double], FixedArray[Double]) -> Selection
 
 // Errors
 
@@ -15,8 +25,37 @@ pub fn locate(Book, Book, Span) -> Verdict
 pub(all) struct Book {
   pages : Array[Page]
 }
+pub fn Book::caption(Self, Span) -> String
 pub fn Book::check(Self) -> Bool
 pub fn Book::valid(Self, Span) -> Bool
+
+#derive(@json.FromJson)
+pub(all) struct Claim {
+  source : String
+  dest : String
+  status : String
+  reason : String
+  exact : Bool
+  uncertain : Bool
+  incomplete : Bool
+  equivalent : Bool
+  duplicate : Bool
+  risks : Array[String]
+}
+
+#derive(@json.ToJson)
+pub(all) struct Comparison {
+  parts : Array[Edit]
+  cues : Array[String]
+  truncated : Bool
+}
+
+#derive(Eq, @json.ToJson)
+pub(all) struct Edit {
+  same : Bool
+  before : String
+  after : String
+}
 
 #derive(@json.FromJson, @json.ToJson)
 pub(all) struct Page {
@@ -32,6 +71,23 @@ pub(all) struct Proposal {
   context_score : Int32
   score : Int32
   evidence : String
+}
+
+#derive(@json.ToJson)
+pub(all) struct Review {
+  status : String
+  reason : String
+  risks : Array[String]
+  batch : Bool
+}
+
+#derive(@json.ToJson)
+pub(all) struct Selection {
+  start : Int32
+  end : Int32
+  holes : Int32
+  used : Int32
+  missed : Int32
 }
 
 #derive(Eq, @json.FromJson, @json.ToJson)

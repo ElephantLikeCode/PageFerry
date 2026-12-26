@@ -16,7 +16,7 @@ function comparisonNote(r,signals){
   const o=headingText(project.a,r.from,r.label),candidate=r.choices[r.chosen];
   const n=headingText(project.b,candidate?.to,candidate?.label);
   const headings=o&&n&&o!==n&&(r.reason==="scope"||r.reason==="reused"||r.risks.includes("scope"));
-  const risks=signals.map(k=>({condition:"限制或许可",amount:"数字或金额",unit:"单位或时间"})[k]).filter(Boolean);
+  const risks=signals.map(k=>({condition:"限制或许可",time:"时限或日期",amount:"数字或金额",unit:"单位或时间"})[k]).filter(Boolean);
   if(!headings&&!risks.length)return "";
   const note=risks.length?'<span class="cue">请复核'+esc(risks.join("、"))+'</span>':"";
   return '<div class="insight">'+(headings?'<span>附近小标题　<b>'+esc(short(o,56))+'</b>　→　<b>'+esc(short(n,56))+'</b></span>':"")+note+'</div>';
@@ -70,6 +70,7 @@ async function renderPage(book,index,q,canvas,full=false,highlight=true){
 
 const stateNames={same:"原文一致",changed:"有改写",review:"需核对",missing:"未定位",unsupported:"仅记录"};
 const issues={
+  standalone:"独立便签没有划线范围。请点“手动找位置”，在新版页边放置便签。",
   aligned:"原文相同，周围的文字也吻合。",
   slot:"前后文吻合，但中间的文字已变。请看改动后再确认。",
   reused:"原句也出现在另一个位置。请核对标题和适用对象，避免把笔记贴给另一段。",
@@ -90,6 +91,7 @@ const issues={
   geometry:"这里有特殊字符、阅读顺序或位置问题，建议查看原页再确认。",
   partial_index:"新版部分页面未能提取文字，请检查其他页是否也有同一段。",
   duplicate:"新版在此已有相同标记和笔记。再次确认会多写一份，建议跳过。",
+  pinned:"绿色方框标出了新版的便签位置。请确认它不会遮住正文。",
   manual:"你已手动选择新版位置，请确认选中的文字范围。",
   typography:"原句的大小写、空格或字符形式发生变化，请核对是否影响含义。",
   bounds:"标记范围不完整，请手动定位。"
@@ -100,7 +102,7 @@ const simplify=t=>String(t).replace(/\s+/g," ").trim();
 const short=(t,n=90)=>t?.length>n?t.slice(0,n)+"…":t;
 const statusOf=r=>r.action==="keep"?"已确认":r.action==="skip"?"已跳过":r.manual?"手动定位":stateNames[r.status];
 const badge=r=>'<span class="badge '+(r.action||(r.manual?"manual":r.status))+'">'+esc(statusOf(r))+'</span>';
-const readyRows=()=>project.rows.filter(r=>!r.action&&!r.manual&&r.status==="same"&&r.chosen===0&&r.choices[0]?.exact);
+const readyRows=()=>project.rows.filter(r=>r.batch&&!r.action&&!r.manual&&r.status==="same"&&r.chosen===0&&r.choices[0]?.exact);
 function matchesMode(r){
   return mode==="all"||mode==="open"&&!r.action||mode==="risk"&&!r.action&&(r.status!=="same"||r.manual)||mode==="done"&&!!r.action;
 }
@@ -144,7 +146,7 @@ function refreshSide(){
   setText("scopeHint",count?"有改写或歧义的条目会留给你逐条核对。":done===n?"全部处理完毕，可导出副本。":"仅将已确认的批注写入新版。");
   $("undo").disabled=!log.length;
   let notices=[];
-  if(!b.pages.some(p=>p.text))notices.push("新版没有可读取的文字。扫描件请先在本地完成文字识别，再重新选择文件。");
+  if(!b.pages.some(p=>p.text))notices.push("新版没有可读取的文字，仍可手动放置独立便签。若要迁移划线，需先为扫描件添加文字层。");
   if(b.failed.length)notices.push("新版有 "+b.failed.length+" 页未能提取文字。");
   if(project.a.failed.length)notices.push("旧版有 "+project.a.failed.length+" 页未能提取文字。");
   hide("alerts",!notices.length);setText("alerts",notices.join(" "));
@@ -162,7 +164,7 @@ function card(side,row,html){
     '</b>'+(has?' · 第 '+(p+1)+' 页':'')+'</div>'+(has?'<button class="quiet" id="zoom'+side+'">'+icon("area")+'看原页</button>':'')+'</div>'+
     (has?'<button class="crop" id="crop'+side+'" aria-label="展开'+(old?"旧版":"新版")+'原页"><canvas id="canvas'+side+'"></canvas></button>':
     '<div class="noTarget">'+icon("lens")+'<p>'+(row.status==="unsupported"?"这种标记暂时无法迁移":"没有选定新版位置")+'</p>'+(row.status==="unsupported"?"":'<button class="soft" id="findEmpty">手动找位置</button>')+'</div>')+
-    '<div class="excerpt">'+(html||'<span class="quietText">'+(old?"未能提取选区文字":"暂缺对应文字")+'</span>')+'</div></section>';
+    '<div class="excerpt">'+(html||'<span class="quietText">'+(row.type==="Text"?(old?"独立便签 · 内容见下方笔记":has?"已选择便签位置":"请手动放置便签"):old?"未能提取选区文字":"暂缺对应文字")+'</span>')+'</div></section>';
 }
 function noteMarkup(row){
   const notes=row.replies.map(r=>'<div class="reply"><b>'+esc(r.author||"回复")+'</b> '+esc(r.body)+'</div>').join("");
@@ -189,7 +191,7 @@ async function preview(side,row,token){
   try{
     const q=old?row.quad:await destination(book,s);
     if(token!==paintToken)return;
-    await renderPage(book,old?row.page:s.page,q,canvas,false,!(old&&row.issue==="shape"));
+    await renderPage(book,old?row.page:s.page,q,canvas,false,!(old&&(row.issue==="shape"||row.type==="Text")));
   }catch(e){
     if(token===paintToken&&canvas.isConnected)canvas.parentNode.textContent="预览失败，点击查看原页";
   }
@@ -199,7 +201,7 @@ function paint(){
   const row=rowAt();
   const token=++paintToken;
   const s=chosen(row);
-  const reason=row.manual?"manual":row.reason;
+  const reason=row.manual?(row.type==="Text"?"pinned":"manual"):row.reason;
   const connected=s&&row.status!=="unsupported";
   refreshSide();
   const [was,now,signals]=highlightDiff(clipText(project.a,row.from),clipText(project.b,s));
@@ -319,7 +321,7 @@ async function fullPage(side) {
     $("zoomArea").style.width=large?"150%":"100%";
     put("zoomArea",'<canvas id="fullCanvas"></canvas>');
     const canvas=$("fullCanvas");
-    const v=await renderPage(book,p,q,canvas,true,!(old&&row.issue==="shape"));
+    const v=await renderPage(book,p,q,canvas,true,!(old&&(row.issue==="shape"||row.type==="Text")));
     if(!v||!validShape(q)||token!==modalToken)return;
     const [l,t,r]=viewportBounds(viewQuads(v,q));
     const scale=canvas.clientWidth/v.width;

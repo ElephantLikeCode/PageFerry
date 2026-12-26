@@ -1,10 +1,11 @@
 async function findTarget(){
   const row=rowAt(),book=project.b;
+  const pin=row.type==="Text";
   let page=chosen(row)?.page??Math.min(book.count-1,row.page), proposed=null,first=null,serial=0;
   const prompt='<div class="findTools"><div class="findBar"><label for="needle">搜索新版</label><input type="search" autocomplete="off" maxlength="250" id="needle" placeholder="搜几个未改动的字"><button id="runSearch" class="soft">查找</button></div>'+
     '<div id="hits" hidden></div><div class="manualTools"><label>第 <input type="number" id="manualP" min="1" max="'+book.count+'" value="'+(page+1)+'"> / '+book.count+' 页</label><button class="mini" id="manualL" aria-label="前一页">'+icon("prev")+'</button><button class="mini" id="manualR" aria-label="后一页">'+icon("next")+'</button><span id="manualHint">依次点选起点和终点，或直接搜词定位。</span></div>'+
     '<div id="positionText" role="status"></div></div><div id="targetCanvas"></div>';
-  modal("在新版另找位置",prompt,[["取消",closeModal],["使用选中位置",()=>{
+  modal(pin?"在新版放置便签":"在新版另找位置",prompt,[["取消",closeModal],["使用选中位置",()=>{
     if(!proposed)return;
     const s=proposed;
     closeModal();
@@ -14,9 +15,14 @@ async function findTarget(){
     },false);
   },"primary","usePick"]],"wide finder");
   const token=modalToken;
+  if(pin)document.querySelector(".findBar").hidden=true;
   const setProposed=s=>{
     proposed=s;
     $("usePick").disabled=!s;
+    if(pin){
+      setText("positionText",s?"便签放在第 "+(s.page+1)+" 页的绿色方框处。可再次点选。":short(row.body||"独立便签",85));
+      return;
+    }
     setText("positionText",s?"第 "+(s.page+1)+" 页 · "+short(clipText(book,s),135):"选择新版中要标记的文字。");
   };
   async function draw(index,s=null){
@@ -29,17 +35,17 @@ async function findTarget(){
     put("targetCanvas",'<canvas id="manualCanvas" role="img" aria-label="点击新版起点和终点"></canvas>');
     const canvas=$("manualCanvas");
     const valid=()=>seq===serial&&token===modalToken&&canvas.isConnected;
-    setText("manualHint","依次点选起点和终点，或直接搜词定位。");
+    setText("manualHint",pin?"点选页边空白处，为便签留出空间。":"依次点选起点和终点，或直接搜词定位。");
     try{
-      const [view,grid]=await Promise.all([renderPage(book,page,[],canvas,true),book.grid(page)]);
+      const [view,grid]=await Promise.all([renderPage(book,page,[],canvas,true),pin?null:book.grid(page)]);
       if(!valid()||!view)return;
-      if(!grid.length){setText("positionText","这页没有可定位的文字，请换页。");return}
+      if(!pin&&!grid.length){setText("positionText","这页没有可定位的文字，请换页。");return}
       const base=document.createElement("canvas");
       base.width=canvas.width;base.height=canvas.height;base.getContext("2d").drawImage(canvas,0,0);
       const ctx=canvas.getContext("2d");
       const show=(span,scroll=false)=>{
         ctx.drawImage(base,0,0);
-        const q=quadFrom(book,span,grid);
+        const q=pin?rectQuad(pinBounds(book,span)):quadFrom(book,span,grid);
         if(!q.length){setProposed(null);return}
         const coords=viewQuads(view,q);
         paintQuads(ctx,coords,"rgba(46,212,142,.48)");
@@ -54,6 +60,11 @@ async function findTarget(){
       canvas.onclick=e=>{
         const rect=canvas.getBoundingClientRect();
         const [x,y]=view.convertToPdfPoint((e.clientX-rect.left)*view.width/rect.width,(e.clientY-rect.top)*view.height/rect.height);
+        if(pin){
+          const point={page,pin:true,x,y};
+          if(validTarget(book,row,point))show(point);
+          return;
+        }
         let best=-1,min=Infinity;
         for(let k=0;k<grid.length;k+=8){
           const scale=(grid[k+6]+grid[k+7])*.5;
@@ -111,6 +122,6 @@ async function findTarget(){
   $("needle").onkeydown=e=>{if(e.key==="Enter"&&!e.isComposing)search()};
   listen("manualL",()=>draw(page-1));listen("manualR",()=>draw(page+1));
   $("manualP").onchange=e=>draw(Math.trunc(Number(e.target.value)||1)-1);
-  await draw(page);
+  await draw(page,pin?chosen(row):null);
 }
 

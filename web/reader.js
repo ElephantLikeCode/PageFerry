@@ -100,7 +100,7 @@ function checkSpan(book,s){
     &&s.start>=0&&s.end>s.start&&s.end<=book.pages[s.page]?.text.length;
 }
 const clipText=(book,s)=>checkSpan(book,s)?describe(book.pages[s.page],s.start,s.end):"";
-const spanKey=s=>s?[s.page,s.start,s.end].join("/"):"";
+const spanKey=s=>s?.pin?[s.page,"note",s.x,s.y].join("/"):s?[s.page,s.start,s.end].join("/"):"";
 const safeQuad=q=>validShape(q)&&q.length<=8*2000;
 function quadFrom(book,s,grid){
   if(!checkSpan(book,s))return [];
@@ -124,6 +124,7 @@ function noteFrom(item,page) {
     opacity:item.pfOpacity??(typeof item.opacity==="number"?item.opacity:1),replies:[]};
 }
 function traceMark(book,row,map) {
+  if(row.type==="Text")return "standalone";
   if(!SUPPORTED.includes(row.type))return "shape";
   if(!safeQuad(row.quad)||!map.text)return "no_text";
   const trace=JSON.parse(book.core.selectGlyphs(map.grid,new Float64Array(row.quad)));
@@ -207,7 +208,7 @@ async function createBook(file,role,progress,signal) {
           seen.add(root.id);
           root=all.get(root.replyTo);
         }
-        if(root&&!seen.has(root.id)&&SUPPORTED.includes(root.type)){root.replies.push(row);continue}
+        if(root&&!seen.has(root.id)&&writableType(root.type)){root.replies.push(row);continue}
       }
       book.rows.push(row);
     }
@@ -267,44 +268,55 @@ async function dispatchCore(src,dst,spans,progress,signal){
   } finally {w?.terminate();URL.revokeObjectURL(srcURL)}
 }
 const verdict=(status,reason)=>({status,reason,risks:[],choices:[]});
+const writableType=kind=>SUPPORTED.includes(kind)||kind==="Text";
+function pinBounds(book,s) {
+  if(!(s?.pin===true&&Number.isInteger(s.page)&&book.pages[s.page]&&Number.isFinite(s.x)&&Number.isFinite(s.y)))return [];
+  return JSON.parse(book.core.noteBounds(new Float64Array(book.pages[s.page].view),s.x,s.y));
+}
+const validTarget=(book,r,s)=>r.type==="Text"?pinBounds(book,s).length===4:checkSpan(book,s)&&s.pin!==true;
+const normalizeSpaces=t=>t.replace(/[\r\n\t ]+/g," ").trim();
 async function matchBooks(a,b,progress,signal) {
   const rows=a.rows;
   const results=await dispatchCore(a,b,rows.map(r=>r.from),progress,signal);
-  const claims=new Map();
-  function flag(r,reason){
-    if(r.status==="same"){r.status="review";r.reason=reason}
-    if(!r.risks.includes(reason))r.risks.push(reason);
+  const claims=[];
+  const existing=new Map();
+  for(const item of b.existing) {
+    if(!existing.has(item.page))existing.set(item.page,[]);
+    existing.get(item.page).push(item);
   }
   for(const [i,row] of rows.entries()) {
+    signal?.throwIfAborted();
     Object.assign(row,results[i]||verdict(row.issue==="shape"?"unsupported":"missing",row.issue||"unmapped"));
     row.index=i;
     row.chosen=0;
     row.action="";
     row.originalBody=row.body;
-    if(row.issue==="geometry")flag(row,"geometry");
-    const target=row.choices[0]?.to;
+    const top=row.choices[0],target=top?.to;
+    const fact={
+      source:spanKey(row.from),dest:spanKey(target),status:row.status,reason:row.reason,exact:!!top?.exact,
+      incomplete:!!b.failed.length,uncertain:row.issue==="geometry",duplicate:false,
+      equivalent:true,risks:row.risks
+    };
+    claims.push(fact);
     if(!target)continue;
     if(!checkSpan(b,target))throw Error("发现越界的候选位置，已停止处理。");
-    if(uncertainAt(b.pages[target.page],target))flag(row,"geometry");
-    if(b.failed.length)flag(row,"partial_index");
-    if(row.status!=="same")continue;
-    const key=spanKey(target);
-    const other=claims.get(key);
-    if(other&&spanKey(other.from)!==spanKey(row.from)){
-      flag(other,"collision");flag(row,"collision");
-    }else claims.set(key,row);
-    const typography=t=>t.replace(/[\r\n\t ]+/g," ").trim();
-    if(typography(clipText(a,row.from))!==typography(clipText(b,target)))flag(row,"typography");
-    const twin=b.existing.find(x=>x.page===target.page&&x.type===row.type&&x.body===row.body);
-    if(twin){
-      const grid=await b.grid(target.page);
-      for(const existing of b.existing){
-        if(existing.page!==target.page||existing.type!==row.type||existing.body!==row.body||!safeQuad(existing.quad))continue;
-        const s=JSON.parse(b.core.selectGlyphs(grid,new Float64Array(existing.quad)));
-        if(s.start===target.start&&s.end===target.end){flag(row,"duplicate");break}
+    fact.uncertain||=uncertainAt(b.pages[target.page],target);
+    fact.equivalent=normalizeSpaces(clipText(a,row.from))===normalizeSpaces(clipText(b,target));
+    for(const twin of existing.get(target.page)||[]){
+      if(twin.type!==row.type||twin.body!==row.body||!safeQuad(twin.quad))continue;
+      if(!twin.range){
+        const grid=await b.grid(target.page);
+        twin.range=JSON.parse(b.core.selectGlyphs(grid,new Float64Array(twin.quad)));
+      }
+      if(twin.range.start===target.start&&twin.range.end===target.end){
+        fact.duplicate=true;
+        break
       }
     }
   }
+  const reviews=JSON.parse(a.core.reconcile(JSON.stringify(claims)));
+  if(reviews?.length!==rows.length)throw Error("核对条数不一致。请重新打开文件。");
+  for(const [i,row] of rows.entries())Object.assign(row,reviews[i]);
   progress?.(rows.length,rows.length);
   return {a,b,rows};
 }
@@ -320,6 +332,7 @@ async function compareFiles(before,after,progress,signal){
 }
 const chosen=r=>r.choices[r.chosen]?.to;
 async function destination(b,s){
+  if(s?.pin===true){const box=pinBounds(b,s);if(box.length!==4)throw Error("便签位置超出页面。");return rectQuad(box)}
   if(!checkSpan(b,s))throw Error("目标文字范围无效。");
   const grid=await b.grid(s.page);
   const q=quadFrom(b,s,grid);

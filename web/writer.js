@@ -80,7 +80,7 @@ async function writeCopy(session,progress){
   const check=[];
   for(const [index,r] of keep.entries()){
     const s=chosen(r);
-    if(!checkSpan(b,s)||!SUPPORTED.includes(r.type))throw Error("第 "+(r.index+1)+" 条缺少有效的目标位置。");
+    if(!validTarget(b,r,s)||!writableType(r.type))throw Error("第 "+(r.index+1)+" 条缺少有效的目标位置。");
     const q=await destination(b,s);
     if(!checkQuads(b,s,q))throw Error("第 "+(r.index+1)+" 条的目标位置超出了页面。");
     const page=pages[s.page];
@@ -94,12 +94,14 @@ async function writeCopy(session,progress){
       M:text(now),CreationDate:text(info.created||info.modified||now)
     });
     const nm=nameFor(index);
-    const ref=ctx.register(ctx.obj({...common(r,nm),Subtype:r.type,C:rgb,CA:alpha,
+    const pin=r.type==="Text";
+    const ref=pin?ctx.register(ctx.obj({...common(r,nm),Subtype:"Text",C:rgb,CA:alpha,
+      Name:"Comment",Open:false,Rect:bb})):ctx.register(ctx.obj({...common(r,nm),Subtype:r.type,C:rgb,CA:alpha,
       QuadPoints:q,Rect:rect,Border:[0,0,0],
       AP:{N:appearance(ctx,q,r.type,rgb,alpha,rect)}
     }));
     page.node.addAnnot(ref);
-    check.push({name:nm,p:s.page,body:r.body,kind:r.type,quads:q});
+    check.push({name:nm,p:s.page,body:r.body,author:r.author,kind:r.type,quads:pin?null:q});
     const refs=new Map([[r.id,ref]]);
     for(const reply of r.replies)refs.set(reply.id,ctx.nextRef());
     for(const [nr,reply] of r.replies.entries()){
@@ -111,7 +113,7 @@ async function writeCopy(session,progress){
       ctx.assign(annot,ctx.obj({...common(reply,uid),Subtype:"Text",Name:"Comment",Open:false,
         Rect:[x,y,x+16,y+16],C:reply.color,IRT:refs.get(reply.replyTo)||ref,RT:"R"}));
       page.node.addAnnot(annot);
-      check.push({name:uid,p:s.page,body:reply.body,kind:"Text"});
+      check.push({name:uid,p:s.page,body:reply.body,author:reply.author,kind:"Text",parent:(refs.get(reply.replyTo)||ref).toString().replace(/ 0 R$/,"R")});
     }
     if(index%10===0){progress?.(index+1,keep.length);await nextPaint()}
   }
@@ -138,10 +140,10 @@ async function verifyCopy(bytes,b,check){
       const stored=new Map(notes.map(n=>[n.pfName,n]));
       for(let i=0;i<wanted.length;i++){
         const item=wanted[i];
-        const itemOK=n=>n&&n.subtype===item.kind&&
+        const itemOK=n=>n&&n.subtype===item.kind&&readText(n.titleObj)===item.author&&
           readText(n.contentsObj).replace(/\r\n?/g,"\n")===item.body.replace(/\r\n?/g,"\n")&&
           (item.quads?n.pfQuad&&item.quads.length===n.pfQuad.length&&
-            item.quads.every((v,k)=>Math.abs(v-n.pfQuad[k])<.0001):n.inReplyTo);
+            item.quads.every((v,k)=>Math.abs(v-n.pfQuad[k])<.0001):(n.inReplyTo||null)===(item.parent||null));
         const candidate=stored.get(item.name);
         if(!itemOK(candidate))throw Error("第 "+(p+1)+" 页的批注回读核对失败。未生成可能不完整的文件。");
         stored.delete(item.name);

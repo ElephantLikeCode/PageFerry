@@ -28,13 +28,13 @@ async function restoreSession(file){
       const r=project.rows[k];
       if(data.id!==r.id||!["","keep","skip"].includes(data.action)||
          (data.body!==null&&(typeof data.body!=="string"||data.body.length>30000))||
-         (data.to!==null&&!checkSpan(project.b,data.to))||
-         (data.action==="keep"&&(!SUPPORTED.includes(r.type)||!data.to)))throw Error("核对记录不完整，没有更改当前进度。");
+         (data.to!==null&&!validTarget(project.b,r,data.to))||
+         (data.action==="keep"&&(!writableType(r.type)||!data.to)))throw Error("核对记录不完整，没有更改当前进度。");
       const choices=r.choices.filter(c=>c.evidence!=="manual");
       let chosen=choices.findIndex(c=>spanKey(c.to)===spanKey(data.to));
       let manual=!!data.manual;
       if(data.to&&chosen<0){
-        choices.unshift({to:{page:data.to.page,start:data.to.start,end:data.to.end},exact:false,evidence:"manual"});chosen=0;manual=true;
+        choices.unshift({to:data.to.pin?{page:data.to.page,pin:true,x:data.to.x,y:data.to.y}:{page:data.to.page,start:data.to.start,end:data.to.end},exact:false,evidence:"manual"});chosen=0;manual=true;
       }
       return {choices,chosen:Math.max(0,chosen),body:data.body??r.originalBody,action:data.action,manual};
     });
@@ -53,8 +53,8 @@ function exportReport(){
     const s=chosen(r);
     const notes=[r,...r.replies].map(n=>'<p><strong>'+esc(n.author||"未署名")+'</strong> '+esc(n.body||"（无文字笔记）")+'</p>').join("");
     return '<article><h2>'+(k+1)+' · '+esc(kindTitle(r))+'　'+esc(statusOf(r))+'</h2><p>'+esc(issues[r.manual?"manual":r.reason])+'</p>'+
-     '<blockquote>旧版第 '+(r.page+1)+' 页　'+esc(clipText(a,r.from)||"没有可提取的文字")+'</blockquote>'+
-     (s?'<blockquote>新版第 '+(s.page+1)+' 页'+(r.action==="keep"?"":"（仅候选）")+'　'+esc(clipText(b,s))+'</blockquote>':"")+notes+
+     '<blockquote>旧版第 '+(r.page+1)+' 页　'+esc(clipText(a,r.from)||(r.type==="Text"?"独立便签":"没有可提取的文字"))+'</blockquote>'+
+     (s?'<blockquote>新版第 '+(s.page+1)+' 页'+(r.action==="keep"?"":"（仅候选）")+'　'+esc(s.pin?"独立便签（手动放置）":clipText(b,s))+'</blockquote>':"")+notes+
      (r.body!==r.originalBody?'<p>原笔记　'+esc(r.originalBody)+'</p>':"")+'</article>';
   });
   const report='<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+

@@ -6,9 +6,21 @@ import {
 }
 
 // Values
+pub fn comparison(String, String) -> String
+
+pub fn note_bounds(FixedArray[Double], Double, Double) -> String
+
 pub fn prepare(String) -> @page_ferry.Book?
 
+pub fn quad_points(FixedArray[Double], Int32, Int32) -> String
+
+pub fn reconcile(String) -> String
+
 pub fn resolve(@page_ferry.Book?, @page_ferry.Book?, Int32, Int32, Int32) -> String
+
+pub fn section(@page_ferry.Book?, Int32, Int32, Int32) -> String
+
+pub fn select_glyphs(FixedArray[Double], FixedArray[Double]) -> String
 
 pub fn valid(@page_ferry.Book?) -> Bool
 

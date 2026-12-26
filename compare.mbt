@@ -2,7 +2,7 @@
 /// Readable edit runs. A replacement has a non-empty segment on both sides.
 /// Values remain ordinary text, so HTML-looking annotations need no special
 /// treatment inside the engine. Renderers must escape the segments.
-#derive(ToJson,Eq)
+#derive(ToJson, Eq)
 pub(all) struct Edit {
   same : Bool
   before : String
@@ -19,9 +19,11 @@ pub(all) struct Comparison {
 
 ///|
 fn contains_any(s : String, needles : Array[String]) -> Bool {
-  let lower=s.to_lower()
+  let lower = s.to_lower()
   for value in needles {
-    if lower[:].find(value[:]) is Some(_) {return true}
+    if lower[:].find(value[:]) is Some(_) {
+      return true
+    }
   }
   false
 }
@@ -29,43 +31,94 @@ fn contains_any(s : String, needles : Array[String]) -> Bool {
 ///|
 fn mentions_amount(s : String) -> Bool {
   for c in s {
-    let k=c.to_int()
-    if (k>=48 && k<=57) || (k>=65296 && k<=65305) {return true}
+    let k = c.to_int()
+    if (k >= 48 && k <= 57) || (k >= 65296 && k <= 65305) {
+      return true
+    }
   }
-  contains_any(s,["零","一","二","两","三","四","五","六","七","八","九","十","百","千","万","%","‰","￥","$","€"])
+  contains_any(s, [
+    "零", "一", "二", "两", "三", "四", "五", "六", "七", "八", "九",
+    "十", "百", "千", "万", "%", "‰", "￥", "$", "€",
+  ])
 }
 
 ///|
-fn cue_parts(parts : Array[Edit],source : String,target : String) -> Array[String] {
-  let mut amount=false
-  let mut rule=false
-  let mut units=false
-  let mut changes=0
+fn cue_parts(
+  parts : Array[Edit],
+  source : String,
+  target : String,
+) -> Array[String] {
+  let mut amount = false
+  let mut rule = false
+  let mut units = false
+  let mut changes = 0
   for span in parts {
-    if span.same {continue}
-    changes+=1
-    let words=span.before+" "+span.after
-    if mentions_amount(words) {amount=true}
-    if contains_any(words,["不","无","勿","禁","免","仅","未","否","除","必","须","应","可","限","许","需","not","never","must","may","only","shall","exclude","permit","禁止","允许","至少","至多","以上","以下","≥","≤",">","<"]) {rule=true}
-    if contains_any(words,["元","时","日","天","秒","周","月","年","分","千","克","升","米","斤","吨","kg","ml","day","week","hour","year","month","minute","second"]) {units=true}
+    if span.same {
+      continue
+    }
+    changes += 1
+    let words = span.before + " " + span.after
+    if mentions_amount(words) {
+      amount = true
+    }
+    if contains_any(words, [
+        "不", "无", "勿", "禁", "免", "仅", "未", "否", "除", "必", "须",
+        "应", "可", "限", "许", "需", "not", "never", "must", "may", "only",
+        "shall", "exclude", "permit", "禁止", "允许", "至少", "至多", "以上",
+        "以下", "≥", "≤", ">", "<",
+      ]) {
+      rule = true
+    }
+    if contains_any(words, [
+        "元", "时", "日", "天", "秒", "周", "月", "年", "分", "千", "克",
+        "升", "米", "斤", "吨", "kg", "ml", "day", "week", "hour", "year", "month",
+        "minute", "second",
+      ]) {
+      units = true
+    }
   }
-  let out=[]
-  if changes==0 {return out}
-  let tokens=["not ","never ","must ","only ","shall ","exclud","prohibit","required","at most","at least","不得","无需","至少","至多","以上","以下","不允许","不含","仅限","最多","最少"]
-  let l=source.to_lower()
-  let r=target.to_lower()
+  let out = []
+  if changes == 0 {
+    return out
+  }
+  let tokens = [
+    "not ", "never ", "must ", "only ", "shall ", "exclud", "prohibit", "required",
+    "at most", "at least", "不得", "无需", "至少", "至多", "以上", "以下",
+    "不允许", "不含", "仅限", "最多", "最少",
+  ]
+  let l = source.to_lower()
+  let r = target.to_lower()
   for token in tokens {
-    if (l[:].find(token[:]) is Some(_)) != (r[:].find(token[:]) is Some(_)) {rule=true}
+    if (l[:].find(token[:]) is Some(_)) != (r[:].find(token[:]) is Some(_)) {
+      rule = true
+    }
   }
-  if rule {out.push("condition")}
-  if amount {out.push("amount")}
-  if units {out.push("unit")}
+  if rule {
+    out.push("condition")
+  }
+  if amount {
+    if contains_any(source + target, [
+        "天", "日", "时", "秒", "周", "月", "年", "day", "week", "hour", "year",
+        "month",
+      ]) {
+      out.push("time")
+    } else {
+      out.push("amount")
+    }
+  }
+  if units && !out.contains("time") {
+    out.push("unit")
+  }
   out
 }
 
 ///|
 fn chars_between(list : Array[Char], i : Int32, j : Int32) -> String {
-  if i>=j {""}else{String::from_array(list[i:j])}
+  if i >= j {
+    ""
+  } else {
+    String::from_array(list[i:j])
+  }
 }
 
 ///|
@@ -73,55 +126,85 @@ fn chars_between(list : Array[Char], i : Int32, j : Int32) -> String {
 /// memory bound independent of the file size. Very long substitutions have
 /// their common ends trimmed before fallback, never an invented alignment.
 pub fn compare_text(before : String, after : String) -> Comparison {
-  if before==after {
-    return {parts:[{same:true,before,after}],cues:[],truncated:false}
+  if before == after {
+    return {
+      parts: [{ same: true, before, after, }],
+      cues: [],
+      truncated: false,
+    }
   }
-  let x=before.to_array()
-  let y=after.to_array()
-  let mut head=0
-  let mut tail=0
-  let nx=x.length()
-  let ny=y.length()
-  while head<nx && head<ny && x[head]==y[head] {head+=1}
-  while tail<nx-head && tail<ny-head && x[nx-tail-1]==y[ny-tail-1] {tail+=1}
-  let m=nx-tail-head
-  let n=ny-tail-head
-  let out:Array[Edit]=[]
-  if head>0 {
-    let keep=chars_between(x,0,head)
-    out.push({same:true,before:keep,after:keep})
+  let x = before.to_array()
+  let y = after.to_array()
+  let mut head = 0
+  let mut tail = 0
+  let nx = x.length()
+  let ny = y.length()
+  while head < nx && head < ny && x[head] == y[head] {
+    head += 1
   }
-  let big=m>2400 || n>2400 || m*n>300000
-  if big || m==0 || n==0 {
-    out.push({same:false,before:chars_between(x,head,nx-tail),after:chars_between(y,head,ny-tail)})
+  while tail < nx - head &&
+        tail < ny - head &&
+        x[nx - tail - 1] == y[ny - tail - 1] {
+    tail += 1
+  }
+  let m = nx - tail - head
+  let n = ny - tail - head
+  let out : Array[Edit] = []
+  if head > 0 {
+    let keep = chars_between(x, 0, head)
+    out.push({ same: true, before: keep, after: keep, })
+  }
+  let big = m > 2400 || n > 2400 || m * n > 300000
+  if big || m == 0 || n == 0 {
+    out.push({
+      same: false,
+      before: chars_between(x, head, nx - tail),
+      after: chars_between(y, head, ny - tail),
+    })
   } else {
-    let pitch=n+1
-    let dp=Array::make((m+1)*pitch,0)
-    for i=m-1;i>=0;i=i-1 {
-      for j=n-1;j>=0;j=j-1 {
-        let k=i*pitch+j
-        dp[k]=if x[head+i]==y[head+j] {1+dp[k+pitch+1]}else{dp[k+pitch].max(dp[k+1])}
+    let pitch = n + 1
+    let dp = Array::make((m + 1) * pitch, 0)
+    for i = m - 1; i >= 0; i = i - 1 {
+      for j = n - 1; j >= 0; j = j - 1 {
+        let k = i * pitch + j
+        dp[k] = if x[head + i] == y[head + j] {
+          1 + dp[k + pitch + 1]
+        } else {
+          dp[k + pitch].max(dp[k + 1])
+        }
       }
     }
-    let mut i=0
-    let mut j=0
-    while i<m || j<n {
-      let start=i
-      let origin=j
-      let same=i<m && j<n && x[head+i]==y[head+j]
-      while i<m || j<n {
-        let eq=i<m && j<n && x[head+i]==y[head+j]
-        if eq!=same {break}
-        if eq {i+=1;j+=1}
-        else if i<m && (j==n || dp[(i+1)*pitch+j]>=dp[i*pitch+j+1]) {i+=1}
-        else {j+=1}
+    let mut i = 0
+    let mut j = 0
+    while i < m || j < n {
+      let start = i
+      let origin = j
+      let same = i < m && j < n && x[head + i] == y[head + j]
+      while i < m || j < n {
+        let eq = i < m && j < n && x[head + i] == y[head + j]
+        if eq != same {
+          break
+        }
+        if eq {
+          i += 1
+          j += 1
+        } else if i < m &&
+          (j == n || dp[(i + 1) * pitch + j] >= dp[i * pitch + j + 1]) {
+          i += 1
+        } else {
+          j += 1
+        }
       }
-      out.push({same,before:chars_between(x,head+start,head+i),after:chars_between(y,head+origin,head+j)})
+      out.push({
+        same,
+        before: chars_between(x, head + start, head + i),
+        after: chars_between(y, head + origin, head + j),
+      })
     }
   }
-  if tail>0 {
-    let keep=chars_between(x,nx-tail,nx)
-    out.push({same:true,before:keep,after:keep})
+  if tail > 0 {
+    let keep = chars_between(x, nx - tail, nx)
+    out.push({ same: true, before: keep, after: keep, })
   }
-  {parts:out,cues:cue_parts(out,before,after),truncated:big}
+  { parts: out, cues: cue_parts(out, before, after), truncated: big, }
 }

@@ -47,7 +47,9 @@ pub fn Book::check(self : Book) -> Bool {
   for p in self.pages {
     let mut last = -1
     for offset in p.lines {
-      if offset <= last || offset < 0 || offset > p.text.length() { return false }
+      if offset <= last || offset < 0 || offset > p.text.length() {
+        return false
+      }
       last = offset
     }
   }
@@ -56,15 +58,22 @@ pub fn Book::check(self : Book) -> Bool {
 
 ///|
 pub fn Book::valid(self : Book, s : Span) -> Bool {
-  s.page >= 0 && s.page < self.pages.length() && s.start >= 0 &&
-  s.end > s.start && s.end <= self.pages[s.page].text.length()
+  s.page >= 0 &&
+  s.page < self.pages.length() &&
+  s.start >= 0 &&
+  s.end > s.start &&
+  s.end <= self.pages[s.page].text.length()
 }
 
 ///|
 fn cut(s : String, i : Int32, j : Int32) -> String {
   let a = i.max(0)
   let b = j.min(s.length())
-  if a >= b { "" } else { s[a:b].to_owned() }
+  if a >= b {
+    ""
+  } else {
+    s[a:b].to_owned()
+  }
 }
 
 ///|
@@ -89,16 +98,26 @@ fn Page::line(self : Page, pos : Int32) -> Int32 {
   let mut lo = 0
   let mut hi = self.lines.length()
   while lo < hi {
-    let mid = (lo+hi)/2
-    if self.lines[mid] <= pos { lo=mid+1 } else { hi=mid }
+    let mid = (lo + hi) / 2
+    if self.lines[mid] <= pos {
+      lo = mid + 1
+    } else {
+      hi = mid
+    }
   }
   lo - 1
 }
 
 ///|
 fn Page::row(self : Page, i : Int32) -> String {
-  if i < 0 || i >= self.lines.length() { return "" }
-  let j = if i+1 < self.lines.length() { self.lines[i+1] } else { self.text.length() }
+  if i < 0 || i >= self.lines.length() {
+    return ""
+  }
+  let j = if i + 1 < self.lines.length() {
+    self.lines[i + 1]
+  } else {
+    self.text.length()
+  }
   cut(self.text, self.lines[i], j)
 }
 
@@ -106,17 +125,21 @@ fn Page::row(self : Page, i : Int32) -> String {
 /// Never silently truncate the candidate pool. A saturated search triggers review.
 fn Book::occurrences(self : Book, q : String, cap : Int32) -> Array[Span] {
   let hits = []
-  if q.is_empty() { return hits }
-  for k,p in self.pages {
+  if q.is_empty() {
+    return hits
+  }
+  for k, p in self.pages {
     let mut pos = 0
     while pos + q.length() <= p.text.length() {
       match p.text[pos:].find(q[:]) {
         None => break
         Some(j) => {
-          let a = pos+j
-          hits.push({page:k,start:a,end:a+q.length()})
-          if hits.length() >= cap { return hits }
-          pos = a+1
+          let a = pos + j
+          hits.push({ page: k, start: a, end: a + q.length(), })
+          if hits.length() >= cap {
+            return hits
+          }
+          pos = a + 1
         }
       }
     }
@@ -126,5 +149,5 @@ fn Book::occurrences(self : Book, q : String, cap : Int32) -> Array[Span] {
 
 ///|
 fn refusal(why : String) -> Verdict {
-  {status:"missing",reason:why,choices:[],risks:[]}
+  { status: "missing", reason: why, choices: [], risks: [], }
 }
