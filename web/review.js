@@ -6,6 +6,30 @@ function highlightDiff(a,b) {
   const paint=side=>parts.map(d=>d.same?esc(d[side]):d[side]?"<mark>"+esc(d[side])+"</mark>":"").join("");
   return [paint("before"),paint("after"),cues];
 }
+// Compare the two flanks separately. The underlined phrase is the only
+// material that will be annotated; a larger frame is just visual evidence.
+function annotatedDiff(r){
+  const old=clipText(project.a,r.from),to=chosen(r);
+  const next=clipText(project.b,to),choice=r.choices[r.chosen];
+  if(r.manual||!r.frame||!choice?.frame||!to)return highlightDiff(old,next);
+  function sides(p,s,window) {
+    const start=p.offsets[s.start],end=p.offsets[s.end];
+    const l=p.raw.slice(p.offsets[window.start],start);
+    const gap=p.raw.slice(start,end).match(/\s*$/u)[0];
+    const right=gap+p.raw.slice(end,p.offsets[window.end]);
+    return [l.trimStart().replace(/\s+/gu," "),right.trimEnd().replace(/\s+/gu," ")];
+  }
+  const [x,y]=sides(project.a.pages[r.from.page],r.from,r.frame);
+  const [u,v]=sides(project.b.pages[to.page],to,choice.frame);
+  function show(a,b){
+    if(a&&b)return highlightDiff(a,b);
+    const painted=t=>t?"<mark>"+esc(t)+"</mark>":"";
+    return [painted(a),painted(b),[]];
+  }
+  const head=show(x,u),tail=show(y,v),main=highlightDiff(old,next);
+  const line=i=>head[i]+"<u>"+main[i]+"</u>"+tail[i];
+  return [line(0),line(1),[...new Set([...head[2],...tail[2],...main[2]])]];
+}
 function headingText(book,span,token){
   if(!span||!token)return "";
   const page=book.pages[span.page];
@@ -72,6 +96,7 @@ const stateNames={same:"原文一致",changed:"有改写",review:"需核对",mis
 const issues={
   standalone:"独立便签没有划线范围。请点“手动找位置”，在新版页边放置便签。",
   split:"新版有一处原文分到了相邻两页。请核对两页再确认。选择跨页位置会分两处标记，笔记和回复保留在前一页。",
+  surrounding:"划线附近的文字有变化。下方用下划线标出要迁移的范围，用底色标出文字差异。请核对原意。",
   aligned:"原文相同，周围的文字也吻合。",
   slot:"前后文吻合，但中间的文字已变。请看改动后再确认。",
   reused:"原句也出现在另一个位置。请核对标题和适用对象，避免把笔记贴给另一段。",
@@ -211,7 +236,7 @@ function paint(){
   const reason=s?.tail?"split":row.manual?(row.type==="Text"?"pinned":"manual"):row.reason;
   const connected=s&&row.status!=="unsupported";
   refreshSide();
-  const [was,now,signals]=highlightDiff(clipText(project.a,row.from),clipText(project.b,s));
+  const [was,now,signals]=annotatedDiff(row);
   const explanation=issues[reason]||"请检查原文和新版的对应位置。";
   put("focus",'<div class="explain '+(row.status==="same"&&!row.manual?"calm":"")+'">'+
     esc(explanation)+comparisonNote(row,signals)+'</div><div class="papers">'+card("old",row,was)+card("new",row,now)+'</div>'+
@@ -267,7 +292,7 @@ function approve(row){
 function selectAlternate(i){
   const r=rowAt();
   if(!r.choices[i]||r.chosen===i)return;
-  applyRows([r],row=>{row.chosen=i;row.secondPage=false;row.action="";row.manual=true},false);
+  applyRows([r],row=>{row.chosen=i;row.secondPage=false;row.action="";row.manual=i!==0||row.choices[i].evidence==="manual"},false);
 }
 function editNote(){
   const r=rowAt();

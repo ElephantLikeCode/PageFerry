@@ -94,3 +94,21 @@ pub fn note_bounds(view : FixedArray[Double], x : Double, y : Double) -> String 
 pub fn reversible(g : FixedArray[Double], start : Int32, end : Int32) -> Bool {
   @core.reversible(g, start, end)
 }
+
+///|
+#export_name("frame")
+pub fn frame(
+  book : @core.Book?,
+  page : Int32,
+  start : Int32,
+  end : Int32,
+) -> String {
+  match book {
+    Some(b) =>
+      match b.frame({ page, start, end, }) {
+        Some(s) => @json.ToJson::to_json(s).stringify()
+        None => "null"
+      }
+    None => "null"
+  }
+}

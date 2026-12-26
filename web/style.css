@@ -385,3 +385,5 @@ dialog.wide{width:min(850px,97vw)}
 .pageTabs{justify-content:flex-start}
 .refine:has(.pageTabs){flex-wrap:wrap}
 @media(max-width:760px){.loader{position:relative}.pass:has(#swap:not([hidden])){display:flex;position:absolute;top:50%;right:20px;z-index:2;transform:translateY(-50%) rotate(90deg)}}
+
+.excerpt u{text-decoration-thickness:2px;text-underline-offset:.25em}

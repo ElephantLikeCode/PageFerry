@@ -239,6 +239,11 @@ async function dispatchCore(src,dst,spans,progress,signal){
       for(const span of inputs){
         const result=span?JSON.parse(core.resolve(old,next,span.page,span.start,span.end)):null;
         if(result){
+          if(result.reason==="surrounding"){
+            const point=result.choices[0].to;
+            result.frame=JSON.parse(core.frame(old,span.page,span.start,span.end));
+            result.choices[0].frame=JSON.parse(core.frame(next,point.page,point.start,point.end));
+          }
           result.label=core.section(old,span.page,span.start,span.end);
           for(const item of result.choices){
             const z=item.to;if(item.continuation)z.tail=item.continuation;item.label=core.section(next,z.page,z.start,z.end);
@@ -276,7 +281,7 @@ function pinBounds(book,s) {
 }
 const validTarget=(book,r,s)=>r.type==="Text"?pinBounds(book,s).length===4&&!s.tail:
   checkSpan(book,s)&&s.pin!==true&&(!s.tail||(s.tail.page===s.page+1&&checkSpan(book,s.tail)&&!s.tail.tail&&!s.tail.pin));
-const normalizeSpaces=t=>t.replace(/[\r\n\t ]+/g," ").trim();
+const normalizeSpaces=t=>t.replace(/[\n\t ]+/g," ").trim();
 async function matchBooks(a,b,progress,signal) {
   const rows=a.rows;
   const results=await dispatchCore(a,b,rows.map(r=>r.from),progress,signal);

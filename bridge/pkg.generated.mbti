@@ -8,6 +8,8 @@ import {
 // Values
 pub fn comparison(String, String) -> String
 
+pub fn frame(@page_ferry.Book?, Int32, Int32, Int32) -> String
+
 pub fn note_bounds(FixedArray[Double], Double, Double) -> String
 
 pub fn prepare(String) -> @page_ferry.Book?

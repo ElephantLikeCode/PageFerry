@@ -29,6 +29,7 @@ pub(all) struct Book {
 }
 pub fn Book::caption(Self, Span) -> String
 pub fn Book::check(Self) -> Bool
+pub fn Book::frame(Self, Span) -> Span?
 pub fn Book::valid(Self, Span) -> Bool
 
 #derive(@json.FromJson)

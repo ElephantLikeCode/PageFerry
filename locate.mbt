@@ -127,8 +127,15 @@ fn locate_page(a : Book, b : Book, x : Span) -> Verdict {
         ) &&
         (best is None || !clear || c + 4 >= options[0].context_score) &&
         (c >= 56 || sim >= 62) {
-        changed = true
-        reason = "slot"
+        if clear && best is Some(y) && edge_qualifier(a, x, b, y, slot) {
+          clear = false
+          reason = "surrounding"
+          flags.push(reason)
+          add_unique(winners, options[0])
+        } else {
+          changed = true
+          reason = "slot"
+        }
         flags.push("revision")
         add_unique(winners, {
           to: slot,
@@ -174,6 +181,15 @@ fn locate_page(a : Book, b : Book, x : Span) -> Verdict {
   }
   for o in options {
     add_unique(winners, o)
+  }
+  if clear &&
+    !changed &&
+    !deleted &&
+    best is Some(y) &&
+    frame_changed(a, x, b, y) {
+    clear = false
+    reason = "surrounding"
+    flags.push(reason)
   }
   let status = if changed {
     "changed"

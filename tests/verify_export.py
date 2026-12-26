@@ -55,3 +55,24 @@ for before,now in zip(original,doc):
     if x.samples!=y.samples:modified+=1
 assert modified==len(seen),modified
 print(f"{len(seen)} verified annotations, {len(children)} attached replies, {modified} rendered pages changed. All source text and rotations preserved.")
+
+
+# The full sentence was displayed, but only the selected noun phrase may be
+# written. Cross-check the exact coverage with a separate extraction engine.
+ctx=Path("qa/context")
+with fitz.open(ctx/"approved.pdf") as approved:
+    expected={0:"return a defective device",4:"your membership card"}
+    for i,p in enumerate(approved):
+        marks=list(p.annots() or [])
+        assert len(marks)==int(i in expected),(i,len(marks))
+        if not marks:continue
+        mark=marks[0]
+        assert mark.info['content']==f"Does this still apply? {i+1}"
+        assert len(mark.vertices)==4
+        box=fitz.Quad(mark.vertices).rect
+        picked=[]
+        for w in p.get_text("words"):
+            center=fitz.Point((w[0]+w[2])/2,(w[1]+w[3])/2)
+            if center in box:picked.append(w[4])
+        assert " ".join(picked)==expected[i], (i,picked)
+print("Review provided surrounding evidence; actual PDF covers only 2 confirmed selections.")
