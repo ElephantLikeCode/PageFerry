@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>页渡 0.3｜同一条批注，最后落在哪里？</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<style>
+:root{--ink:#182641;--blue:#1946be;--gray:#54657e;--red:#ad3a1d;--key:#ccd2d8;--paper:#fffefa;--serif:"Songti SC","Noto Serif CJK SC","Source Han Serif SC",SimSun,serif;--latin:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}
+body{background:#edece6;color:var(--ink);margin:0;font:17px/1.8 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+a,button{color:var(--blue);text-underline-offset:.24em}
+a:hover,button:hover{color:var(--red)}
+button{background:none;border:0;font:inherit;padding:0;cursor:pointer;min-height:42px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+h1,h2,h3,figure,p{margin:0}h1,h2{font-family:var(--serif);letter-spacing:-.025em;line-height:1.34;text-wrap:balance}
+h1{font-size:clamp(32px,4.4vw,56px)}h2{font-size:clamp(29px,3.6vw,41px)}
+h3{font-size:1.06em;margin:1.5em 0 .34em;line-height:1.55}
+h1 span,em,.new{color:var(--blue);font-style:normal}.old{color:var(--red)}
+p+p{margin-top:.7em}
+small,.fine,figcaption{font: .86em/1.75 system-ui,"Microsoft YaHei",sans-serif;color:var(--gray)}
+strong{font-weight:650}
+body>header,.page{width:min(1100px,calc(100% - 56px));margin:auto}
+body>header,.running,.bar,.pages,nav,footer,.links,.labels{display:flex;align-items:center;gap:18px}
+body>header{justify-content:space-between;padding:20px 0;flex-wrap:wrap;font-size:15px}
+.brand{font:bold 22px var(--serif);text-decoration:none;color:var(--ink)}.brand i{font:bold italic 18px var(--latin)}
+nav{flex-wrap:wrap;gap:9px 24px}nav a{text-decoration:none}
+.page{background:var(--paper);padding:40px clamp(34px,6vw,78px) 50px;margin-bottom:24px;scroll-margin-top:14px}
+.running,footer{justify-content:space-between;color:var(--gray);font-size:14px}
+.running{border-top:2px solid var(--ink);padding:12px 0 38px}
+.running b{color:var(--ink);font-weight:550}
+.running em{font:bold italic 18px var(--latin);margin-right:10px}
+.running>span{font-family:var(--latin);font-style:italic;font-size:16px}
+.lead{font:1.17em/1.75 var(--serif);margin:1.1em 0 1.55em;max-width:44em}
+.focus{font:bold clamp(22px,2.65vw,32px)/1.55 var(--serif);margin:1.55em 0 1.2em;text-align:center}
+.focus span{white-space:nowrap}.focus i{margin-inline:.65em;color:var(--gray);font:normal .73em sans-serif}
+.pair,.facts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 30px}
+figure, .facts>div{min-width:0}
+figcaption{margin-top:10px}
+.pair b{display:block;margin-bottom:12px;font-size:1.04em}
+.paper{display:block;width:100%;margin:0;cursor:zoom-in}
+.paper img,.photograph{width:100%;display:block;border:1px solid var(--key);background:#fff}
+.facts{margin-top:1.2em}.facts>div{border-top:1px solid var(--key);padding-top:1.25em}
+.facts h3{margin:0 0 .55em;font-family:var(--serif);font-size:1.25em}
+.links{gap:12px 24px;margin-top:1.3em;flex-wrap:wrap;font-size:.93em}
+.links button,.bare{text-decoration:underline}
+footer{border-top:1px solid var(--key);margin-top:35px;padding-top:12px}
+footer a{white-space:nowrap}
+table{border-collapse:collapse;width:100%;line-height:1.6;font-size:.96em}
+th,td{padding:14px 16px 14px 0;vertical-align:top;text-align:left;border-bottom:1px solid var(--key)}
+th{font-weight:600}
+th:last-child,td:last-child{text-align:right;padding-right:0}
+td:not(:first-child),th:not(:first-child){text-align:right;white-space:nowrap}
+thead th{color:var(--gray);font-size:.89em;border-block:1px solid var(--ink)}
+td small,th small{display:block;font-weight:400}
+.metric{font:italic 1.65em var(--latin);color:var(--blue)}
+.note{margin:1.15em 0 .4em}
+#changes .bar{justify-content:space-between;flex-wrap:wrap;gap:10px 24px}
+.tabs{display:flex;gap:10px 24px;flex-wrap:wrap}
+.tabs button{color:var(--gray);border-bottom:2px solid transparent}
+.tabs [aria-pressed=true]{border-color:var(--blue);color:var(--blue);font-weight:650}
+#gallery{display:block;width:100%;margin-top:20px;cursor:zoom-in;min-height:0}
+#gallery img{display:block;width:auto;height:auto;max-height:680px;max-width:100%;margin:auto;outline:1px solid var(--key)}
+#screenCopy{margin:12px 0 22px;font-size:.94em;color:var(--gray)}
+#changeList{display:grid;grid-template-columns:56px minmax(0,1fr);gap:.8em 1.1em;align-items:baseline}
+#changeList b{font:italic 1.43em var(--latin);color:var(--blue)}
+.printonly{display:none}
+dialog{padding:0;background:#f9f8f4;color:var(--ink);border:0;max-width:96vw;max-height:95vh;overflow:auto;width:fit-content}
+dialog::backdrop{background:#17243ed4}
+dialog .bar{position:sticky;top:0;z-index:2;justify-content:space-between;gap:12px;padding:6px 18px;background:var(--paper);border-bottom:1px solid var(--key);font-size:15px}
+#big{max-height:calc(95vh - 66px);display:block;max-width:96vw;width:auto;height:auto;cursor:zoom-in}
+dialog.zoom{width:96vw}dialog.zoom #big{max-height:none;max-width:none;min-width:100%;cursor:zoom-out}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,1.14fr);gap:30px;align-items:center;margin-top:1.5em}
+.duo h3{margin-top:0}
+.long .tabs{gap:4px 17px}
+.methods{margin:1em 0 0;padding:0;list-style:none;counter-reset:item}
+.methods li{display:grid;grid-template-columns:36px minmax(0,1fr);padding:.78em 0;border-top:1px solid var(--key)}
+.methods li:before{counter-increment:item;content:counter(item,decimal-leading-zero);font:italic 1.12em/1.55 var(--latin);color:var(--blue)}
+.sources{font-size:.9em;border-top:1px solid var(--key);margin-top:1.1em;padding-top:.8em;line-height:2;overflow-wrap:anywhere}
+.sources a{white-space:normal;margin-right:.7em;display:inline}
+@media(max-width:780px){
+ body{font-size:16px}body>header,.page{width:calc(100% - 24px)}.page{padding:28px 24px 30px;margin-bottom:12px}
+ .running{padding-bottom:24px}.pair,.facts,.duo{gap:18px}
+ nav{gap:12px}.lead{font-size:1.1em}.tabs{gap:4px 18px}
+ .duo{grid-template-columns:1fr}
+}
+@media(max-width:660px){
+ body>header{padding:16px 8px;gap:12px}.page{padding:22px 19px 24px}
+ .running{gap:3px 10px;flex-wrap:wrap}.running>span{font-size:14px}
+ .pair,.facts{grid-template-columns:1fr;gap:24px}
+ .focus{display:grid;text-align:left;margin:1.15em 0}.focus i{display:none}
+ .lead{line-height:1.8;margin:1em 0 1.2em}
+ table{font-size:15px;display:block}tbody{display:block}
+ thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+ tbody tr{display:block;border-top:1px solid var(--key);padding:10px 0}
+ tbody tr:first-child{border-top:1px solid var(--ink)}tbody th{display:block}
+ tbody td,tbody th{border:0;padding:3px 0}tbody th small{display:inline-block;margin-left:8px}
+ tbody td{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+ tbody td:before{content:attr(data-key);color:var(--gray);font-size:.92em;text-align:left;white-space:normal}
+ tbody td small{display:inline;margin-left:4px}
+ .tabs{gap:2px 16px;font-size:15px}#changes .bar{gap:2px 10px}
+ #changeList{grid-template-columns:35px minmax(0,1fr);gap:.65em .8em}
+ .methods li{grid-template-columns:29px minmax(0,1fr)}
+ footer{margin-top:24px;font-size:13px}.links{gap:4px 16px}dialog .bar{font-size:14px;line-height:1.4}
+}
+@media(max-width:370px){
+ body{font-size:15px}.page{padding:18px 14px 24px}
+ h1{font-size:29px}h2{font-size:26px}.focus{font-size:20px}
+ nav{font-size:14px}.tabs{gap:2px 13px;font-size:14px}
+}
+@page{size:A4;margin:0}
+@media print{
+ html,body{background:white;color:#17233e;font:11.4pt/1.68 "Microsoft YaHei",sans-serif;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .screenonly,body>header,nav,dialog,footer a,.links{display:none!important}
+ .printonly{display:block}
+ main{width:100%}.page{width:210mm;height:296mm;margin:0;padding:15mm 17mm 12mm;background:white;display:flex;flex-direction:column;break-after:page}
+ .page>*{flex-shrink:0}.page:last-child{break-after:auto}
+ .running{font-size:10pt;padding:3mm 0 7mm}.running>span{font-size:11pt}
+ h1{font-size:28pt}h2{font-size:23pt}h3{margin:5mm 0 1.3mm}
+ .lead{font-size:13.4pt;line-height:1.65;margin:4.5mm 0 6mm}
+ .focus{font-size:17pt;margin:4.5mm 0 6mm}
+ .pair,.facts{gap:6mm}.facts>div{padding-top:3.5mm}
+ .facts{margin-top:6mm}.facts h3{font-size:13pt;margin-bottom:2mm}
+ .pair b{font-size:11pt;margin-bottom:2mm}
+ .paper{min-height:auto}
+ .note{margin:4mm 0 1mm}
+ small,.fine,figcaption{font-size:9.7pt;line-height:1.65}
+ figcaption{margin-top:1.8mm}
+ th,td{padding:2.9mm 2.4mm 2.9mm 0}table{font-size:10.8pt}
+ footer{font-size:9pt;margin-top:auto;padding-top:2.7mm}
+ .duo{margin-top:5mm;gap:5mm}
+ .methods{margin:3mm 0}.methods li{padding:3mm 0}
+ .sources{font-size:10pt;margin-top:3.8mm;padding-top:2.1mm}
+ .printshots{display:grid;grid-template-columns:minmax(0,1fr) 23%;gap:3.8mm;align-items:start;margin:0 0 2.5mm}
+ .printshots img{display:block;width:100%}
+ #changeList{gap:3mm 3.5mm;margin-top:5mm;grid-template-columns:12mm minmax(0,1fr)}
+ .printonly img{border:1px solid var(--key)}
+}
+</style>
+</head>
+<body id="top">
+<header>
+<a class="brand" href="#top">页渡 <i>PageFerry</i></a>
+<nav aria-label="实测目录"><a href="#results">看结果</a><a href="#changes">比版本</a><a href="#other">其他工具</a><a href="#method">怎么测</a></nav>
+<a href="PageFerry.html" id="openReader">打开页渡 ↗</a>
+</header>
+<main>
+<section class="page" id="story">
+<div class="running"><b><em>01</em> 两个去处</b><span>PageFerry 0.3 &nbsp; / &nbsp; 26 Dec 2026 UTC</span></div>
+<h1>原句还在。<br>批注该<span>跟着谁</span>走？</h1>
+<p class="lead">旧版第 8 页有条笔记，写着「请核对常设服务点的规定」。修订后，临时服务点沿用了原句，常设服务点却把「需要」改成了「无需」。</p>
+<div class="focus"><span>取件时<del class="old">需要</del>提供纸质凭证。</span><i>→</i><span>取件时<ins class="new">无需</ins>提供纸质凭证。</span></div>
+<div class="pair">
+ <figure><b>Gamma PDF　<span class="old">第 5 页</span></b><button class="paper" data-shot="desk-gamma" aria-label="放大 Gamma 导出的第 5 页"><img alt="临时窗口仍保留需要，删除线落在这里" data-picture="desk-gamma"></button>
+ <figcaption>默认导出。删除线跟着原句去了临时窗口，这条记录没有标成近似或丢失。</figcaption></figure>
+ <figure><b>页渡　<span class="new">第 6 页</span></b><button class="paper" data-shot="desk-pageferry" aria-label="放大页渡导出的第 6 页"><img alt="常设窗口已改成无需，复核后在此标出删除线" data-picture="desk-pageferry"></button>
+ <figcaption>逐条确认后导出。前后两句指向常设窗口。页渡列出两个去处，待人核实后才写入。</figcaption></figure>
+</div>
+<h3>两个工具都能找到原句，分歧在于原来的对象。</h3>
+<p>在这份自制指南中，12 条批注都遇到了同一种陷阱。Gamma 全部跟着原句走。页渡把 12 处改写列为首选，全部留待确认。这里的确认由脚本执行。以上图片直接截取自导出 PDF，保留了实际删除线。</p>
+<h3>作者和笔记还在吗？</h3>
+<p>在这 12 条里，Gamma 导出保留了文字和批注类型，原署名和主题没有保留。页渡四项都保留了。另一个含回复的例子中，Gamma 把回复合进了父批注的文字，页渡保留了独立的回复关系。这里检验的是这一版软件的本地访客流程。</p>
+<div class="links"><button data-shot="desk-original">查看旧版第 8 页</button><button data-file="desk-old">下载旧版 PDF</button><button data-file="desk-new">下载新版 PDF</button></div>
+<footer><span>在页渡首页点「看改写」即可打开同一案例。</span><a href="#results">看更多样本 ↓</a></footer>
+</section>
+<section class="page" id="results">
+<div class="running"><b><em>02</em> 同样的文件</b><span>Gamma 0.5.7 &nbsp; / &nbsp; PageFerry 0.3</span></div>
+<h2>原句没改，Gamma 很省事。</h2>
+<p class="lead">8 对 Python 手册中，Gamma 一次写准 256 条。页渡有 255 条能一起确认，还有一条要单独看。两边最终都写准了 96 条跨行高亮。</p>
+<table aria-label="目标页正确且覆盖字形完全相同的条数">
+<thead><tr><th scope="col">测试片段</th><th scope="col">Gamma 默认导出</th><th scope="col">页渡批量写准</th><th scope="col">页渡含逐条确认</th></tr></thead>
+<tbody>
+<tr><th scope="row">手册原句未改<small>单行与跨行</small></th><td>256 / 256</td><td>255 / 256</td><td>256 / 256</td></tr>
+<tr><th scope="row">相邻文字有变<small>首批 8 对手册</small></th><td>69 / 71</td><td>28 / 71</td><td>71 / 71</td></tr>
+<tr><th scope="row">再换 5 对手册<small>另抽不同位置</small></th><td>80 / 80</td><td>58 / 80</td><td>80 / 80</td></tr>
+<tr><th scope="row">论文原句唯一<small>外部标注可定位部分</small></th><td>19 / 19</td><td>13 / 19</td><td>19 / 19</td></tr>
+<tr><th scope="row">原文短句被改写<small>公开资料中的实际修订</small></th><td>3 / 32</td><td>0 / 32</td><td>24 / 32</td></tr>
+</tbody></table>
+<p class="fine note">“写准”要求目标页和选中字形完全吻合。最后一列由脚本确认页渡已预选的位置。它包含批量写准的条目。未写入和写错分别统计。各组有共用的资料和选题条件，不能相加推算总体准确率。</p>
+<div class="facts">
+<div><h3>32 处改写，值得多看一步</h3><p>Gamma 标出了 16 条丢失和 2 条近似，仍写进了默认导出件。3 条恰好写准的都带丢失标记。另有 14 条没带这两种提示，均未写准。</p><p>页渡全部要求复核，24 条有预选位置，8 条须自己选。另一次强制点击每条的首个候选，32 条都写准了。这一步不能代替人工判断。</p></div>
+<div><h3>多花的时间也要算</h3><p>另查 1,101 条公开资料中没改的原句。Gamma 直接写准 1,100 条，1 条落错页。页渡 1,043 条可批量写准，另外 58 条虽有正确的首选，仍需逐条决定。</p><p>所以只要版本换页、正文几乎不动，Gamma 往往更方便。需要核实适用对象时，页渡多出的确认步骤才更有价值。</p></div>
+</div>
+<footer><span>默认导出、批量确认和逐条确认，是三种不同的工作量。</span><a href="#changes">看三个版本 ↓</a></footer>
+</section>
+<section class="page" id="changes">
+<div class="running"><b><em>03</em> 改版前后</b><span>0.1 &nbsp; / &nbsp; 0.2 &nbsp; / &nbsp; 0.3</span></div>
+<h2>一条批注，只读一遍。</h2>
+<p class="lead">同一条「需要 → 无需」，核对区从 258 个非空白字符减到 104 个。390 × 844 的手机视口里，原来还要向下滚 295 像素，现在一屏能看完这个示例。</p>
+<div class="screenonly">
+ <div class="bar">
+ <div class="tabs" aria-label="切换页渡版本" role="group"><button data-v="1">0.1</button><button data-v="2">0.2</button><button data-v="3">0.3</button></div>
+ <div class="tabs" aria-label="切换界面" role="group"><button data-view="laptop">电脑核对</button><button data-view="mobile">手机核对</button><button data-view="home">首页</button><button data-view="mobile-home">手机首页</button></div>
+ </div>
+ <button id="gallery" aria-label="放大所选版本截图"><img id="preview" alt="页渡 0.3 电脑核对区"></button>
+ <p id="screenCopy" aria-live="polite"></p>
+</div>
+<div class="printonly"><div class="printshots"><img data-picture="3-laptop" alt="页渡 0.3 的电脑端"><img data-picture="3-mobile" alt="页渡 0.3 的窄屏界面"></div><p class="fine">页渡 0.3 电脑和窄屏实测。随附的离线网页可以切换三个版本的电脑和手机截图。</p></div>
+<div id="changeList">
+<b>0.1</b><p>双栏看原页，能把高亮、划线和笔记带到新副本。说明、截图和批注同时占据主画面。</p>
+<b>0.2</b><p>突出改变的字词和定位依据。前后文常能帮忙排除相同原句，但一个句子可能在截图、摘录和候选中反复出现。</p>
+<b>0.3</b><p>默认只放两行对照，改动处直接标色。候选尽量显示对象名称，点「看前后文」再读依据。改动总览能筛选写过批注的段落，点一条就回到核对处。</p>
+</div>
+<p class="printonly note">回到首页点「看改写」试第 8 条。再点「改动总览」，选择第 6 条。英文 <del class="old">includes</del> 和 <ins class="new">excludes</ins> 现在会按整词标明差异。只看这两条，导出计数仍是零，确认之后才会改变。</p>
+<div class="links"><button data-shot="index">改动总览</button><button data-shot="index-mobile">手机总览</button><button data-shot="passage">段落视图</button><button data-shot="context">前后文</button><button data-shot="twins">同页分辨部门</button></div>
+<footer><span>统计范围为核对正文，不含侧栏、工具栏及截图内的文字。手机采用浏览器视口模拟。</span><a href="#other">看其他工具 ↓</a></footer>
+</section>
+<section class="page" id="other">
+<div class="running"><b><em>04</em> 其他工具</b><span>160 single-line &nbsp; / &nbsp; 96 multi-line</span></div>
+<h2>高亮跨行时，选区很容易变长。</h2>
+<p class="lead">让六种工具处理同一批 256 条手册高亮。比如最后一行只选了开头几个词，多涂一个词也算范围不符。后两项仅检查工具给出的候选位置。</p>
+<table aria-label="手册高亮的单行与跨行结果">
+<thead><tr><th scope="col">工具和操作</th><th scope="col">单行写准或选准</th><th scope="col">跨行写准或选准</th><th scope="col">合计</th></tr></thead>
+<tbody>
+<tr><th scope="row">Gamma PDF<small>本地默认导出</small></th><td>160 / 160</td><td>96 / 96</td><td>256 / 256</td></tr>
+<tr><th scope="row">页渡 0.3<small>批量确认</small></th><td>159 / 160</td><td>96 / 96</td><td>255 / 256</td></tr>
+<tr><th scope="row">PDF Annotation Cloner<small>按内容对齐，替换空白目标的批注</small></th><td>150 / 160</td><td>90 / 96</td><td>240 / 256</td></tr>
+<tr><th scope="row">maforn<small>默认命令行</small></th><td>128 / 160</td><td>5 / 96</td><td>133 / 256</td></tr>
+<tr><th scope="row">MarginCarry<small>匹配核心 · 候选</small></th><td>149 / 160</td><td>84 / 96</td><td>233 / 256</td></tr>
+<tr><th scope="row">pdfanno<small>diff 命令 · 候选</small></th><td>157 / 160</td><td>0 / 96</td><td>157 / 256</td></tr>
+</tbody></table>
+<p class="fine note">Cloner 的普通合并只写准 63 条，同名批注被跳过的情况很多。上表列的是空白目标上更强的配置，已有批注的文件不宜用替换模式。MarginCarry 用本地适配器运行原版匹配逻辑，没有操作真实 Zotero 库。pdfanno 只读了建议选区。两者都未验证写入效果。</p>
+<div class="facts">
+<div><h3>值得借鉴的地方</h3><p>Gamma 给原页留出大块空间，MarginCarry 强调复核和撤销。页渡把依据和原页留在手边，需要时再打开。清单上直接显示关键改动。</p></div>
+<div><h3>页渡仍然有边界</h3><p>整理整套资料、长期做笔记，Gamma 更完整。迁移目录、链接和元数据可以看 Cloner。页渡适合只想处理两份本地 PDF 的人，无法还原扫描件中已经印进页面的标记。</p></div>
+</div>
+<footer><span>每种工具都有各自的输入要求。候选质量和实际 PDF 写入效果分开解读。</span><a href="#method">看方法 ↓</a></footer>
+</section>
+<section class="page" id="method">
+<div class="running"><b><em>05</em> 复核与边界</b><span>63 pairs &nbsp; / &nbsp; local replay</span></div>
+<h2>哪些地方真的变好了？</h2>
+<p class="lead">原句前后新增几个词，页渡 0.2 有时会把新词也涂上。0.3 保留原范围和扩展范围，交给读者选择。另抽的 80 处中，按预选位置确认后从 77 条写准提高到 80 条，仍有 22 条不能批量确认。</p>
+<div class="duo">
+ <div><h3>同一页，两种人</h3><p>新做的 32 条中英双语样本里，维修与采购共用相同的说明。8 处改写和 8 处删除，Gamma 都跟着旧句到了另一处。页渡 0.2 和 0.3 都把改写列在前面、删除留空。0.3 把部门名直接写在两个选项上。</p></div>
+ <figure><button class="paper" data-shot="twins"><img alt="不同适用对象的同页批注候选" data-picture="twins"></button><figcaption>同为第 23 页，两个候选分属不同部门。</figcaption></figure>
+</div>
+<h3>短词怎样少点几次</h3>
+<p>整页文字和分行都没变、在两份文件中各出现一次，且两字标记仍在同一位置时，页渡会再核实原始文本和坐标。换页测试中，可批量写准的从 499 / 635 增至 614 / 635。162 条重复页仍全部暂缓。Gamma 的默认导出写准 512 / 635，其中 1 条带丢失标记。</p><p>页渡另用 293 条新选区复查。238 条有唯一目标，其中 234 条可批量写准，其余 4 条和全部 55 条重复页标记仍需核对。此组没有跑 Gamma。</p>
+<ol class="methods">
+<li><span><strong>固定输入。</strong> 核对了 63 对输入文件的 SHA-256。Gamma 在本机服务器导入旧批注、替换附件、等待完成再导出。页渡在断网的浏览器中运行。不同工具只在共同覆盖的样本上比较。</span></li>
+<li><span><strong>重新读回。</strong> 用 PyMuPDF 检查 PDF 实际覆盖的字形。部分材料参与过开发，许多批注是脚本添加的，不能当成随机用户样本或独立盲测。已删除、重复、改写分开看。</span></li>
+</ol>
+<div class="sources">项目与资料　
+<a href="https://github.com/tim4431/gamma">Gamma PDF</a>
+<a href="https://github.com/Hypercub3/pdf-annotation-cloner">Cloner</a>
+<a href="https://github.com/maforn/pdf-annotations-transfer">maforn</a>
+<a href="https://github.com/0then0/margincarry">MarginCarry</a>
+<a href="https://github.com/youngfly93/pdfanno">pdfanno</a>
+<a href="https://docs.python.org/3/archives/">Python 文档归档</a>
+<a href="https://github.com/0then0/margincarry/blob/10a54e4f15f606e1dcea5f9de899982043b67ceb/validation/corpus.json">论文标注集</a></div>
+<div class="links"><button id="downloadData">保存实测数据及文件指纹</button><button id="print">打印这五页</button></div>
+<footer><span>页渡 0.3.0　·　数据与示例已嵌入网页。查阅外部项目需要联网。</span><a href="#top">返回开头 ↑</a></footer>
+</section>
+</main>
+<dialog id="zoom" aria-labelledby="pictureName"><div class="bar"><span id="pictureName"></span><button id="magnify">看原尺寸</button><button id="closePic">关闭</button></div><img id="big" alt=""></dialog>
+<script>
+"use strict";
+const screens=@@SCREENS@@,data=@@DATA@@,documents=@@DOCUMENTS@@;
+const $=s=>document.getElementById(s),all=s=>Array.from(document.querySelectorAll(s));
+for(const img of all("[data-picture]"))img.src=screens[img.dataset.picture];
+for(const table of all("table")){
+ const titles=Array.from(table.tHead.rows[0].cells).map(e=>e.textContent);
+ for(const row of table.tBodies[0].rows)Array.from(row.cells).slice(1).forEach((c,i)=>c.dataset.key=titles[i+1]);
+}
+const versions={
+ 1:"第一版把说明、截图和核对按钮放进同一个工作台。",
+ 2:"第二版把改动提到上方，同时展开图片、摘录和定位依据。",
+ 3:"第三版先读文字对照，想看版式时再切到段落或整页。"
+};
+const notes={
+ "desk-gamma":"Gamma 导出 · 第 5 页 · 临时窗口",
+ "desk-original":"旧版第 8 页 · 常设窗口",
+ "desk-pageferry":"页渡确认后导出 · 第 6 页 · 常设窗口",
+ "index":"改动总览","index-mobile":"手机总览","twins":"同页的不同部门","passage":"段落视图","context":"查看前后文"
+};
+let v=3,view="laptop",shot;
+function change(){
+ const src=v+"-"+view;
+ for(const b of all("[data-v]"))b.setAttribute("aria-pressed",String(+b.dataset.v===v));
+ for(const b of all("[data-view]"))b.setAttribute("aria-pressed",String(b.dataset.view===view));
+ const title="页渡 0."+v+" · "+all("[data-view]").find(b=>b.dataset.view===view).textContent;
+ $("preview").src=screens[src];$("preview").alt=title;
+ $("screenCopy").textContent=title+"。"+(view.includes("home")?["","从两份文件开始，入口分散在不同区域。","把示例和文件选择放在开头。","迁移批注、单份摘录分开。可以先试改写或笔记。"][v]:versions[v])+" 点图放大。";
+}
+all("[data-v]").forEach(b=>b.onclick=()=>{v=+b.dataset.v;change()});
+all("[data-view]").forEach(b=>b.onclick=()=>{view=b.dataset.view;change()});
+change();
+function inspect(id,title){
+ const d=$("zoom");
+ d.classList.remove("zoom");$("magnify").textContent="看原尺寸";
+ $("pictureName").textContent=title;$("big").alt=title;$("big").src=screens[id];
+ d.showModal();d.scrollTop=d.scrollLeft=0;$("closePic").focus();
+}
+$("gallery").onclick=()=>inspect(v+"-"+view,$("preview").alt);
+for(const b of all("[data-shot]"))b.onclick=()=>inspect(b.dataset.shot,notes[b.dataset.shot]);
+$("closePic").onclick=()=>$("zoom").close();
+$("zoom").onclick=e=>{if(e.target===$("zoom"))$("zoom").close()};
+$("magnify").onclick=$("big").onclick=()=>{
+ const d=$("zoom");$("magnify").textContent=d.classList.toggle("zoom")?"适合窗口":"看原尺寸";d.scrollTop=d.scrollLeft=0;
+};
+function download(name,mime,bytes){
+ const url=URL.createObjectURL(new Blob([bytes],{type:mime})),a=document.createElement("a");
+ a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),20000);
+}
+for(const b of all("[data-file]"))b.onclick=()=>download(b.dataset.file+".pdf","application/pdf",Uint8Array.from(atob(documents[b.dataset.file]),c=>c.charCodeAt(0)));
+$("downloadData").onclick=()=>download("PageFerry-0.3-results.json","application/json",JSON.stringify(data,null,2)+"\n");
+$("print").onclick=()=>window.print();
+</script>
+</body></html>

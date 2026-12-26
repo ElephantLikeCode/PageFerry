@@ -70,15 +70,15 @@ if(has("examples/before.pdf") && has("examples/after.pdf")){
 }
 const testing=process.argv.includes("--qa");
 if(!testing&&!assets.demoA)throw Error("Build the example PDFs first.");
-const modules=["boot","reader","writer","review","position","session","inventory","app"];
+const modules=["boot","reader","writer","review","overview","position","session","inventory","app"];
 const code=modules.filter(p=>!testing||has("web/"+p+".js")).map(p=>source("web/"+p+".js")).join("\n");
 const html=has("web/index.html")?source("web/index.html").replace("<!--FRONTIS-->",()=>source("web/frontis.svg")):'<!doctype html><html><meta charset="utf-8"><body><!--PAGEFERRY--></body></html>';
-const css=["style","desk","panels"].map(n=>source("web/"+n+".css")).join("\n");
+const css=["style","desk","panels","overview"].map(n=>source("web/"+n+".css")).join("\n");
 const scripts='<style>'+css+'</style>\n<script type="module">\nconst DATA = '+JSON.stringify(assets)+';\n'+
  code+(testing?"\n"+source("tests/api.js"):"")+"\n</script>";
 if(!html.includes("<!--PAGEFERRY-->")||/<\/script/i.test(code)) throw Error("Invalid app template.");
 const out=html.replace("<!--PAGEFERRY-->",()=>scripts);
-const fn=testing?"qa/test.html":process.argv.includes("--preview")?"qa/redesign/PageFerry.html":"dist/PageFerry.html";
+const fn=testing?"qa/test.html":process.argv.includes("--preview")?"qa/folio/PageFerry.html":"dist/PageFerry.html";
 fs.mkdirSync(path.dirname(path.join(root,fn)),{recursive:true});
 fs.writeFileSync(path.join(root,fn),out);
 console.log(fn, (Buffer.byteLength(out)/1048576).toFixed(2)+" MiB",createHash("sha256").update(out).digest("hex").slice(0,16));

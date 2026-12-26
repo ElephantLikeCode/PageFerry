@@ -113,16 +113,65 @@ fn cue_parts(
 }
 
 ///|
-fn chars_between(list : Array[Char], i : Int32, j : Int32) -> String {
-  if i >= j {
-    ""
+/// Keep Latin words and numeric values intact in a human-facing diff.
+/// A character alignment between "includes" and "excludes" otherwise
+/// displays only "in" and "ex". Every token is an unaltered source slice.
+fn word_kind(c : Char) -> Int32 {
+  let k = c.to_int()
+  if (k >= 65 && k <= 90) ||
+    (k >= 97 && k <= 122) ||
+    (k >= 192 && k <= 687 && k != 215 && k != 247) ||
+    (k >= 0x1e00 && k <= 0x1eff) ||
+    (k >= 0xfb00 && k <= 0xfb06) {
+    1
+  } else if (k >= 48 && k <= 57) || (k >= 65296 && k <= 65305) {
+    2
   } else {
-    String::from_array(list[i:j])
+    0
   }
 }
 
 ///|
-/// The review view compares Unicode scalars, not UTF-16 units. Keep the
+fn reading_units(text : String) -> Array[String] {
+  let chars = text.to_array()
+  let units : Array[String] = []
+  let mut i = 0
+  let n = chars.length()
+  while i < n {
+    let start = i
+    let kind = word_kind(chars[i])
+    i += 1
+    while kind > 0 && i < n {
+      let k = chars[i].to_int()
+      if word_kind(chars[i]) == kind || (kind == 1 && k >= 768 && k <= 879) {
+        i += 1
+      } else if i + 1 < n &&
+        word_kind(chars[i + 1]) == kind &&
+        (
+          (kind == 1 && (k == 39 || k == 8217)) ||
+          (kind == 2 && (k == 46 || k == 44))
+        ) {
+        i += 2
+      } else {
+        break
+      }
+    }
+    units.push(String::from_array(chars[start:i]))
+  }
+  units
+}
+
+///|
+fn units_between(list : Array[String], i : Int32, j : Int32) -> String {
+  if i >= j {
+    ""
+  } else {
+    list[i:j].join("")
+  }
+}
+
+///|
+/// Use whole reading units and never split a Unicode scalar. Keep the
 /// memory bound independent of the file size. Very long substitutions have
 /// their common ends trimmed before fallback, never an invented alignment.
 pub fn compare_text(before : String, after : String) -> Comparison {
@@ -133,8 +182,8 @@ pub fn compare_text(before : String, after : String) -> Comparison {
       truncated: false,
     }
   }
-  let x = before.to_array()
-  let y = after.to_array()
+  let x = reading_units(before)
+  let y = reading_units(after)
   let mut head = 0
   let mut tail = 0
   let nx = x.length()
@@ -151,15 +200,18 @@ pub fn compare_text(before : String, after : String) -> Comparison {
   let n = ny - tail - head
   let out : Array[Edit] = []
   if head > 0 {
-    let keep = chars_between(x, 0, head)
+    let keep = units_between(x, 0, head)
     out.push({ same: true, before: keep, after: keep, })
   }
-  let big = m > 2400 || n > 2400 || m * n > 300000
+  let big = m > 2400 ||
+    n > 2400 ||
+    m * n > 300000 ||
+    ((before.length() > 24000 || after.length() > 24000) && m + n > 240)
   if big || m == 0 || n == 0 {
     out.push({
       same: false,
-      before: chars_between(x, head, nx - tail),
-      after: chars_between(y, head, ny - tail),
+      before: units_between(x, head, nx - tail),
+      after: units_between(y, head, ny - tail),
     })
   } else {
     let pitch = n + 1
@@ -197,13 +249,13 @@ pub fn compare_text(before : String, after : String) -> Comparison {
       }
       out.push({
         same,
-        before: chars_between(x, head + start, head + i),
-        after: chars_between(y, head + origin, head + j),
+        before: units_between(x, head + start, head + i),
+        after: units_between(y, head + origin, head + j),
       })
     }
   }
   if tail > 0 {
-    let keep = chars_between(x, nx - tail, nx)
+    let keep = units_between(x, nx - tail, nx)
     out.push({ same: true, before: keep, after: keep, })
   }
   let compact = coalesce_replacements(out)

@@ -35,5 +35,5 @@ const html=src.replace(/@@(\w+)@@/g,(_,k)=>{
   return JSON.stringify(vars[k]).replaceAll("<","\\u003c");
 });
 fs.mkdirSync("dist",{recursive:true});
-fs.writeFileSync("dist/PageFerry-review.html",html+"\n");
+fs.writeFileSync("dist/PageFerry-review-02.html",html+"\n");
 console.log("Review with",Object.keys(images).length,"screens & renders, 4 sample PDFs and 17 input pairs.");

@@ -1,11 +1,12 @@
-// Optional historical comparison. Pass an independently built pre-0.2 app.
+// Optional historical comparison. Pass the archived 0.1 and 0.2 HTML files.
 // Counts the scripted route for each task; not a timing or preference study.
 import {chromium} from "playwright";
 import assert from "node:assert/strict";
 import {pathToFileURL} from "node:url";
 import path from "node:path";
 import fs from "node:fs";
-import {appPath} from "./browser.mjs";
+if(!process.argv[3])throw Error("Usage: node tests/showcase.mjs version-01.html version-02.html");
+const after=pathToFileURL(path.resolve(process.argv[3])).href;
 const before=process.argv[2]&&pathToFileURL(path.resolve(process.argv[2])).href;
 const directory="qa/showcase";
 fs.mkdirSync(directory,{recursive:true});
@@ -16,7 +17,7 @@ try{
   const trouble=[];
   const ctx=await browser.newContext({offline:true,locale:"zh-CN",viewport:{width:1440,height:900}});
   const page=await ctx.newPage();
-  const file=old?before:appPath(false);
+  const file=old?before:after;
   page.on("pageerror",e=>trouble.push(e.message));
   ctx.on("request",r=>{if(/^https?:/.test(r.url()))trouble.push(r.url())});
   page.setDefaultTimeout(18000);

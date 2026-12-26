@@ -21,16 +21,20 @@ await run(async page=>{
    const correct=simple(await page.locator(".new .excerpt").innerText())===simple(z);
    const proposed=await page.locator("[data-alt]").count();
    const blocked=await row.locator(".badge.changed,.badge.review").count()===1;
+   await loc("contextInfo").click();
    assert.ok(await page.locator(".support .witness").isVisible());
+   const block=await page.locator(".witness").innerText();
    assert.equal(await page.locator(".support summary").count(),0);
+   await loc("modalX").click();
    const label=await page.locator(".explain p").innerText();
    results.push({topic,correct,proposed,blocked,label});
    if(!correct||proposed<2||!blocked)continue;
    if(i===7){
+     await page.locator("#passageView").click();
      await page.waitForFunction(()=>document.querySelector("#canvasnew")?.width>300);
      await page.waitForTimeout(300);
      assert.equal(await page.locator("details").count(),0);
-     const block=await page.locator(".witness").innerText();
+     await loc("textView").click();
      assert.ok(block.includes("申诉")&&block.includes("常设窗口"),block);
      assert.equal(await page.locator(".new .excerpt mark").first().textContent(),"无需");
      await page.screenshot({path:"qa/desk-change.png"});

@@ -53,8 +53,8 @@
 <main id="home" class="home">
  <div class="opening">
   <section class="cover">
-    <h1 id="coverTitle">把<span class="circled">批注<svg viewBox="0 0 155 95" aria-hidden="true"><path d="M126 14C84-2 3 11 3 53s139 45 148-1C157 23 85-1 38 16"/></svg></span>带到<br>新版 <i>PDF</i><em>。</em></h1>
-    <p id="coverCopy">找回旧版的高亮、划线和笔记。<br>逐条核对，保存为一份带批注的新版。</p>
+    <h1 id="coverTitle">把<span class="circled">批注<svg viewBox="0 0 170 18" aria-hidden="true"><path d="M4 14Q73 1 166 5 M29 16Q76 8 128 10"/></svg></span>带到<br>新版 <i>PDF</i><em>。</em></h1>
+    <p id="coverCopy">看清改了哪些字，再决定留下哪些批注。</p>
     <!--FRONTIS-->
   </section>
   <section class="selection" aria-label="选择文件">
@@ -64,7 +64,7 @@
       <div class="well" id="wellA">
         <button class="filePick" id="pickA" type="button">
           <span class="folio" aria-hidden="true">01</span>
-          <span class="pickCopy"><span class="roleLabel" id="roleA">旧版 PDF</span><bdi class="filename" id="nameA">已有批注的原稿</bdi></span>
+          <span class="pickCopy"><span class="roleLabel" id="roleA">旧版 PDF</span><bdi class="filename" id="nameA">带批注的原稿</bdi></span>
           <span id="hintA" class="filehint"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg> 选择文件</span>
         </button>
         <input type="file" accept=".pdf,application/pdf" id="fileA" aria-label="旧版 PDF" hidden>
@@ -73,7 +73,7 @@
       <div class="well" id="wellB">
         <button class="filePick" id="pickB" type="button">
           <span class="folio" aria-hidden="true">02</span>
-          <span class="pickCopy"><span class="roleLabel" id="roleB">新版 PDF</span><bdi class="filename" id="nameB">准备接收批注的修订稿</bdi></span>
+          <span class="pickCopy"><span class="roleLabel" id="roleB">新版 PDF</span><bdi class="filename" id="nameB">修订后的文件</bdi></span>
           <span id="hintB" class="filehint"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg> 选择文件</span>
         </button>
         <input type="file" accept=".pdf,application/pdf" id="fileB" aria-label="新版 PDF" hidden>
@@ -86,15 +86,16 @@
     <input hidden type="file" id="pairInput" aria-label="同时选择新旧 PDF" accept=".pdf,application/pdf" multiple>
     <button class="primary big" id="start">开始核对 <svg class="ic" aria-hidden="true"><use href="#i-go"/></svg></button>
     <div class="sampleIndex">
-      <p>先用示例试一遍</p>
-      <button id="demo"><b>潮汐岛观察手册</b><span id="demoLabel">高亮与笔记</span><svg class="ic" aria-hidden="true"><use href="#i-go"/></svg></button>
-      <button id="deskDemo"><b>风铃街服务指南</b><span id="deskLabel">原句被移到别页</span><svg class="ic" aria-hidden="true"><use href="#i-go"/></svg></button>
+      <p>试用示例</p>
+      <button id="deskDemo" title="风铃街服务指南"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg><span id="deskLabel">看改写</span></button>
+      <button id="demo" title="潮汐岛观察手册"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg><span id="demoLabel">看笔记</span></button>
     </div>
     <noscript>请用启用了 JavaScript 的 Chrome 或 Edge 直接打开本文件。</noscript>
   </section>
  </div>
- <footer class="homefoot"><span><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg>离线可用，文件留在本机。只导出副本，不覆盖原件。</span>
-  <button id="moreInfo" class="textLink">支持哪些批注？</button></footer>
+ <footer class="homefoot"><span>只生成副本，原件不变。</span><nav aria-label="了解页渡">
+  <button id="moreInfo" class="textLink">支持哪些批注？</button>
+  <button id="changes" class="textLink">版本变化 · 0.3</button></nav></footer>
 </main>
 <main id="processing" hidden>
   <div class="voyage"><svg class="ic" aria-hidden="true"><use href="#i-ferry"/></svg><h1 id="stage">正在读取文件</h1>
@@ -102,9 +103,9 @@
 </main>
 <main id="work" hidden>
   <aside id="sidebar" aria-label="批注清单">
-    <div class="sideTop"><div class="rowhead"><h2>批注清单 <span id="total"></span></h2><button class="mini mdClose" id="closeSide" aria-label="关闭清单"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <div class="sideTop"><div class="rowhead"><h2>批注 <span id="total"></span></h2><button class="mini mdClose" id="closeSide" aria-label="关闭清单"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button></div>
     <div id="stats"></div><div class="statusbar"><i id="progress"></i></div>
-    <div class="listQuery"><svg class="ic" aria-hidden="true"><use href="#i-lens"/></svg><input id="listSearch" type="search" autocomplete="off" maxlength="180" aria-label="搜索原句、笔记或署名" placeholder="搜原句、笔记或署名" aria-keyshortcuts="/"><button id="clearSearch" class="mini" aria-label="清空搜索" hidden><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button><kbd id="searchKey">/</kbd></div>
+    <div class="listQuery"><svg class="ic" aria-hidden="true"><use href="#i-lens"/></svg><input id="listSearch" type="search" autocomplete="off" maxlength="180" aria-label="搜索原句、笔记或署名" placeholder="搜索批注和原文" aria-keyshortcuts="/"><button id="clearSearch" class="mini" aria-label="清空搜索" hidden><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button><kbd id="searchKey">/</kbd></div>
     <div id="filters" role="group" aria-label="筛选批注"></div><p id="searchStat" role="status" hidden></p></div>
     <div id="list" role="region" aria-label="批注列表"></div>
     <div class="sideFoot"><button id="batch" class="soft"></button>
@@ -117,12 +118,12 @@
     <div class="move"><button id="prev" title="上一条（←）" class="mini" aria-label="上一条"><svg class="ic" aria-hidden="true"><use href="#i-prev"/></svg></button>
     <span id="counter" aria-live="polite" aria-atomic="true"></span>
     <button id="next" title="下一条（→）" class="mini" aria-label="下一条"><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button></div>
-    <div id="currentType"></div>
+    <button class="quiet" id="overview" aria-label="查看所有批注的版本差异"><svg class="ic" aria-hidden="true"><use href="#i-pages"/></svg><span><span class="wideWord">改动</span>总览</span></button>
     <div id="views" role="group" aria-label="预览范围">
-      <button id="passageView" aria-pressed="true"><svg class="ic" aria-hidden="true"><use href="#i-focus"/></svg>段落</button>
-      <button id="textView" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-text"/></svg>文字</button>
-      <button id="spreadView" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-pages"/></svg>整页</button>
-    </div><button id="undo" class="quiet" title="撤销上次操作"><svg class="ic" aria-hidden="true"><use href="#i-undo"/></svg> 撤销</button>
+      <button id="textView" aria-pressed="true">对照</button>
+      <button id="passageView" aria-pressed="false">段落</button>
+      <button id="spreadView" aria-pressed="false">整页</button>
+    </div><button id="undo" aria-label="撤销" class="quiet" title="撤销上次操作"><svg class="ic" aria-hidden="true"><use href="#i-undo"/></svg><span>撤销</span></button>
     </div>
     <div id="alerts" hidden></div>
     <article id="focus" tabindex="-1"></article>

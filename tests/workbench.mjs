@@ -63,8 +63,8 @@ await run(async page=>{
   await tap("clearSearch");assert.equal(await loc(".listItem").count(),6);
   await row(1).click();await tap("textView");
   assert.ok(await id("cropnew").isHidden());
-  assert.equal(await loc(".revision del").textContent(),"两天");
-  assert.equal(await loc(".revision ins").textContent(),"五天");
+  assert.equal(await loc(".active .revision del").textContent(),"两天");
+  assert.equal(await loc(".active .revision ins").textContent(),"五天");
   for(const size of sizes){await resize(size);await check("text")}
   await tap("passageView");await loc("#canvasnew[data-ready]").waitFor();
   for(const size of sizes){await resize(size);await check("passage")}
@@ -75,9 +75,9 @@ await run(async page=>{
   await tap("deskDemo");await id("work").waitFor();
   await loc('[data-row="7"].active').waitFor();await confirmControls();
   assert.equal(await loc(".pickAlt").count(),2);
-  assert.ok(await loc(".witness").isVisible());
-  assert.equal(await loc(".revision del").textContent(),"需要");
-  assert.equal(await loc(".revision ins").textContent(),"无需");
+  await tap("contextInfo");assert.ok(await loc(".witness").isVisible());await tap("modalX");
+  assert.equal(await loc(".active .revision del").textContent(),"需要");
+  assert.equal(await loc(".active .revision ins").textContent(),"无需");
   await tap("spreadView");
   await loc("#canvasold[data-ready]").waitFor();await loc("#canvasnew[data-ready]").waitFor();
   for(const size of sizes){await resize(size);await check("spread")}

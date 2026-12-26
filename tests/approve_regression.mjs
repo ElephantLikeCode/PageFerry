@@ -19,7 +19,8 @@ await run(async page=>{
    assert.ok(await page.locator(".listItem.active .badge.changed,.listItem.active .badge.review").count());
    assert.ok((await page.locator("[data-alt]").count())>=2);
    if(j===0||j===4){
-     await page.waitForFunction(()=>document.querySelector("#canvasnew").width>300);
+     await page.locator("#passageView").click();
+     await page.waitForFunction(()=>document.querySelector("#canvasnew")?.width>300);
      await page.waitForTimeout(250);
      await page.screenshot({path:"qa/test-rewrite-"+j+".png"});
    }

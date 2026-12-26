@@ -132,7 +132,27 @@ fn locate_page(a : Book, b : Book, x : Span) -> Verdict {
         ) &&
         (best is None || !clear || c + 4 >= options[0].context_score) &&
         (c >= 56 || sim >= 62) {
-        if clear && best is Some(y) && edge_qualifier(a, x, b, y, slot) {
+        // A new standalone line before a marked sentence can be detected
+        // as a new heading. Under this single risk, require the exact mark
+        // to retain its line boundary and strong two-sided support. Preserve
+        // the scope warning and the wider choice, never allow batching.
+        let line_insert = scope &&
+          flags.length() == 1 &&
+          options.length() == 1 &&
+          best is Some(y) &&
+          c >= 76 &&
+          slot.start < y.start &&
+          a.pages[x.page].lines.contains(x.start) &&
+          b.pages[y.page].lines.contains(y.start) &&
+          b.pages[y.page].lines.contains(slot.start)
+        if (clear || line_insert) &&
+          best is Some(y) &&
+          retained_edge(b, y, slot) {
+          clear = false
+          reason = "addition"
+          flags.push(reason)
+          add_unique(winners, options[0])
+        } else if clear && best is Some(y) && edge_qualifier(a, x, b, y, slot) {
           clear = false
           reason = "surrounding"
           flags.push(reason)
@@ -195,6 +215,19 @@ fn locate_page(a : Book, b : Book, x : Span) -> Verdict {
     clear = false
     reason = "surrounding"
     flags.push(reason)
+  }
+  // A two-character selection can occur hundreds of times. A page
+  // preserved exactly once on both sides supplies a better identity than
+  // the quote. It may corroborate an existing top hit, never replace it.
+  if !clear &&
+    !changed &&
+    !deleted &&
+    q.length() == 2 &&
+    flags.contains("short") &&
+    flags.iter().all(flag => flag == "short" || flag == "many") &&
+    best is Some(y) &&
+    same_sheet(a, x, b, y) {
+    return { status: "same", reason: "sheet", choices: winners, risks: [], }
   }
   let status = if changed {
     "changed"

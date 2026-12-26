@@ -1,0 +1,33 @@
+/* A short, navigable collation, with individual choices kept on the desk. */
+dialog.changeIndex{width:min(920px,95vw)}
+dialog.contextSheet{width:min(706px,94vw)}
+.contextInfo .aroundText,.contextInfo .contextLine p{font:500 17px/1.9 var(--print);white-space:normal;overflow-wrap:anywhere}
+.contextInfo .aroundText u{background:#e1eaff;text-decoration-color:var(--blue)}
+.contextInfo .riskLine{color:var(--red)}
+.contextLine{margin-top:18px}.contextLine b{font-size:14px;color:var(--muted);font-weight:500}
+.support small{font-size:14px;color:var(--muted)}
+.witness{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 21px;margin-top:13px;font-size:15px}
+.witness span{color:var(--muted)}
+#indexFilters,#indexTurn{display:flex;align-items:center;gap:3px 26px;flex-wrap:wrap}
+#indexFilters{padding:11px 0;border-bottom:1px solid var(--rule)}
+#indexFilters button{font-size:14px;min-height:36px;color:var(--muted)}
+#indexFilters button[aria-pressed=true]{color:var(--blue);font-weight:650;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:6px}
+#indexRows button{width:100%;display:grid;grid-template-columns:35px minmax(0,1fr) 99px 84px 22px;gap:10px;align-items:center;text-align:left;padding:18px 4px;border-bottom:1px solid var(--rule)}
+#indexRows button:hover{background:var(--wash)}
+.indexId{font:italic 17px Georgia,serif;color:var(--muted)}
+.indexPassage{font:500 17px/1.72 var(--print);overflow-wrap:anywhere}
+.indexPassage span{display:block}
+.indexPage,.indexStatus{font-size:14px;text-align:right;color:var(--muted)}
+.indexPage{font-family:var(--mono)}
+#indexRows .ic{font-size:13px;color:var(--blue);justify-self:end}
+#indexTurn{justify-content:center;font-size:14px;padding-top:18px}
+#indexTurn:empty{display:none}
+@media(max-width:690px){
+ #indexRows button{grid-template-columns:28px auto minmax(0,1fr) 20px;gap:5px 9px;padding:15px 0}
+ .indexId{font-size:16px}
+ .indexPassage{grid-column:1/-1;grid-row:2;font-size:16px}
+ .indexPage,.indexStatus{font-size:13px}
+ #indexFilters{gap:0 17px;padding-block:8px}#indexFilters button{font-size:13px}
+ #indexTurn{gap:8px}#indexTurn button{padding-inline:2px}
+ .contextInfo .aroundText,.contextInfo .contextLine p{font-size:16px}
+}

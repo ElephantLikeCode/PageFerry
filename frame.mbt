@@ -167,3 +167,24 @@ fn qualifier_shift(a : String, b : String, preceding : Bool) -> Bool {
   }
   false
 }
+
+///|
+/// Reconstruction from two flanking anchors gives an edit interval. When a
+/// phrase survives right at an edge, that interval is often wider than the
+/// ink (e.g. the editor appended a dependent clause). Require an unambiguous
+/// exact quote inside the interval and substantial new text. Never turn this
+/// into a batch transfer. The PDF adapter also checks lexical boundaries.
+fn retained_edge(b : Book, exact : Span, slot : Span) -> Bool {
+  if exact.page != slot.page ||
+    exact.start < slot.start ||
+    exact.end > slot.end ||
+    (exact.start != slot.start && exact.end != slot.end) ||
+    exact.end - exact.start < 8 ||
+    slot.end - slot.start - (exact.end - exact.start) < 8 {
+    return false
+  }
+  let text = b.quote(slot)
+  let q = b.quote(exact)
+  guard text[:].find(q[:]) is Some(i) else { return false }
+  i == exact.start - slot.start && text[i + 1:].find(q[:]) is None
+}

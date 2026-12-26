@@ -242,7 +242,7 @@ async function dispatchCore(src,dst,spans,progress,signal){
           if(result.reason==="interval"||result.reason==="outside"){
             result.boundaries=JSON.parse(core.boundaries(old,next,span.page,span.start,span.end));
           }
-          if(result.reason==="surrounding"){
+          if(result.reason==="surrounding"||result.reason==="addition"){
             const point=result.choices[0].to;
             result.frame=JSON.parse(core.frame(old,span.page,span.start,span.end));
             result.choices[0].frame=JSON.parse(core.frame(next,point.page,point.start,point.end));
@@ -284,7 +284,25 @@ function pinBounds(book,s) {
 }
 const validTarget=(book,r,s)=>r.type==="Text"?pinBounds(book,s).length===4&&!s.tail:
   checkSpan(book,s)&&s.pin!==true&&(!s.tail||(s.tail.page===s.page+1&&checkSpan(book,s.tail)&&!s.tail.tail&&!s.tail.pin));
-const normalizeSpaces=t=>t.replace(/[\n\t ]+/g," ").trim();
+// Soft wraps between Han characters have no word-spacing semantics. Keep
+// explicit spaces, case changes and joins inside Latin identifiers visible.
+const normalizeSpaces=t=>t.replace(/(?<=\p{Script=Han})\n(?=\p{Script=Han})/gu,"").replace(/[\n\t ]+/g," ").trim();
+// The compact search index elides spaces. Reject a projected edge in
+// the middle of a changed word, code or number using the original glyphs.
+function verifyEdge(row,b){
+  if(row.reason!=="addition")return;
+  const [narrow,wide]=row.choices;
+  const s=narrow.to,p=b.pages[s.page];
+  const split=i=>{const off=p.offsets[i];
+    return /[\p{Script=Latin}\p{Number}_]$/u.test(p.raw.slice(Math.max(0,off-2),off))&&
+      /^[\p{Script=Latin}\p{Number}_]/u.test(p.raw.slice(off,off+2));
+  };
+  if((s.start!==wide.to.start&&split(s.start))||(s.end!==wide.to.end&&split(s.end))){
+    row.choices[0]=wide;row.choices[1]=narrow;
+    row.status="changed";row.reason="slot";row.risks=row.risks.filter(k=>k!=="addition");
+    delete row.frame;delete narrow.frame;
+  }
+}
 async function matchBooks(a,b,progress,signal) {
   const rows=a.rows;
   const results=await dispatchCore(a,b,rows.map(r=>r.from),progress,signal);
@@ -297,6 +315,7 @@ async function matchBooks(a,b,progress,signal) {
   for(const [i,row] of rows.entries()) {
     signal?.throwIfAborted();
     Object.assign(row,results[i]||verdict(row.issue==="shape"?"unsupported":"missing",row.issue||"unmapped"));
+    verifyEdge(row,b);
     row.index=i;
     row.chosen=0;
     row.action="";
@@ -315,6 +334,13 @@ async function matchBooks(a,b,progress,signal) {
     if(!target)continue;
     if(!validTarget(b,row,target))throw Error("发现越界的候选位置，已停止处理。");
     fact.uncertain||=uncertainAt(b.pages[target.page],target)||(!!target.tail&&uncertainAt(b.pages[target.tail.page],target.tail));
+    if(row.reason==="sheet"){
+      const old=a.pages[row.from.page],next=b.pages[target.page];
+      if(a.failed.length||b.failed.length||old.uncertain.length||next.uncertain.length||old.raw!==next.raw){
+        row.reason=fact.reason="short";row.status=fact.status="review";
+        row.risks=fact.risks=["short"];
+      }
+    }
     if(row.status==="same"&&!fact.uncertain){
       const g=await b.grid(target.page);
       fact.uncertain=!b.core.reversible(g,target.start,target.end);

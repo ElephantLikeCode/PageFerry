@@ -130,7 +130,7 @@ if __name__=="__main__":
                     continue
                 assert row["first_proposal"]=={"exact":24},(group,row)
                 assert set(row["batch"])<={"exact","held"},(group,row)
-                minimum={"changed":0,"wrap":12}.get(group,24)
+                minimum={"changed":0,"wrap":24}.get(group,24)
                 assert row["batch"].get("exact",0)>=minimum,(group,row)
                 if group=="changed":assert row["batch"]=={"held":24}
     else:generate()

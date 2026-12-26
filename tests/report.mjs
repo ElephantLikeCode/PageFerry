@@ -5,10 +5,10 @@ import path from "node:path";
 import assert from "node:assert/strict";
 import {pathToFileURL} from "node:url";
 const dir=path.resolve(process.argv[2]||"dist");
-const report=pathToFileURL(path.join(dir,"PageFerry-review.html")).href;
+const report=pathToFileURL(path.join(dir,"PageFerry-review-02.html")).href;
 const channel=process.env.PAGEFERRY_BROWSER||"chrome";
 const browser=await chromium.launch({channel,headless:true});
-const issues=[],dest="qa/report";
+const issues=[],dest="qa/report-02";
 fs.mkdirSync(dest,{recursive:true});
 try{
   const ctx=await browser.newContext({offline:true,locale:"zh-CN",viewport:{width:1440,height:900},acceptDownloads:true});

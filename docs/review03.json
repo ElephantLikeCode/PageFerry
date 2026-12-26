@@ -1,0 +1,1648 @@
+{
+  "date": "2026-12-26",
+  "version": "0.3.0",
+  "app_sha256": "d51980788c19c1574c36e526ddce0ebbc85bf91b30d7f256731f594a61dfbc1c",
+  "toolchain": {
+    "gamma": "0.5.7 @ 2d41018eb4fb3aa275fe372d7fd947e62fc88926",
+    "image_sha256": "beba7a51bf6123b97825585687b5bd9a77fadf8212c39d46e61dabd2b1382b75",
+    "cloner": "1.2.2 @ e90432f83cd6f15e239374527f2ab9d8ebf7b263",
+    "maforn": "e45f454b9ae01a200ecdb03abc631b3fc9f3d240",
+    "pdfanno": "0.2.2 @ 2c3339467a13c24fe5927bd2cfd1e189f4d82033",
+    "margincarry": "0.10.0 @ 10a54e4f15f606e1dcea5f9de899982043b67ceb"
+  },
+  "labels": {
+    "plain": "neither approx nor lost in Gamma page after replacing attachment",
+    "each": "explicitly accept every preselected destination, including after batch",
+    "pf03-all": "separate replay explicitly clicking the first candidate even with no preselected target",
+    "exact": "same page and same non-space glyph centers"
+  },
+  "ui": {
+    "0.2": [
+      {
+        "width": 1280,
+        "height": 720,
+        "visible": 258,
+        "all": 258,
+        "canvases": 2,
+        "overflow": 14
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "visible": 185,
+        "all": 258,
+        "canvases": 2,
+        "overflow": 295
+      }
+    ],
+    "0.3": [
+      {
+        "width": 1280,
+        "height": 720,
+        "visible": 104,
+        "all": 104,
+        "canvases": 0,
+        "overflow": 0
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "visible": 104,
+        "all": 104,
+        "canvases": 0,
+        "overflow": 0
+      }
+    ]
+  },
+  "manuals": {
+    "all": {
+      "n": 256,
+      "far": 0,
+      "batch": {
+        "exact": 255,
+        "held": 1
+      },
+      "first": {
+        "exact": 256
+      }
+    },
+    "line": {
+      "n": 160,
+      "far": 0,
+      "batch": {
+        "exact": 159,
+        "held": 1
+      },
+      "first": {
+        "exact": 160
+      }
+    },
+    "wrap": {
+      "n": 96,
+      "far": 0,
+      "batch": {
+        "exact": 96
+      },
+      "first": {
+        "exact": 96
+      }
+    },
+    "howto-argparse": {
+      "n": 32,
+      "far": 0,
+      "batch": {
+        "exact": 32
+      },
+      "first": {
+        "exact": 32
+      }
+    },
+    "howto-curses": {
+      "n": 32,
+      "far": 0,
+      "batch": {
+        "exact": 32
+      },
+      "first": {
+        "exact": 32
+      }
+    },
+    "howto-gdb_helpers": {
+      "n": 32,
+      "far": 0,
+      "batch": {
+        "exact": 32
+      },
+      "first": {
+        "exact": 32
+      }
+    },
+    "howto-ipaddress": {
+      "n": 32,
+      "far": 0,
+      "batch": {
+        "exact": 32
+      },
+      "first": {
+        "exact": 32
+      }
+    },
+    "howto-sockets": {
+      "n": 32,
+      "far": 0,
+      "batch": {
+        "exact": 32
+      },
+      "first": {
+        "exact": 32
+      }
+    },
+    "howto-sorting": {
+      "n": 32,
+      "far": 0,
+      "batch": {
+        "exact": 32
+      },
+      "first": {
+        "exact": 32
+      }
+    },
+    "howto-urllib2": {
+      "n": 32,
+      "far": 0,
+      "batch": {
+        "exact": 31,
+        "held": 1
+      },
+      "first": {
+        "exact": 32
+      }
+    },
+    "installing": {
+      "n": 32,
+      "far": 0,
+      "batch": {
+        "exact": 32
+      },
+      "first": {
+        "exact": 32
+      }
+    }
+  },
+  "editions": {
+    "polish": {
+      "n": 24,
+      "batch": {
+        "exact": 24
+      },
+      "first_proposal": {
+        "exact": 24
+      }
+    },
+    "preface": {
+      "n": 24,
+      "batch": {
+        "exact": 24
+      },
+      "first_proposal": {
+        "exact": 24
+      }
+    },
+    "wrap": {
+      "n": 24,
+      "batch": {
+        "exact": 24
+      },
+      "first_proposal": {
+        "exact": 24
+      }
+    },
+    "repeated": {
+      "n": 24,
+      "batch": {
+        "exact": 24
+      },
+      "first_proposal": {
+        "exact": 24
+      }
+    },
+    "changed": {
+      "n": 24,
+      "batch": {
+        "held": 24
+      },
+      "first_proposal": {
+        "exact": 24
+      }
+    },
+    "removed": {
+      "n": 24,
+      "batch": {
+        "absent_unwritten": 24
+      },
+      "first_proposal": {
+        "absent_unwritten": 24
+      }
+    }
+  },
+  "audit": {
+    "all": {
+      "n": 1282,
+      "gamma_export": {
+        "elsewhere_lost": 3,
+        "elsewhere_plain": 24,
+        "exact_approx": 23,
+        "exact_lost": 3,
+        "exact_plain": 1163,
+        "partial_approx": 2,
+        "spurious_approx": 9,
+        "spurious_lost": 1,
+        "spurious_plain": 6,
+        "wrong_page_approx": 24,
+        "wrong_page_lost": 10,
+        "wrong_page_plain": 14
+      },
+      "pageferry_batch": {
+        "exact": 1105
+      },
+      "pageferry_held": 177,
+      "pageferry_first_candidate": {
+        "exact": 1266,
+        "spurious": 16
+      }
+    },
+    "real_unchanged": {
+      "n": 1101,
+      "gamma_export": {
+        "exact_plain": 1100,
+        "wrong_page_plain": 1
+      },
+      "pageferry_batch": {
+        "exact": 1043
+      },
+      "pageferry_held": 58,
+      "pageferry_first_candidate": {
+        "exact": 1101
+      }
+    },
+    "real_rewritten": {
+      "n": 32,
+      "gamma_export": {
+        "elsewhere_lost": 3,
+        "elsewhere_plain": 3,
+        "exact_lost": 3,
+        "partial_approx": 2,
+        "wrong_page_lost": 10,
+        "wrong_page_plain": 11
+      },
+      "pageferry_batch": {},
+      "pageferry_held": 32,
+      "pageferry_first_candidate": {
+        "exact": 32
+      },
+      "pf03": {
+        "exact": 24,
+        "none": 8
+      },
+      "pf03-all": {
+        "exact": 32
+      }
+    },
+    "original_twelve": {
+      "n": 12,
+      "gamma_export": {
+        "elsewhere_plain": 12
+      },
+      "pageferry_batch": {},
+      "pageferry_held": 12,
+      "pageferry_first_candidate": {
+        "exact": 12
+      }
+    },
+    "by_policy": {
+      "ambiguous": {
+        "n": 1,
+        "gamma_export": {
+          "spurious_plain": 1
+        },
+        "pageferry_batch": {},
+        "pageferry_held": 1,
+        "pageferry_first_candidate": {
+          "spurious": 1
+        }
+      },
+      "auto": {
+        "n": 1166,
+        "gamma_export": {
+          "elsewhere_plain": 1,
+          "exact_plain": 1163,
+          "wrong_page_plain": 2
+        },
+        "pageferry_batch": {
+          "exact": 1105
+        },
+        "pageferry_held": 61,
+        "pageferry_first_candidate": {
+          "exact": 1166
+        }
+      },
+      "changed": {
+        "n": 100,
+        "gamma_export": {
+          "elsewhere_lost": 3,
+          "elsewhere_plain": 23,
+          "exact_approx": 23,
+          "exact_lost": 3,
+          "partial_approx": 2,
+          "wrong_page_approx": 24,
+          "wrong_page_lost": 10,
+          "wrong_page_plain": 12
+        },
+        "pageferry_batch": {},
+        "pageferry_held": 100,
+        "pageferry_first_candidate": {
+          "exact": 100
+        }
+      },
+      "deleted": {
+        "n": 15,
+        "gamma_export": {
+          "spurious_approx": 9,
+          "spurious_lost": 1,
+          "spurious_plain": 5
+        },
+        "pageferry_batch": {},
+        "pageferry_held": 15,
+        "pageferry_first_candidate": {
+          "spurious": 15
+        }
+      }
+    },
+    "by_pair": {
+      "control": {
+        "n": 24,
+        "gamma_export": {
+          "elsewhere_plain": 1,
+          "exact_approx": 7,
+          "exact_plain": 11,
+          "spurious_lost": 1,
+          "spurious_plain": 3,
+          "wrong_page_plain": 1
+        },
+        "pageferry_batch": {
+          "exact": 11
+        },
+        "pageferry_held": 13,
+        "pageferry_first_candidate": {
+          "exact": 20,
+          "spurious": 4
+        }
+      },
+      "fcom": {
+        "n": 5,
+        "gamma_export": {
+          "exact_plain": 4,
+          "wrong_page_plain": 1
+        },
+        "pageferry_batch": {
+          "exact": 3
+        },
+        "pageferry_held": 2,
+        "pageferry_first_candidate": {
+          "exact": 5
+        }
+      },
+      "holdout": {
+        "n": 60,
+        "gamma_export": {
+          "elsewhere_plain": 7,
+          "exact_approx": 7,
+          "exact_plain": 24,
+          "spurious_approx": 9,
+          "spurious_plain": 3,
+          "wrong_page_approx": 10
+        },
+        "pageferry_batch": {
+          "exact": 24
+        },
+        "pageferry_held": 36,
+        "pageferry_first_candidate": {
+          "exact": 48,
+          "spurious": 12
+        }
+      },
+      "outline-c-api": {
+        "n": 50,
+        "gamma_export": {
+          "exact_plain": 50
+        },
+        "pageferry_batch": {
+          "exact": 45
+        },
+        "pageferry_held": 5,
+        "pageferry_first_candidate": {
+          "exact": 50
+        }
+      },
+      "outline-cn60": {
+        "n": 51,
+        "gamma_export": {
+          "exact_plain": 51
+        },
+        "pageferry_batch": {
+          "exact": 41
+        },
+        "pageferry_held": 10,
+        "pageferry_first_candidate": {
+          "exact": 51
+        }
+      },
+      "outline-howto-functional": {
+        "n": 12,
+        "gamma_export": {
+          "exact_plain": 12
+        },
+        "pageferry_batch": {
+          "exact": 12
+        },
+        "pageferry_held": 0,
+        "pageferry_first_candidate": {
+          "exact": 12
+        }
+      },
+      "outline-howto-logging": {
+        "n": 18,
+        "gamma_export": {
+          "exact_plain": 18
+        },
+        "pageferry_batch": {
+          "exact": 18
+        },
+        "pageferry_held": 0,
+        "pageferry_first_candidate": {
+          "exact": 18
+        }
+      },
+      "outline-howto-logging-cookbook": {
+        "n": 32,
+        "gamma_export": {
+          "exact_plain": 32
+        },
+        "pageferry_batch": {
+          "exact": 28
+        },
+        "pageferry_held": 4,
+        "pageferry_first_candidate": {
+          "exact": 32
+        }
+      },
+      "outline-howto-regex": {
+        "n": 18,
+        "gamma_export": {
+          "exact_plain": 18
+        },
+        "pageferry_batch": {
+          "exact": 18
+        },
+        "pageferry_held": 0,
+        "pageferry_first_candidate": {
+          "exact": 18
+        }
+      },
+      "outline-howto-unicode": {
+        "n": 10,
+        "gamma_export": {
+          "exact_plain": 10
+        },
+        "pageferry_batch": {
+          "exact": 10
+        },
+        "pageferry_held": 0,
+        "pageferry_first_candidate": {
+          "exact": 10
+        }
+      },
+      "outline-using": {
+        "n": 50,
+        "gamma_export": {
+          "exact_plain": 50
+        },
+        "pageferry_batch": {
+          "exact": 38
+        },
+        "pageferry_held": 12,
+        "pageferry_first_candidate": {
+          "exact": 50
+        }
+      },
+      "real-cn60": {
+        "n": 100,
+        "gamma_export": {
+          "exact_plain": 100
+        },
+        "pageferry_batch": {
+          "exact": 85
+        },
+        "pageferry_held": 15,
+        "pageferry_first_candidate": {
+          "exact": 100
+        }
+      },
+      "real-cn604": {
+        "n": 100,
+        "gamma_export": {
+          "exact_plain": 100
+        },
+        "pageferry_batch": {
+          "exact": 100
+        },
+        "pageferry_held": 0,
+        "pageferry_first_candidate": {
+          "exact": 100
+        }
+      },
+      "real-extending": {
+        "n": 120,
+        "gamma_export": {
+          "exact_plain": 119,
+          "wrong_page_plain": 1
+        },
+        "pageferry_batch": {
+          "exact": 118
+        },
+        "pageferry_held": 2,
+        "pageferry_first_candidate": {
+          "exact": 120
+        }
+      },
+      "real-faq": {
+        "n": 120,
+        "gamma_export": {
+          "exact_plain": 120
+        },
+        "pageferry_batch": {
+          "exact": 119
+        },
+        "pageferry_held": 1,
+        "pageferry_first_candidate": {
+          "exact": 120
+        }
+      },
+      "real-paper": {
+        "n": 60,
+        "gamma_export": {
+          "exact_plain": 60
+        },
+        "pageferry_batch": {
+          "exact": 58
+        },
+        "pageferry_held": 2,
+        "pageferry_first_candidate": {
+          "exact": 60
+        }
+      },
+      "real-reference": {
+        "n": 120,
+        "gamma_export": {
+          "exact_plain": 120
+        },
+        "pageferry_batch": {
+          "exact": 119
+        },
+        "pageferry_held": 1,
+        "pageferry_first_candidate": {
+          "exact": 120
+        }
+      },
+      "real-tutorial": {
+        "n": 120,
+        "gamma_export": {
+          "exact_plain": 120
+        },
+        "pageferry_batch": {
+          "exact": 120
+        },
+        "pageferry_held": 0,
+        "pageferry_first_candidate": {
+          "exact": 120
+        }
+      },
+      "real-using": {
+        "n": 120,
+        "gamma_export": {
+          "exact_plain": 120
+        },
+        "pageferry_batch": {
+          "exact": 114
+        },
+        "pageferry_held": 6,
+        "pageferry_first_candidate": {
+          "exact": 120
+        }
+      },
+      "rev-faq": {
+        "n": 4,
+        "gamma_export": {
+          "exact_lost": 1,
+          "wrong_page_lost": 2,
+          "wrong_page_plain": 1
+        },
+        "pageferry_batch": {},
+        "pageferry_held": 4,
+        "pageferry_first_candidate": {
+          "exact": 4
+        }
+      },
+      "rev-howto-descriptor": {
+        "n": 2,
+        "gamma_export": {
+          "elsewhere_lost": 1,
+          "wrong_page_plain": 1
+        },
+        "pageferry_batch": {},
+        "pageferry_held": 2,
+        "pageferry_first_candidate": {
+          "exact": 2
+        }
+      },
+      "rev-howto-enum": {
+        "n": 1,
+        "gamma_export": {
+          "wrong_page_plain": 1
+        },
+        "pageferry_batch": {},
+        "pageferry_held": 1,
+        "pageferry_first_candidate": {
+          "exact": 1
+        }
+      },
+      "rev-paper": {
+        "n": 5,
+        "gamma_export": {
+          "elsewhere_lost": 2,
+          "partial_approx": 2,
+          "wrong_page_plain": 1
+        },
+        "pageferry_batch": {},
+        "pageferry_held": 5,
+        "pageferry_first_candidate": {
+          "exact": 5
+        }
+      },
+      "rev-reference": {
+        "n": 5,
+        "gamma_export": {
+          "elsewhere_plain": 1,
+          "exact_lost": 1,
+          "wrong_page_plain": 3
+        },
+        "pageferry_batch": {},
+        "pageferry_held": 5,
+        "pageferry_first_candidate": {
+          "exact": 5
+        }
+      },
+      "rev-tutorial": {
+        "n": 4,
+        "gamma_export": {
+          "exact_lost": 1,
+          "wrong_page_lost": 2,
+          "wrong_page_plain": 1
+        },
+        "pageferry_batch": {},
+        "pageferry_held": 4,
+        "pageferry_first_candidate": {
+          "exact": 4
+        }
+      },
+      "rev-using": {
+        "n": 11,
+        "gamma_export": {
+          "elsewhere_plain": 2,
+          "wrong_page_lost": 6,
+          "wrong_page_plain": 3
+        },
+        "pageferry_batch": {},
+        "pageferry_held": 11,
+        "pageferry_first_candidate": {
+          "exact": 11
+        }
+      },
+      "unseen": {
+        "n": 60,
+        "gamma_export": {
+          "elsewhere_plain": 13,
+          "exact_approx": 9,
+          "exact_plain": 24,
+          "wrong_page_approx": 14
+        },
+        "pageferry_batch": {
+          "exact": 24
+        },
+        "pageferry_held": 36,
+        "pageferry_first_candidate": {
+          "exact": 60
+        }
+      }
+    }
+  },
+  "gamma": {
+    "proof": {
+      "plain_exact": 2
+    },
+    "line-manual": {
+      "plain_exact": 160
+    },
+    "wrap-manual": {
+      "plain_exact": 96
+    },
+    "polish": {
+      "plain_exact": 24
+    },
+    "preface": {
+      "plain_exact": 24
+    },
+    "wrap": {
+      "plain_exact": 24
+    },
+    "repeated": {
+      "plain_exact": 24
+    },
+    "changed": {
+      "approx_exact": 24
+    },
+    "removed": {
+      "plain_absent_written": 24
+    },
+    "unique": {
+      "plain_exact": 511,
+      "lost_wrong_page": 112,
+      "plain_wrong_page": 7,
+      "lost_exact": 1,
+      "plain_disjoint": 4
+    },
+    "duplicate": {
+      "lost_wrong_page": 29,
+      "plain_exact": 128,
+      "plain_disjoint": 4,
+      "lost_exact": 1
+    }
+  },
+  "independent_text_marks": {
+    "gamma57": {
+      "unique": {
+        "exact_plain": 19
+      },
+      "multiple": {
+        "exact_plain": 3,
+        "other_plain": 1
+      },
+      "absent": {
+        "assigned_approx": 3,
+        "assigned_lost": 3,
+        "assigned_plain": 1
+      },
+      "same_author": 0,
+      "same_type": 30
+    },
+    "pf02-batch": {
+      "unique": {
+        "exact_written": 13,
+        "missing_review": 6
+      },
+      "multiple": {
+        "exact_written": 3,
+        "missing_review": 1
+      },
+      "absent": {
+        "missing_held": 1,
+        "missing_review": 6
+      },
+      "same_author": 16,
+      "same_type": 16
+    },
+    "pf02-each": {
+      "unique": {
+        "exact_review": 4,
+        "exact_written": 13,
+        "other_review": 2
+      },
+      "multiple": {
+        "exact_written": 3,
+        "other_review": 1
+      },
+      "absent": {
+        "assigned_review": 6,
+        "missing_held": 1
+      },
+      "same_author": 29,
+      "same_type": 29
+    },
+    "pf03-batch": {
+      "unique": {
+        "exact_written": 13,
+        "missing_review": 6
+      },
+      "multiple": {
+        "exact_written": 3,
+        "missing_review": 1
+      },
+      "absent": {
+        "missing_held": 1,
+        "missing_review": 6
+      },
+      "same_author": 16,
+      "same_type": 16
+    },
+    "pf03-each": {
+      "unique": {
+        "exact_review": 6,
+        "exact_written": 13
+      },
+      "multiple": {
+        "exact_written": 3,
+        "other_review": 1
+      },
+      "absent": {
+        "assigned_review": 6,
+        "missing_held": 1
+      },
+      "same_author": 29,
+      "same_type": 29
+    }
+  },
+  "neighbors": {
+    "neighbors": {
+      "gamma57": {
+        "exact": 69,
+        "range": 2
+      },
+      "pf02-batch": {
+        "exact": 28,
+        "held": 43
+      },
+      "pf02-each": {
+        "exact": 69,
+        "range": 2
+      },
+      "pf03-batch": {
+        "exact": 28,
+        "held": 43
+      },
+      "pf03-each": {
+        "exact": 71
+      },
+      "maforn": {
+        "exact": 51,
+        "extra": 18,
+        "missing": 2
+      }
+    },
+    "further": {
+      "gamma57": {
+        "exact": 80
+      },
+      "pf02-batch": {
+        "exact": 58,
+        "held": 22
+      },
+      "pf02-each": {
+        "exact": 77,
+        "range": 3
+      },
+      "pf03-batch": {
+        "exact": 58,
+        "held": 22
+      },
+      "pf03-each": {
+        "exact": 80
+      },
+      "maforn": {
+        "exact": 35,
+        "extra": 31,
+        "missing": 14
+      }
+    }
+  },
+  "stress": {
+    "shuffle": {
+      "total": {
+        "n": 115,
+        "first_page": 115,
+        "first_exact": 115,
+        "batch": 82,
+        "exact": 82,
+        "unsafe": 0
+      },
+      "unique_pages": {
+        "n": 90,
+        "first_page": 90,
+        "first_exact": 90,
+        "batch": 82,
+        "exact": 82,
+        "unsafe": 0
+      },
+      "duplicate_pages": {
+        "n": 25,
+        "first_page": 25,
+        "first_exact": 25,
+        "batch": 0,
+        "exact": 0,
+        "unsafe": 0
+      },
+      "reasons": {
+        "aligned": 72,
+        "short": 8,
+        "tie": 25,
+        "sheet": 10
+      },
+      "short": {
+        "n": 23,
+        "first_page": 23,
+        "first_exact": 23,
+        "batch": 10,
+        "exact": 10,
+        "unsafe": 0
+      }
+    },
+    "shuffle-validate": {
+      "total": {
+        "n": 315,
+        "first_page": 315,
+        "first_exact": 315,
+        "batch": 245,
+        "exact": 245,
+        "unsafe": 0
+      },
+      "unique_pages": {
+        "n": 253,
+        "first_page": 253,
+        "first_exact": 253,
+        "batch": 245,
+        "exact": 245,
+        "unsafe": 0
+      },
+      "duplicate_pages": {
+        "n": 62,
+        "first_page": 62,
+        "first_exact": 62,
+        "batch": 0,
+        "exact": 0,
+        "unsafe": 0
+      },
+      "reasons": {
+        "aligned": 196,
+        "sheet": 49,
+        "tie": 51,
+        "many": 18,
+        "claimed": 1
+      },
+      "short": {
+        "n": 66,
+        "first_page": 66,
+        "first_exact": 66,
+        "batch": 49,
+        "exact": 49,
+        "unsafe": 0
+      }
+    },
+    "shuffle-lab": {
+      "total": {
+        "n": 367,
+        "first_page": 366,
+        "first_exact": 366,
+        "batch": 287,
+        "exact": 287,
+        "unsafe": 0
+      },
+      "unique_pages": {
+        "n": 292,
+        "first_page": 291,
+        "first_exact": 291,
+        "batch": 287,
+        "exact": 287,
+        "unsafe": 0
+      },
+      "duplicate_pages": {
+        "n": 75,
+        "first_page": 75,
+        "first_exact": 75,
+        "batch": 0,
+        "exact": 0,
+        "unsafe": 0
+      },
+      "reasons": {
+        "aligned": 231,
+        "short": 2,
+        "tie": 64,
+        "many": 13,
+        "sheet": 56,
+        "fragment": 1
+      },
+      "short": {
+        "n": 75,
+        "first_page": 75,
+        "first_exact": 75,
+        "batch": 56,
+        "exact": 56,
+        "unsafe": 0
+      }
+    }
+  },
+  "other_tools": {
+    "maforn": {
+      "line": {
+        "exact": 128,
+        "extra": 32
+      },
+      "wrap": {
+        "exact": 5,
+        "extra": 91
+      },
+      "manuals": {
+        "exact": 133,
+        "extra": 123
+      },
+      "editions": {
+        "polish": {
+          "exact": 24
+        },
+        "preface": {
+          "exact": 24
+        },
+        "wrap": {
+          "exact": 12,
+          "partial": 1,
+          "wrong_page": 11
+        },
+        "repeated": {
+          "extra": 24
+        },
+        "changed": {
+          "disjoint": 24
+        },
+        "removed": {
+          "absent_written": 24
+        }
+      }
+    },
+    "cloner": {
+      "line": {
+        "exact": 31,
+        "missing": 129
+      },
+      "wrap": {
+        "disjoint": 1,
+        "exact": 32,
+        "missing": 63
+      },
+      "manuals": {
+        "disjoint": 1,
+        "exact": 63,
+        "missing": 192
+      },
+      "editions": {
+        "polish": {
+          "exact": 1,
+          "missing": 23
+        },
+        "preface": {
+          "exact": 1,
+          "missing": 23
+        },
+        "wrap": {
+          "missing": 23,
+          "partial": 1
+        },
+        "repeated": {
+          "disjoint": 1,
+          "missing": 23
+        },
+        "changed": {
+          "disjoint": 1,
+          "missing": 23
+        },
+        "removed": {
+          "absent_written": 1,
+          "missing": 23
+        }
+      }
+    },
+    "replace": {
+      "line": {
+        "disjoint": 3,
+        "exact": 150,
+        "other_range": 1,
+        "wrong_page": 6
+      },
+      "wrap": {
+        "disjoint": 4,
+        "exact": 90,
+        "missing": 1,
+        "wrong_page": 1
+      },
+      "manuals": {
+        "disjoint": 7,
+        "exact": 240,
+        "missing": 1,
+        "other_range": 1,
+        "wrong_page": 7
+      },
+      "editions": {
+        "polish": {
+          "disjoint": 4,
+          "exact": 14,
+          "partial": 6
+        },
+        "preface": {
+          "disjoint": 4,
+          "exact": 14,
+          "partial": 6
+        },
+        "wrap": {
+          "disjoint": 4,
+          "exact": 4,
+          "partial": 16
+        },
+        "repeated": {
+          "disjoint": 12,
+          "missing": 12
+        },
+        "changed": {
+          "disjoint": 12,
+          "missing": 12
+        },
+        "removed": {
+          "absent_written": 12,
+          "missing": 12
+        }
+      }
+    },
+    "fixed_replace": {
+      "line": {
+        "disjoint": 5,
+        "exact": 135,
+        "other_range": 1,
+        "wrong_page": 19
+      },
+      "wrap": {
+        "disjoint": 6,
+        "exact": 77,
+        "wrong_page": 13
+      },
+      "manuals": {
+        "disjoint": 11,
+        "exact": 212,
+        "other_range": 1,
+        "wrong_page": 32
+      },
+      "editions": {
+        "polish": {
+          "disjoint": 24
+        },
+        "preface": {
+          "wrong_page": 24
+        },
+        "wrap": {
+          "disjoint": 24
+        },
+        "repeated": {
+          "disjoint": 24
+        },
+        "changed": {
+          "disjoint": 24
+        },
+        "removed": {
+          "absent_written": 24
+        }
+      }
+    },
+    "anno": {
+      "proof": {
+        "wrong_range": 2
+      },
+      "line-manual": {
+        "exact": 157,
+        "wrong_range": 3
+      },
+      "wrap-manual": {
+        "wrong_range": 93,
+        "no_letters": 3
+      },
+      "polish": {
+        "exact": 24
+      },
+      "preface": {
+        "exact": 24
+      },
+      "wrap": {
+        "wrong_range": 12,
+        "review_no_letters": 12
+      },
+      "repeated": {
+        "exact": 24
+      },
+      "changed": {
+        "wrong_range": 24
+      },
+      "removed": {
+        "absent_picked": 24
+      }
+    },
+    "margin": {
+      "proof": {
+        "exact": 2
+      },
+      "line-manual": {
+        "exact": 149,
+        "held": 11
+      },
+      "wrap-manual": {
+        "exact": 84,
+        "held": 12
+      },
+      "polish": {
+        "exact": 24
+      },
+      "preface": {
+        "exact": 24
+      },
+      "wrap": {
+        "exact": 12,
+        "held": 12
+      },
+      "repeated": {
+        "exact": 12,
+        "held": 12
+      },
+      "changed": {
+        "wrong_range": 24
+      },
+      "removed": {
+        "absent_picked": 24
+      }
+    }
+  },
+  "extra_shuffle": {
+    "unique_pages": {
+      "n": 238,
+      "first_page": 238,
+      "first_exact": 238,
+      "batch": 234,
+      "exact": 234,
+      "unsafe": 0
+    },
+    "duplicate_pages": {
+      "n": 55,
+      "first_page": 55,
+      "first_exact": 55,
+      "batch": 0,
+      "exact": 0,
+      "unsafe": 0
+    },
+    "total": {
+      "n": 293,
+      "first_page": 293,
+      "first_exact": 293,
+      "batch": 234,
+      "exact": 234,
+      "unsafe": 0
+    },
+    "reasons": {
+      "aligned": 187,
+      "sheet": 47,
+      "tie": 43,
+      "many": 15,
+      "short": 1
+    }
+  },
+  "departments": {
+    "gamma57": {
+      "export": {
+        "single": {
+          "exact_plain": 8
+        },
+        "twins": {
+          "exact_plain": 4,
+          "range_plain": 4
+        },
+        "rewrite": {
+          "range_plain": 8
+        },
+        "deleted": {
+          "misplaced_plain": 8
+        }
+      }
+    },
+    "pf02": {
+      "-batch": {
+        "single": {
+          "exact": 8
+        },
+        "twins": {
+          "exact": 4,
+          "held": 4
+        },
+        "rewrite": {
+          "held": 8
+        },
+        "deleted": {
+          "held": 8
+        }
+      },
+      "-each": {
+        "single": {
+          "exact": 8
+        },
+        "twins": {
+          "exact": 8
+        },
+        "rewrite": {
+          "exact": 8
+        },
+        "deleted": {
+          "held": 8
+        }
+      }
+    },
+    "pf03-base": {
+      "-batch": {
+        "single": {
+          "exact": 8
+        },
+        "twins": {
+          "exact": 4,
+          "held": 4
+        },
+        "rewrite": {
+          "held": 8
+        },
+        "deleted": {
+          "held": 8
+        }
+      },
+      "-each": {
+        "single": {
+          "exact": 8
+        },
+        "twins": {
+          "exact": 8
+        },
+        "rewrite": {
+          "exact": 8
+        },
+        "deleted": {
+          "held": 8
+        }
+      }
+    }
+  },
+  "desk": {
+    "gamma": {
+      "matching_subject": 0,
+      "other_subject": 12,
+      "approx": 0,
+      "lost": 0,
+      "source_author": 0
+    },
+    "pageferry": {
+      "matching_subject": 12,
+      "needs_confirmation": 12,
+      "source_author": 12
+    }
+  },
+  "original_files": {
+    "audit-control": [
+      "df65d3f4d5e1ba7c577228c2351a9afa3b01141d4349b8fd375df0b8431baf15",
+      "420842782d00310180a5f51ce2460101d776010ea8bc87462bf827e38749773d"
+    ],
+    "audit-fcom": [
+      "cd8f11cab3886755d2c71134b161b0a1a4fa7800ef20720dce3e68937ecd7651",
+      "2f151ec389c69e78c3c452947bb6649a0fb773407e33f6124a3e4fb84e52a7fe"
+    ],
+    "audit-holdout": [
+      "15ecd7407f98e89b5a1ff393b846071d298fa06e38b5a1355855802e50936ede",
+      "12f5def13742a58bd74e2aa55ccafebdb973447361d2efe9a5ac1d29e789fa60"
+    ],
+    "audit-outline-c-api": [
+      "04bb9ac8acf58ae0dd7ec7c3acef3db5fd7b9bd019c84d5d8a02eda686598c32",
+      "dcc79483a2ceff7fcdb28a4d59a91b04667caa6ddcdb10856af60fbf3bb5355b"
+    ],
+    "audit-outline-cn60": [
+      "2d4371604dd822a23c08e48cdd1c9b8bc6aa6fe31e7da432aabb18052b8565e3",
+      "d4ddfad4f296168c9ac18270afa2838bdde088fe04c7d2da35a97c77b529ca05"
+    ],
+    "audit-outline-howto-functional": [
+      "3335522134a992247cd8cee5a5aafe495545fb92829057f6c9b6c1cf8b5811b1",
+      "c430d1408171c179693f583b1c3e561c4087543e5bbd6082a5e82676531610d4"
+    ],
+    "audit-outline-howto-logging": [
+      "d8e9397a500ded6daa7f87c1104578619ec515485ddea837af1797928299c37c",
+      "d8afd66bce529c8f82542bffc61e202b33b1e7b23b2dd1b3941f16f72820347d"
+    ],
+    "audit-outline-howto-logging-cookbook": [
+      "4ad68a9dce0424099cdbf92f50ca8dfa094f668fb6f9f780698410f07f89cf33",
+      "3a2bc62477e72e78e881b85824ab806fdb575c0612b4460f48c8065144270089"
+    ],
+    "audit-outline-howto-regex": [
+      "8c1f8846adbd6f85596ae814f5bc948ff65839184ab34225b7423db9f8b2272b",
+      "ec9e6f63896fabe1bcd03204cb84f725ae9a9a61ac5db3b47e03c664ea9495b2"
+    ],
+    "audit-outline-howto-unicode": [
+      "b62930082595c1869d972f8a9c5234d700cae02f449808efa98b016905b5e6cf",
+      "21782da06c89acd4ef845291b8e1f9a0d533c6b60595d3a613b6379be9e42dbc"
+    ],
+    "audit-outline-using": [
+      "ede5572b83ff890d29f232dd85277c9b882de273275db4e3568c664125ef1bbd",
+      "dc7a8f89c340b8b6fd3f740da34bb5bba27b6bf65012f9abdf2fc31f227612fb"
+    ],
+    "audit-real-cn60": [
+      "ec1911b6d1bb56c54078b066e2ac4eabe53e4d6533af083614a14ca893d9be9f",
+      "d4ddfad4f296168c9ac18270afa2838bdde088fe04c7d2da35a97c77b529ca05"
+    ],
+    "audit-real-cn604": [
+      "149e62c8c2b581da65a690fc75f6240cf44398896fd744b51d0f5696a4cbe46b",
+      "d4ddfad4f296168c9ac18270afa2838bdde088fe04c7d2da35a97c77b529ca05"
+    ],
+    "audit-real-extending": [
+      "6c27b5ba09775257e73e7284b434849b2187a56e6c4aa2be7d4c48a8993e41cd",
+      "b950bf1ab6e3f1eae02cf0edac484964da452461e4167fc14fb14a085d83142a"
+    ],
+    "audit-real-faq": [
+      "0de62e6a019fc2af0228ae766106e2cfb7da24e20ef980f8ef98d2690cc37fbe",
+      "32364f6eccd18632f5e11f8563493a8f9dcc4ac3ee539b1e6096b2a2d0bb39e8"
+    ],
+    "audit-real-paper": [
+      "2629f0a133b7c02ffb48996b4a5e6050157d29e403dd2823a4a8a2a6b082bf8e",
+      "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697"
+    ],
+    "audit-real-reference": [
+      "5eeed77321d2c56da0a83c1d3015e11ed06c5b4351df860a40ca5a2037c36455",
+      "1c559274b7a0384b33273d465e5002d43132766209ac9ba2b8a62965e2304f0d"
+    ],
+    "audit-real-tutorial": [
+      "0f074551c7247e1e07cf58b9d6204702b3f79abeb99a84283b2ed945324f1bdc",
+      "7e934cd7d3acbe31d5590391148231b2d185a92d0b843d4daee82913ec1907ef"
+    ],
+    "audit-real-using": [
+      "ce6d651b2e0132d29d52e46a3881f0b48bc367d0abddfaff677a165e43ea29d2",
+      "dc7a8f89c340b8b6fd3f740da34bb5bba27b6bf65012f9abdf2fc31f227612fb"
+    ],
+    "audit-rev-faq": [
+      "5cb2ca2c0b47039c0158e2f2d83346a04216421b9817ee5d0679e1d6b014bc43",
+      "32364f6eccd18632f5e11f8563493a8f9dcc4ac3ee539b1e6096b2a2d0bb39e8"
+    ],
+    "audit-rev-howto-descriptor": [
+      "a293103cf23715c40e032e85e650ee0258ff5746da28b649a77ab7d70d56af4d",
+      "9861a52bd340a55d73cc1b13ccee8d09ba4ec7a0a4ce323428afd9fae0178e41"
+    ],
+    "audit-rev-howto-enum": [
+      "5c475f1769b895401f62e71a95118aee0f78190cba6f5d7351d8cb5bbd7aa504",
+      "ce3635c6838d9f42f7f09b62b109bd5c71da7c363d7249a205238cabb7203a3e"
+    ],
+    "audit-rev-paper": [
+      "c970522e8cfc92c409ce19040f5933a379b124877281a3b1d8846eae3a7d6533",
+      "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697"
+    ],
+    "audit-rev-reference": [
+      "f972afe53d961e72434999fbe154a5199172b89bb50349dfce1c95f1bc7c3792",
+      "1c559274b7a0384b33273d465e5002d43132766209ac9ba2b8a62965e2304f0d"
+    ],
+    "audit-rev-tutorial": [
+      "8df34f9134bc6d3a6693b012dcb191e8a3fb40188f68046abb09deb3b5f1937e",
+      "7e934cd7d3acbe31d5590391148231b2d185a92d0b843d4daee82913ec1907ef"
+    ],
+    "audit-rev-using": [
+      "4125e53d63f36d535d10d6077794d9e8b1207b64228abf81a015856780b2b6c9",
+      "dc7a8f89c340b8b6fd3f740da34bb5bba27b6bf65012f9abdf2fc31f227612fb"
+    ],
+    "audit-unseen": [
+      "1fa76ddf449ff06860fb97978436abb49ea2cde59c36e7635e2c2f2205fafd9c",
+      "5081b4ae54ea178affa867a28677c0fb7742c1cfcf2a3cd0a5b7b939306a25f1"
+    ],
+    "changed": [
+      "c88124762bb1edfd5e9381755e2d67a71d845c6be346b4b570aa24d229ca7aa0",
+      "6dddf9dbfc90414510b1eb55ba495092fc18255b0c68cc25ffda53adc0b510cd"
+    ],
+    "desk": [
+      "19fca4af02a9db66fc16802e63e0dc608fb120d6c50d4013be7db65d624232ea",
+      "eb652a71b3b0cab286eb633bcd4f354280dc8f630ef7e008085797a07a7a016a"
+    ],
+    "further-extending": [
+      "812cc60ed961f4af3390269b24bae3e58deb4b6ff631b718babcf892d022a9ad",
+      "b950bf1ab6e3f1eae02cf0edac484964da452461e4167fc14fb14a085d83142a"
+    ],
+    "further-faq": [
+      "b5bc5b65bc62af64a7b7c55898e7d00365806266556ee6b2faa327b1b8fc24c6",
+      "32364f6eccd18632f5e11f8563493a8f9dcc4ac3ee539b1e6096b2a2d0bb39e8"
+    ],
+    "further-reference": [
+      "7a73165caf08c43468e04a92bedb888c3156525ff2945de4db7af01a178b9ec7",
+      "1c559274b7a0384b33273d465e5002d43132766209ac9ba2b8a62965e2304f0d"
+    ],
+    "further-tutorial": [
+      "44c49b27db00ad042e1c44185e2630e00cb7883df3cffe6740ddf7c039a7b716",
+      "7e934cd7d3acbe31d5590391148231b2d185a92d0b843d4daee82913ec1907ef"
+    ],
+    "further-using": [
+      "80e82de236627ae648e90dab0f5bc6924014e1aa1d5ac4d8323ad07d2a0ef654",
+      "dc7a8f89c340b8b6fd3f740da34bb5bba27b6bf65012f9abdf2fc31f227612fb"
+    ],
+    "howto-argparse": [
+      "13888f2889744ea4a160c203f052caf8eb0af2a0b540f2be4086b8e2ea1c96cb",
+      "0b32f7fbd64e28b374ed6cddde10d08793f0088691e67ea8a21c321ab8fe53df"
+    ],
+    "howto-curses": [
+      "db656c3d0fa78eaab59d16d6f04cac75c1099d9b21acef1d5826c566fe7e18e5",
+      "6516a2a0c8468b4e26785bb515802fdcc820909f4a2ff57218510a5c98e1e400"
+    ],
+    "howto-gdb_helpers": [
+      "cf48405b1479f4177f86ffb0fa954029b0ce10fc2178884d38230baa2c62bed0",
+      "6022eadabda490ac2c37dc577651e1e3b266da5b1fa789bc82daaca8eb8bc7a3"
+    ],
+    "howto-ipaddress": [
+      "508ce6bfec277e8f9a01510cd73df18127d30b49d406551d6bdb745d0e5e309a",
+      "64bec76ee9ad8abd6adfe4daa2b5b9fecbda68ca660ba239566bdff130b5c9c2"
+    ],
+    "howto-sockets": [
+      "5108398ccc1eea64631ac6d898ec8c1ed04f15c4b62a3b166bcb2b1143355506",
+      "a3b03ab289390da5339a11b8610238146ef9807e6214dbb03e15f3f19b3fbe3b"
+    ],
+    "howto-sorting": [
+      "0ed50e1bbb77b839562764a473260ff665b3543b6783c1070a64b64758007b8b",
+      "4fca5aafe1f8a736a8e76898b25439b818293fddd769afd54055810a484cdf12"
+    ],
+    "howto-urllib2": [
+      "426531130bc2f23a428283f14cb437480191770a4dc1c71a92b19841655e25eb",
+      "eaa2574ada71d531a895009ae38bd5dbd34dde5bae569838326f97de3944e550"
+    ],
+    "installing": [
+      "2e03510772954e162602bb77faa91b70b7096318c543407f36680f12b0d7d849",
+      "6540365fc7ec015e779a9b870159783d950a403df6294a412e371770ae65a22f"
+    ],
+    "island": [
+      "38a6bb2317c7f051385c4e2bf1a8fadb9a12b902a128ef1bca28e65f0306b46d",
+      "ede08f8cbf33019a3c643bfbe47858ce44ff760f0e3d2db0cbe986f733d07dda"
+    ],
+    "neighbors-clinic": [
+      "863a54310de01901a7535d8f44f85ea8844bcaa548d339d18eed87aa0a735ddf",
+      "797051972c74cb6cc822c7f1cb52b93727feb13c7829961de15d3ec9d54152b6"
+    ],
+    "neighbors-descriptor": [
+      "6c6b7e80a27531018c23b2d5d5f6016bc0549047f1a1afc632b34d7c21bf92b4",
+      "9861a52bd340a55d73cc1b13ccee8d09ba4ec7a0a4ce323428afd9fae0178e41"
+    ],
+    "neighbors-enum": [
+      "9e74877f90c4e55ff158a51fb57b281c6d8f817fe64cc711b02205c2e5ec26e5",
+      "ce3635c6838d9f42f7f09b62b109bd5c71da7c363d7249a205238cabb7203a3e"
+    ],
+    "neighbors-functional": [
+      "3f8542f876de7057e1141469525262d8814621850325f61615531f5180d205ad",
+      "c430d1408171c179693f583b1c3e561c4087543e5bbd6082a5e82676531610d4"
+    ],
+    "neighbors-logging": [
+      "3bb06180c859cd6262ce994344d6d1e98cb90231b658996c485b97d2e40a2deb",
+      "d8afd66bce529c8f82542bffc61e202b33b1e7b23b2dd1b3941f16f72820347d"
+    ],
+    "neighbors-logging-cookbook": [
+      "a33e28faa7e49c2456af8f674aadfff9fd4f67cef8021a0ac088df82a7ee2ecd",
+      "3a2bc62477e72e78e881b85824ab806fdb575c0612b4460f48c8065144270089"
+    ],
+    "neighbors-regex": [
+      "e28d3d35b2972b1edf9c2c974f21c29b97ca136d1af95835a8211962c47a0952",
+      "ec9e6f63896fabe1bcd03204cb84f725ae9a9a61ac5db3b47e03c664ea9495b2"
+    ],
+    "neighbors-unicode": [
+      "20bff73673bbf871dbd987f59b33b7adf034796fd8537e201bcc85a8345fff3f",
+      "21782da06c89acd4ef845291b8e1f9a0d533c6b60595d3a613b6379be9e42dbc"
+    ],
+    "paper-attention": [
+      "4af06bd6f8b226ddf2dca6196d91e8570d5347c403f8777f87fd81c60cbed151",
+      "803b95695f178d1804b8cf66ab7ae3d7c8b94e044a045cbff8d9b37435ca4dd4"
+    ],
+    "paper-lora": [
+      "e70dcd68de81ecd6e22777b5d1f3bc03af4c81f85a9c775caa33b004208a98e4",
+      "e9a0d3128767db616085dc0f4e6e455e672e89af823e8ed1282793682787395a"
+    ],
+    "polish": [
+      "c88124762bb1edfd5e9381755e2d67a71d845c6be346b4b570aa24d229ca7aa0",
+      "45cd6d4d09abf0ffdcbec720ac4bb5be9a07e26282f153db9d08cddc381c5878"
+    ],
+    "preface": [
+      "c88124762bb1edfd5e9381755e2d67a71d845c6be346b4b570aa24d229ca7aa0",
+      "b0f8ee3976d01a63c2a2536ffd719d7c2b89163de2d81d9d265ea32d23c42397"
+    ],
+    "proof": [
+      "1a80620317cdfc194a654d5bc63a9a197e0691e140bae7f33f9fc4b6eb867f41",
+      "d00e811489570d45e8660231f6776259e0fefd0da11d6fa0621b91d83f5b6e4c"
+    ],
+    "removed": [
+      "c88124762bb1edfd5e9381755e2d67a71d845c6be346b4b570aa24d229ca7aa0",
+      "59766b8bd6502dc3e9e04fddd16ef504f914e2a12f347db9e9cf4f831f34053f"
+    ],
+    "repeated": [
+      "c88124762bb1edfd5e9381755e2d67a71d845c6be346b4b570aa24d229ca7aa0",
+      "a48e0f55e38a5ea1fac4aa72d623907d29d4bd50e4e54d9038da116e99360c1b"
+    ],
+    "sections": [
+      "b43ef6bae46cbd79aeae3e21d1da4fad7d39242f4030333b062c342dff412d87",
+      "91c5bfa34c4d9180fdf007e05f5553b3345a10e3b13809eda83e4c15909be812"
+    ],
+    "shuffle": [
+      "199b944844bb10c2fc06b33b37bd98b12369b253000f476102cba7c46ad507ee",
+      "5b071c5f2e78e3273dccfd2084eacdf480d0fa4004c8f2aefb30e2aae033a2b5"
+    ],
+    "shuffle-lab": [
+      "acd6058e27f3763111f542c49084c95a0d99e1744280434b788cadb79e15649c",
+      "781877f1c682e65155594ece57b3670ccdaa72e958ad1e58006a47136c7a7dad"
+    ],
+    "shuffle-validate": [
+      "5f65de24f133fce2ceef827eb1e16e5c50fd090a345aa618fa8e3c3a6fc63988",
+      "5588e5c4153682aae28f4f2d3d4f6fb15f05371f138ffe072155efd6752cf434"
+    ],
+    "wrap": [
+      "c88124762bb1edfd5e9381755e2d67a71d845c6be346b4b570aa24d229ca7aa0",
+      "3d4146dde87a0a05216976ce0efe89fe77d4c7c97d4ee1d95418208b19a7bb96"
+    ]
+  }
+}

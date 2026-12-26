@@ -2,7 +2,7 @@ import {run} from "./browser.mjs";
 import path from "node:path";
 import fs from "node:fs";
 await run(async page=>{
- await page.locator("#demo").click();
+ await page.locator("#demo").click();await page.locator("#passageView").click();
  try{await page.waitForSelector("#canvasnew",{timeout:9500})}catch(e){console.log(await page.locator("body").innerText());throw e}
  await page.waitForFunction(()=>document.querySelector("#canvasnew")?.width>300);
  await page.waitForTimeout(240);
@@ -19,7 +19,7 @@ await run(async page=>{
  console.log(dl.suggestedFilename(),fs.statSync("qa/out-ui.pdf").size);
  await page.locator("#modalX").click();
  await page.setViewportSize({width:390,height:844});
- await page.reload();await page.locator("#demo").click();
+ await page.reload();await page.locator("#demo").click();await page.locator("#passageView").click();
  await page.waitForSelector("#canvasnew");await page.waitForTimeout(350);
  await page.screenshot({path:"qa/readingMobile.png",fullPage:true});
 },{qa:false});

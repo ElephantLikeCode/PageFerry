@@ -3,7 +3,7 @@ import path from "node:path";
 import {pathToFileURL} from "node:url";
 import fs from "node:fs";
 export const read64=p=>fs.readFileSync(p).toString("base64");
-export const appPath=qa=>pathToFileURL(path.resolve(qa?"qa/test.html":process.env.PF_PREVIEW?"qa/redesign/PageFerry.html":"dist/PageFerry.html")).href;
+export const appPath=qa=>pathToFileURL(path.resolve(qa?"qa/test.html":process.env.PF_PREVIEW?"qa/folio/PageFerry.html":"dist/PageFerry.html")).href;
 export async function run(fn,{qa=true,...viewport}={}){
   const browser=await chromium.launch({headless:true,channel:process.env.PAGEFERRY_BROWSER||"chrome"});
   let failure=[];

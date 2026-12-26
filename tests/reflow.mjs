@@ -43,6 +43,7 @@ await run(async page=>{
  assert.match(await el("focus").innerText(),/Bring the original ticket/);
  await page.locator("[data-half='1']").click();
  assert.match(await page.locator(".new .paperTop").innerText(),/第 2 页/);
+ await page.locator("#passageView").click();
  await page.waitForFunction(()=>document.querySelector("#canvasnew")?.width>300);
  await page.waitForTimeout(180);
  await page.screenshot({path:"qa/reflow/side-by-side.png"});

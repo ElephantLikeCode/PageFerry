@@ -1,4 +1,4 @@
-// Compare by Unicode scalar in the MoonBit core. The source PDF still owns
+// Compare words, numbers and individual CJK characters in MoonBit. The source PDF still owns
 // all geometry, and every text fragment is escaped at the DOM boundary.
 function highlightDiff(a,b) {
   if(a===b||!a||!b||normalizeSpaces(a)===normalizeSpaces(b))return [esc(a),esc(b),[]];
@@ -57,15 +57,6 @@ function supportText(r){
   const title=!selection?"前后文仍在新版第 "+page+" 页":fits?"两版中各出现一次 · 新版第 "+page+" 页":"第 "+page+" 页的前后文未指向所选位置";
   return '<section class="support"><h3>定位依据</h3><small>'+title+'</small>'+body+'</section>';
 }
-function comparisonNote(r,signals){
-  const o=headingText(project.a,r.from,r.label),candidate=r.choices[r.chosen];
-  const n=headingText(project.b,candidate?.to,candidate?.label);
-  const headings=o&&n&&o!==n&&(r.reason==="scope"||r.reason==="reused"||r.reason==="interval"||r.reason==="outside"||r.risks.includes("scope"));
-  const risks=signals.map(k=>({condition:"限制或许可",time:"时限或日期",amount:"数字或金额",unit:"单位或时间"})[k]).filter(Boolean);
-  if(!headings&&!risks.length)return "";
-  const note=risks.length?'<span class="cue">请复核'+esc(risks.join("、"))+'</span>':"";
-  return '<div class="insight">'+(headings?'<span><b>'+esc(short(o,56))+'</b>　→　<b>'+esc(short(n,56))+'</b></span>':"")+note+'</div>';
-}
 function viewQuads(view,q){
   const coords=[];
   for(let i=0;i<q.length;i+=2)coords.push(...view.convertToViewportPoint(q[i],q[i+1]));
@@ -118,7 +109,8 @@ const stateNames={same:"原文一致",changed:"有改写",review:"需核对",mis
 const issues={
   standalone:"独立便签没有划线范围。请点“手动找位置”，在新版页边放置便签。",
   split:"新版有一处原文分到了相邻两页。请核对两页再确认。选择跨页位置会分两处标记，笔记和回复保留在前一页。",
-  interval:"原句在另一页。这一处的前后文都吻合，请核对改写。",
+  addition:"新版在标记旁补了一段文字。请决定是否连同补充一起标出。",
+  interval:"别处也有原句。这一处的前后文都吻合，请核对改写。",
   outside:"原处可能已删除。别处有相同句子，请核对适用对象，或跳过这条。",
   surrounding:"划线附近的文字有变化。下划线是标记范围，底色是文字差异。请核对原意。",
   aligned:"原文和前后文一致。",
@@ -129,6 +121,7 @@ const issues={
   claimed:"新版这句话更像是旧版的另一处原文，可能与当前批注无关。",
   scope:"相同的文字出现在不同小标题下。请打开原页，确认属于同一部分。",
   tie:"有多处几乎相同的内容。请选择正确位置。",
+  sheet:"整页文字与分行一致，短词仍在原位置。",
   short:"标记文字较短，容易和其他段落混淆。",
   weak:"原句仍在，但附近文字变化较大。请检查前后文。",
   many:"相同内容出现很多次，这里只列出部分候选。",
@@ -153,7 +146,7 @@ const short=(t,n=90)=>t?.length>n?t.slice(0,n)+"…":t;
 const statusOf=r=>r.action==="keep"?"已确认":r.action==="skip"?"已跳过":r.manual?"手动定位":stateNames[r.status];
 const badge=r=>'<span class="badge '+(r.action||(r.manual?"manual":r.status))+'">'+esc(statusOf(r))+'</span>';
 const readyRows=()=>project.rows.filter(r=>r.batch&&!r.action&&!r.manual&&r.status==="same"&&r.chosen===0&&r.choices[0]?.exact);
-let listQuery="",wholePage=false,textOnly=false;
+let listQuery="",wholePage=false,textOnly=true;
 const compactSidebar=()=>matchMedia("(max-width: 830px)").matches;
 const searchWords=s=>simplify(s).normalize("NFKC").trim().toLowerCase();
 const matchQuery=r=>!listQuery||[markTitle(r),r.author,r.body,...r.replies.flatMap(c=>[c.body,c.author])].some(s=>searchWords(s||"").includes(listQuery));
@@ -171,7 +164,7 @@ function setView(view){
   $("focus").classList.toggle("whole",wholePage);
   $("focus").classList.toggle("textOnly",textOnly);
 }
-function resetReviewView(){resetSearch();setView("passage")}
+function resetReviewView(){resetSearch();setView("text")}
 function openSide(){
   if(!compactSidebar())return;
   $("sidebar").classList.add("open");hide("shade",false);
@@ -191,17 +184,6 @@ function navigate(index){
   if(!project||index<0||index>=project.rows.length)return;
   active=index;paint();closeSide();
 }
-function listEntry(r){
-  const dest=chosen(r);
-  const range=(r.page+1)+" 页"+(dest?" → "+rangePages(dest)+" 页":"");
-  const text=short(simplify(markTitle(r)),105);
-  const extra=listQuery&&!searchWords(text).includes(listQuery)?
-    [r,...r.replies].find(c=>[c.author,c.body].some(v=>searchWords(v||"").includes(listQuery))):null;
-  const echo=extra?'<span class="matchEcho">'+esc(short([extra.author,extra.body].filter(Boolean).join("  "),90))+'</span>':"";
-  return '<button data-row="'+r.index+'" class="listItem '+(r.index===active?"active":"")+'" aria-current="'+(r.index===active)+'">'+
-    '<span class="itemTop"><b>'+String(r.index+1).padStart(2,"0")+'</b><span>'+esc(kindTitle(r))+' · '+range+'</span>'+badge(r)+'</span>'+
-    '<span class="itemContent">'+esc(text)+'</span>'+echo+'</button>';
-}
 function visibleBatch(){
   return readyRows().filter(matchesMode);
 }
@@ -212,10 +194,10 @@ function refreshSide(){
   const kept=rows.filter(r=>r.action==="keep").length;
   const risk=rows.filter(r=>needsReview(r)&&matchQuery(r)).length;
   setText("total",n);
-  setText("stats","已确认 "+kept+"　跳过 "+(done-kept)+"　待处理 "+(n-done));
+  setText("stats",done===n?"已处理完":"余 "+(n-done)+" 条");
   $("progress").style.width=100*done/Math.max(n,1)+"%";
   setText("trackN",kept);
-  put("filters",[["all","全部"],["open","待处理"],["risk","需核对 "+risk],["done","已处理"]].map(([m,t])=>
+  put("filters",[["all","全部"],["open","待办"],["risk","需核对"],["done","已处理"]].map(([m,t])=>
      '<button data-filter="'+m+'" aria-pressed="'+(mode===m)+'"'+((m==="open"&&done===n||m==="done"&&!done||m==="risk"&&!risk&&mode!=="risk")?' disabled':'')+'>'+t+'</button>').join(""));
   const items=rows.filter(matchesMode);
   const list=$("list");
@@ -235,8 +217,9 @@ function refreshSide(){
   }
   const count=visibleBatch().length;
   hide("batch",!count);
-  put("batch",icon("adv")+"批量确认"+(listQuery?"搜索结果中":"原文一致的")+" "+count+" 条");
-  setText("scopeHint",count?(listQuery?"只处理本次搜索中符合条件的条目。":"有改写或歧义的批注留给你逐条核对。"):done===n?"已全部处理，可导出副本。":"仅将已确认的批注写入新版副本。");
+  put("batch",icon("adv")+"批量确认"+(listQuery?"筛选的":"一致的")+" "+count+" 条");
+  setText("scopeHint",count?"":done===n?"可导出已确认的 "+kept+" 条":"");
+  hide("scopeHint",count>0||done!==n);
   $("undo").disabled=!log.length;
   const notices=[];
   if(!b.pages.some(p=>p.text))notices.push("新版没有可读取的文字，可手动放置独立便签。迁移划线前请先为扫描件添加文字层。");
@@ -246,7 +229,7 @@ function refreshSide(){
   setText("counter",items.length?(active+1)+" / "+n:"0 / "+n);
   const pos=items.findIndex(r=>r.index===active);
   $("prev").disabled=pos<=0;$("next").disabled=pos<0||pos>=items.length-1;
-  put("currentType",!items.length?"":badge(rowAt())+'<span>'+esc(kindTitle(rowAt()))+'</span>');
+  $("overview").disabled=!rows.length;
   return !!items.length;
 }
 function displayedDestination(row){
@@ -259,40 +242,45 @@ function folioPreview(side,row,html){
   const span=old?row.from:displayedDestination(row);
   const p=old?row.page:span?.page;
   const has=Number.isInteger(p),title=old?"旧版":"新版";
-  const empty=(!row.preselect&&row.choices.length)?"未预选位置，请检查下方候选":row.status==="unsupported"?"这种标记暂时无法迁移":row.type==="Text"?"请给便签选择位置":"尚未选定新版位置";
-  const hint=old?(row.type==="Text"?"独立便签":"请查看标记在原稿中的位置"):row.type==="Text"&&has?"便签位置已选定":"";
+  const empty=(!row.preselect&&row.choices.length)?"请从下方选一个位置":row.status==="unsupported"?"此类批注只保留文字记录":row.type==="Text"?"请选择便签的位置":"未找到对应的文字";
+  const hint=old?(row.type==="Text"?"独立便签":"请查看原标记"):row.type==="Text"&&has?"便签已定位":"";
   const name=old?project.a.file.name:project.b.file.name;
-  const find=!old&&has&&!showChoices(row)?'<button class="quiet" id="findAnother">'+icon("lens")+'另找位置</button>':"";
-  const filename='<bdi class="sheetName">'+esc(name)+'</bdi>';
-  return '<section class="paper '+side+'"><div class="paperTop"><div title="'+esc(name)+'"><b>'+title+
-    '</b>'+(has?' <span>第 '+(p+1)+' 页</span>':'')+filename+'</div>'+find+(has?'<button class="quiet" id="zoom'+side+'" aria-label="放大'+title+'第 '+(p+1)+' 页">'+icon("area")+'放大</button>':'')+'</div>'+
-    (has?'<button class="crop" id="crop'+side+'" aria-label="放大'+title+'原页"><canvas id="canvas'+side+'"></canvas></button>':
-    '<div class="noTarget">'+icon("lens")+'<p>'+empty+'</p>'+(row.status==="unsupported"?"":'<button class="soft" id="findEmpty">手动找位置</button>')+'</div>')+
-    '<div class="excerpt">'+(html||(hint?'<span class="quietText">'+hint+'</span>':""))+'</div></section>';
+  const label=has?'<button class="sheetLink" id="zoom'+side+'" title="'+esc(name)+'" aria-label="查看'+title+'第 '+(p+1)+' 页原稿"><b>'+title+'</b><span>第 '+(p+1)+' 页</span>'+icon("area")+'</button>':'<b>'+title+'</b>';
+  const word=html||(hint?'<span class="quietText">'+hint+'</span>':"");
+  const excerpt=has?'<div class="excerpt" dir="auto">'+word+'</div>':'<div class="noTarget"><p>'+empty+'</p>'+(row.status==="unsupported"?"":'<button class="textLink" id="findEmpty">手动找位置</button>')+'</div>';
+  return '<section class="paper '+side+'"><div class="paperTop">'+label+'</div>'+
+    (!has||textOnly?"":'<button class="crop" id="crop'+side+'" aria-label="放大'+title+'原页"><canvas id="canvas'+side+'"></canvas></button>')+
+    (textOnly||!has?excerpt:"")+'</section>';
 }
 function noteMarkup(row){
-  const notes=row.replies.map(r=>'<div class="reply"><b>'+esc(r.author||"回复")+'</b> '+esc(r.body)+'</div>').join("");
-  return '<section class="note"><div class="noteName">'+icon("note")+'<b>'+esc(row.author||"笔记")+'</b>'+
-   (row.replies.length?'<span> · '+row.replies.length+' 条回复</span>':"")+
-   (row.status==="unsupported"?'':'<button class="quiet" id="editNote">'+icon("edit")+(row.body?"编辑笔记":"加笔记")+'</button>')+
-   '</div>'+(row.body?'<p>'+esc(row.body)+'</p>':'')+notes+'</section>';
+  const replies=row.replies.map(r=>'<div class="reply"><b>'+esc(r.author||"回复")+'</b><p dir="auto">'+esc(r.body)+'</p></div>').join("");
+  const edit=row.status==="unsupported"?"":'<button class="quiet" id="editNote" aria-label="'+(row.body?"编辑笔记":"添加笔记")+'">'+icon("edit")+'<span>'+(row.body?"编辑":"加笔记")+'</span></button>';
+  const sender=esc(row.author||"笔记");
+  return '<section class="note"><div class="noteMain"><b class="noteName">'+icon("note")+sender+'</b>'+
+    (row.body?'<p dir="auto">'+esc(row.body)+'</p>':'<span class="noNote">'+esc(kindTitle(row))+'</span>')+edit+'</div>'+replies+'</section>';
 }
 function switchMarkup(row){
   if(row.status==="unsupported")return "";
-  let html="";
   const search=chosen(row)?'<button class="quiet" id="findAnother">'+icon("lens")+'另找位置</button>':"";
-  if(showChoices(row)){
-    html='<div class="alternates"><div class="refineHead"><h3>新版候选位置</h3>'+search+'</div>'+
-    row.choices.map((c,i)=>{
-      const quote=simplify(clipText(project.b,c.to)||"手动放置便签");
-      const subhead=headingText(project.b,c.to,c.label);
-      const label=subhead?'<em>'+esc(short(subhead,26))+'</em>':"";
-      const kind=c.evidence==="manual"?"手选":c.exact?"同文":"改写";
-      return '<button class="pickAlt" data-alt="'+i+'" title="'+esc(short(quote,220))+'" aria-pressed="'+(i===row.chosen)+'">'+
-        '<i aria-hidden="true">'+(i===row.chosen?icon("check"):"")+'</i><b>第 '+rangePages(c.to)+' 页</b><span>'+kind+'</span><bdi>'+label+esc(short(quote,66))+'</bdi></button>';
-    }).join("")+'</div>';
-  }
-  return html?'<section class="refine">'+html+'</section>':"";
+  if(!showChoices(row))return search;
+  const pages=row.choices.map(c=>rangePages(c.to));
+  const sections=sectionPair(row);
+  const labels=row.choices.map((c,i)=>{
+    const type=c.evidence==="manual"?"手选":row.reason==="addition"&&i<2?(c.exact?"原范围":"含补充"):c.exact?"原句":"改写";
+    return '第 '+pages[i]+' 页 · '+(sections?sections[i]:type);
+  });
+  let html='<section class="refine"><h3>'+(row.reason==="addition"?"标记范围":"新版位置")+'</h3><div class="alternates">';
+  html+=row.choices.map((c,i)=>{
+    const quote=simplify(clipText(project.b,c.to)||"手动放置便签");
+    const sub=headingText(project.b,c.to,c.label);
+    const identical=labels.indexOf(labels[i])!==labels.lastIndexOf(labels[i]);
+    const start=Math.max(0,c.to.start-15);
+    const context=identical&&!c.to.pin?simplify(describe(project.b.pages[c.to.page],start,c.to.start)):"";
+    const detail=identical?'<bdi>'+esc((i+1)+'. '+short(context||sub||quote,23))+'</bdi>':"";
+    return '<button class="pickAlt" data-alt="'+i+'" title="'+esc(short([sub,quote].filter(Boolean).join(" · "),200))+'" aria-pressed="'+(i===row.chosen)+'">'+
+      '<i aria-hidden="true">'+(i===row.chosen?icon("check"):"")+'</i><span>'+esc(labels[i])+detail+'</span></button>';
+  }).join("");
+  return html+'</div>'+search+'</section>';
 }
 function crossPageMarkup(row){
   const s=chosen(row);
@@ -324,19 +312,22 @@ function paint(){
   const s=chosen(row);
   const reason=s?.tail?"split":row.manual?(row.type==="Text"?"pinned":"manual"):row.reason;
   const connected=s&&row.status!=="unsupported";
-  const [was,now,signals,delta]=annotatedDiff(row);
-  const explanation=row.manual&&row.reason==="outside"?"所选位置在原段之外。请核对对象和笔记是否仍然适用。":issues[reason]||"请检查原文和新版的对应位置。";
-  const lead=delta?'<div class="revision"><del>'+esc(delta.before)+'</del>'+icon("go")+'<ins>'+esc(delta.after)+'</ins></div>':"";
-  const message='<div class="explain '+(row.status==="same"&&!row.manual?"calm":"")+'">'+lead+'<p>'+
-    esc(explanation)+'</p>'+comparisonNote(row,signals)+'</div>';
+  const [was,now,signals]=annotatedDiff(row);
+  const explanation=readingHint(row,reason,signals);
+  const context=row.from&&row.type!=="Text"?'<button class="textLink" id="contextInfo">看前后文</button>':"";
+  const alt=switchMarkup(row);
+  const message='<div class="explain"><p>'+esc(explanation)+'</p>'+context+(!showChoices(row)?alt:"")+'</div>';
+  const heading='<div class="readLabel"><h2>'+esc(readingTitle(row,reason))+'</h2>'+
+    '<span>'+esc(kindTitle(row))+(row.action?' · '+esc(statusOf(row)):"")+'</span></div>';
   const spread='<div class="papers">'+folioPreview("old",row,was)+folioPreview("new",row,now)+'</div>';
-  const foot='<div class="readerNotes'+(showChoices(row)?" hasAlt":"")+'">'+(showChoices(row)?switchMarkup(row):"")+noteMarkup(row)+'</div>';
-  put("focus",'<div class="deskPage">'+message+crossPageMarkup(row)+spread+supportText(row)+foot+'</div>');
+  const foot='<div class="readerNotes">'+(showChoices(row)?alt:"")+noteMarkup(row)+'</div>';
+  put("focus",'<div class="deskPage">'+heading+crossPageMarkup(row)+spread+message+foot+'</div>');
+  if($("contextInfo"))listen("contextInfo",()=>inspectContext(row,signals));
   $("focus").scrollTop=0;
   for(const side of ["old","new"]){
+    if($("zoom"+side))listen("zoom"+side,()=>fullPage(side));
     if(!$("canvas"+side))continue;
     listen("crop"+side,()=>fullPage(side));
-    listen("zoom"+side,()=>fullPage(side));
     if(!textOnly)void preview(side,row,token);
   }
   for(const id of ["findEmpty","findAnother"])if($(id))listen(id,findTarget);
@@ -344,7 +335,7 @@ function paint(){
   document.querySelectorAll("[data-half]").forEach(btn=>btn.onclick=()=>{row.secondPage=!!Number(btn.dataset.half);paint()});
   document.querySelectorAll("[data-alt]").forEach(btn=>btn.onclick=()=>selectAlternate(+btn.dataset.alt));
   const instr=row.action==="keep"?"这条批注会写入副本。":row.action==="skip"?"这条不会写入副本。":
-    connected?"确认后才会写入新版副本。":"未选位置的条目不会写入副本。";
+    connected?"仅导出已确认的批注":"未选位置，可跳过";
   put("decision",'<span>'+instr+'</span>'+
     (row.action?'<button class="soft" id="reopen">重新核对</button>':'')+
     (row.action!=="skip"?'<button id="skip" class="soft">'+icon("skip")+'跳过</button>':'')+
@@ -484,6 +475,7 @@ function setupReview(){
     for(const obj of last.states)Object.assign(project.rows[obj.index],obj);
     mode="all";resetSearch();active=last.index;dirty=true;paint();toast("已撤销上一次操作。");
   });
+  listen("overview",openOverview);
   listen("exportBtn",exportOptions);
   window.addEventListener("keydown",e=>{
     if(!project||$("modal").open||e.target.matches("input,textarea,select")||e.altKey||e.metaKey||e.ctrlKey)return;

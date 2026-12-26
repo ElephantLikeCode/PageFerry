@@ -52,20 +52,25 @@ function saveBlob(data,type,name) {
 const fileBase=()=>project.b.file.name.replace(/\.pdf$/i,"").replace(/[\\/:*?"<>|]/g,"_").slice(0,120);
 function help(){
   modal("怎样把批注带到新版？",'<div class="guide"><h3>选一份还是两份？</h3><p>迁移时先选带批注的旧版，再选新版。一次选两份时，请核对顺序。只想整理笔记就用“单份摘录”，可以搜索并导出 Markdown 文件。</p>'+
-  (project?'':'<h3>旧句挪到另一页，会贴错吗？</h3><p>试试风铃街的第 8 条规则。切换“改写”和“同文”两个候选，看看哪一个属于常设服务点。<br><button class="textLink" id="helpExample">打开跨页对照示例</button></p>')+
-  '<h3>怎么看两版差异？</h3><p>预览中的黄色和蓝色分别是旧版标记和新版候选范围。下方对照文字用红色标出改掉的字，蓝色标出新增的字。原句相同也请核对标题与上下文。</p>'+
-  '<p>点“文字”专看原句和笔记，点“整页”看两版版面。左右键切换批注，按 / 搜索原句、笔记、回复或署名。搜索后的批量确认只处理筛选结果里符合条件的标记。</p>'+
+  (project?'':'<h3>旧句挪到另一页，会贴错吗？</h3><p>试试风铃街的第 8 条规则。切换第 6 页和第 5 页，看看哪个位置属于常设服务点。<br><button class="textLink" id="helpExample">打开跨页对照示例</button></p>')+
+  '<h3>怎么看两版差异？</h3><p>“对照”里划掉的是旧字，蓝底是新字。细下划线标出原批注范围，其余是上下文。点“改动总览”可按改写、待定位或原文相同筛选。只对照有批注的片段。</p>'+
+  '<p>点“段落”看两处原稿截图，黄色是旧标记，蓝色是新版候选。点“整页”看版面，点“前后文”核对位置。左右键切换批注，按 / 搜索原句、笔记、回复或署名。搜索后的批量确认只处理筛选结果里符合条件的标记。</p>'+
   '<h3>位置不确定怎么办？</h3><p>原文疑似删除或多处并列时，先不选位置。可选候选项，或搜索新版并依次点选首字、末字。也可以跳过，在核对清单里保留笔记。跨页建议会分成两个标记，笔记和回复只在第一页。</p>'+
   '<h3>如何保存？</h3><p>“导出副本”只加入已确认的批注，会保留新版原有的标记。进度在关闭或刷新后清空，中途离开前请点“保存进度”，以后用相同的两份文件恢复。分享前请检查笔记、署名和附件。</p>'+
   '<h3>可迁移的标记</h3><p>支持内嵌的高亮、下划线、删除线、波浪线、附带的评论与常见回复。独立便签需手选位置。图章、手绘和图形只保留可读记录。</p>'+
   '<p>压平的标记、扫描图片和只存在于阅读器中的笔记无法直接定位。加密或有数字签名的新版不能写回。复杂排版请核对原页。</p>'+
-  '<p class="samples"><button type="button" class="textLink" id="exampleOld">下载示例旧版</button><button type="button" class="textLink" id="exampleNew">下载示例新版</button></p><p class="small">页渡 PageFerry 0.2 · MoonBit / PDF.js / pdf-lib</p></div>',
+  '<p class="samples"><button type="button" class="textLink" id="exampleOld">下载示例旧版</button><button type="button" class="textLink" id="exampleNew">下载示例新版</button></p><p class="small">页渡 PageFerry 0.3 · MoonBit / PDF.js / pdf-lib</p></div>',
   [["第三方许可",async()=>saveBlob(await resource("terms"),"text/plain;charset=utf-8","PageFerry-LICENSES.txt"),"quiet"],["明白了",closeModal,"primary"]]);
   if($("helpExample"))listen("helpExample",()=>{chooseTask(false);openExample(true)});
   for(const [id,key,name] of [["exampleOld","demoA","初版"],["exampleNew","demoB","修订版"]])listen(id,async()=>saveBlob(await resource(key),"application/pdf","潮汐岛观察手册-"+name+".pdf"));
 }
 listen("deskDemo",()=>openExample(true));
 listen("help",help);
+listen("changes",()=>modal("页渡的版本变化",'<div class="guide">'+
+  '<h3>0.3　看清改了什么</h3><p>一处只显示一组新旧文字。可以从改动总览跳到任一批注。新版多写了一段时，优先保留原来标出的短语，较长的范围仍可手选。</p>'+
+  '<h3>0.2　避免贴错地方</h3><p>原句挪到别的章节时，结合前后文找回改写的位置。出现多处相似内容，留给你选。</p>'+
+  '<h3>0.1　把批注带过去</h3><p>在本地读取两份 PDF，核对高亮、划线和笔记，保存一份新副本。</p></div>',
+  [["关闭",closeModal],["试试改写示例",()=>{chooseTask(false);openExample(true)},"primary","versionDemo"]]));
 listen("moreInfo",()=>modal("支持哪些批注？",
   '<div class="guide"><h3>跟随文字迁移</h3><p>高亮、下划线、删除线和波浪线。常见的评论和回复可以一起带走，导出前可修改笔记。</p>'+
   '<h3>需要你指定位置</h3><p>独立便签没有划线范围。打开新版原页，在空白处点一下即可放置。</p>'+
@@ -92,10 +97,10 @@ function chooseTask(read) {
   $("transferMode").setAttribute("aria-pressed",String(!read));
   $("readingMode").setAttribute("aria-pressed",String(read));
   put("coverTitle",read?'从 <i>PDF</i> 摘出<br>批注和笔记<em>。</em>':originalTitle);
-  put("coverCopy",read?'查找高亮、划线、笔记和回复。<br>按原页码排好，保存成可编辑的文稿。':originalCopy);
-  setText("demoLabel",read?"查看笔记与回复":"高亮与笔记");
-  setText("deskLabel",read?"中英双语摘录":"原句被移到别页");
-  setText("pickIntro",read?"只需一份 PDF，就能查找批注、导出 Markdown 笔记。":"点选或拖入两份 PDF，旧版在前。");
+  put("coverCopy",read?'按页码整理笔记和回复，保存为 Markdown。':originalCopy);
+  setText("demoLabel",read?"看回复":"看笔记");
+  setText("deskLabel",read?"看摘录":"看改写");
+  setText("pickIntro",read?"选择或拖入一份 PDF。":"拖入文件，或在下方选择。");
   setText("roleA",read?"带批注的 PDF":"旧版 PDF");
   $("fileA").setAttribute("aria-label",$("roleA").textContent);
   $("removeA").setAttribute("aria-label","移除"+$("roleA").textContent);
@@ -120,11 +125,11 @@ function selectFile(id,file){
   }
   if(file&&!file.size){formError("这个文件是空的，请重新选择。");return}
   files[id]=file;
-  if(!readingOnly)setText("pickIntro","点选或拖入两份 PDF，旧版在前。");
+  if(!readingOnly)setText("pickIntro","拖入文件，或在下方选择。");
   $("well"+id).classList.toggle("ready",!!file);
   $("pick"+id).title=file?.name||"";
   $("file"+id).value="";
-  setText("name"+id,file?.name||(id==="A"?"已有批注的原稿":"准备接收批注的修订稿"));
+  setText("name"+id,file?.name||(id==="A"?"带批注的原稿":"修订后的文件"));
   put("hint"+id,file?icon("check")+fsize(file.size):icon("plus")+"选择文件");
   hide("remove"+id,!file);homeControls();
 }
@@ -134,8 +139,8 @@ function setPair(arr){
     formError("请选择一份旧版和一份新版 PDF。");return
   }
   selectFile("A",arr[0]);selectFile("B",arr[1]);
-  setText("pickIntro","请核对新旧版本。顺序相反时，点下方「交换顺序」。");
-  toast("已放入两份 PDF，请核对新旧顺序。");
+  setText("pickIntro","请核对新旧顺序。");
+
 }
 $("pairInput").onchange=e=>{
   const arr=Array.from(e.target.files);e.target.value="";

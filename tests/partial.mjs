@@ -53,9 +53,11 @@ await run(async page=>{
     assert.equal(await page.locator(".new .excerpt u").textContent(),examples[k][2]);
     assert.ok(await page.locator(".excerpt mark").count()>=1);
     if(k===0){
-      await page.waitForFunction(()=>document.querySelector("#canvasnew").width>300);
+      await page.locator("#passageView").click();
+      await page.waitForFunction(()=>document.querySelector("#canvasnew")?.width>300);
       await page.waitForTimeout(240);
       await page.screenshot({path:root+"/clause.png"});
+      await loc("textView").click();
     }
   }
   await loc("batch").click();await loc("applyBatch").click();

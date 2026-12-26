@@ -82,3 +82,56 @@ test "a line wrap must not conceal a negation" {
     }),
   )
 }
+
+///|
+test "context anchors must not widen a selection to a new dependent clause" {
+  let left = "aftertheexperimentweobserved"
+  let q = "steadypressure"
+  let right = "throughouttheentireobservationperiod."
+  let a = book([left + q + right])
+  let s : Span = {
+    page: 0,
+    start: left.length(),
+    end: left.length() + q.length(),
+  }
+  for middle in [q + "atroomtemperature", "asexpectedwith" + q] {
+    let b = book([left + middle + right])
+    let r = locate(a, b, s)
+    assert_eq(r.status, "review")
+    assert_eq(r.reason, "addition")
+    assert_eq(r.choices.length(), 2)
+    assert_true(r.choices[0].exact)
+    assert_eq(b.quote(r.choices[0].to), q)
+    assert_eq(b.quote(r.choices[1].to), middle)
+  }
+}
+
+///|
+test "narrowing does not silently choose between overlaps or word endings" {
+  let p = book(["mainroadmainroad"])
+  let x : Span = { page: 0, start: 0, end: 8, }
+  let y : Span = { page: 0, start: 0, end: 16, }
+  assert_false(retained_edge(p, x, y))
+  assert_false(retained_edge(book(["aaaaaaaaaaaaaaaaa"]), x, y))
+  assert_false(retained_edge(book(["mainroads"]), x, { ..y, end: 9, }))
+  assert_false(retained_edge(p, x, { ..y, page: 1, }))
+}
+
+///|
+test "a new full line before a marked sentence cannot join the ink" {
+  let head = "communityeventsandreservations."
+  let h = "downtownentrance"
+  let before = "anewsummerterm"
+  let after = "beginsonthefirstdayoftheseason."
+  let extra = "seasonaldirectionsupdatedinthenewedition"
+  let a = book([head, h, before + after])
+  let b = book([head, h, extra, before + after])
+  let start = head.length() + h.length()
+  let x : Span = { page: 0, start, end: start + before.length(), }
+  let result = locate(a, b, x)
+  assert_eq(result.status, "review")
+  assert_eq(result.reason, "addition")
+  assert_eq(b.quote(result.choices[0].to), before)
+  assert_true(result.choices[0].exact)
+  assert_eq(b.quote(result.choices[1].to), extra + before)
+}

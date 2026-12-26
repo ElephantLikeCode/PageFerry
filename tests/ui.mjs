@@ -11,7 +11,7 @@ await run(async page=>{
  const loc=id=>page.locator("#"+id);
  const tap=id=>loc(id).click();
  const set=(id,file)=>loc(id).setInputFiles(path.resolve(file));
- const ready=async()=>{await loc("work").waitFor({state:"visible"});await page.waitForFunction(()=>document.querySelector("#canvasnew")?.width>300)};
+ const ready=async()=>{await loc("work").waitFor({state:"visible"});await loc("passageView").click();await page.locator("#canvasnew[data-ready]").waitFor();await loc("textView").click();await page.locator(".new .excerpt").waitFor()};
  const loaded=async (a=old,b=next)=>{
    await set("fileA",a);await set("fileB",b);await tap("start");await ready();
  };
@@ -35,8 +35,9 @@ await run(async page=>{
  await tap("editNote");
  const body='核实时间 🚢 <img src=x onerror=alert(1)> & "备注"\n=SUM(A1:A3)';
  await loc("noteBody").fill(body);await page.locator("#modalActions .primary").click();
- assert.equal(await page.locator(".note p").textContent(),body);
+ assert.equal(await page.locator(".noteMain p").textContent(),body);
  assert.equal(await page.locator(".note img").count(),0);
+ assert.match(await page.locator(".reply p").textContent(),/现场有时钟/);
  await tap("keep");assert.equal(await loc("trackN").textContent(),"1");
  assert.equal(await page.locator(".new .excerpt mark").textContent(),"五");
  await page.locator("[data-alt='1']").click();
@@ -103,7 +104,7 @@ await run(async page=>{
  }
  await page.setViewportSize({width:390,height:844});
  const tap=id=>page.locator("#"+id).click();
- await tap("demo");await page.locator("#canvasnew").waitFor();
+ await tap("demo");await page.locator(".new .excerpt").waitFor();await tap("passageView");await page.locator("#canvasnew[data-ready]").waitFor();
  for(const width of [320,360,390,430,768,910,1024,1440]){
    await page.setViewportSize({width,height:817});await overflow("work");
  }
