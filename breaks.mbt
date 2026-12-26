@@ -155,7 +155,7 @@ fn across(a : Book, x : Span, b : Book, q : String) -> Array[Proposal] {
 /// A quote split by repagination can coexist with a verbatim decoy. Merge
 /// candidates conservatively, keeping both intact and explicitly abstaining.
 pub fn locate(a : Book, b : Book, x : Span) -> Verdict {
-  let base = locate_page(a, b, x)
+  let base = check_interval(a, x, b, locate_page(a, b, x))
   if !a.valid(x) {
     return base
   }

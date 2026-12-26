@@ -39,7 +39,7 @@ function headingText(book,span,token){
 function comparisonNote(r,signals){
   const o=headingText(project.a,r.from,r.label),candidate=r.choices[r.chosen];
   const n=headingText(project.b,candidate?.to,candidate?.label);
-  const headings=o&&n&&o!==n&&(r.reason==="scope"||r.reason==="reused"||r.risks.includes("scope"));
+  const headings=o&&n&&o!==n&&(r.reason==="scope"||r.reason==="reused"||r.reason==="interval"||r.reason==="outside"||r.risks.includes("scope"));
   const risks=signals.map(k=>({condition:"限制或许可",time:"时限或日期",amount:"数字或金额",unit:"单位或时间"})[k]).filter(Boolean);
   if(!headings&&!risks.length)return "";
   const note=risks.length?'<span class="cue">请复核'+esc(risks.join("、"))+'</span>':"";
@@ -96,6 +96,8 @@ const stateNames={same:"原文一致",changed:"有改写",review:"需核对",mis
 const issues={
   standalone:"独立便签没有划线范围。请点“手动找位置”，在新版页边放置便签。",
   split:"新版有一处原文分到了相邻两页。请核对两页再确认。选择跨页位置会分两处标记，笔记和回复保留在前一页。",
+  interval:"另一页仍有原句，但旧段落前后的两行文字都指向这里。请核对改写内容和适用对象。",
+  outside:"前后的两行文字还在，原句却只出现在别处。它可能已被删掉或移用，建议先看原页。",
   surrounding:"划线附近的文字有变化。下方用下划线标出要迁移的范围，用底色标出文字差异。请核对原意。",
   aligned:"原文相同，周围的文字也吻合。",
   slot:"前后文吻合，但中间的文字已变。请看改动后再确认。",
