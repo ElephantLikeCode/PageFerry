@@ -1,0 +1,82 @@
+///|
+/// A changed quote can explain a conflict, but can never be batch-approved.
+fn add_unique(items : Array[Proposal],candidate : Proposal) -> Unit {
+  if items.length()>=6 { return }
+  for i in items { if i.to==candidate.to {return} }
+  items.push(candidate)
+}
+
+///|
+pub fn locate(a : Book,b : Book,x : Span) -> Verdict {
+  if !a.valid(x) {return refusal("bounds")}
+  let q=a.quote(x)
+  let hits=b.occurrences(q,120)
+  let options:Array[Proposal]=[]
+  for y in hits {
+    let c=context(a,x,b,y)
+    let penalty=if scope_changed(a,x,b,y) {16} else {0}
+    options.push({to:y,exact:true,text_score:100,context_score:c,score:c-penalty,evidence:"quote"})
+  }
+  options.sort_by((l,r)=> r.score.compare(l.score))
+  let winners:Array[Proposal]=[]
+  let flags:Array[String]=[]
+  let best=if options.is_empty(){None}else{Some(options[0].to)}
+  let mut reason="no_hit"
+  let mut clear=false
+  let mut scope=false
+  let mut occupied=false
+  if best is Some(y) {
+    let copies=a.occurrences(q,120)
+    let top=options[0]
+    let tied=options.length()>1 && top.score-options[1].score<5
+    let scarce=q.length()<3
+    let weak=top.context_score<(if options.length()>1 {66}else{49})
+    let overflow=hits.length()>=120 || copies.length()>=120
+    scope=scope_changed(a,x,b,y)
+    occupied=!overflow && competing_source(a,x,b,y,copies)
+    if scope {flags.push("scope")}
+    if occupied {flags.push("claimed")}
+    if overflow {flags.push("many")}
+    if tied {flags.push("tie")}
+    if scarce {flags.push("short")}
+    if weak {flags.push("weak")}
+    if flags.is_empty(){reason="aligned";clear=true}else{reason=flags[0]}
+  }
+  let mut changed=false
+  let mut deleted=false
+  if enclosure(a,x,b) is Some(slot) {
+    if b.valid(slot) && b.quote(slot)!=q {
+      let candidate=b.quote(slot)
+      let sim=if q.length()<=512 && candidate.length()<=768 {affinity(q,candidate)} else {0}
+      let c=context(a,x,b,slot)
+      if (best is None || !clear || c+4>=options[0].context_score) && (c>=56 || sim>=62) {
+        changed=true
+        reason="slot"
+        flags.push("revision")
+        add_unique(winners,{to:slot,exact:false,text_score:sim,context_score:c,score:100,evidence:"anchors"})
+      }
+    } else if slot.start==slot.end {
+      deleted=true
+      reason="removed"
+      flags.push("removed")
+    }
+  }
+  if !deleted && !changed && (best is None || scope || occupied) {
+    let alternates=alternatives(a,x,b,best)
+    if !alternates.is_empty() {
+      let top=alternates[0]
+      let on_page=match best {Some(y)=> y.page==top.to.page; None=>false}
+      if top.context_score>=52 || (on_page && top.text_score>=62) || top.score>=66 {
+        changed=true
+        flags.push("revision")
+        reason=if scope || occupied {"reused"}else{"similar"}
+        add_unique(winners,top)
+        for o in options {add_unique(winners,o)}
+        for other in alternates { if top.score-other.score<10 {add_unique(winners,other)} }
+      }
+    }
+  }
+  for o in options { add_unique(winners,o) }
+  let status=if changed {"changed"}else if winners.is_empty() {"missing"}else if clear && !deleted {"same"}else{"review"}
+  {status,reason,choices:winners,risks:flags}
+}

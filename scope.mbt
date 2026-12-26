@@ -1,0 +1,97 @@
+///|
+/// Look up the enclosing label. A label close to the selected text matters
+/// even when the quotation and the following paragraph are identical.
+fn Book::label(self : Book, s : Span) -> String {
+  let p = self.pages[s.page]
+  let line = p.line(s.start)
+  if line < 0 { return "" }
+  let before = cut(p.text,p.lines[line],s.start)
+  if before.length() >= 3 && before.length() <= 52 &&
+     (before.has_suffix(":") || before.has_suffix("|") || before.has_suffix("–")) {
+    return before
+  }
+  let prev = p.row(line-1)
+  if prev.length() < 3 || prev.length()>78 { return "" }
+  if prev.has_suffix(".") || prev.has_suffix("。") || prev.has_suffix("!") ||
+     prev.has_suffix("！") || prev.has_suffix("；") || prev.has_suffix(";") { return "" }
+  if before.length()>24 && prev.length()>42 { return "" }
+  prev
+}
+
+///|
+/// A changed short label is cause for review. Numbers are intentionally not
+/// stripped: a threshold or age group may be the entire difference.
+fn scope_changed(a : Book, x : Span, b : Book, y : Span) -> Bool {
+  let left = a.label(x)
+  if left == "" {return false}
+  let right = b.label(y)
+  if left == right {return false}
+  let src = a.pages[x.page]
+  let dst = b.pages[y.page]
+  if right == "" {
+    return src.line(x.start) > 0 && src.line(x.start)==src.line(x.end-1) &&
+      x.start == src.lines[src.line(x.start)] && dst.line(y.start)>0 &&
+      dst.lines[dst.line(y.start)] == y.start && a.right(x,15) == b.right(y,15)
+  }
+  let u = a.left(x,22)
+  let v = b.left(y,22)
+  if u.length()>=16 && u==v && x.start-src.lines[src.line(x.start)]>20 {return false}
+  true
+}
+
+///|
+/// Recover the intervening text between a pair of matching anchors. Both
+/// anchors must refer to one and only one plausible gap, on the same page.
+/// An empty gap is evidence of a deletion, not of an empty highlight.
+fn enclosure(a : Book, x : Span, b : Book) -> Span? {
+  for n in [44,24,12,7] {
+    let l=a.left(x,n)
+    let r=a.right(x,n)
+    if l.length()<n || r.length()<n {continue}
+    let ls=b.occurrences(l,28)
+    if ls.is_empty() || ls.length()==28 {continue}
+    let rs=b.occurrences(r,28)
+    if rs.is_empty() || rs.length()==28 {continue}
+    let mut count=0
+    let mut winner:Span?=None
+    for i in ls {
+      for j in rs {
+        if i.page==j.page && i.end<=j.start && j.start-i.end<=(3*(x.end-x.start)).max(80) {
+          count+=1
+          winner=Some({page:i.page,start:i.end,end:j.start})
+        }
+      }
+    }
+    if count==1 {return winner}
+  }
+  None
+}
+
+///|
+/// Copy-aware matching. A target that points back more strongly to a different
+/// source is reserved for that other source. A tie is ambiguous as well.
+fn competing_source(a : Book,x : Span,b : Book,y : Span,copies : Array[Span]) -> Bool {
+  if copies.length()<=1 {return false}
+  let ours = context(b,y,a,x)
+  for z in copies {
+    if z != x && context(b,y,a,z)+2>=ours {return true}
+  }
+  false
+}
+
+///|
+fn shared_run(a : String,b : String) -> Int32 {
+  if a.is_empty() || b.is_empty() {return 0}
+  let row=Array::make(b.length()+1,0)
+  let mut best=0
+  for i=0;i<a.length();i=i+1 {
+    let mut prev=0
+    for j=1;j<=b.length();j=j+1 {
+      let old=row[j]
+      row[j]=if a[i]==b[j-1] {prev+1} else {0}
+      best=best.max(row[j])
+      prev=old
+    }
+  }
+  best
+}
