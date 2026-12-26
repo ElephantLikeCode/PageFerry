@@ -71,6 +71,7 @@ async function renderPage(book,index,q,canvas,full=false,highlight=true){
 const stateNames={same:"原文一致",changed:"有改写",review:"需核对",missing:"未定位",unsupported:"仅记录"};
 const issues={
   standalone:"独立便签没有划线范围。请点“手动找位置”，在新版页边放置便签。",
+  split:"新版有一处原文分到了相邻两页。请核对两页再确认。选择跨页位置会分两处标记，笔记和回复保留在前一页。",
   aligned:"原文相同，周围的文字也吻合。",
   slot:"前后文吻合，但中间的文字已变。请看改动后再确认。",
   reused:"原句也出现在另一个位置。请核对标题和适用对象，避免把笔记贴给另一段。",
@@ -114,7 +115,7 @@ function navigate(index){
 }
 function listEntry(r){
   const dest=chosen(r);
-  const range=(r.page+1)+" 页"+(dest?" → "+(dest.page+1)+" 页":"");
+  const range=(r.page+1)+" 页"+(dest?" → "+rangePages(dest)+" 页":"");
   const text=short(simplify(markTitle(r)),105);
   return '<button data-row="'+r.index+'" class="listItem '+(r.index===active?"active":"")+'" aria-current="'+(r.index===active)+'">'+
     '<span class="itemTop"><span>'+esc(kindTitle(r))+' · '+range+'</span>'+badge(r)+'</span>'+
@@ -155,9 +156,13 @@ function refreshSide(){
   $("prev").disabled=pos<=0;$("next").disabled=pos<0||pos>=items.length-1;
   put("currentType",badge(rowAt())+'<span>'+esc(kindTitle(rowAt()))+'</span>');
 }
+function displayedDestination(row){
+  const s=chosen(row);
+  return row.secondPage&&s?.tail?s.tail:s;
+}
 function card(side,row,html){
   const old=side==="old";
-  const span=old?row.from:chosen(row);
+  const span=old?row.from:displayedDestination(row);
   const p=old?row.page:span?.page;
   const has=Number.isInteger(p);
   return '<section class="paper '+side+'"><div class="paperTop"><div><b>'+(old?"旧版":"新版")+
@@ -179,14 +184,16 @@ function switchMarkup(row){
   if(row.choices.length>1){
     html+='<div class="alternates"><span>新版候选</span>'+
     row.choices.map((c,i)=>'<button class="pickAlt" data-alt="'+i+'" title="'+esc(short(clipText(project.b,c.to),80))+'" aria-pressed="'+(i===row.chosen)+'">'+
-      (i+1)+' · 第 '+(c.to.page+1)+' 页'+(c.evidence==="manual"?" 手选":c.exact?" 同文":" 改写")+'</button>').join("")+'</div>';
+      (i+1)+' · 第 '+rangePages(c.to)+' 页'+(c.evidence==="manual"?" 手选":c.exact?" 同文":" 改写")+'</button>').join("")+'</div>';
   }
+  const s=chosen(row);
+  if(s?.tail)html='<div class="alternates pageTabs"><span>查看两页</span>'+[s,s.tail].map((part,i)=>'<button class="pickAlt" data-half="'+i+'" aria-pressed="'+(!!row.secondPage===!!i)+'">第 '+(part.page+1)+' 页</button>').join("")+'</div>'+html;
   return '<div class="refine">'+html+(chosen(row)?'<button class="quiet" id="findAnother">'+icon("lens")+'另找位置</button>':"")+'</div>';
 }
 async function preview(side,row,token){
   const canvas=$("canvas"+side);
   const old=side==="old";
-  const book=old?project.a:project.b,s=chosen(row);
+  const book=old?project.a:project.b,s=displayedDestination(row);
   if(!canvas)return;
   try{
     const q=old?row.quad:await destination(book,s);
@@ -201,7 +208,7 @@ function paint(){
   const row=rowAt();
   const token=++paintToken;
   const s=chosen(row);
-  const reason=row.manual?(row.type==="Text"?"pinned":"manual"):row.reason;
+  const reason=s?.tail?"split":row.manual?(row.type==="Text"?"pinned":"manual"):row.reason;
   const connected=s&&row.status!=="unsupported";
   refreshSide();
   const [was,now,signals]=highlightDiff(clipText(project.a,row.from),clipText(project.b,s));
@@ -219,6 +226,7 @@ function paint(){
   }
   for(const id of ["findEmpty","findAnother"])if($(id))listen(id,findTarget);
   if($("editNote"))listen("editNote",editNote);
+  document.querySelectorAll("[data-half]").forEach(btn=>btn.onclick=()=>{row.secondPage=!!Number(btn.dataset.half);paint()});
   document.querySelectorAll("[data-alt]").forEach(btn=>btn.onclick=()=>selectAlternate(+btn.dataset.alt));
   const instr=row.action==="keep"?"这条批注会写入副本。":row.action==="skip"?"这条不会写入副本。":
     connected?"确认后才会写入新版副本。":"未选位置的条目不会写入副本。";
@@ -259,7 +267,7 @@ function approve(row){
 function selectAlternate(i){
   const r=rowAt();
   if(!r.choices[i]||r.chosen===i)return;
-  applyRows([r],row=>{row.chosen=i;row.action="";row.manual=true},false);
+  applyRows([r],row=>{row.chosen=i;row.secondPage=false;row.action="";row.manual=true},false);
 }
 function editNote(){
   const r=rowAt();
@@ -311,7 +319,7 @@ function setupReview(){
 async function fullPage(side) {
   const row=rowAt(),old=side==="old";
   const book=old?project.a:project.b;
-  const s=chosen(row),p=old?row.page:s.page;
+  const s=displayedDestination(row),p=old?row.page:s.page;
   modal((old?"旧版":"新版")+" · 第 "+(p+1)+" 页",'<div class="viewTools"><span id="viewLegend">彩色区域是当前核对的范围</span><button class="soft" id="enlarge">放大</button></div><div class="viewSheet"><div id="zoomArea"><canvas id="fullCanvas"></canvas></div></div>',[],"wide");
   const token=modalToken;
   let large=false;

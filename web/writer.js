@@ -102,6 +102,19 @@ async function writeCopy(session,progress){
     }));
     page.node.addAnnot(ref);
     check.push({name:nm,p:s.page,body:r.body,author:r.author,kind:r.type,quads:pin?null:q});
+    // PDF markup cannot span physical pages. Write a second geometry
+    // without copying the user's note or replies twice.
+    if(s.tail){
+      const suffix=s.tail,pg=pages[suffix.page],points=await destination(b,suffix);
+      if(!checkQuads(b,suffix,points))throw Error("跨页批注的后一段超出了页面。");
+      const [l,bottom,right,t]=viewportBounds(points),frame=[l-.8,bottom-.8,right+.8,t+.8];
+      const uid=nameFor("continued");
+      const second=ctx.register(ctx.obj({...common({...r,body:""},uid),P:pg.ref,
+        Subtype:r.type,C:rgb,CA:alpha,QuadPoints:points,Rect:frame,Border:[0,0,0],
+        AP:{N:appearance(ctx,points,r.type,rgb,alpha,frame)}}));
+      pg.node.addAnnot(second);
+      check.push({name:uid,p:suffix.page,body:"",author:r.author,kind:r.type,quads:points});
+    }
     const refs=new Map([[r.id,ref]]);
     for(const reply of r.replies)refs.set(reply.id,ctx.nextRef());
     for(const [nr,reply] of r.replies.entries()){

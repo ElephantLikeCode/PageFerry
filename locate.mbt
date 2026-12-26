@@ -5,7 +5,7 @@ fn add_unique(items : Array[Proposal], candidate : Proposal) -> Unit {
     return
   }
   for i in items {
-    if i.to == candidate.to {
+    if i.to == candidate.to && i.continuation == candidate.continuation {
       return
     }
   }
@@ -13,7 +13,7 @@ fn add_unique(items : Array[Proposal], candidate : Proposal) -> Unit {
 }
 
 ///|
-pub fn locate(a : Book, b : Book, x : Span) -> Verdict {
+fn locate_page(a : Book, b : Book, x : Span) -> Verdict {
   if !a.valid(x) {
     return refusal("bounds")
   }
@@ -36,9 +36,12 @@ pub fn locate(a : Book, b : Book, x : Span) -> Verdict {
     } else {
       0
     }
-    let stable = region == Some(y) && !conflict
+    // The matching body can rank a result first even when a changed
+    // header still prevents it from being batch-confirmed.
+    let stable = region == Some(y)
     options.push({
       to: y,
+      continuation: None,
       exact: true,
       text_score: 100,
       context_score: c,
@@ -129,6 +132,7 @@ pub fn locate(a : Book, b : Book, x : Span) -> Verdict {
         flags.push("revision")
         add_unique(winners, {
           to: slot,
+          continuation: None,
           exact: false,
           text_score: sim,
           context_score: c,

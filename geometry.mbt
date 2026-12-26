@@ -135,3 +135,26 @@ pub fn new_quads(
   }
   out
 }
+
+///|
+/// Reject a nominal rectangle when selecting its glyphs would catch a second
+/// column, a superimposed layer, or only part of the original word. A failed
+/// check forces review. It does not silently shrink the requested range.
+pub fn reversible(g : FixedArray[Double], start : Int32, end : Int32) -> Bool {
+  if start < 0 || start >= end || end > g.length() / 8 {
+    return false
+  }
+  let raw = new_quads(g, start, end)
+  if raw.length() == 0 ||
+    raw.length() > 8 * 2000 ||
+    g.length() / 8 > 6000000 / (raw.length() / 8) {
+    return false
+  }
+  let q = FixedArray::makei(raw.length(), i => raw[i])
+  let trace = select_glyphs(g, q)
+  trace.start == start &&
+  trace.end == end &&
+  trace.missed == 0 &&
+  trace.used == end - start &&
+  trace.holes == 0
+}

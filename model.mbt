@@ -20,6 +20,7 @@ pub(all) struct Span {
 #derive(ToJson)
 pub(all) struct Proposal {
   to : Span
+  continuation : Span?
   exact : Bool
   text_score : Int32
   context_score : Int32

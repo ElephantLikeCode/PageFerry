@@ -33,6 +33,7 @@ async function restoreSession(file){
       const choices=r.choices.filter(c=>c.evidence!=="manual");
       let chosen=choices.findIndex(c=>spanKey(c.to)===spanKey(data.to));
       let manual=!!data.manual;
+      if(data.to?.tail&&chosen<0)throw Error("跨页位置与当前索引不一致，请重新确认。");
       if(data.to&&chosen<0){
         choices.unshift({to:data.to.pin?{page:data.to.page,pin:true,x:data.to.x,y:data.to.y}:{page:data.to.page,start:data.to.start,end:data.to.end},exact:false,evidence:"manual"});chosen=0;manual=true;
       }
@@ -54,7 +55,7 @@ function exportReport(){
     const notes=[r,...r.replies].map(n=>'<p><strong>'+esc(n.author||"未署名")+'</strong> '+esc(n.body||"（无文字笔记）")+'</p>').join("");
     return '<article><h2>'+(k+1)+' · '+esc(kindTitle(r))+'　'+esc(statusOf(r))+'</h2><p>'+esc(issues[r.manual?"manual":r.reason])+'</p>'+
      '<blockquote>旧版第 '+(r.page+1)+' 页　'+esc(clipText(a,r.from)||(r.type==="Text"?"独立便签":"没有可提取的文字"))+'</blockquote>'+
-     (s?'<blockquote>新版第 '+(s.page+1)+' 页'+(r.action==="keep"?"":"（仅候选）")+'　'+esc(s.pin?"独立便签（手动放置）":clipText(b,s))+'</blockquote>':"")+notes+
+     (s?'<blockquote>新版第 '+rangePages(s)+' 页'+(r.action==="keep"?"":"（仅候选）")+'　'+esc(s.pin?"独立便签（手动放置）":clipText(b,s))+'</blockquote>':"")+notes+
      (r.body!==r.originalBody?'<p>原笔记　'+esc(r.originalBody)+'</p>':"")+'</article>';
   });
   const report='<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+
@@ -70,8 +71,10 @@ function exportOptions(){
   const open=rows.length-kept.length-skipped;
   const n=kept.length;
   const notes=kept.reduce((a,r)=>a+r.replies.length,0);
+  const extra=kept.filter(r=>chosen(r)?.tail).length;
   const summary='<div class="summary"><b>'+n+' 条批注</b> 写入副本'+(notes?"，附带 "+notes+" 条回复":"")+
       '<p>'+skipped+' 条已跳过，'+open+' 条尚未确认。它们不会进入 PDF。</p></div>'+
+      (extra?'<p>有 '+extra+' 条跨页，共生成 '+(n+extra)+' 个标记。跨页笔记只附在第一处。</p>':'')+
       '<p>副本保留新版原有批注。笔记和署名也会跟随写入，分享前请核对内容。</p>'+
       '<p class="saveName">'+icon("down")+'<span>'+esc(fileBase())+'-含批注.pdf</span></p>'+
       '<div class="utilities"><button id="report" class="textLink">另存核对清单</button><button id="save" class="textLink">保存进度</button><button id="resume" class="textLink">恢复进度</button><input type="file" accept=".json" hidden id="sessionFile"></div>'+

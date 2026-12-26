@@ -42,3 +42,14 @@ test "rotated words survive a geometry round trip" {
   assert_eq(q.length(), 8)
   assert_eq(select_glyphs(g, FixedArray::makei(q.length(), i => q[i])).used, 2)
 }
+
+///|
+test "two layers over the same baseline cannot be bulk-approved" {
+  let overlapping : FixedArray[Double] = [
+    0.0, 12, 6, 12, 0, 10, 0.8, -0.2, 6, 12, 12, 12, 0, 10, 0.8, -0.2, 3, 12, 9,
+    12, 0, 10, 0.8, -0.2,
+  ]
+  assert_false(reversible(overlapping, 0, 2))
+  assert_true(reversible(strip(), 1, 4))
+  assert_false(reversible(strip(), 1, 10))
+}

@@ -80,6 +80,14 @@ fn alternatives(a : Book, x : Span, b : Book, focus : Span?) -> Array[Proposal] 
         None => false
       }
       let c = context(a, x, b, y)
+      // A short heading contained inside a longer quote is not an
+      // independent revision without corroborating surrounding text.
+      if focus is Some(_) &&
+        c < 52 &&
+        3 * phrase.length() < 2 * n &&
+        q[:].find(phrase[:]) is Some(_) {
+        continue
+      }
       // A near-copy already belonging to another source passage is not
       // evidence of a revision. Preserve a destination supported by both
       // matching labels. Otherwise require the original neighborhood.
@@ -113,6 +121,7 @@ fn alternatives(a : Book, x : Span, b : Book, focus : Span?) -> Array[Proposal] 
         (if nearby { 28 } else { 0 })
       out.push({
         to: y,
+        continuation: None,
         exact: false,
         text_score: sim,
         context_score: c,

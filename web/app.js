@@ -103,9 +103,9 @@ for(const id of ["A","B"]){
 }
 for(const name of ["drop","dragover"])window.addEventListener(name,e=>e.preventDefault());
 function advance(which,i,n){
-  const order={old:[.01,.37,"读取旧版批注"],new:[.38,.39,"整理新版文字"],match:[.77,.23,"核对原文和上下文"]}[which];
+  const order={old:[.01,.37,"读取旧版批注"],new:[.38,.39,"整理新版文字"],match:[.77,.14,"核对原文和上下文"],geometry:[.91,.09,"检查高亮范围"]}[which];
   setText("stage",order[2]);
-  setText("stageDetail",i+" / "+n+(which==="match"?" 条":" 页"));
+  setText("stageDetail",i+" / "+n+(which==="match"||which==="geometry"?" 条":" 页"));
   $("stageBar").style.width=((order[0]+order[1]*i/Math.max(1,n))*100)+"%";
 }
 async function begin(oldFile,newFile,isDemo=false){

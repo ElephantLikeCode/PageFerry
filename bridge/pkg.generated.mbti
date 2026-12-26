@@ -18,6 +18,8 @@ pub fn reconcile(String) -> String
 
 pub fn resolve(@page_ferry.Book?, @page_ferry.Book?, Int32, Int32, Int32) -> String
 
+pub fn reversible(FixedArray[Double], Int32, Int32) -> Bool
+
 pub fn section(@page_ferry.Book?, Int32, Int32, Int32) -> String
 
 pub fn select_glyphs(FixedArray[Double], FixedArray[Double]) -> String

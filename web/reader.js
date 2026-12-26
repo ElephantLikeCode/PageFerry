@@ -99,8 +99,9 @@ function checkSpan(book,s){
   return !!s&&Number.isInteger(s.page)&&Number.isInteger(s.start)&&Number.isInteger(s.end)
     &&s.start>=0&&s.end>s.start&&s.end<=book.pages[s.page]?.text.length;
 }
-const clipText=(book,s)=>checkSpan(book,s)?describe(book.pages[s.page],s.start,s.end):"";
-const spanKey=s=>s?.pin?[s.page,"note",s.x,s.y].join("/"):s?[s.page,s.start,s.end].join("/"):"";
+const clipText=(book,s)=>checkSpan(book,s)?describe(book.pages[s.page],s.start,s.end)+(s.tail?"\n"+clipText(book,s.tail):""):"";
+const rangePages=s=>(s.page+1)+(s.tail?"–"+(s.tail.page+1):"");
+const spanKey=s=>s?.pin?[s.page,"note",s.x,s.y].join("/"):s?[s.page,s.start,s.end].join("/")+(s.tail?"/"+spanKey(s.tail):""):"";
 const safeQuad=q=>validShape(q)&&q.length<=8*2000;
 function quadFrom(book,s,grid){
   if(!checkSpan(book,s))return [];
@@ -240,7 +241,7 @@ async function dispatchCore(src,dst,spans,progress,signal){
         if(result){
           result.label=core.section(old,span.page,span.start,span.end);
           for(const item of result.choices){
-            const z=item.to;item.label=core.section(next,z.page,z.start,z.end);
+            const z=item.to;if(item.continuation)z.tail=item.continuation;item.label=core.section(next,z.page,z.start,z.end);
           }
         }
         results.push(result);
@@ -273,7 +274,8 @@ function pinBounds(book,s) {
   if(!(s?.pin===true&&Number.isInteger(s.page)&&book.pages[s.page]&&Number.isFinite(s.x)&&Number.isFinite(s.y)))return [];
   return JSON.parse(book.core.noteBounds(new Float64Array(book.pages[s.page].view),s.x,s.y));
 }
-const validTarget=(book,r,s)=>r.type==="Text"?pinBounds(book,s).length===4:checkSpan(book,s)&&s.pin!==true;
+const validTarget=(book,r,s)=>r.type==="Text"?pinBounds(book,s).length===4&&!s.tail:
+  checkSpan(book,s)&&s.pin!==true&&(!s.tail||(s.tail.page===s.page+1&&checkSpan(book,s.tail)&&!s.tail.tail&&!s.tail.pin));
 const normalizeSpaces=t=>t.replace(/[\r\n\t ]+/g," ").trim();
 async function matchBooks(a,b,progress,signal) {
   const rows=a.rows;
@@ -292,6 +294,10 @@ async function matchBooks(a,b,progress,signal) {
     row.action="";
     row.originalBody=row.body;
     const top=row.choices[0],target=top?.to;
+    if(i%12===0) {
+      progress?.(i,rows.length,"geometry");
+      await nextPaint();
+    }
     const fact={
       source:spanKey(row.from),dest:spanKey(target),status:row.status,reason:row.reason,exact:!!top?.exact,
       incomplete:!!b.failed.length,uncertain:row.issue==="geometry",duplicate:false,
@@ -299,8 +305,12 @@ async function matchBooks(a,b,progress,signal) {
     };
     claims.push(fact);
     if(!target)continue;
-    if(!checkSpan(b,target))throw Error("发现越界的候选位置，已停止处理。");
-    fact.uncertain||=uncertainAt(b.pages[target.page],target);
+    if(!validTarget(b,row,target))throw Error("发现越界的候选位置，已停止处理。");
+    fact.uncertain||=uncertainAt(b.pages[target.page],target)||(!!target.tail&&uncertainAt(b.pages[target.tail.page],target.tail));
+    if(row.status==="same"&&!fact.uncertain){
+      const g=await b.grid(target.page);
+      fact.uncertain=!b.core.reversible(g,target.start,target.end);
+    }
     fact.equivalent=normalizeSpaces(clipText(a,row.from))===normalizeSpaces(clipText(b,target));
     for(const twin of existing.get(target.page)||[]){
       if(twin.type!==row.type||twin.body!==row.body||!safeQuad(twin.quad))continue;
@@ -317,7 +327,7 @@ async function matchBooks(a,b,progress,signal) {
   const reviews=JSON.parse(a.core.reconcile(JSON.stringify(claims)));
   if(reviews?.length!==rows.length)throw Error("核对条数不一致。请重新打开文件。");
   for(const [i,row] of rows.entries())Object.assign(row,reviews[i]);
-  progress?.(rows.length,rows.length);
+  progress?.(rows.length,rows.length,"geometry");
   return {a,b,rows};
 }
 async function compareFiles(before,after,progress,signal){
@@ -327,7 +337,7 @@ async function compareFiles(before,after,progress,signal){
     if(!a.rows.length)throw Error("旧版里没有找到独立批注。请确认两个文件顺序正确，并从阅读器导出保留批注的版本。已经印在页面上的颜色无法直接读取。");
     b=await createBook(after,"new",(i,n)=>progress?.("new",i,n),signal);
     progress?.("match",0,a.rows.length);
-    return await matchBooks(a,b,(i,n)=>progress?.("match",i,n),signal);
+    return await matchBooks(a,b,(i,n,stage)=>progress?.(stage||"match",i,n),signal);
   } catch (err){await a?.destroy();await b?.destroy();throw err}
 }
 const chosen=r=>r.choices[r.chosen]?.to;

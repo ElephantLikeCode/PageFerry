@@ -88,3 +88,9 @@ pub fn reconcile(input : String) -> String {
 pub fn note_bounds(view : FixedArray[Double], x : Double, y : Double) -> String {
   @json.ToJson::to_json(@core.note_bounds(view, x, y)).stringify()
 }
+
+///|
+#export_name("reversible")
+pub fn reversible(g : FixedArray[Double], start : Int32, end : Int32) -> Bool {
+  @core.reversible(g, start, end)
+}
