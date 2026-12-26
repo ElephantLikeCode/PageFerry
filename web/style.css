@@ -369,3 +369,8 @@ dialog.wide{width:min(850px,97vw)}
   .decision button{font-size:13px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.insight{display:flex;align-items:center;margin-top:6px;color:#714117;gap:8px 18px;flex-wrap:wrap;font-size:14px;line-height:1.6;overflow-wrap:anywhere}
+.insight .cue{font-weight:650}
+.insight b{font-weight:700}
+@media(max-width:760px){.insight{font-size:13px;gap:4px;padding-top:3px}}

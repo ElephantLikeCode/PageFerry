@@ -33,3 +33,19 @@ pub fn select_glyphs(g : FixedArray[Double],areas : FixedArray[Double]) -> Strin
 pub fn quad_points(g : FixedArray[Double],start : Int32,end : Int32) -> String {
   @json.ToJson::to_json(@core.new_quads(g,start,end)).stringify()
 }
+
+
+///|
+#export_name("comparison")
+pub fn comparison(a : String,b : String) -> String {
+  @json.ToJson::to_json(@core.compare_text(a,b)).stringify()
+}
+
+///|
+#export_name("section")
+pub fn section(book : @core.Book?,page : Int32,start : Int32,end : Int32) -> String {
+  match book {
+    Some(b)=>b.caption({page,start,end})
+    None=>""
+  }
+}

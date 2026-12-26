@@ -1,21 +1,25 @@
-// Replacements in the old and new quote are shown in full, even when the
-// preview canvas is clipped. Surrogate pairs remain intact in this view.
-function highlightDiff(a,b){
-  const x=Array.from(a),y=Array.from(b);
-  if(a===b||!x.length||!y.length)return [esc(a),esc(b)];
-  const m=x.length,n=y.length;
-  if(m*n>260000)return [esc(a),esc(b)];
-  const dp=Array.from({length:m+1},()=>new Uint32Array(n+1));
-  for(let i=m-1;i>=0;i--)for(let j=n-1;j>=0;j--)
-    dp[i][j]=x[i]===y[j]?1+dp[i+1][j+1]:Math.max(dp[i+1][j],dp[i][j+1]);
-  const old=[],next=[];
-  let i=0,j=0;
-  while(i<m||j<n){
-    if(i<m&&j<n&&x[i]===y[j]){old.push(esc(x[i++]));next.push(esc(y[j++]))}
-    else if(i<m&&(j===n||dp[i+1][j]>=dp[i][j+1]))old.push("<mark>"+esc(x[i++])+"</mark>");
-    else next.push("<mark>"+esc(y[j++])+"</mark>");
-  }
-  return [old,next].map(v=>v.join("").replaceAll("</mark><mark>",""));
+// Compare by Unicode scalar in the MoonBit core. The source PDF still owns
+// all geometry, and every text fragment is escaped at the DOM boundary.
+function highlightDiff(a,b) {
+  if(a===b||!a||!b)return [esc(a),esc(b),[]];
+  const {parts,cues}=JSON.parse(project.a.core.comparison(a,b));
+  const paint=side=>parts.map(d=>d.same?esc(d[side]):d[side]?"<mark>"+esc(d[side])+"</mark>":"").join("");
+  return [paint("before"),paint("after"),cues];
+}
+function headingText(book,span,token){
+  if(!span||!token)return "";
+  const page=book.pages[span.page];
+  const begin=page.text.lastIndexOf(token,Math.max(0,span.start-token.length));
+  return begin<0?"":simplify(describe(page,begin,begin+token.length));
+}
+function comparisonNote(r,signals){
+  const o=headingText(project.a,r.from,r.label),candidate=r.choices[r.chosen];
+  const n=headingText(project.b,candidate?.to,candidate?.label);
+  const headings=o&&n&&o!==n&&(r.reason==="scope"||r.reason==="reused"||r.risks.includes("scope"));
+  const risks=signals.map(k=>({condition:"限制或许可",amount:"数字或金额",unit:"单位或时间"})[k]).filter(Boolean);
+  if(!headings&&!risks.length)return "";
+  const note=risks.length?'<span class="cue">请复核'+esc(risks.join("、"))+'</span>':"";
+  return '<div class="insight">'+(headings?'<span>附近小标题　<b>'+esc(short(o,56))+'</b>　→　<b>'+esc(short(n,56))+'</b></span>':"")+note+'</div>';
 }
 function viewQuads(view,q){
   const coords=[];
@@ -198,10 +202,10 @@ function paint(){
   const reason=row.manual?"manual":row.reason;
   const connected=s&&row.status!=="unsupported";
   refreshSide();
-  const [was,now]=highlightDiff(clipText(project.a,row.from),clipText(project.b,s));
+  const [was,now,signals]=highlightDiff(clipText(project.a,row.from),clipText(project.b,s));
   const explanation=issues[reason]||"请检查原文和新版的对应位置。";
   put("focus",'<div class="explain '+(row.status==="same"&&!row.manual?"calm":"")+'">'+
-    esc(explanation)+'</div><div class="papers">'+card("old",row,was)+card("new",row,now)+'</div>'+
+    esc(explanation)+comparisonNote(row,signals)+'</div><div class="papers">'+card("old",row,was)+card("new",row,now)+'</div>'+
     switchMarkup(row)+noteMarkup(row));
   $("focus").scrollTop=0;
   if(matchMedia("(max-width: 760px)").matches)window.scrollTo(0,0);
@@ -325,229 +329,5 @@ async function fullPage(side) {
   const safe=()=>draw().catch(()=>{if(token===modalToken)setText("zoomArea","这一页无法显示，请用 PDF 阅读器确认原件。")});
   listen("enlarge",()=>{large=!large;setText("enlarge",large?"还原":"放大");safe()});
   await safe();
-}
-
-async function findTarget(){
-  const row=rowAt(),book=project.b;
-  let page=chosen(row)?.page??Math.min(book.count-1,row.page), proposed=null,first=null,serial=0;
-  const prompt='<div class="findTools"><div class="findBar"><label for="needle">搜索新版</label><input type="search" autocomplete="off" maxlength="250" id="needle" placeholder="搜几个未改动的字"><button id="runSearch" class="soft">查找</button></div>'+
-    '<div id="hits" hidden></div><div class="manualTools"><label>第 <input type="number" id="manualP" min="1" max="'+book.count+'" value="'+(page+1)+'"> / '+book.count+' 页</label><button class="mini" id="manualL" aria-label="前一页">'+icon("prev")+'</button><button class="mini" id="manualR" aria-label="后一页">'+icon("next")+'</button><span id="manualHint">依次点选起点和终点，或直接搜词定位。</span></div>'+
-    '<div id="positionText" role="status"></div></div><div id="targetCanvas"></div>';
-  modal("在新版另找位置",prompt,[["取消",closeModal],["使用选中位置",()=>{
-    if(!proposed)return;
-    const s=proposed;
-    closeModal();
-    applyRows([row],r=>{
-      r.choices=[{to:s,exact:false,evidence:"manual"},...r.choices.filter(c=>c.evidence!=="manual"&&spanKey(c.to)!==spanKey(s))];
-      r.chosen=0;r.action="";r.manual=true;
-    },false);
-  },"primary","usePick"]],"wide finder");
-  const token=modalToken;
-  const setProposed=s=>{
-    proposed=s;
-    $("usePick").disabled=!s;
-    setText("positionText",s?"第 "+(s.page+1)+" 页 · "+short(clipText(book,s),135):"选择新版中要标记的文字。");
-  };
-  async function draw(index,s=null){
-    const seq=++serial;
-    page=Math.min(book.count-1,Math.max(0,index));
-    first=null;
-    setProposed(null);
-    $("manualP").value=page+1;
-    $("manualL").disabled=!page;$("manualR").disabled=page===book.count-1;
-    put("targetCanvas",'<canvas id="manualCanvas" role="img" aria-label="点击新版起点和终点"></canvas>');
-    const canvas=$("manualCanvas");
-    const valid=()=>seq===serial&&token===modalToken&&canvas.isConnected;
-    setText("manualHint","依次点选起点和终点，或直接搜词定位。");
-    try{
-      const [view,grid]=await Promise.all([renderPage(book,page,[],canvas,true),book.grid(page)]);
-      if(!valid()||!view)return;
-      if(!grid.length){setText("positionText","这页没有可定位的文字，请换页。");return}
-      const base=document.createElement("canvas");
-      base.width=canvas.width;base.height=canvas.height;base.getContext("2d").drawImage(canvas,0,0);
-      const ctx=canvas.getContext("2d");
-      const show=(span,scroll=false)=>{
-        ctx.drawImage(base,0,0);
-        const q=quadFrom(book,span,grid);
-        if(!q.length){setProposed(null);return}
-        const coords=viewQuads(view,q);
-        paintQuads(ctx,coords,"rgba(46,212,142,.48)");
-        setProposed(span);
-        if(scroll){
-          const y=viewportBounds(coords)[1]*canvas.clientWidth/view.width;
-          const box=$("modalContent");
-          box.scrollTop=Math.max(0,y-140);
-        }
-      };
-      if(s)show(s,true);
-      canvas.onclick=e=>{
-        const rect=canvas.getBoundingClientRect();
-        const [x,y]=view.convertToPdfPoint((e.clientX-rect.left)*view.width/rect.width,(e.clientY-rect.top)*view.height/rect.height);
-        let best=-1,min=Infinity;
-        for(let k=0;k<grid.length;k+=8){
-          const scale=(grid[k+6]+grid[k+7])*.5;
-          const d=Math.hypot(x-(grid[k]+grid[k+2])*.5-grid[k+4]*scale,y-(grid[k+1]+grid[k+3])*.5-grid[k+5]*scale);
-          if(d<min&&d<=Math.max(8,Math.hypot(grid[k+4],grid[k+5])*1.2)){best=k/8;min=d}
-        }
-        if(best<0){setText("manualHint","请点在具体文字上。");return}
-        if(first===null){
-          first=best;show({page,start:best,end:best+1});
-          $("usePick").disabled=true;setText("manualHint","再点选末字。只标一个字时，请再点它一次。");
-        }else{
-          const map=book.pages[page];
-          let start=Math.min(best,first),end=Math.max(best,first)+1;
-          while(start>0&&map.offsets[start]===map.offsets[start-1])start--;
-          while(end<map.text.length&&map.offsets[end]===map.offsets[end-1])end++;
-          show({page,start,end});first=null;
-          setText("manualHint","请核对绿色文字。再点原页可以重新选择。");
-        }
-      };
-    }catch(e){if(valid())setText("targetCanvas",reportError(e))}
-  }
-  const search=()=>{
-    const term=norm($("needle").value);
-    if(!term){hide("hits");return}
-    const matches=[];
-    for(const [i,map] of book.pages.entries()){
-      let pos=0;
-      while(pos<map.text.length&&matches.length<80){
-        const k=map.text.indexOf(term,pos);if(k<0)break;
-        matches.push({page:i,start:k,end:k+term.length});
-        pos=k+Math.max(1,term.length);
-      }
-      if(matches.length>=80)break;
-    }
-    hide("hits",false);
-    if(!matches.length){
-      setText("hits","没有完全相同的文字。可以缩短关键词，或直接在下方页面点选。");
-      setProposed(null);return;
-    }
-    put("hits",matches.map((s,i)=>{
-      const map=book.pages[s.page];
-      return '<button data-hit="'+i+'"><b>第 '+(s.page+1)+' 页</b><span>'+
-        esc(describe(map,s.start-14,s.start))+'<mark>'+esc(clipText(book,s))+'</mark>'+
-        esc(describe(map,s.end,s.end+14))+'</span></button>';
-    }).join("")+(matches.length>=80?"仅显示前 80 个结果。":""));
-    $("hits").onclick=e=>{
-      const target=e.target.closest("[data-hit]");if(!target)return;
-      const s=matches[+target.dataset.hit];
-      hide("hits");draw(s.page,s);
-    };
-    if(matches.length===1){hide("hits");draw(matches[0].page,matches[0])}
-    else{setProposed(null);setText("positionText","多个位置包含关键词，请选择其中一项。")}
-  };
-  listen("runSearch",search);
-  $("needle").onkeydown=e=>{if(e.key==="Enter"&&!e.isComposing)search()};
-  listen("manualL",()=>draw(page-1));listen("manualR",()=>draw(page+1));
-  $("manualP").onchange=e=>draw(Math.trunc(Number(e.target.value)||1)-1);
-  await draw(page);
-}
-
-// Save decisions explicitly. A session is bound to the exact two files and
-// does not contain page images or PDFs. Edited notes may be private.
-async function fingerprints(){
-  if(!project.fingerprints)project.fingerprints=Promise.all([project.a,project.b].map(async book=>{
-    const digest=await crypto.subtle.digest("SHA-256",book.bytes);
-    return Array.from(new Uint8Array(digest),x=>x.toString(16).padStart(2,"0")).join("");
-  }));
-  return project.fingerprints;
-}
-async function saveSession(){
-  const docs=await fingerprints();
-  const data={format:"pageferry/1",docs,rows:project.rows.map(r=>({
-    id:r.id,action:r.action,to:chosen(r)||null,manual:!!r.manual,body:r.body===r.originalBody?null:r.body
-  }))};
-  saveBlob(JSON.stringify(data),"application/json",fileBase()+".pageferry.json");
-  dirty=false;closeModal();toast("核对进度已导出。下次选择同一对 PDF 后可以恢复。");
-}
-async function restoreSession(file){
-  if(!file)return;
-  try {
-    if(file.size>12*1024*1024)throw Error("进度文件太大。");
-    const record=JSON.parse(await file.text());
-    const docs=await fingerprints();
-    if(record.format!=="pageferry/1"||!Array.isArray(record.rows)||!Array.isArray(record.docs)||
-      docs.some((d,i)=>record.docs[i]!==d)||record.rows.length!==project.rows.length)
-      throw Error("这份进度和当前两个 PDF 不匹配。请按原顺序选择完全相同的文件。");
-    const changes=record.rows.map((data,k)=>{
-      const r=project.rows[k];
-      if(data.id!==r.id||!["","keep","skip"].includes(data.action)||
-         (data.body!==null&&(typeof data.body!=="string"||data.body.length>30000))||
-         (data.to!==null&&!checkSpan(project.b,data.to))||
-         (data.action==="keep"&&(!SUPPORTED.includes(r.type)||!data.to)))throw Error("核对记录不完整，没有更改当前进度。");
-      const choices=r.choices.filter(c=>c.evidence!=="manual");
-      let chosen=choices.findIndex(c=>spanKey(c.to)===spanKey(data.to));
-      let manual=!!data.manual;
-      if(data.to&&chosen<0){
-        choices.unshift({to:{page:data.to.page,start:data.to.start,end:data.to.end},exact:false,evidence:"manual"});chosen=0;manual=true;
-      }
-      return {choices,chosen:Math.max(0,chosen),body:data.body??r.originalBody,action:data.action,manual};
-    });
-    modal("恢复已保存的进度？","<p>两个文件和批注编号都已核对。记录包含 "+changes.filter(x=>x.action==="keep").length+" 条已确认批注，会替换当前的选择和笔记。请只使用自己保存的进度文件。</p>",
-      [["取消",closeModal],["恢复进度",()=>{
-        closeModal();mode="all";active=0;
-        applyRows(project.rows,r=>Object.assign(r,changes[r.index]),false);
-        const first=project.rows.findIndex(r=>!r.action);if(first>=0)navigate(first);
-        dirty=false;toast("已经恢复核对进度。")
-      },"primary","restoreOK"]]);
-  }catch(e){setText("saveHint","无法恢复。"+reportError(e))}
-}
-function exportReport(){
-  const {a,b,rows}=project;
-  const groups=rows.map((r,k)=>{
-    const s=chosen(r);
-    const notes=[r,...r.replies].map(n=>'<p><strong>'+esc(n.author||"未署名")+'</strong> '+esc(n.body||"（无文字笔记）")+'</p>').join("");
-    return '<article><h2>'+(k+1)+' · '+esc(kindTitle(r))+'　'+esc(statusOf(r))+'</h2><p>'+esc(issues[r.manual?"manual":r.reason])+'</p>'+
-     '<blockquote>旧版第 '+(r.page+1)+' 页　'+esc(clipText(a,r.from)||"没有可提取的文字")+'</blockquote>'+
-     (s?'<blockquote>新版第 '+(s.page+1)+' 页'+(r.action==="keep"?"":"（仅候选）")+'　'+esc(clipText(b,s))+'</blockquote>':"")+notes+
-     (r.body!==r.originalBody?'<p>原笔记　'+esc(r.originalBody)+'</p>':"")+'</article>';
-  });
-  const report='<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+
-  '<meta http-equiv="Content-Security-Policy" content="default-src \'none\';style-src \'unsafe-inline\'"><title>页渡 · 核对清单</title>'+
-  '<style>body{color:#173932;margin:3em auto;max-width:840px;padding:0 25px;font:16px/1.65 system-ui;overflow-wrap:anywhere}article{border-top:1px solid #abc;margin-top:1.6em;break-inside:avoid}h2{font-size:18px}blockquote,p{white-space:pre-wrap}blockquote{margin:8px 0;padding-left:1em;border-left:4px solid #f6c750}blockquote+blockquote{border-color:#47bd9a}</style>'+
-  '<h1>页渡 · 批注核对清单</h1><p>'+esc(a.file.name)+'　→　'+esc(b.file.name)+'</p><p>共 '+rows.length+' 条，确认 '+rows.filter(r=>r.action==="keep").length+' 条。仅记录文字、页码与核对结果，图形请查看原文件。</p>'+groups.join("")+'</html>';
-  saveBlob(report,"text/html;charset=utf-8",fileBase()+"-核对清单.html");
-}
-function exportOptions(){
-  const {rows,b}=project;
-  const kept=rows.filter(r=>r.action==="keep");
-  const skipped=rows.filter(r=>r.action==="skip").length;
-  const open=rows.length-kept.length-skipped;
-  const n=kept.length;
-  const notes=kept.reduce((a,r)=>a+r.replies.length,0);
-  const summary='<div class="summary"><b>'+n+' 条批注</b> 写入副本'+(notes?"，附带 "+notes+" 条回复":"")+
-      '<p>'+skipped+' 条已跳过，'+open+' 条尚未确认。它们不会进入 PDF。</p></div>'+
-      '<p>副本保留新版原有批注。笔记和署名也会跟随写入，分享前请核对内容。</p>'+
-      '<p class="saveName">'+icon("down")+'<span>'+esc(fileBase())+'-含批注.pdf</span></p>'+
-      '<div class="utilities"><button id="report" class="textLink">另存核对清单</button><button id="save" class="textLink">保存进度</button><button id="resume" class="textLink">恢复进度</button><input type="file" accept=".json" hidden id="sessionFile"></div>'+
-      '<p id="saveHint" role="status" class="small">清单含所有文字笔记。进度文件含你编辑的笔记，不含 PDF，请妥善保管。</p>';
-  modal("导出副本",summary,[["继续核对",closeModal],["保存 PDF 副本",exportPDF,"primary","savePDF"]]);
-  listen("report",exportReport);listen("save",saveSession);listen("resume",()=>$("sessionFile").click());
-  $("sessionFile").onchange=e=>{restoreSession(e.target.files[0]);e.target.value=""};
-  $("savePDF").disabled=!n;
-  if(!n)setText("saveHint","还没有确认任何批注。回到清单确认后即可保存 PDF。");
-}
-async function exportPDF(){
-  if(exporting)return;
-  exporting=true;
-  modal("正在生成副本",'<p id="saveProcess" role="status">准备写入已确认的批注…</p>');
-  $("modalX").disabled=true;
-  try{
-    const bytes=await writeCopy(project,(i,n)=>setText("saveProcess",i===n?"重新打开副本，检查文字和标记位置…":"已写入 "+i+" / "+n+" 条批注"));
-    const filename=fileBase()+"-含批注.pdf";
-    const download=()=>saveBlob(bytes,"application/pdf",filename);
-    const count=project.rows.filter(r=>r.action==="keep").length;
-    const unsettled=project.rows.length-count;
-    download();
-    dirty=unsettled>0;
-    modal("副本已生成",'<p>已写入并回读核对 '+count+' 条批注。请在浏览器下载列表中打开 <b>'+esc(filename)+'</b>。</p>'+
-      (unsettled?'<p class="inlineWarn">另有 '+unsettled+' 条未写入，建议保存进度或导出核对清单。</p>':"")+
-      '<div class="utilities"><button class="textLink" id="again">重新下载</button><button class="textLink" id="afterReport">另存核对清单</button></div>',
-      [["保存进度",saveSession],["返回清单",closeModal,"primary"]]);
-    listen("again",download);listen("afterReport",exportReport);
-  }catch(e){
-    modal("没能生成副本",'<p class="trouble">'+esc(reportError(e))+'</p><p>原文件和核对进度都保留着，你可以先保存核对清单。</p>',
-    [["另存核对清单",exportReport],["返回清单",closeModal,"primary"]]);
-  }finally{exporting=false;$("modalX").disabled=false}
 }
 

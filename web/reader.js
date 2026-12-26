@@ -236,6 +236,12 @@ async function dispatchCore(src,dst,spans,progress,signal){
       const results=[];
       for(const span of inputs){
         const result=span?JSON.parse(core.resolve(old,next,span.page,span.start,span.end)):null;
+        if(result){
+          result.label=core.section(old,span.page,span.start,span.end);
+          for(const item of result.choices){
+            const z=item.to;item.label=core.section(next,z.page,z.start,z.end);
+          }
+        }
         results.push(result);
         if(results.length%8===0)postMessage({done:results.length});
       }
