@@ -9,7 +9,8 @@
     "test": "moon test --target js && moon test --target wasm-gc && moon build --target js --release && node tests/scenarios.mjs --assert && node tests/context.mjs && node tests/reassignment.mjs --assert",
     "test:ui": "npm run build && node tools/pack.mjs --qa && node tests/ui.mjs && node tests/notes.mjs && node tests/reflow.mjs && node tests/field.mjs && node tests/limits.mjs && node tests/partial.mjs && node tests/desk.mjs && node tests/inventory.mjs",
     "test:render": "python tests/verify_export.py",
-    "test:audit": "npm run build && node tools/pack.mjs --qa && node tests/audit.mjs --save && python tests/judge.py --saved && node tests/approve_regression.mjs && python tests/verify_regression.py && python tests/summarize.py"
+    "test:audit": "npm run build && node tools/pack.mjs --qa && node tests/audit.mjs --save && python tests/judge.py --saved && node tests/approve_regression.mjs && python tests/verify_regression.py && python tests/summarize.py",
+    "test:shuffle": "npm run build && node tools/pack.mjs --qa && python tests/shuffle.py && node tests/shuffle.mjs && python tests/shuffle.py check"
   },
   "dependencies": {
     "pdf-lib": "1.17.1",
