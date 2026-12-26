@@ -1,16 +1,19 @@
 {
   "name": "pageferry-local",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "description": "Local web shell for the PageFerry MoonBit library",
   "scripts": {
     "build": "moon build --target js --release && node tools/pack.mjs",
     "test": "moon test --target js && moon test --target wasm-gc && moon build --target js --release && node tests/scenarios.mjs --assert && node tests/context.mjs && node tests/reassignment.mjs --assert",
-    "test:ui": "npm run build && node tools/pack.mjs --qa && node tests/ui.mjs && node tests/notes.mjs && node tests/reflow.mjs && node tests/field.mjs && node tests/limits.mjs && node tests/partial.mjs && node tests/desk.mjs && node tests/inventory.mjs",
+    "test:ui": "npm run build && node tools/pack.mjs --qa && node tests/ui.mjs && node tests/notes.mjs && node tests/reflow.mjs && node tests/field.mjs && node tests/limits.mjs && node tests/partial.mjs && node tests/desk.mjs && node tests/inventory.mjs && node tests/workbench.mjs && node tests/touch.mjs",
     "test:render": "python tests/verify_export.py",
     "test:audit": "npm run build && node tools/pack.mjs --qa && node tests/audit.mjs --save && python tests/judge.py --saved && node tests/approve_regression.mjs && python tests/verify_regression.py && python tests/summarize.py",
-    "test:shuffle": "npm run build && node tools/pack.mjs --qa && python tests/shuffle.py && node tests/shuffle.mjs && python tests/shuffle.py check"
+    "test:shuffle": "npm run build && node tools/pack.mjs --qa && python tests/shuffle.py && node tests/shuffle.mjs && python tests/shuffle.py check",
+    "test:editions": "python tests/editions.py && node tests/editions.mjs && python tests/editions.py check --require-current && python tests/proofs.py && node tests/proofs.mjs && python tests/proofs.py render",
+    "report": "node tools/compare-page.mjs",
+    "test:report": "npm run report && node tests/report.mjs"
   },
   "dependencies": {
     "pdf-lib": "1.17.1",

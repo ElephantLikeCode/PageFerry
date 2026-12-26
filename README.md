@@ -12,21 +12,33 @@ PageFerry moves embedded PDF annotations between editions. Compare passages, ins
 ## 直接试用
 
 1. 用桌面版 Chrome 或 Edge 打开 **PageFerry.html**。使用源码时先按下方步骤构建。无需账户、服务器或网络连接。
-2. 选左边有批注的旧版，右边选新版，点「开始核对」。也可直接点「先试试示例」。
-3. 需要核对的条目可以切换候选、看完整原页、另找位置、编辑笔记或跳过。点「导出副本」保存已确认项。
+2. 先放带批注的旧版，再放新版，或一次选两份。核对文件名和顺序后点「开始核对」。没有文件也能点「风铃街服务指南」试用。
+3. 选择「段落」「文字」或「整页」核对新旧位置。可以换候选、另找位置、编辑笔记或跳过。点「导出副本」保存已确认项。
 
-**手里只有一份 PDF** 时，放到左侧，点「查看旧版批注」。可以检查哪些标记已嵌入文件，搜索原句、评论和回复，再保存为 Markdown 摘录。
+**手里只有一份 PDF** 时，点「单份摘录」，选择文件，再点「查看批注与摘录」。可以检查哪些标记已嵌入文件，搜索原句、评论和回复，再保存为 Markdown 摘录。
 
-[三分钟操作指南](docs/quickstart.zh.md) · [验证方法和结果](docs/verification.md) · [算法与接口](docs/architecture.md) · [English](docs/english.md)
+[新版与对照工具实测](docs/comparison.zh.md) · [三分钟操作指南](docs/quickstart.zh.md) · [验证方法和结果](docs/verification.md) · [算法与接口](docs/architecture.md) · [English](docs/english.md)
 
 ## 可以复现的两个例子
 
 | 材料 | 入口 | 看什么 |
 | --- | --- | --- |
-| 潮汐岛观察手册 | 「先试试示例」或 [初版](examples/before.pdf) 和 [修订版](examples/after.pdf) | 第 2 条的报名时间改了，另一组仍用原句。第 5 条在新版中消失。 |
-| 风铃街服务指南 | 首页「使用说明」中的「打开跨页对照示例」或 [初版](examples/desk-old.pdf) 和 [修订版](examples/desk-new.pdf) | 旧版 12 页，新版 24 页。每条原句和邻近标题都被另一处沿用。点「查看两处定位依据」。 |
+| 潮汐岛观察手册 | 「潮汐岛观察手册」或 [初版](examples/before.pdf) 和 [修订版](examples/after.pdf) | 第 2 条的报名时间改了，另一组仍用原句。第 5 条在新版中消失。 |
+| 风铃街服务指南 | 首页「风铃街服务指南」或 [初版](examples/desk-old.pdf) 和 [修订版](examples/desk-new.pdf) | 旧版 12 页，新版 24 页。每条原句和邻近标题都被另一处沿用。定位依据直接显示。 |
 
 两份样例都是虚构材料。读者的文件在浏览器中处理，程序不会把它们上传或写入项目目录。关闭标签页前请保存副本或进度。进度、摘录、核对清单和副本均可能含有个人信息。
+
+## 同一条跨行批注，实际写出了什么？
+
+下图来自两份导出 PDF 的实际渲染。原来的高亮从第一行后半句开始，在第二行中间结束。新稿多了一个小标题，页渡要求人工核对这条。参照程序按默认参数运行。
+
+| 页渡 · 人工确认 | maforn · 默认参数 |
+| --- | --- |
+| ![页渡只覆盖原来选中的 14 个字形](docs/images/pageferry-0.png) | ![参照工具覆盖了两行的 37 个字形](docs/images/reference-0.png) |
+
+[原稿](docs/proofs/old.pdf) · [未标记的新稿](docs/proofs/new.pdf) · [页渡输出](docs/proofs/pageferry.pdf) · [参照输出](docs/proofs/maforn.pdf)
+
+取 8 对公开手册，用脚本给两版中均只出现一次且未改的句段加上 256 条高亮。页渡允许批量确认 255 条，实际写对 255 条。其余 1 条要单独看。参照工具写对 133 条，123 条超出范围。这项优势在旧版已经存在。只有轻微排版变动或前插两页的样例，双方都写准了。选样、失败案例和界面差距见[对照记录](docs/comparison.zh.md)。
 
 ## 迁移范围
 
@@ -63,9 +75,11 @@ npm run test:ui
 python -m pip install -r tests/requirements.txt
 npm run test:render
 npm run test:shuffle
+npm run test:editions
+npm run test:report
 ```
 
-浏览器测试用本机 Chrome，或设置 `PAGEFERRY_BROWSER=msedge`。渲染核查依赖上一步生成的文件。外部资料对照实验与自带测试分开，见[验证记录](docs/verification.md)。
+运行 `npm run report` 会从存档计数和截图生成 `dist/PageFerry-review.html`，不会启动新测评。`npm run test:report` 还会离线验证界面、截图和样例下载。浏览器测试用本机 Chrome，或设置 `PAGEFERRY_BROWSER=msedge`。渲染核查依赖上一步生成的文件。外部资料对照实验与自带测试分开，见[验证记录](docs/verification.md)。
 
 ## 开发与授权
 

@@ -11,3 +11,4 @@ Thumbs.db
 !examples/*.pdf
 *.pageferry.json
 .env*
+!docs/proofs/*.pdf

@@ -1,0 +1,867 @@
+{
+  "date": "2026-12-26",
+  "app": "0.2.0",
+  "reference": {
+    "url": "https://github.com/maforn/pdf-annotations-transfer",
+    "commit": "e45f454b9ae01a200ecdb03abc631b3fc9f3d240",
+    "main_sha256": "5857cf475eda0aa0c4673944cf9e33d568b976c7f24b03bf3e026541439544d5",
+    "options": "defaults",
+    "pymupdf": "1.26.5",
+    "Levenshtein": "0.27.1"
+  },
+  "manuals": {
+    "all": {
+      "n": 256,
+      "far": 0,
+      "batch": {
+        "exact": 255,
+        "held": 1
+      },
+      "first": {
+        "exact": 256
+      },
+      "reference": {
+        "exact": 133,
+        "extra": 123
+      },
+      "reference_spill": {
+        "one_two": 32,
+        "three_nine": 3,
+        "ten_plus": 88,
+        "median": 60,
+        "max": 167
+      }
+    },
+    "line": {
+      "n": 160,
+      "far": 0,
+      "batch": {
+        "exact": 159,
+        "held": 1
+      },
+      "first": {
+        "exact": 160
+      },
+      "reference": {
+        "exact": 128,
+        "extra": 32
+      },
+      "reference_spill": {
+        "one_two": 31,
+        "three_nine": 0,
+        "ten_plus": 1,
+        "median": 2.0,
+        "max": 14
+      }
+    },
+    "wrap": {
+      "n": 96,
+      "far": 0,
+      "batch": {
+        "exact": 96
+      },
+      "first": {
+        "exact": 96
+      },
+      "reference": {
+        "extra": 91,
+        "exact": 5
+      },
+      "reference_spill": {
+        "one_two": 1,
+        "three_nine": 3,
+        "ten_plus": 87,
+        "median": 93,
+        "max": 167
+      }
+    },
+    "howto-argparse": {
+      "n": 32,
+      "far": 0,
+      "batch": {
+        "exact": 32
+      },
+      "first": {
+        "exact": 32
+      },
+      "reference": {
+        "exact": 22,
+        "extra": 10
+      },
+      "reference_spill": {
+        "one_two": 0,
+        "three_nine": 0,
+        "ten_plus": 10,
+        "median": 37.0,
+        "max": 118
+      }
+    },
+    "howto-curses": {
+      "n": 32,
+      "far": 0,
+      "batch": {
+        "exact": 32
+      },
+      "first": {
+        "exact": 32
+      },
+      "reference": {
+        "extra": 18,
+        "exact": 14
+      },
+      "reference_spill": {
+        "one_two": 7,
+        "three_nine": 0,
+        "ten_plus": 11,
+        "median": 54.5,
+        "max": 155
+      }
+    },
+    "howto-gdb_helpers": {
+      "n": 32,
+      "far": 0,
+      "batch": {
+        "exact": 32
+      },
+      "first": {
+        "exact": 32
+      },
+      "reference": {
+        "extra": 15,
+        "exact": 17
+      },
+      "reference_spill": {
+        "one_two": 4,
+        "three_nine": 0,
+        "ten_plus": 11,
+        "median": 30,
+        "max": 144
+      }
+    },
+    "howto-ipaddress": {
+      "n": 32,
+      "far": 0,
+      "batch": {
+        "exact": 32
+      },
+      "first": {
+        "exact": 32
+      },
+      "reference": {
+        "exact": 17,
+        "extra": 15
+      },
+      "reference_spill": {
+        "one_two": 3,
+        "three_nine": 0,
+        "ten_plus": 12,
+        "median": 98,
+        "max": 160
+      }
+    },
+    "howto-sockets": {
+      "n": 32,
+      "far": 0,
+      "batch": {
+        "exact": 32
+      },
+      "first": {
+        "exact": 32
+      },
+      "reference": {
+        "exact": 12,
+        "extra": 20
+      },
+      "reference_spill": {
+        "one_two": 8,
+        "three_nine": 0,
+        "ten_plus": 12,
+        "median": 67.0,
+        "max": 167
+      }
+    },
+    "howto-sorting": {
+      "n": 32,
+      "far": 0,
+      "batch": {
+        "exact": 32
+      },
+      "first": {
+        "exact": 32
+      },
+      "reference": {
+        "exact": 17,
+        "extra": 15
+      },
+      "reference_spill": {
+        "one_two": 3,
+        "three_nine": 2,
+        "ten_plus": 10,
+        "median": 44,
+        "max": 150
+      }
+    },
+    "howto-urllib2": {
+      "n": 32,
+      "far": 0,
+      "batch": {
+        "exact": 31,
+        "held": 1
+      },
+      "first": {
+        "exact": 32
+      },
+      "reference": {
+        "exact": 18,
+        "extra": 14
+      },
+      "reference_spill": {
+        "one_two": 2,
+        "three_nine": 0,
+        "ten_plus": 12,
+        "median": 77.0,
+        "max": 150
+      }
+    },
+    "installing": {
+      "n": 32,
+      "far": 0,
+      "batch": {
+        "exact": 32
+      },
+      "first": {
+        "exact": 32
+      },
+      "reference": {
+        "exact": 16,
+        "extra": 16
+      },
+      "reference_spill": {
+        "one_two": 5,
+        "three_nine": 1,
+        "ten_plus": 10,
+        "median": 43.5,
+        "max": 153
+      }
+    }
+  },
+  "editions": {
+    "polish": {
+      "n": 24,
+      "batch": {
+        "exact": 24
+      },
+      "first_proposal": {
+        "exact": 24
+      },
+      "reference": {
+        "exact": 24
+      }
+    },
+    "preface": {
+      "n": 24,
+      "batch": {
+        "exact": 24
+      },
+      "first_proposal": {
+        "exact": 24
+      },
+      "reference": {
+        "exact": 24
+      }
+    },
+    "wrap": {
+      "n": 24,
+      "batch": {
+        "exact": 12,
+        "held": 12
+      },
+      "first_proposal": {
+        "exact": 24
+      },
+      "reference": {
+        "exact": 12,
+        "other_range": 1,
+        "wrong_page": 11
+      }
+    },
+    "repeated": {
+      "n": 24,
+      "batch": {
+        "exact": 24
+      },
+      "first_proposal": {
+        "exact": 24
+      },
+      "reference": {
+        "extra": 24
+      }
+    },
+    "changed": {
+      "n": 24,
+      "batch": {
+        "held": 24
+      },
+      "first_proposal": {
+        "exact": 24
+      },
+      "reference": {
+        "disjoint": 24
+      }
+    },
+    "removed": {
+      "n": 24,
+      "batch": {
+        "absent_unwritten": 24
+      },
+      "first_proposal": {
+        "absent_unwritten": 24
+      },
+      "reference": {
+        "absent_written": 24
+      }
+    }
+  },
+  "shuffle": {
+    "shuffle-validate": {
+      "pageferry": {
+        "unique": {
+          "n": 253,
+          "exact": 196,
+          "unwritten": 57
+        },
+        "ambiguous": {
+          "n": 62,
+          "unwritten": 62
+        },
+        "width": {
+          "2": {
+            "unwritten": 52
+          },
+          "5": {
+            "exact": 49,
+            "unwritten": 2
+          },
+          "12": {
+            "exact": 49,
+            "unwritten": 1
+          },
+          "24": {
+            "exact": 50
+          },
+          "38": {
+            "exact": 48,
+            "unwritten": 2
+          }
+        }
+      },
+      "reference": {
+        "unique": {
+          "n": 253,
+          "exact": 2,
+          "extra": 22,
+          "unwritten": 174,
+          "wrong_page": 55
+        },
+        "ambiguous": {
+          "n": 62,
+          "exact": 2,
+          "extra": 15,
+          "unwritten": 32,
+          "wrong_page": 13
+        },
+        "width": {
+          "2": {
+            "unwritten": 18,
+            "wrong_page": 30,
+            "extra": 4
+          },
+          "5": {
+            "unwritten": 36,
+            "wrong_page": 10,
+            "extra": 5
+          },
+          "12": {
+            "unwritten": 43,
+            "extra": 5,
+            "wrong_page": 2
+          },
+          "24": {
+            "unwritten": 39,
+            "wrong_page": 6,
+            "exact": 1,
+            "extra": 4
+          },
+          "38": {
+            "unwritten": 38,
+            "wrong_page": 7,
+            "exact": 1,
+            "extra": 4
+          }
+        }
+      }
+    },
+    "shuffle-lab": {
+      "pageferry": {
+        "unique": {
+          "n": 292,
+          "exact": 231,
+          "unwritten": 61
+        },
+        "ambiguous": {
+          "n": 75,
+          "unwritten": 75
+        },
+        "width": {
+          "2": {
+            "unwritten": 60
+          },
+          "5": {
+            "exact": 60
+          },
+          "12": {
+            "exact": 59
+          },
+          "24": {
+            "exact": 57
+          },
+          "38": {
+            "exact": 55,
+            "unwritten": 1
+          }
+        }
+      },
+      "reference": {
+        "unique": {
+          "n": 292,
+          "exact": 8,
+          "extra": 34,
+          "unwritten": 202,
+          "wrong_page": 48
+        },
+        "ambiguous": {
+          "n": 75,
+          "exact": 1,
+          "extra": 8,
+          "unwritten": 55,
+          "wrong_page": 11
+        },
+        "width": {
+          "2": {
+            "unwritten": 25,
+            "wrong_page": 27,
+            "extra": 8
+          },
+          "5": {
+            "unwritten": 42,
+            "extra": 8,
+            "wrong_page": 10
+          },
+          "12": {
+            "wrong_page": 9,
+            "unwritten": 42,
+            "extra": 7,
+            "exact": 1
+          },
+          "24": {
+            "unwritten": 48,
+            "extra": 7,
+            "exact": 2
+          },
+          "38": {
+            "wrong_page": 2,
+            "unwritten": 45,
+            "exact": 5,
+            "extra": 4
+          }
+        }
+      }
+    },
+    "shuffle": {
+      "pageferry": {
+        "unique": {
+          "n": 90,
+          "exact": 72,
+          "unwritten": 18
+        },
+        "ambiguous": {
+          "n": 25,
+          "unwritten": 25
+        },
+        "width": {
+          "2": {
+            "unwritten": 18
+          },
+          "5": {
+            "exact": 18
+          },
+          "12": {
+            "exact": 18
+          },
+          "24": {
+            "exact": 18
+          },
+          "38": {
+            "exact": 18
+          }
+        }
+      },
+      "reference": {
+        "unique": {
+          "n": 90,
+          "exact": 3,
+          "extra": 9,
+          "unwritten": 30,
+          "wrong_page": 48
+        },
+        "ambiguous": {
+          "n": 25,
+          "exact": 3,
+          "extra": 6,
+          "unwritten": 4,
+          "wrong_page": 12
+        },
+        "width": {
+          "2": {
+            "extra": 3,
+            "wrong_page": 8,
+            "unwritten": 7
+          },
+          "5": {
+            "wrong_page": 14,
+            "unwritten": 3,
+            "extra": 1
+          },
+          "12": {
+            "wrong_page": 9,
+            "unwritten": 7,
+            "extra": 2
+          },
+          "24": {
+            "extra": 3,
+            "unwritten": 4,
+            "wrong_page": 10,
+            "exact": 1
+          },
+          "38": {
+            "exact": 2,
+            "unwritten": 9,
+            "wrong_page": 7
+          }
+        }
+      }
+    }
+  },
+  "input_pair_sha256": {
+    "howto-argparse": [
+      "13888f2889744ea4a160c203f052caf8eb0af2a0b540f2be4086b8e2ea1c96cb",
+      "0b32f7fbd64e28b374ed6cddde10d08793f0088691e67ea8a21c321ab8fe53df"
+    ],
+    "howto-curses": [
+      "db656c3d0fa78eaab59d16d6f04cac75c1099d9b21acef1d5826c566fe7e18e5",
+      "6516a2a0c8468b4e26785bb515802fdcc820909f4a2ff57218510a5c98e1e400"
+    ],
+    "howto-gdb_helpers": [
+      "cf48405b1479f4177f86ffb0fa954029b0ce10fc2178884d38230baa2c62bed0",
+      "6022eadabda490ac2c37dc577651e1e3b266da5b1fa789bc82daaca8eb8bc7a3"
+    ],
+    "howto-ipaddress": [
+      "508ce6bfec277e8f9a01510cd73df18127d30b49d406551d6bdb745d0e5e309a",
+      "64bec76ee9ad8abd6adfe4daa2b5b9fecbda68ca660ba239566bdff130b5c9c2"
+    ],
+    "howto-sockets": [
+      "5108398ccc1eea64631ac6d898ec8c1ed04f15c4b62a3b166bcb2b1143355506",
+      "a3b03ab289390da5339a11b8610238146ef9807e6214dbb03e15f3f19b3fbe3b"
+    ],
+    "howto-sorting": [
+      "0ed50e1bbb77b839562764a473260ff665b3543b6783c1070a64b64758007b8b",
+      "4fca5aafe1f8a736a8e76898b25439b818293fddd769afd54055810a484cdf12"
+    ],
+    "howto-urllib2": [
+      "426531130bc2f23a428283f14cb437480191770a4dc1c71a92b19841655e25eb",
+      "eaa2574ada71d531a895009ae38bd5dbd34dde5bae569838326f97de3944e550"
+    ],
+    "installing": [
+      "2e03510772954e162602bb77faa91b70b7096318c543407f36680f12b0d7d849",
+      "6540365fc7ec015e779a9b870159783d950a403df6294a412e371770ae65a22f"
+    ],
+    "polish": [
+      "c88124762bb1edfd5e9381755e2d67a71d845c6be346b4b570aa24d229ca7aa0",
+      "45cd6d4d09abf0ffdcbec720ac4bb5be9a07e26282f153db9d08cddc381c5878"
+    ],
+    "preface": [
+      "c88124762bb1edfd5e9381755e2d67a71d845c6be346b4b570aa24d229ca7aa0",
+      "b0f8ee3976d01a63c2a2536ffd719d7c2b89163de2d81d9d265ea32d23c42397"
+    ],
+    "wrap": [
+      "c88124762bb1edfd5e9381755e2d67a71d845c6be346b4b570aa24d229ca7aa0",
+      "3d4146dde87a0a05216976ce0efe89fe77d4c7c97d4ee1d95418208b19a7bb96"
+    ],
+    "repeated": [
+      "c88124762bb1edfd5e9381755e2d67a71d845c6be346b4b570aa24d229ca7aa0",
+      "a48e0f55e38a5ea1fac4aa72d623907d29d4bd50e4e54d9038da116e99360c1b"
+    ],
+    "changed": [
+      "c88124762bb1edfd5e9381755e2d67a71d845c6be346b4b570aa24d229ca7aa0",
+      "6dddf9dbfc90414510b1eb55ba495092fc18255b0c68cc25ffda53adc0b510cd"
+    ],
+    "removed": [
+      "c88124762bb1edfd5e9381755e2d67a71d845c6be346b4b570aa24d229ca7aa0",
+      "59766b8bd6502dc3e9e04fddd16ef504f914e2a12f347db9e9cf4f831f34053f"
+    ],
+    "shuffle-validate": [
+      "5f65de24f133fce2ceef827eb1e16e5c50fd090a345aa618fa8e3c3a6fc63988",
+      "5588e5c4153682aae28f4f2d3d4f6fb15f05371f138ffe072155efd6752cf434"
+    ],
+    "shuffle-lab": [
+      "acd6058e27f3763111f542c49084c95a0d99e1744280434b788cadb79e15649c",
+      "781877f1c682e65155594ece57b3670ccdaa72e958ad1e58006a47136c7a7dad"
+    ],
+    "shuffle": [
+      "199b944844bb10c2fc06b33b37bd98b12369b253000f476102cba7c46ad507ee",
+      "5b071c5f2e78e3273dccfd2084eacdf480d0fa4004c8f2aefb30e2aae033a2b5"
+    ]
+  },
+  "ui_routes": [
+    {
+      "version": "0.1",
+      "entry": [
+        "help",
+        "deskDemo",
+        ".support summary"
+      ],
+      "full": [
+        "zoomold",
+        "modalX",
+        "zoomnew"
+      ],
+      "laptop": {
+        "quotes": true,
+        "anchors": true,
+        "choices": false,
+        "note": false
+      },
+      "phone": {
+        "quotes": false,
+        "anchors": true,
+        "choices": false,
+        "note": false
+      }
+    },
+    {
+      "version": "0.2",
+      "entry": [
+        "deskDemo"
+      ],
+      "full": [
+        "spreadView"
+      ],
+      "laptop": {
+        "quotes": true,
+        "anchors": true,
+        "choices": true,
+        "note": true
+      },
+      "phone": {
+        "quotes": true,
+        "anchors": true,
+        "choices": true,
+        "note": true
+      }
+    }
+  ],
+  "app_sha256": {
+    "0.1": "720ddc358689c2b7aaefa2b62bd809dc9311b70d9c7c175aee14f36061709be9",
+    "0.2": "f07e697bedda1bd23acf5a12ef23d928a267e6cba3ab32d228f4b224acdb69aa"
+  },
+  "legacy": {
+    "manuals": {
+      "all": {
+        "n": 256,
+        "far": 0,
+        "batch": {
+          "exact": 255,
+          "held": 1
+        },
+        "first": {
+          "exact": 256
+        }
+      },
+      "line": {
+        "n": 160,
+        "far": 0,
+        "batch": {
+          "exact": 159,
+          "held": 1
+        },
+        "first": {
+          "exact": 160
+        }
+      },
+      "wrap": {
+        "n": 96,
+        "far": 0,
+        "batch": {
+          "exact": 96
+        },
+        "first": {
+          "exact": 96
+        }
+      },
+      "howto-argparse": {
+        "n": 32,
+        "far": 0,
+        "batch": {
+          "exact": 32
+        },
+        "first": {
+          "exact": 32
+        }
+      },
+      "howto-curses": {
+        "n": 32,
+        "far": 0,
+        "batch": {
+          "exact": 32
+        },
+        "first": {
+          "exact": 32
+        }
+      },
+      "howto-gdb_helpers": {
+        "n": 32,
+        "far": 0,
+        "batch": {
+          "exact": 32
+        },
+        "first": {
+          "exact": 32
+        }
+      },
+      "howto-ipaddress": {
+        "n": 32,
+        "far": 0,
+        "batch": {
+          "exact": 32
+        },
+        "first": {
+          "exact": 32
+        }
+      },
+      "howto-sockets": {
+        "n": 32,
+        "far": 0,
+        "batch": {
+          "exact": 32
+        },
+        "first": {
+          "exact": 32
+        }
+      },
+      "howto-sorting": {
+        "n": 32,
+        "far": 0,
+        "batch": {
+          "exact": 32
+        },
+        "first": {
+          "exact": 32
+        }
+      },
+      "howto-urllib2": {
+        "n": 32,
+        "far": 0,
+        "batch": {
+          "exact": 31,
+          "held": 1
+        },
+        "first": {
+          "exact": 32
+        }
+      },
+      "installing": {
+        "n": 32,
+        "far": 0,
+        "batch": {
+          "exact": 32
+        },
+        "first": {
+          "exact": 32
+        }
+      }
+    },
+    "editions": {
+      "polish": {
+        "n": 24,
+        "batch": {
+          "exact": 24
+        },
+        "first_proposal": {
+          "exact": 24
+        }
+      },
+      "preface": {
+        "n": 24,
+        "batch": {
+          "exact": 24
+        },
+        "first_proposal": {
+          "exact": 24
+        }
+      },
+      "wrap": {
+        "n": 24,
+        "batch": {
+          "exact": 12,
+          "held": 12
+        },
+        "first_proposal": {
+          "exact": 24
+        }
+      },
+      "repeated": {
+        "n": 24,
+        "batch": {
+          "exact": 24
+        },
+        "first_proposal": {
+          "exact": 24
+        }
+      },
+      "changed": {
+        "n": 24,
+        "batch": {
+          "held": 24
+        },
+        "first_proposal": {
+          "exact": 24
+        }
+      },
+      "removed": {
+        "n": 24,
+        "batch": {
+          "absent_unwritten": 24
+        },
+        "first_proposal": {
+          "absent_written": 24
+        }
+      }
+    }
+  },
+  "workbook": {
+    "original": [
+      14,
+      34
+    ],
+    "pageferry": [
+      14,
+      34
+    ],
+    "reference": [
+      37,
+      79
+    ],
+    "first_mark": "individually confirmed",
+    "second_mark": "batch"
+  }
+}

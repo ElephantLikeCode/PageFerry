@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>一条高亮的去向 · 页渡改版与迁移实测</title>
+<style>
+:root{--paper:#f8f6ef;--ink:#18213d;--blue:#183eac;--red:#b42f18;--muted:#505b71;--rule:#b0b6c4;--song:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;--number:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Microsoft YaHei","PingFang SC",system-ui,sans-serif;-webkit-text-size-adjust:100%;font-variant-numeric:tabular-nums}
+button,a{touch-action:manipulation}
+button{cursor:pointer;font:inherit;line-height:1.4;color:inherit;border:0;border-radius:0;background:transparent;padding:8px 2px}
+button[aria-pressed=true]{color:var(--blue);font-weight:700;box-shadow:inset 0 -3px var(--blue)}
+a{color:var(--blue);text-underline-offset:.24em;text-decoration-thickness:1px}
+button:hover,a:hover{color:var(--red)}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+main,header,footer{width:min(1160px,92%);margin:auto}
+header,footer,.line,.mode,.links,nav{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px}
+header,footer,.line{justify-content:space-between}
+header{border-bottom:1.5px solid;padding:16px 0}
+.brand{font:bold 25px/1.2 var(--song);white-space:nowrap}
+.brand i{font:italic bold .89em var(--number)}
+header a,.links a,footer a,.mode{font-size:15px}
+nav a{font-size:14px;text-decoration:none}
+nav a:last-child{font-weight:bold}
+section{padding:43px 0 60px;scroll-margin:5px}
+section+section{border-top:2px solid}
+.lead,.proofs,.split{display:grid;grid-template-columns:1fr 1fr;gap:24px 3.5%;align-items:start}
+.lead{align-items:center;margin-bottom:23px}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3{font-family:var(--song);text-wrap:balance;line-height:1.35}
+h1{font-size:clamp(36px,4.4vw,62px);letter-spacing:-.045em;margin:6px 0 12px}
+h1 span{color:var(--blue);background:linear-gradient(transparent 75%,#ffe44c 75% 91%,transparent 91%)}
+h2{font-size:clamp(26px,3.1vw,40px);letter-spacing:-.03em;margin-bottom:15px}
+h3{font-size:22px;margin:0 0 12px}
+h2 i,.plate{color:var(--red);font:italic 1.02em var(--number);margin-right:.42em;white-space:nowrap}
+.kicker,.muted,.fine,small{color:var(--muted);font-size:14px}
+.kicker{letter-spacing:.07em}
+p{margin:0 0 13px}
+.intro{font-size:17px;max-width:29em;margin:0 0 16px}
+.mode{display:flex;gap:3px 18px}
+.mode span{color:var(--muted)}
+figure img{width:100%;height:auto;display:block;background:white;outline:1px solid #c2c7d1;outline-offset:-1px}
+figcaption{font-size:15px;display:flex;align-items:baseline;justify-content:space-between;gap:8px;line-height:1.65;margin-bottom:6px}
+figcaption b{font-size:16px}
+figcaption em{color:var(--blue);font:italic 24px/1 var(--number);margin-right:3px}
+.proofs figure:last-child em{color:var(--red)}
+.footnote{margin-top:18px;border-top:1px solid var(--rule);padding-top:14px}
+.links{gap:8px 20px;padding:0}
+.ledger{font-size:16px;border-collapse:collapse;width:100%;line-height:1.55;margin:22px 0}
+.ledger th,.ledger td{border-bottom:1px solid var(--rule);text-align:left;vertical-align:middle;padding:11px 10px 11px 0;overflow-wrap:anywhere}
+.ledger thead th{color:var(--muted);font-weight:500;font-size:14px;border-block:1px solid var(--ink)}
+.ledger th:last-child,.ledger td:last-child{padding-right:0}
+.ledger tbody th{font-weight:600}
+.ledger strong{color:var(--blue)}
+.ledger .total{font-weight:700;border-block:1.5px solid var(--ink)}
+.ledger .total>*{border:0}
+.numbers{margin:12px 0 16px}
+.numbers td,.numbers thead th:not(:first-child){text-align:right}
+.numbers td{font:22px var(--number)}
+.numbers td:first-of-type{color:var(--muted)}
+.numbers td:nth-child(3){color:var(--blue)}
+.intable{border-bottom:1px solid var(--rule);padding-bottom:6px;margin-top:21px}
+.split{margin-top:26px;row-gap:22px}
+.split p:last-child{margin-bottom:0}
+.smallcaps{color:var(--muted);font-size:14px}
+.bar{border-top:1px solid var(--ink);border-bottom:1px solid var(--rule);margin-top:24px;padding:5px 0}
+#chooseVersion{gap:14px}
+#chooseVersion button{padding:7px 12px}
+#chooseVersion button[aria-pressed=true]{background:var(--ink);color:white;box-shadow:none}
+.caption{margin:14px 0;line-height:1.6;display:flex;gap:0 15px;flex-wrap:wrap}
+.caption b{color:var(--blue);min-width:9em}
+#show{width:100%;cursor:zoom-in;padding:0;display:block}
+#show img{background:white;width:100%;max-width:100%;height:auto;display:block;margin:auto;outline:1px solid #a7afc2;outline-offset:-1px}
+#show.mobile img{width:min(100%,390px)}
+#show.mobile{background:#e5e5df;padding:20px 0}
+dialog{position:fixed;border:0;padding:0;width:96vw;max-width:96vw;max-height:96vh;background:var(--paper);color:var(--ink)}
+dialog::backdrop{background:rgb(9 16 36/.8)}
+dialog .line{padding:5px 14px;border-bottom:1px solid var(--ink)}
+dialog .line button{font-weight:700;color:var(--blue)}
+#magnify{max-height:calc(94vh - 64px);overflow:auto}
+#zoomed{display:block;margin:auto}
+.observations{border-block:1px solid var(--ink);margin:25px 0}
+.entry{display:grid;grid-template-columns:26% auto;gap:20px;padding:17px 0;align-items:baseline}
+.entry+.entry{border-top:1px solid var(--rule)}
+.entry h3,.entry p{margin:0}
+.entry h3{font-size:20px}
+footer{padding:20px 0 34px;border-top:1px solid;font-size:14px}
+@media(max-width:850px){
+  .mode{gap:2px 14px}
+  .lead,.split{grid-template-columns:1fr}
+  .intro{max-width:none}
+  .lead{gap:13px}
+  h1{font-size:41px}
+  h3{font-size:20px}
+  section{padding-block:32px 40px}
+  .ledger{font-size:15px}
+  .entry{grid-template-columns:1fr;gap:8px}
+  .bar{gap:7px}
+  .lead figure{max-width:620px}
+  .proofs{gap:17px}
+  .proofs figcaption{font-size:13px}
+}
+@media(max-width:650px){
+  header{padding:14px 0;gap:12px}
+  nav{width:100%;gap:8px 14px}
+  nav a:last-child{margin-left:auto}
+  .brand{font-size:23px}
+  .proofs{grid-template-columns:1fr}
+  .lead{margin-bottom:16px}
+  h1{font-size:clamp(31px,9.8vw,41px)}
+  h2{font-size:clamp(21px,6.66vw,26px)}
+  .intro,body{font-size:15px}
+  .mode,nav a,.links a,footer a{font-size:14px}
+  .links{gap:6px 13px}
+  .kicker{font-size:13px}
+  .ledger{font-size:14px;table-layout:fixed}
+  .ledger th,.ledger td{padding-right:6px}
+  .ledger thead th{font-size:13px}
+  .numbers td{font-size:18px}
+  .numbers th:first-child{width:25%;font-size:13px;overflow-wrap:anywhere}
+  .numbers th:nth-child(2){width:10%}
+  .numbers th:nth-child(3){width:18%}
+  .numbers th:nth-child(4){width:15%}
+  .numbers th:nth-child(5){width:17%}
+  .numbers th:nth-child(6){width:15%}
+  .caption{display:block}
+  .caption b{display:block}
+  #show.mobile{padding:0}
+  .intable{gap:6px}
+  .bar .mode{gap:4px 13px}
+  .line .smallcaps{width:100%}
+}
+@media(max-width:375px){
+  .ledger{font-size:13px}
+  .ledger th,.ledger td{padding-right:3px}
+  .numbers td{font-size:17px}
+  nav{gap:8px 10px}
+  .mode{gap:3px 12px}
+  figcaption b{font-size:15px}
+}
+.printOnly{display:none}
+@media print{
+  body{background:white;font-size:11pt;color:#000}
+  header nav,.mode,.links,.bar,dialog,footer a{display:none!important}
+  section{padding:16px 0 20px;border:0}
+  section+section{break-before:page}
+  .lead,.split,.proofs{grid-template-columns:1fr 1fr}
+  #results .split{break-before:page;padding-top:15px;border-top:2px solid var(--ink)}
+  .line.intable{border:0}
+  .ledger .total>*{font-weight:700}
+  thead{display:table-header-group}
+  .printOnly{display:block}
+  #show,.caption,#screens .footnote{display:none}
+  .printOnly img{width:78%;margin:auto;height:auto;display:block;outline:1px solid var(--rule)}
+  .printOnly b{display:block;margin:5px 0 3px}
+  .printPair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+  .printPair img{width:100%}
+  .onPaperOnly{margin-top:22px;border-top:1px solid var(--rule);padding-top:14px}
+  .onPaperOnly h3{font-size:14pt;margin:0 0 8px}
+  .onPaperOnly p{margin-bottom:4px}
+  .onPaperOnly .ledger{margin:3px 0 0}
+  .onPaperOnly .ledger td,.onPaperOnly .ledger th{font:10pt/1.3 "Microsoft YaHei",sans-serif;padding:6px 0}
+  #screens p{line-height:1.55}
+  #screens .printOnly p{margin:4px 0}
+  #screens .printOnly .caption b{margin-left:11%}
+  .printOnly .caption{display:block;margin:5px 2% 12px;font-size:10pt}
+  footer{padding:12px 0}
+  .entry{grid-template-columns:26% auto}
+  figure,.entry,tr,.split{break-inside:avoid}
+  .ledger{font-size:10pt}
+  .numbers td{font-size:13pt}
+  #manualRows td,#manualRows th{padding-top:7px;padding-bottom:7px}
+  h1,h2{font-size:22pt}
+  h3{font-size:14pt}
+  .intro,.fine,.muted,.kicker{font-size:10pt}
+  a{color:inherit}
+  #show.mobile img{max-width:225px}
+  #show.mobile{padding:0}
+}
+</style>
+</head>
+<body id="top">
+<header>
+  <div class="brand">页渡 <i>PageFerry</i></div>
+  <nav aria-label="报告目录"><a href="#results">实测</a><a href="#screens">改版前后</a><a href="#others">同类产品</a><a href="PageFerry.html">试用页渡 ↗</a></nav>
+</header>
+<main>
+<section id="proof">
+  <div class="lead">
+    <div>
+      <div class="kicker">页渡 0.2　改版与迁移实测　/　2026.12.26</div>
+      <h1>一条<span>高亮</span>的去向</h1>
+      <p id="leadText" class="intro" aria-live="polite"></p>
+      <div id="language" class="mode" role="group" aria-label="选择对照样例"><span>看另一页</span><button data-val="0">中文</button><button data-val="1">English</button></div>
+    </div>
+    <figure><figcaption><b>旧版 PDF · 原始选区</b><span id="nOriginal"></span></figcaption><img id="original" width="1060" height="524" alt=""></figure>
+  </div>
+  <div class="proofs">
+    <figure><figcaption><b id="approved"></b><span id="nPageferry"></span></figcaption><img id="pageferry" width="1060" height="524" alt=""></figure>
+    <figure><figcaption><b>maforn · 默认参数</b><span id="nReference"></span></figcaption><img id="reference" width="1060" height="524" alt=""></figure>
+  </div>
+  <div class="footnote">
+    <p>这是两份实际导出的 PDF。跨行高亮在每一行都有各自的起点和终点。页渡逐行取字，参照程序先用一个大框读原文，把两行外侧的字也带了过去。这里按非空字形计数，包含标点。黄色高亮两端的外形也有差别。</p>
+    <div class="printOnly onPaperOnly"><h3 id="altTitle"></h3><p id="altNote"></p><div class="printPair"><figure><figcaption id="altPFname"></figcaption><img id="altPF" alt="另一页的页渡输出"></figure><figure><figcaption id="altRefName"></figcaption><img id="altRef" alt="另一页的参照输出"></figure></div></div>
+    <div class="links"><b>下载两页样例</b>
+      <a data-doc="old" download="01-original.pdf">原稿</a>
+      <a data-doc="new" download="02-revision.pdf">新稿</a>
+      <a data-doc="pageferry" download="03-pageferry.pdf">页渡输出</a>
+      <a data-doc="maforn" download="04-maforn.pdf">maforn 输出</a>
+    </div>
+  </div>
+</section>
+<section id="results">
+  <h2><i>01</i>八本手册，谁划得准？</h2>
+  <p>从 Python 3.12.11 和 3.13.7 的八对英文手册里，每册取 20 处单行、12 处跨行，用脚本给旧版加高亮。只取两版中都仅出现过一次、去掉空白后文字不变的片段。每条 3 至 16 个词，新旧页差均不超过 5 页。上面的演示文件不参与计分。</p>
+  <div class="line intable">
+    <div id="grouping" class="mode" role="group" aria-label="切换统计口径"><button data-val="lines">按是否跨行</button><button data-val="books">按手册</button></div>
+    <span class="smallcaps">单位为条，页渡列仅计入批量确认的结果</span>
+  </div>
+  <table class="ledger numbers" aria-label="手册中批注写入的对比">
+    <thead><tr><th scope="col" id="splitName">选区</th><th scope="col">总数</th><th scope="col">页渡<br>写准</th><th scope="col">页渡<br>待核</th><th scope="col">参照<br>写准</th><th scope="col">参照<br>多涂</th></tr></thead>
+    <tbody id="manualRows" aria-live="polite"></tbody>
+  </table>
+  <p>差距主要出现在跨行高亮。参照程序多涂的 123 条中，32 条多出一两个字形，88 条至少多出 10 个。页渡留下的 1 条在 urllib 手册里，周围文字有变化。参照程序直接写准了这条，页渡需要再点一次确认，确认后也写准了。</p>
+  <p class="muted">两边使用字节相同的输入。参照采用 <a href="https://github.com/maforn/pdf-annotations-transfer/tree/e45f454b9ae01a200ecdb03abc631b3fc9f3d240">maforn/pdf-annotations-transfer</a> 原版命令行与默认参数。页渡用脚本模拟用户批量确认。再用 PyMuPDF 读回成品，页码与覆盖的非空字形中心集合都相同才算写准。这里测的是选区保真，无法推断真实读者用时或所有 PDF 的准确率。</p>
+  <div class="printOnly onPaperOnly"><h3 id="altTableTitle"></h3><table class="ledger numbers"><thead><tr><th scope="col">分组</th><th scope="col">总数</th><th scope="col">页渡写准</th><th scope="col">待核</th><th scope="col">参照写准</th><th scope="col">多涂</th></tr></thead><tbody id="paperRows"></tbody></table></div>
+  <div class="split">
+    <div>
+      <h3>单纯换页，两边都做得好</h3>
+      <p>另做了 144 条中英文测试，包含 6 类改动。只改一点标题与位置，或在前面加两页，双方都写准了 48 条。用命令行可以省去人工确认步骤。</p>
+    </div>
+    <div>
+      <h3>原句还在，适用对象可能已变</h3>
+      <p>最危险的一组里，旧对象的规定已删，新对象仍沿用原句。旧版会把它预选出来，如果逐条照着预选确认，24 条都会贴错。新版都留给人选。这组用于改进规则，属于回归测试。</p>
+    </div>
+  </div>
+  <table class="ledger" aria-label="各二十四条受控样例的结果">
+    <thead><tr><th scope="col">改动 · 各 24 条</th><th scope="col">页渡批量确认</th><th scope="col">继续逐条确认预选位置后</th><th scope="col">maforn 默认</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">改标题和位置</th><td>24 写准</td><td>24 写准</td><td>24 写准</td></tr>
+      <tr><th scope="row">开头插两页</th><td>24 写准</td><td>24 写准</td><td>24 写准</td></tr>
+      <tr><th scope="row">一句变两行</th><td>12 写准，12 待核对</td><td>24 写准</td><td>12 写准，11 错页，1 范围偏差</td></tr>
+      <tr><th scope="row">同页重复一句</th><td>24 写准</td><td>24 写准</td><td>24 多涂另一处</td></tr>
+      <tr><th scope="row">改写后，被另一对象沿用原句</th><td>24 待核对</td><td>24 写准</td><td>24 贴给另一对象</td></tr>
+      <tr><th scope="row">删除后，被另一对象沿用原句</th><td>24 未写入</td><td>24 无预选位置</td><td>24 贴给另一对象</td></tr>
+    </tbody>
+  </table>
+  <h3>打乱页序后，页渡也会留下不少人工工作</h3>
+  <p>再把页面旋转、打乱、复制。三批 797 条标记中，635 条有唯一目标页。页渡批量写准 499 条，另外 136 条要自己看，里面有 130 条来自只选两个字形的那组。参照程序写准 13 条，多涂 65 条，错页 151 条，未写入 406 条。另有 162 条在完全相同的副本上，页渡均未批量写入，参照写入 71 条。重复页没有唯一解，这 71 条不直接判错。</p>
+  <p class="muted">乱序测试故意包含极短选区与大幅换页，很多位置超出参照程序默认 5 页的保护范围。它与既往测试有重叠，应单独看。真实手册、受控样例及乱序测试不可混算成一个分数。</p>
+  <div class="links"><a id="dataFile" download="pageferry-comparison.json">保存各组计数与输入摘要 JSON</a><a href="https://docs.python.org/3.12/download.html">原版手册系列</a><a href="https://docs.python.org/3.13/download.html">新版手册系列</a></div>
+</section>
+<section id="screens">
+  <h2><i>02</i>同一个任务，改版前后</h2>
+  <p>从首页打开「风铃街服务指南」，查看第 8 条的定位依据。旧版要点 3 次，新版点 1 次。在 1280 × 720 的窗口里，旧版还得往下翻才能读完两个候选和笔记。新版用一屏放下这几项。</p>
+  <p>还用同一批 400 条标记重跑了页渡 0.1。两版的批量结果相同。对有明确目标的 376 条，继续逐条接受预选后也都正确。其余 24 条的原句已从原处删除，旧版都预选了另一对象的位置，新版全部留空。</p>
+  <div class="line bar">
+    <div id="chooseScreen" class="mode" role="group" aria-label="选择页面">
+      <button data-val="home">首页</button><button data-val="laptop">核对</button><button data-val="mobile-home">手机首页</button><button data-val="mobile">手机核对</button><button data-val="inventory">摘录</button><button data-val="report">清单</button>
+    </div>
+    <div id="chooseVersion" class="mode" role="group" aria-label="选择版本"><button data-val="0">旧版 0.1</button><button data-val="1">新版 0.2</button></div>
+  </div>
+  <p class="caption" aria-live="polite"><b id="viewport"></b><span id="screenHint"></span></p>
+  <div class="printOnly"><p class="caption"><b>旧版 0.1　/　1280 × 720</b></p><img id="paperOld" alt="旧版打开定位依据后的核对页"><p class="caption"><b>新版 0.2　/　1280 × 720</b></p><img id="paperNew" alt="新版同一条标记的核对页"><p class="caption">同尺寸 Chrome 窗口。以上步骤由脚本实际执行，未做真人偏好或用时测试。</p></div>
+  <button id="show" aria-label="按原始尺寸查看截图"><img id="screenImage" alt=""></button>
+  <p class="muted footnote">点截图可以按原始尺寸看。截图来自本机 Chrome 的同尺寸窗口，手机画面为窄屏模拟。步骤由自动脚本记录，尚未做真人偏好或任务用时研究。新版手机核对截图额外点了一次「文字」。</p>
+</section>
+<section id="others">
+  <h2><i>03</i>其他工具强在哪？</h2>
+  <p>做迁移对照的 maforn 只有命令行。这里另外看了有图形界面的产品，按实际使用场景比较。只比较能观察到的流程，未用上述输入测它们的匹配准确度。</p>
+  <div class="observations">
+    <div class="entry"><h3><a href="https://gammapdf.com/docs/">Gamma PDF</a></h3><p>经常换稿、边读边记，我更喜欢它把整页留给正文，侧边放笔记。换稿后能用虚线和空心标记区分存疑与没找到的位置，再看旧稿截图或手动换位置。演示服务器当时已满，这部分依据官网展示和使用说明。</p></div>
+    <div class="entry"><h3><a href="https://api.draftable.com/compare/tZUPIQcidxHA">Draftable 示例</a></h3><p>若目标是通读所有改动，双栏全文、滚动同步和变更清单更好用。我在示例里点了一处日期修改，可以联动两份文件。页渡是围绕原有批注核对，没做批注的变化可能完全看不到。</p></div>
+    <div class="entry"><h3><a href="https://helpx.adobe.com/acrobat/desktop/share-and-review-documents/review-documents/compare-documents.html">Adobe Acrobat</a></h3><p>从官方界面看，变更总览和处理状态适合审阅整份文件。页渡只给批注做去留决定，无法替代完整的差异报告。</p></div>
+    <div class="entry"><h3><a href="https://support.bluebeam.com/online-help/revu20/Content/RevuHelp/Menus/Batch/Slip-Sheet/Batch-Slip-Sheet--T.htm">Bluebeam Revu</a></h3><p>成套图纸换页时，批量组织多份文件和匹配页面更重要。它有专门的换页工作区，页渡一次只处理一对文件。</p></div>
+    <div class="entry"><h3><a href="https://www.zotero.org/support/pdf_reader">Zotero</a></h3><p>做长期研究笔记，原文、批注和可编辑笔记能同时看，还能拖动批注写入笔记。页渡的单份摘录更适合临时找一句评论，或把嵌入的笔记一次带走。</p></div>
+  </div>
+  <p><b>我会在什么情况下用页渡？</b> 手里刚好有两份 PDF，想把旧稿的几百条高亮带过去，又担心相同的句子已经换了位置或适用对象。这时先处理原文和周围内容一致的标记，再在两处候选间核对，能直接拿到一份可在其他阅读器里打开的副本。扫描图、手绘涂鸦和只存在阅读器数据库里的笔记不适合这个流程。</p>
+</section>
+</main>
+<footer><span>页渡 0.2　/　数据与图像均内置，访问外部资料需联网。</span><a href="#top">回到样例 ↑</a></footer>
+<dialog id="viewer" aria-labelledby="zoomLabel"><div class="line"><b id="zoomLabel"></b><button id="closeViewer" autofocus>关闭 ×</button></div><div id="magnify" tabindex="0"><img id="zoomed" alt=""></div></dialog>
+<script>
+"use strict";
+const data=@@DATA@@, img=@@IMAGES@@, pdf=@@PDFS@@;
+const el=id=>document.getElementById(id);
+function mode(id,value,render){
+  const items=Array.from(el(id).querySelectorAll("button"));
+  function select(b){
+    for(const it of items)it.setAttribute("aria-pressed",String(it===b));
+    render(b.dataset.val);
+  }
+  for(const b of items)b.onclick=()=>select(b);
+  select(items.find(b=>b.dataset.val===value));
+}
+mode("language","0",i=>{
+  const chinese=i==="0";
+  el("leadText").textContent=chinese?"原稿只划了「请提前预约，并携带纸质凭证。」加一个小标题后，哪份副本还能把高亮留在这句话上？":"原稿只选了 “Reserve a seat today and bring your pass.” 这句话。开门时间和领取钥匙的说明原本都在选区外。";
+  const j=chinese?1:0;
+  el("altTitle").textContent=chinese?"第二页 · 英文跨行选区":"第一页 · 中文跨行选区";
+  el("altNote").textContent=chinese?"这句预约和携带证件的提醒在旧稿中覆盖了 34 个非空字形，开门时间和取钥匙的说明不在选区内。":"原稿只划了「请提前预约，并携带纸质凭证。」共 14 个非空字形。";
+  el("altPFname").textContent="页渡 · "+(chinese?"批量确认":"单条确认")+" · "+data.workbook.pageferry[j]+" 个字形";
+  el("altRefName").textContent="maforn · 默认参数 · "+data.workbook.reference[j]+" 个字形";
+  el("altPF").src=img["pageferry-"+j];el("altRef").src=img["reference-"+j];
+  el("approved").textContent=chinese?"页渡 · 单条确认":"页渡 · 批量确认";
+  for(const [key,name,action] of [["original","旧稿","只划了跨行的一句"],["pageferry","页渡副本","保留了原句的范围"],["reference","参照副本","两行都被多涂了"]]){
+    const n=data.workbook[key][i], label=el("n"+key[0].toUpperCase()+key.slice(1));
+    const count=document.createElement("em");count.textContent=n;
+    label.replaceChildren(count," 个字形");
+    el(key).alt=(chinese?"中文":"英文")+name+"，覆盖 "+n+" 个字形，"+action;
+    el(key).src=img[key+"-"+i];
+  }
+});
+el("paperOld").src=img["v01-laptop"];el("paperNew").src=img.laptop;
+const books=[["howto-argparse","argparse"],["howto-curses","curses"],["howto-gdb_helpers","GDB 辅助"],["howto-ipaddress","ipaddress"],["howto-sockets","套接字"],["howto-sorting","排序"],["howto-urllib2","urllib"],["installing","安装指南"]];
+mode("grouping","lines",group=>{
+  const lines=[["line","单行"],["wrap","跨行"]];
+  el("altTableTitle").textContent=group==="lines"?"同一批标记，按手册分组":"同一批标记，按是否跨行分组";
+  function fill(node,names){
+  el(node).replaceChildren();
+  el("splitName").textContent=group==="lines"?"选区":"手册";
+
+  for(const [key,label] of [...names,["all","合计"]]){
+    const m=data.manuals[key],row=document.createElement("tr"),th=document.createElement("th");
+    th.textContent=label;th.scope="row";row.append(th);
+    for(const number of [m.n,m.batch.exact,m.batch.held||0,m.reference.exact,m.reference.extra||0]){
+      const cell=document.createElement("td");cell.textContent=number;row.append(cell);
+    }
+    if(key==="all")row.className="total";
+    el(node).append(row);
+  }
+  }
+  fill("manualRows",group==="lines"?lines:books);
+  fill("paperRows",group==="lines"?books:lines);
+});
+for(const a of document.querySelectorAll("[data-doc]"))a.href=pdf[a.dataset.doc];
+el("dataFile").href="data:application/json;charset=utf-8,"+encodeURIComponent(JSON.stringify(data,null,2));
+const captions={
+  home:["两个文件框并排，复杂的示例藏在帮助里。","两份文件可以一起选。两组示例都能从首页直接进入。"],
+  laptop:["打开了定位依据，第二个候选和原来的笔记还在下面。","第 8 条的原文、改动、定位依据、两个候选和笔记同屏。"],
+  "mobile-home":["旧版的两个选择区在窄屏上分开排列。","先看到选文件的操作，也可以直接切到单份摘录。"],
+  mobile:["旧版点开定位依据后，要继续滚动才能仔细比较。","选「文字」后省掉了页面截图，两处候选和笔记可以一起看。"],
+  inventory:["旧版从旧稿进入单份摘录，圆角弹窗里还有多条强调色。","读一份 PDF 和迁移批注各有入口，保留了原来的 Markdown 摘录功能。"],
+  report:["核对记录由独立的条目组成。","核对清单用行距和分隔线区分条目，可单独保存和打印。"]
+};
+let screenKey=matchMedia("(max-width:650px)").matches?"mobile":"laptop",version=1;
+function refresh(){
+  const picture=el("screenImage"),mobile=screenKey.startsWith("mobile");
+  el("show").classList.toggle("mobile",mobile);
+  el("screenHint").textContent=captions[screenKey][version];
+  const label=document.querySelector("#chooseScreen [data-val='"+screenKey+"']").textContent;
+  const title=label+" · "+(version?"0.2":"0.1");
+  picture.alt=title+"，"+el("screenHint").textContent;
+  el("zoomLabel").textContent=title;
+  picture.onload=()=>el("viewport").textContent=title+"　"+picture.naturalWidth+" × "+picture.naturalHeight;
+  picture.src=img[(version?"":"v01-")+screenKey];
+}
+mode("chooseScreen",screenKey,value=>{screenKey=value;refresh()});
+mode("chooseVersion","1",value=>{version=Number(value);refresh()});
+el("show").onclick=()=>{
+  el("zoomed").src=el("screenImage").src;el("zoomed").alt=el("screenImage").alt;
+  el("viewer").showModal();el("magnify").scrollTo(0,0);
+};
+el("closeViewer").onclick=()=>el("viewer").close();
+for(const link of document.querySelectorAll("a[href^='https://']")){
+  link.target="_blank";link.rel="noopener noreferrer";
+}
+</script>
+</body>
+</html>
