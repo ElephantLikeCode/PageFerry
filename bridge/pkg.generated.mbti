@@ -1,0 +1,21 @@
+// Generated file, DON'T EDIT IT
+package "ElephantLikeCode/page_ferry/bridge"
+
+import {
+  "ElephantLikeCode/page_ferry",
+}
+
+// Values
+pub fn prepare(String) -> @page_ferry.Book?
+
+pub fn resolve(@page_ferry.Book?, @page_ferry.Book?, Int32, Int32, Int32) -> String
+
+pub fn valid(@page_ferry.Book?) -> Bool
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

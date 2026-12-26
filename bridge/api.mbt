@@ -21,3 +21,15 @@ pub fn resolve(a : @core.Book?, b : @core.Book?, page : Int32, left : Int32, rig
     _ => "null"
   }
 }
+
+///|
+#export_name("selectGlyphs")
+pub fn select_glyphs(g : FixedArray[Double],areas : FixedArray[Double]) -> String {
+  @json.ToJson::to_json(@core.select_glyphs(g,areas)).stringify()
+}
+
+///|
+#export_name("quadPoints")
+pub fn quad_points(g : FixedArray[Double],start : Int32,end : Int32) -> String {
+  @json.ToJson::to_json(@core.new_quads(g,start,end)).stringify()
+}

@@ -1,0 +1,54 @@
+// Generated file, DON'T EDIT IT
+package "ElephantLikeCode/page_ferry"
+
+import {
+  "moonbitlang/core/json",
+}
+
+// Values
+pub fn locate(Book, Book, Span) -> Verdict
+
+// Errors
+
+// Types and methods
+#derive(@json.FromJson)
+pub(all) struct Book {
+  pages : Array[Page]
+}
+pub fn Book::check(Self) -> Bool
+pub fn Book::valid(Self, Span) -> Bool
+
+#derive(@json.FromJson, @json.ToJson)
+pub(all) struct Page {
+  text : String
+  lines : Array[Int32]
+}
+
+#derive(@json.ToJson)
+pub(all) struct Proposal {
+  to : Span
+  exact : Bool
+  text_score : Int32
+  context_score : Int32
+  score : Int32
+  evidence : String
+}
+
+#derive(Eq, @json.FromJson, @json.ToJson)
+pub(all) struct Span {
+  page : Int32
+  start : Int32
+  end : Int32
+}
+
+#derive(@json.ToJson)
+pub(all) struct Verdict {
+  status : String
+  reason : String
+  choices : Array[Proposal]
+  risks : Array[String]
+}
+
+// Type aliases
+
+// Traits
