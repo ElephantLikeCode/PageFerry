@@ -12,6 +12,7 @@ fn Book::label(self : Book, s : Span) -> String {
   }
   let prev = p.row(line-1)
   if prev.length() < 3 || prev.length()>78 { return "" }
+  if line==1 && self.running(prev) {return ""}
   if prev.has_suffix(".") || prev.has_suffix("。") || prev.has_suffix("!") ||
      prev.has_suffix("！") || prev.has_suffix("；") || prev.has_suffix(";") { return "" }
   if before.length()>24 && prev.length()>42 { return "" }
@@ -44,6 +45,8 @@ fn scope_changed(a : Book, x : Span, b : Book, y : Span) -> Bool {
 /// anchors must refer to one and only one plausible gap, on the same page.
 /// An empty gap is evidence of a deletion, not of an empty highlight.
 fn enclosure(a : Book, x : Span, b : Book) -> Span? {
+  if terminal_region(a,x,b) is Some(t) {return Some(t)}
+  let topic=a.topic(x)
   // First use the longer, more distinctive left context. A right token
   // need only be unique *within those neighborhoods*, not in the whole
   // book. This covers reference manuals with recurring revision notices.
@@ -58,6 +61,8 @@ fn enclosure(a : Book, x : Span, b : Book) -> Span? {
       if r.length()<m || (n<12 && m>n+10) {continue}
       let mut count=0
       let mut winner:Span?=None
+      let mut topical:Span?=None
+      let mut supports=0
       for i in ls {
         let page=b.pages[i.page]
         let limit=(i.end+max_gap+m).min(page.text.length())
@@ -67,16 +72,22 @@ fn enclosure(a : Book, x : Span, b : Book) -> Span? {
             None => break
             Some(pos) => {
               count+=1
-              winner=Some({page:i.page,start:i.end,end:from+pos})
+              let z:Span={page:i.page,start:i.end,end:from+pos}
+              winner=Some(z)
+              if topic!="" && b.topic(z)==topic {
+                topical=Some(z)
+                supports+=1
+              }
               from+=pos+1
             }
           }
-          if count>1 {break}
+          if count>1 && (topic=="" || supports>1 || count>=48) {break}
         }
-        if count>1 {break}
+        if count>1 && (topic=="" || supports>1 || count>=48) {break}
       }
       if count==1 {return winner}
-      if count>1 {break}
+      if count<48 && supports==1 {return topical}
+      if count>1 && (topic=="" || supports>1 || count>=48) {break}
     }
   }
   None

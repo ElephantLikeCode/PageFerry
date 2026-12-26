@@ -15,8 +15,9 @@ pub fn locate(a : Book,b : Book,x : Span) -> Verdict {
   let options:Array[Proposal]=[]
   for y in hits {
     let c=context(a,x,b,y)
-    let penalty=if scope_changed(a,x,b,y) {16} else {0}
-    let stable=region==Some(y)
+    let conflict=chapter_conflict(a,x,b,y)
+    let penalty=if conflict {24} else if scope_changed(a,x,b,y) {16} else {0}
+    let stable=region==Some(y) && !conflict
     options.push({to:y,exact:true,text_score:100,context_score:c,score:c-penalty+(if stable{32}else{0}),evidence:if stable{"block"}else{"quote"}})
   }
   options.sort_by((l,r)=> r.score.compare(l.score))
@@ -34,7 +35,7 @@ pub fn locate(a : Book,b : Book,x : Span) -> Verdict {
     let scarce=q.length()<3
     let weak=top.context_score<(if options.length()>1 {66}else{49})
     let overflow=hits.length()>=120 || copies.length()>=120
-    scope=scope_changed(a,x,b,y) && !(region==Some(y) && a.pages[x.page].line(x.start)>1)
+    scope=chapter_conflict(a,x,b,y) || scope_changed(a,x,b,y)
     occupied=region!=Some(y) && !overflow && competing_source(a,x,b,y,copies)
     if scope {flags.push("scope")}
     if occupied {flags.push("claimed")}
@@ -60,7 +61,7 @@ pub fn locate(a : Book,b : Book,x : Span) -> Verdict {
           break
         }
       }
-      if !owned && (region is None || region!=best) && (best is None || !clear || c+4>=options[0].context_score) && (c>=56 || sim>=62) {
+      if !owned && (region is None || region!=best || (scope && options[0].evidence!="block")) && (best is None || !clear || c+4>=options[0].context_score) && (c>=56 || sim>=62) {
         changed=true
         reason="slot"
         flags.push("revision")

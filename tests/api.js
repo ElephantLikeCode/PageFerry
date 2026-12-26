@@ -48,23 +48,11 @@ window.testing.demo=async()=>{
   const docs=await Promise.all(["demoA","demoB"].map(async key=>to64(await resource(key))));
   return await testing.align([...docs,true]);
 };
-window.testing.around=async([o,n])=>{
- const {a,b,rows}=await compareFiles(asPDF(o,"a.pdf"),asPDF(n,"b.pdf"));
+
+window.testing.cacheIndex=async([old,newer])=>{
+ const a=await createBook(asPDF(old,"a.pdf"),"old");
+ const b=await createBook(asPDF(newer,"b.pdf"),"new");
  try {
-  return rows.map(r=>{
-   const x=r.from,v=a.pages[x.page].text;
-   const contextStart=v.slice(x.start-27,x.start),contextEnd=v.slice(x.end,x.end+26);
-   const parts=[];
-   for(const k of [16,10,7]){
-     const l=contextStart.slice(-k),r=contextEnd.slice(0,k);
-     if(!l)continue;
-     for(const [j,p] of b.pages.entries()){
-       let off=-1;while((off=p.text.indexOf(l,off+1))>=0){
-         if(parts.length<10)parts.push([j+1,k,p.text.slice(off-10,off+k+45)]);
-       }
-     }
-   }
-   return {old:clipText(a,x),contextStart,contextEnd,reason:r.reason,parts};
-  })
+   return {a:plainPages(a),b:plainPages(b),src:a.rows.map(r=>({span:r.from,issue:r.issue,id:r.body.slice(0,80)}))};
  }finally{await a.destroy();await b.destroy()}
 };
