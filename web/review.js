@@ -36,6 +36,16 @@ function headingText(book,span,token){
   const begin=page.text.lastIndexOf(token,Math.max(0,span.start-token.length));
   return begin<0?"":simplify(describe(page,begin,begin+token.length));
 }
+function supportText(r,print=false){
+  if(r.manual||r.boundaries?.length!==2)return "";
+  const [a,b]=r.boundaries;
+  const page=a.page+1;
+  const quote=s=>esc(simplify(clipText(project.b,s)));
+  const body='<div class="witness"><span>前文</span> <bdi>'+quote(a)+'</bdi><span>后文</span> <bdi>'+quote(b)+'</bdi></div>';
+  const title="两版都只出现了一次的前后文 · 新版第 "+page+" 页";
+  return print?'<div class="support"><small>'+title+'</small>'+body+'</div>':
+    '<details class="support"><summary>查看两处定位依据</summary><p>'+title+'</p>'+body+'</details>';
+}
 function comparisonNote(r,signals){
   const o=headingText(project.a,r.from,r.label),candidate=r.choices[r.chosen];
   const n=headingText(project.b,candidate?.to,candidate?.label);
@@ -241,7 +251,7 @@ function paint(){
   const [was,now,signals]=annotatedDiff(row);
   const explanation=issues[reason]||"请检查原文和新版的对应位置。";
   put("focus",'<div class="explain '+(row.status==="same"&&!row.manual?"calm":"")+'">'+
-    esc(explanation)+comparisonNote(row,signals)+'</div><div class="papers">'+card("old",row,was)+card("new",row,now)+'</div>'+
+    esc(explanation)+comparisonNote(row,signals)+supportText(row)+'</div><div class="papers">'+card("old",row,was)+card("new",row,now)+'</div>'+
     switchMarkup(row)+noteMarkup(row));
   $("focus").scrollTop=0;
   if(matchMedia("(max-width: 760px)").matches)window.scrollTo(0,0);

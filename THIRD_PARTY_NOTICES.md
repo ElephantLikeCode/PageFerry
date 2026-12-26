@@ -6,7 +6,7 @@ annotation identifiers, original quadrilaterals, subjects and opacity.
 The offline build embeds license texts for PDF.js, its data files, fonts,
 WebAssembly modules, and pdf-lib. Choose 使用说明 → 第三方许可 to retrieve them.
 
-The original fictional field guide embeds a subset of Noto Sans SC (SIL OFL
+The fictional field guide and desk workbook embed a subset of Noto Sans SC (SIL OFL
 1.1). It is distributed inside PDF documents. Test generators and independent
 read-back tools are development dependencies, not part of the reader.
 No third-party annotation-transfer code or benchmark PDF is bundled.

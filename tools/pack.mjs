@@ -65,10 +65,12 @@ const assets={
 if(has("examples/before.pdf") && has("examples/after.pdf")){
   assets.demoA=packed(read("examples/before.pdf"));
   assets.demoB=packed(read("examples/after.pdf"));
+  assets.deskA=packed(read("examples/desk-old.pdf"));
+  assets.deskB=packed(read("examples/desk-new.pdf"));
 }
 const testing=process.argv.includes("--qa");
 if(!testing&&!assets.demoA)throw Error("Build the example PDFs first.");
-const modules=["boot","reader","writer","review","position","session","app"];
+const modules=["boot","reader","writer","review","position","session","inventory","app"];
 const code=modules.filter(p=>!testing||has("web/"+p+".js")).map(p=>source("web/"+p+".js")).join("\n");
 const html=has("web/index.html")?source("web/index.html"):'<!doctype html><html><meta charset="utf-8"><body><!--PAGEFERRY--></body></html>';
 const css=has("web/style.css")?source("web/style.css"):"";

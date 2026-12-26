@@ -112,3 +112,34 @@ pub fn frame(
     None => "null"
   }
 }
+
+///|
+#export_name("boundaries")
+pub fn boundaries(
+  a : @core.Book?,
+  b : @core.Book?,
+  page : Int32,
+  start : Int32,
+  end : Int32,
+) -> String {
+  match (a, b) {
+    (Some(x), Some(y)) =>
+      @json.ToJson::to_json(
+        @core.boundary_evidence(x, { page, start, end, }, y),
+      ).stringify()
+    _ => "[]"
+  }
+}
+
+///|
+#export_name("inspectNotes")
+pub fn inspect_notes(input : String, as_markdown : Bool) -> String {
+  let source : @core.SourceNotes = @json.from_json(@json.parse(input)) catch {
+    _ => return ""
+  }
+  if as_markdown {
+    @core.notes_markdown(source)
+  } else {
+    @json.ToJson::to_json(@core.inventory(source)).stringify()
+  }
+}

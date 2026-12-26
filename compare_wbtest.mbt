@@ -42,3 +42,16 @@ test "do not cut a surrogate pair inside a diff" {
   assert_eq(c.parts[1].before, "🚢")
   assert_eq(c.parts[1].after, "🚀")
 }
+
+///|
+test "keep moved parts of a short Chinese replacement readable" {
+  let x = compare_text(
+    "取件时需要提供纸质凭证。", "取件时无需提供纸质凭证。",
+  )
+  assert_eq(x.parts.length(), 3)
+  assert_eq(x.parts[1].before, "需要")
+  assert_eq(x.parts[1].after, "无需")
+  assert_true(x.cues.contains("condition"))
+  let y = compare_text("A需B", "C需D")
+  assert_eq(y.parts.length(), 3)
+}

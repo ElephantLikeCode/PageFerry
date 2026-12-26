@@ -206,5 +206,46 @@ pub fn compare_text(before : String, after : String) -> Comparison {
     let keep = chars_between(x, nx - tail, nx)
     out.push({ same: true, before: keep, after: keep, })
   }
-  { parts: out, cues: cue_parts(out, before, after), truncated: big, }
+  let compact = coalesce_replacements(out)
+  { parts: compact, cues: cue_parts(compact, before, after), truncated: big, }
+}
+
+///|
+/// A single moved character often joins a CJK replacement. For example,
+/// aligning 需要 with 无需 leaves 需 highlighted on neither side, while the
+/// other two characters appear on different sides of it. Keep such a
+/// replacement legible without changing either of the underlying strings.
+fn coalesce_replacements(parts : Array[Edit]) -> Array[Edit] {
+  let out : Array[Edit] = []
+  let mut i = 0
+  while i < parts.length() {
+    let a = parts[i]
+    if !a.same && i + 2 < parts.length() {
+      let mid = parts[i + 1]
+      let b = parts[i + 2]
+      if mid.same &&
+        mid.before.length() == 1 &&
+        !b.same &&
+        ((a.before == "" && b.after == "") || (a.after == "" && b.before == "")) &&
+        a.before.length() +
+        a.after.length() +
+        b.before.length() +
+        b.after.length() <=
+        6 {
+        let c = mid.before[0].to_int()
+        if c >= 0x3400 && c <= 0x9fff {
+          out.push({
+            same: false,
+            before: a.before + mid.before + b.before,
+            after: a.after + mid.after + b.after,
+          })
+          i += 3
+          continue
+        }
+      }
+    }
+    out.push(a)
+    i += 1
+  }
+  out
 }

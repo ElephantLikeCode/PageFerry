@@ -23,6 +23,14 @@ test "two stable boundaries beat a copied heading on another page" {
   assert_eq(v.choices[0].to.page, 1)
   assert_eq(b.quote(v.choices[0].to), "请提前二十分钟到站。")
   assert_true(v.choices.any(c => c.exact))
+  let bounds = boundary_evidence(
+    a,
+    { page: 0, start, end: start + q.length(), },
+    b,
+  )
+  assert_eq(bounds.length(), 2)
+  assert_eq(b.quote(bounds[0]), l)
+  assert_eq(b.quote(bounds[1]), r)
 }
 
 ///|

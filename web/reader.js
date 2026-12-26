@@ -239,6 +239,9 @@ async function dispatchCore(src,dst,spans,progress,signal){
       for(const span of inputs){
         const result=span?JSON.parse(core.resolve(old,next,span.page,span.start,span.end)):null;
         if(result){
+          if(result.reason==="interval"||result.reason==="outside"){
+            result.boundaries=JSON.parse(core.boundaries(old,next,span.page,span.start,span.end));
+          }
           if(result.reason==="surrounding"){
             const point=result.choices[0].to;
             result.frame=JSON.parse(core.frame(old,span.page,span.start,span.end));

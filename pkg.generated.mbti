@@ -6,13 +6,19 @@ import {
 }
 
 // Values
+pub fn boundary_evidence(Book, Span, Book) -> Array[Span]
+
 pub fn compare_text(String, String) -> Comparison
+
+pub fn inventory(SourceNotes) -> Inventory
 
 pub fn locate(Book, Book, Span) -> Verdict
 
 pub fn new_quads(FixedArray[Double], Int32, Int32) -> Array[Double]
 
 pub fn note_bounds(FixedArray[Double], Double, Double) -> Array[Double]
+
+pub fn notes_markdown(SourceNotes) -> String
 
 pub fn reconcile(Array[Claim]) -> Array[Review]
 
@@ -61,6 +67,34 @@ pub(all) struct Edit {
 }
 
 #derive(@json.FromJson, @json.ToJson)
+pub(all) struct Entry {
+  page : Int32
+  kind : String
+  issue : String
+  quote : String
+  note : Message
+  replies : Array[Message]
+}
+
+#derive(@json.ToJson)
+pub(all) struct Inventory {
+  annotated_pages : Int32
+  anchored : Int32
+  manual : Int32
+  other : Int32
+  total : Int32
+  replies : Int32
+  no_text : Bool
+  partial : Bool
+}
+
+#derive(@json.FromJson, @json.ToJson)
+pub(all) struct Message {
+  author : String
+  body : String
+}
+
+#derive(@json.FromJson, @json.ToJson)
 pub(all) struct Page {
   text : String
   lines : Array[Int32]
@@ -92,6 +126,15 @@ pub(all) struct Selection {
   holes : Int32
   used : Int32
   missed : Int32
+}
+
+#derive(@json.FromJson)
+pub(all) struct SourceNotes {
+  title : String
+  page_count : Int32
+  empty : Int32
+  failed : Int32
+  entries : Array[Entry]
 }
 
 #derive(Eq, @json.FromJson, @json.ToJson)

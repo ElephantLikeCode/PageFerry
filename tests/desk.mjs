@@ -21,13 +21,21 @@ await run(async page=>{
    const correct=simple(await page.locator(".new .excerpt").innerText())===simple(z);
    const proposed=await page.locator("[data-alt]").count();
    const blocked=await row.locator(".badge.changed,.badge.review").count()===1;
+   assert.equal(await page.locator(".support summary").count(),1);
    const label=(await loc("focus").innerText()).split("\n")[0];
    results.push({topic,correct,proposed,blocked,label});
    if(!correct||proposed<2||!blocked)continue;
    if(i===7){
      await page.waitForFunction(()=>document.querySelector("#canvasnew")?.width>300);
      await page.waitForTimeout(300);
+     await page.locator(".support summary").click();
+     const block=await page.locator(".witness").innerText();
+     assert.ok(block.includes("申诉")&&block.includes("常设窗口"),block);
+     assert.equal(await page.locator(".new .excerpt mark").first().textContent(),"无需");
      await page.screenshot({path:"qa/desk-change.png"});
+     await page.setViewportSize({width:350,height:814});
+     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+     await page.setViewportSize({width:1380,height:940});
      await page.locator('[data-alt="1"]').click();
      assert.equal(simple(await page.locator(".new .excerpt").innerText()),simple(q));
      await page.locator('[data-alt="0"]').click();
@@ -40,7 +48,11 @@ await run(async page=>{
  const failed=results.filter(r=>!r.correct||r.proposed<2||!r.blocked);
  assert.deepEqual(failed,[]);
  assert.equal(await loc("trackN").textContent(),"12");
- await loc("exportBtn").click();const pending=page.waitForEvent("download");
+ await loc("exportBtn").click();
+ const report=page.waitForEvent("download");await loc("report").click();
+ await (await report).saveAs(path.resolve("qa/desk-report.html"));
+ assert.equal((fs.readFileSync("qa/desk-report.html","utf8").match(/class="witness"/g)||[]).length,12);
+ const pending=page.waitForEvent("download");
  await loc("savePDF").click();await (await pending).saveAs(path.resolve("qa/desk-approved.pdf"));
  console.log("12/12 copied passages: all held for review, edited text first and unchanged decoy available.");
 },{qa:false,width:1380,height:940});

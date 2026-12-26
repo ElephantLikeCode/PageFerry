@@ -1,0 +1,5 @@
+import {
+  "ElephantLikeCode/page_ferry" @ferry,
+}
+
+pkgtype(kind: "executable")

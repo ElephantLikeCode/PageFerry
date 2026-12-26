@@ -206,3 +206,26 @@ fn check_interval(a : Book, x : Span, b : Book, result : Verdict) -> Verdict {
     risks,
   }
 }
+
+///|
+/// Reveal the two actual destination lines that justify a displaced-quote
+/// decision. No confidence percentage is inferred from a ranking score.
+pub fn boundary_evidence(a : Book, x : Span, b : Book) -> Array[Span] {
+  guard a.valid(x) && outer_interval(a, x, b) is Some(gap) else { return [] }
+  let p = b.pages[gap.page]
+  let l = p.line(gap.start) - 1
+  let r = p.line(gap.end)
+  if l < 0 || r < 0 || r >= p.lines.length() {
+    return []
+  }
+  let first : Span = { page: gap.page, start: p.lines[l], end: gap.start, }
+  let second : Span = {
+    page: gap.page,
+    start: gap.end,
+    end: p.lines[r] + p.row(r).length(),
+  }
+  if !b.valid(first) || !b.valid(second) {
+    return []
+  }
+  [first, second]
+}

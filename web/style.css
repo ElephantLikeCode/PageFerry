@@ -387,3 +387,27 @@ dialog.wide{width:min(850px,97vw)}
 @media(max-width:760px){.loader{position:relative}.pass:has(#swap:not([hidden])){display:flex;position:absolute;top:50%;right:20px;z-index:2;transform:translateY(-50%) rotate(90deg)}}
 
 .excerpt u{text-decoration-thickness:2px;text-underline-offset:.25em}
+
+.support{font-size:14px;line-height:1.6;margin-top:7px}
+.support summary{cursor:pointer;display:list-item;width:max-content;text-decoration:underline;text-underline-offset:3px;font-weight:600}
+.support summary:hover{color:#004e40}
+.support p{margin:9px 0 5px;font-size:13px}
+.witness{display:grid;grid-template-columns:2.7em minmax(0,1fr);gap:4px;overflow-wrap:anywhere}
+.witness span{font-weight:700}
+@media(max-width:760px){.support{font-size:13px}.support summary{padding:4px 0}}
+
+dialog.inventory{width:min(650px,95vw)}
+.inventory .fileStatus{color:var(--second);font-size:14px}
+.scanSummary{color:#235548;background:#e6f2e9;padding:12px 16px;border-left:3px solid #509a7b;line-height:1.7}
+.scanSummary b{font-size:18px;margin-right:9px}
+.scanDetail{font-size:14px;margin-top:12px;color:var(--second)}
+.scanBar{display:flex;gap:12px;align-items:center;justify-content:space-between;margin:18px 0 12px;font-size:14px}
+.scanBar input{flex:1;min-width:0}
+.scanItem{padding:13px 0 16px;border-top:1px solid var(--line);line-height:1.65;font-size:15px}
+.scanItem h3{font-size:13px;color:#127568;font-weight:600;margin-bottom:5px}
+.scanItem h3 em{font-style:normal;color:#865325;font-weight:500}
+.scanMessage{white-space:pre-wrap;font-size:14px;margin-top:6px}
+#modalContent .scanItem p{background:#fff7da;padding:8px 12px;white-space:pre-wrap;margin:8px 0}
+.scanWarn{font-size:14px;color:#77501b;margin:14px 0}
+#scanMore{width:100%}
+@media(max-width:390px){.inventory #modalActions{gap:6px;justify-content:space-between}.inventory #modalActions button{font-size:13px;padding-inline:8px}.scanDetail{font-size:13px}}

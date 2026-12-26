@@ -6,9 +6,13 @@ import {
 }
 
 // Values
+pub fn boundaries(@page_ferry.Book?, @page_ferry.Book?, Int32, Int32, Int32) -> String
+
 pub fn comparison(String, String) -> String
 
 pub fn frame(@page_ferry.Book?, Int32, Int32, Int32) -> String
+
+pub fn inspect_notes(String, Bool) -> String
 
 pub fn note_bounds(FixedArray[Double], Double, Double) -> String
 
