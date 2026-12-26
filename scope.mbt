@@ -44,25 +44,40 @@ fn scope_changed(a : Book, x : Span, b : Book, y : Span) -> Bool {
 /// anchors must refer to one and only one plausible gap, on the same page.
 /// An empty gap is evidence of a deletion, not of an empty highlight.
 fn enclosure(a : Book, x : Span, b : Book) -> Span? {
-  for n in [44,24,12,7] {
+  // First use the longer, more distinctive left context. A right token
+  // need only be unique *within those neighborhoods*, not in the whole
+  // book. This covers reference manuals with recurring revision notices.
+  let max_gap=(3*(x.end-x.start)).max(80)
+  for n in [48,32,24,18,12,8,6] {
     let l=a.left(x,n)
-    let r=a.right(x,n)
-    if l.length()<n || r.length()<n {continue}
-    let ls=b.occurrences(l,28)
-    if ls.is_empty() || ls.length()==28 {continue}
-    let rs=b.occurrences(r,28)
-    if rs.is_empty() || rs.length()==28 {continue}
-    let mut count=0
-    let mut winner:Span?=None
-    for i in ls {
-      for j in rs {
-        if i.page==j.page && i.end<=j.start && j.start-i.end<=(3*(x.end-x.start)).max(80) {
-          count+=1
-          winner=Some({page:i.page,start:i.end,end:j.start})
+    if l.length()<n {continue}
+    let ls=b.occurrences(l,65)
+    if ls.is_empty() || ls.length()==65 {continue}
+    for m in [32,20,14,10,7] {
+      let r=a.right(x,m)
+      if r.length()<m || (n<12 && m>n+10) {continue}
+      let mut count=0
+      let mut winner:Span?=None
+      for i in ls {
+        let page=b.pages[i.page]
+        let limit=(i.end+max_gap+m).min(page.text.length())
+        let mut from=i.end
+        while from+m<=limit {
+          match page.text[from:limit].find(r[:]) {
+            None => break
+            Some(pos) => {
+              count+=1
+              winner=Some({page:i.page,start:i.end,end:from+pos})
+              from+=pos+1
+            }
+          }
+          if count>1 {break}
         }
+        if count>1 {break}
       }
+      if count==1 {return winner}
+      if count>1 {break}
     }
-    if count==1 {return winner}
   }
   None
 }

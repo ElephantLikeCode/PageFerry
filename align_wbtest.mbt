@@ -72,3 +72,17 @@ test "two flanks directly joined provide deletion evidence" {
   assert_eq(v.reason,"removed")
   assert_eq(v.choices.length(),0)
 }
+
+
+///|
+test "a frequently occurring right flank must not suppress a distinctive left anchor" {
+  let a=book(["whentheapplicationruns","no).","addedinversion3.4.","newchapter."])
+  let lead=book(["whentheapplicationruns","yes).","addedinversion3.4.","changedinthenextedition."])
+  let repeated=book(["optionsandsettings","no).","addedinversion3.4.","referencetable."])
+  let b:Book={pages:Array::make(71,repeated.pages[0])}
+  b.pages[37]=lead.pages[0]
+  let v=locate(a,b,a.occurrences("no).",1)[0])
+  assert_eq(v.status,"changed")
+  assert_eq(v.choices[0].to.page,37)
+  assert_eq(b.quote(v.choices[0].to),"yes).")
+}
