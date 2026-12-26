@@ -4,7 +4,17 @@ function highlightDiff(a,b) {
   if(a===b||!a||!b||normalizeSpaces(a)===normalizeSpaces(b))return [esc(a),esc(b),[]];
   const {parts,cues}=JSON.parse(project.a.core.comparison(a,b));
   const paint=side=>parts.map(d=>d.same?esc(d[side]):d[side]?"<mark>"+esc(d[side])+"</mark>":"").join("");
-  return [paint("before"),paint("after"),cues];
+  const changes=parts.filter(p=>!p.same);
+  let lead=null;
+  if(changes.length===1){
+    const d=changes[0],i=parts.indexOf(d);
+    const unit=parts[i+1]?.same?parts[i+1].after.match(/^(?:工作日|小时|分钟|个月|年|月|天|日|周|岁|元|次|份|件|%)/u)?.[0]||"":"";
+    if(d.before?.trim()&&d.after?.trim()&&Math.max(d.before.length,d.after.length)<=10){
+      const suffix=/^[0-9一二三四五六七八九十百千万两点.]+$/u.test(d.before+d.after)?unit:"";
+      lead={before:d.before+suffix,after:d.after+suffix};
+    }
+  }
+  return [paint("before"),paint("after"),cues,lead];
 }
 // Compare the two flanks separately. The underlined phrase is the only
 // material that will be annotated; a larger frame is just visual evidence.
@@ -28,7 +38,7 @@ function annotatedDiff(r){
   }
   const head=show(x,u),tail=show(y,v),main=highlightDiff(old,next);
   const line=i=>head[i]+"<u>"+main[i]+"</u>"+tail[i];
-  return [line(0),line(1),[...new Set([...head[2],...tail[2],...main[2]])]];
+  return [line(0),line(1),[...new Set([...head[2],...tail[2],...main[2]])],main[3]||head[3]||tail[3]];
 }
 function headingText(book,span,token){
   if(!span||!token)return "";
@@ -36,15 +46,16 @@ function headingText(book,span,token){
   const begin=page.text.lastIndexOf(token,Math.max(0,span.start-token.length));
   return begin<0?"":simplify(describe(page,begin,begin+token.length));
 }
-function supportText(r,print=false){
-  if(r.manual||r.boundaries?.length!==2)return "";
+function supportText(r){
+  if(r.boundaries?.length!==2)return "";
   const [a,b]=r.boundaries;
   const page=a.page+1;
   const quote=s=>esc(simplify(clipText(project.b,s)));
   const body='<div class="witness"><span>前文</span> <bdi>'+quote(a)+'</bdi><span>后文</span> <bdi>'+quote(b)+'</bdi></div>';
-  const title="两版都只出现了一次的前后文 · 新版第 "+page+" 页";
-  return print?'<div class="support"><small>'+title+'</small>'+body+'</div>':
-    '<details class="support"><summary>查看两处定位依据</summary><p>'+title+'</p>'+body+'</details>';
+  const selection=chosen(r);
+  const fits=selection&&selection.page===a.page&&selection.start>=a.end&&selection.end<=b.start;
+  const title=!selection?"前后文仍在新版第 "+page+" 页":fits?"两版中各出现一次 · 新版第 "+page+" 页":"第 "+page+" 页的前后文未指向所选位置";
+  return '<section class="support"><h3>定位依据</h3><small>'+title+'</small>'+body+'</section>';
 }
 function comparisonNote(r,signals){
   const o=headingText(project.a,r.from,r.label),candidate=r.choices[r.chosen];
@@ -53,7 +64,7 @@ function comparisonNote(r,signals){
   const risks=signals.map(k=>({condition:"限制或许可",time:"时限或日期",amount:"数字或金额",unit:"单位或时间"})[k]).filter(Boolean);
   if(!headings&&!risks.length)return "";
   const note=risks.length?'<span class="cue">请复核'+esc(risks.join("、"))+'</span>':"";
-  return '<div class="insight">'+(headings?'<span>附近小标题　<b>'+esc(short(o,56))+'</b>　→　<b>'+esc(short(n,56))+'</b></span>':"")+note+'</div>';
+  return '<div class="insight">'+(headings?'<span><b>'+esc(short(o,56))+'</b>　→　<b>'+esc(short(n,56))+'</b></span>':"")+note+'</div>';
 }
 function viewQuads(view,q){
   const coords=[];
@@ -73,19 +84,23 @@ function paintQuads(ctx,coords,color,shiftX=0,shiftY=0){
 async function renderPage(book,index,q,canvas,full=false,highlight=true){
   if(!canvas.isConnected)return;
   const pg=await book.doc.getPage(index+1);
+  if(!canvas.isConnected)return;
   const original=pg.getViewport({scale:1});
   const geo=validShape(q)?viewQuads(original,q):[0,0,original.width,original.height];
   const [l,t,r,b]=viewportBounds(geo);
   const cssWidth=Math.max(230,Math.round(canvas.parentElement.clientWidth||380));
   const px=Math.min(2.6,Math.max(1.85,window.devicePixelRatio||1));
   const targetW=Math.min(2680,cssWidth*px);
-  const width=full?original.width:Math.min(original.width,Math.max(286,cssWidth/1.13,r-l+58));
+  // Fit the full horizontal and vertical selection, including multi-line
+  // highlights. Use the entire sheet for unusually tall passages.
+  const ratio=cssWidth<400 ? .45 : .43;
+  const width=full?original.width:Math.min(original.width,Math.max(278,cssWidth/1.16,r-l+42,(b-t+26)/ratio));
   const zoom=Math.min(targetW/width,full?3700/original.height:6);
   const view=pg.getViewport({scale:zoom});
   const w=Math.min(view.width,Math.round(width*zoom));
-  const h=full?view.height:Math.min(view.height,w*(cssWidth<400 ? .51 : .48));
+  const h=full?view.height:Math.min(view.height,Math.max(w*ratio,(b-t+24)*zoom));
   const startX=full?0:Math.max(0,Math.min(view.width-w,(l+r)*.5*zoom-w*.5));
-  const startY=full?0:Math.max(0,Math.min(view.height-h,(b+t)*.5*zoom-h*.55));
+  const startY=full?0:Math.max(0,Math.min(view.height-h,(b+t)*.5*zoom-h*.51));
   canvas.width=Math.max(1,Math.floor(w));canvas.height=Math.max(1,Math.floor(h));
   const ctx=canvas.getContext("2d",{alpha:false});
   const {pdf}=await engine();
@@ -94,11 +109,8 @@ async function renderPage(book,index,q,canvas,full=false,highlight=true){
     annotationMode:highlight?pdf.AnnotationMode.DISABLE:pdf.AnnotationMode.ENABLE,
     background:"rgb(255,255,255)"});
   await task.promise;
-  if(highlight&&validShape(q))paintQuads(ctx,viewQuads(view,q),book.role==="old"?"rgba(255,202,59,.66)":"rgba(56,209,153,.48)",startX,startY);
-  if(!full&&highlight){
-    ctx.fillStyle=book.role==="old"?"#eaa72d":"#118367";
-    ctx.fillRect(0,Math.max(1,t*zoom-startY),Math.max(4,3*px),Math.min(h,Math.max(12,(b-t)*zoom)));
-  }
+  if(highlight&&validShape(q))paintQuads(ctx,viewQuads(view,q),book.role==="old"?"rgba(255,196,77,.70)":"rgba(100,163,255,.50)",startX,startY);
+  canvas.dataset.ready="yes";
   return view;
 }
 
@@ -106,10 +118,10 @@ const stateNames={same:"原文一致",changed:"有改写",review:"需核对",mis
 const issues={
   standalone:"独立便签没有划线范围。请点“手动找位置”，在新版页边放置便签。",
   split:"新版有一处原文分到了相邻两页。请核对两页再确认。选择跨页位置会分两处标记，笔记和回复保留在前一页。",
-  interval:"另一页仍有原句，但旧段落前后的两行文字都指向这里。请核对改写内容和适用对象。",
-  outside:"前后的两行文字还在，原句却只出现在别处。它可能已被删掉或移用，建议先看原页。",
-  surrounding:"划线附近的文字有变化。下方用下划线标出要迁移的范围，用底色标出文字差异。请核对原意。",
-  aligned:"原文相同，周围的文字也吻合。",
+  interval:"原句在另一页。这一处的前后文都吻合，请核对改写。",
+  outside:"原处可能已删除。别处有相同句子，请核对适用对象，或跳过这条。",
+  surrounding:"划线附近的文字有变化。下划线是标记范围，底色是文字差异。请核对原意。",
+  aligned:"原文和前后文一致。",
   slot:"前后文吻合，但中间的文字已变。请看改动后再确认。",
   reused:"原句也出现在另一个位置。请核对标题和适用对象，避免把笔记贴给另一段。",
   similar:"没有找到完全一样的句子。下方是相似段落，请核对改动。",
@@ -129,7 +141,7 @@ const issues={
   geometry:"这里有特殊字符、阅读顺序或位置问题，建议查看原页再确认。",
   partial_index:"新版部分页面未能提取文字，请检查其他页是否也有同一段。",
   duplicate:"新版在此已有相同标记和笔记。再次确认会多写一份，建议跳过。",
-  pinned:"绿色方框标出了新版的便签位置。请确认它不会遮住正文。",
+  pinned:"新版方框标出了便签位置。请确认它不会遮住正文。",
   manual:"你已手动选择新版位置，请确认选中的文字范围。",
   typography:"原句的大小写、空格或字符形式发生变化，请核对是否影响含义。",
   bounds:"标记范围不完整，请手动定位。"
@@ -141,11 +153,40 @@ const short=(t,n=90)=>t?.length>n?t.slice(0,n)+"…":t;
 const statusOf=r=>r.action==="keep"?"已确认":r.action==="skip"?"已跳过":r.manual?"手动定位":stateNames[r.status];
 const badge=r=>'<span class="badge '+(r.action||(r.manual?"manual":r.status))+'">'+esc(statusOf(r))+'</span>';
 const readyRows=()=>project.rows.filter(r=>r.batch&&!r.action&&!r.manual&&r.status==="same"&&r.chosen===0&&r.choices[0]?.exact);
+let listQuery="",wholePage=false,textOnly=false;
+const compactSidebar=()=>matchMedia("(max-width: 830px)").matches;
+const searchWords=s=>simplify(s).normalize("NFKC").trim().toLowerCase();
+const matchQuery=r=>!listQuery||[markTitle(r),r.author,r.body,...r.replies.flatMap(c=>[c.body,c.author])].some(s=>searchWords(s||"").includes(listQuery));
+const needsReview=r=>!r.action&&(r.status!=="same"||r.manual);
 function matchesMode(r){
-  return mode==="all"||mode==="open"&&!r.action||mode==="risk"&&!r.action&&(r.status!=="same"||r.manual)||mode==="done"&&!!r.action;
+  return (mode==="all"||mode==="open"&&!r.action||mode==="risk"&&needsReview(r)||mode==="done"&&!!r.action)&&matchQuery(r);
 }
-function openSide(){$("sidebar").classList.add("open");hide("shade",false)}
-function closeSide(){$("sidebar").classList.remove("open");hide("shade")}
+function resetSearch(){
+  listQuery="";
+  $("listSearch").value="";
+}
+function setView(view){
+  wholePage=view==="spread";textOnly=view==="text";
+  for(const key of ["passage","spread","text"])$(key+"View").setAttribute("aria-pressed",String(key===view));
+  $("focus").classList.toggle("whole",wholePage);
+  $("focus").classList.toggle("textOnly",textOnly);
+}
+function resetReviewView(){resetSearch();setView("passage")}
+function openSide(){
+  if(!compactSidebar())return;
+  $("sidebar").classList.add("open");hide("shade",false);
+  $("workspace").inert=true;
+  document.querySelector(".mast").inert=true;
+  $("sidebar").inert=false;
+  $("closeSide").focus({preventScroll:true});
+}
+function closeSide(){
+  const open=$("sidebar").classList.contains("open");
+  $("sidebar").classList.remove("open");hide("shade");
+  $("workspace").inert=false;document.querySelector(".mast").inert=false;
+  $("sidebar").inert=compactSidebar();
+  if(open&&compactSidebar())$("openSide").focus({preventScroll:true});
+}
 function navigate(index){
   if(!project||index<0||index>=project.rows.length)return;
   active=index;paint();closeSide();
@@ -154,59 +195,80 @@ function listEntry(r){
   const dest=chosen(r);
   const range=(r.page+1)+" 页"+(dest?" → "+rangePages(dest)+" 页":"");
   const text=short(simplify(markTitle(r)),105);
+  const extra=listQuery&&!searchWords(text).includes(listQuery)?
+    [r,...r.replies].find(c=>[c.author,c.body].some(v=>searchWords(v||"").includes(listQuery))):null;
+  const echo=extra?'<span class="matchEcho">'+esc(short([extra.author,extra.body].filter(Boolean).join("  "),90))+'</span>':"";
   return '<button data-row="'+r.index+'" class="listItem '+(r.index===active?"active":"")+'" aria-current="'+(r.index===active)+'">'+
-    '<span class="itemTop"><span>'+esc(kindTitle(r))+' · '+range+'</span>'+badge(r)+'</span>'+
-    '<span class="itemContent">'+esc(text)+'</span></button>';
+    '<span class="itemTop"><b>'+String(r.index+1).padStart(2,"0")+'</b><span>'+esc(kindTitle(r))+' · '+range+'</span>'+badge(r)+'</span>'+
+    '<span class="itemContent">'+esc(text)+'</span>'+echo+'</button>';
+}
+function visibleBatch(){
+  return readyRows().filter(matchesMode);
 }
 function refreshSide(){
   const {rows,b}=project;
   const n=rows.length;
   const done=rows.filter(r=>!!r.action).length;
   const kept=rows.filter(r=>r.action==="keep").length;
-  const risk=rows.filter(r=>!r.action&&(r.status!=="same"||r.manual)).length;
+  const risk=rows.filter(r=>needsReview(r)&&matchQuery(r)).length;
   setText("total",n);
-  setText("stats",kept+" 条已确认 · "+(done-kept)+" 条跳过 · "+(n-done)+" 条待处理");
-  $("progress").style.width=100*done/n+"%";
+  setText("stats","已确认 "+kept+"　跳过 "+(done-kept)+"　待处理 "+(n-done));
+  $("progress").style.width=100*done/Math.max(n,1)+"%";
   setText("trackN",kept);
   put("filters",[["all","全部"],["open","待处理"],["risk","需核对 "+risk],["done","已处理"]].map(([m,t])=>
-     '<button data-filter="'+m+'" aria-pressed="'+(mode===m)+'"'+((m==="open"&&done===n||m==="risk"&&!risk||m==="done"&&!done)?" disabled":"")+'>'+t+'</button>').join(""));
+     '<button data-filter="'+m+'" aria-pressed="'+(mode===m)+'"'+((m==="open"&&done===n||m==="done"&&!done||m==="risk"&&!risk&&mode!=="risk")?' disabled':'')+'>'+t+'</button>').join(""));
   const items=rows.filter(matchesMode);
   const list=$("list");
-  put("list",items.length?items.map(listEntry).join(""):'<p class="blank">这个分类中暂无批注。</p>');
+  hide("searchStat",!listQuery);hide("clearSearch",!$("listSearch").value);hide("searchKey",!!$("listSearch").value);
+  setText("searchStat",listQuery?"在当前分类中找到 "+items.length+" 条":"");
+  if(items.length&&!items.some(r=>r.index===active))active=items[0].index;
+  put("list",items.length?items.map(listEntry).join(""):'<p class="blank">没有匹配的批注。</p>');
   const curr=list.querySelector(".active");
   if(curr){
-    const y=curr.offsetTop-list.offsetTop;
-    if(y<list.scrollTop||y+curr.offsetHeight>list.scrollTop+list.clientHeight)list.scrollTop=curr.offsetTop-list.offsetTop-list.clientHeight*.31;
+    const y=curr.offsetTop;
+    if(y<list.scrollTop||y+curr.offsetHeight>list.scrollTop+list.clientHeight){
+      let first=curr;
+      while(first.previousElementSibling&&y-first.previousElementSibling.offsetTop<=list.clientHeight*.46)
+        first=first.previousElementSibling;
+      list.scrollTop=first.offsetTop;
+    }
   }
-  const count=readyRows().length;
+  const count=visibleBatch().length;
   hide("batch",!count);
-  put("batch",icon("adv")+"批量确认原文一致的 "+count+" 条");
-  setText("scopeHint",count?"有改写或歧义的条目会留给你逐条核对。":done===n?"全部处理完毕，可导出副本。":"仅将已确认的批注写入新版。");
+  put("batch",icon("adv")+"批量确认"+(listQuery?"搜索结果中":"原文一致的")+" "+count+" 条");
+  setText("scopeHint",count?(listQuery?"只处理本次搜索中符合条件的条目。":"有改写或歧义的批注留给你逐条核对。"):done===n?"已全部处理，可导出副本。":"仅将已确认的批注写入新版副本。");
   $("undo").disabled=!log.length;
-  let notices=[];
-  if(!b.pages.some(p=>p.text))notices.push("新版没有可读取的文字，仍可手动放置独立便签。若要迁移划线，需先为扫描件添加文字层。");
+  const notices=[];
+  if(!b.pages.some(p=>p.text))notices.push("新版没有可读取的文字，可手动放置独立便签。迁移划线前请先为扫描件添加文字层。");
   if(b.failed.length)notices.push("新版有 "+b.failed.length+" 页未能提取文字。");
   if(project.a.failed.length)notices.push("旧版有 "+project.a.failed.length+" 页未能提取文字。");
   hide("alerts",!notices.length);setText("alerts",notices.join(" "));
-  setText("counter",(active+1)+" / "+n);
+  setText("counter",items.length?(active+1)+" / "+n:"0 / "+n);
   const pos=items.findIndex(r=>r.index===active);
   $("prev").disabled=pos<=0;$("next").disabled=pos<0||pos>=items.length-1;
-  put("currentType",badge(rowAt())+'<span>'+esc(kindTitle(rowAt()))+'</span>');
+  put("currentType",!items.length?"":badge(rowAt())+'<span>'+esc(kindTitle(rowAt()))+'</span>');
+  return !!items.length;
 }
 function displayedDestination(row){
   const s=chosen(row);
   return row.secondPage&&s?.tail?s.tail:s;
 }
-function card(side,row,html){
+const showChoices=row=>row.choices.length>1||(!row.preselect&&row.choices.length>0&&row.choices[0].evidence!=="manual");
+function folioPreview(side,row,html){
   const old=side==="old";
   const span=old?row.from:displayedDestination(row);
   const p=old?row.page:span?.page;
-  const has=Number.isInteger(p);
-  return '<section class="paper '+side+'"><div class="paperTop"><div><b>'+(old?"旧版":"新版")+
-    '</b>'+(has?' · 第 '+(p+1)+' 页':'')+'</div>'+(has?'<button class="quiet" id="zoom'+side+'">'+icon("area")+'看原页</button>':'')+'</div>'+
-    (has?'<button class="crop" id="crop'+side+'" aria-label="展开'+(old?"旧版":"新版")+'原页"><canvas id="canvas'+side+'"></canvas></button>':
-    '<div class="noTarget">'+icon("lens")+'<p>'+(row.status==="unsupported"?"这种标记暂时无法迁移":row.type==="Text"?"请给便签选择一个位置":"没有选定新版位置")+'</p>'+(row.status==="unsupported"?"":'<button class="soft" id="findEmpty">手动找位置</button>')+'</div>')+
-    '<div class="excerpt">'+(html||'<span class="quietText">'+(row.type==="Text"?(old?"独立便签 · 内容见下方笔记":has?"已选择便签位置":"请手动放置便签"):old?"未能提取选区文字":"暂缺对应文字")+'</span>')+'</div></section>';
+  const has=Number.isInteger(p),title=old?"旧版":"新版";
+  const empty=(!row.preselect&&row.choices.length)?"未预选位置，请检查下方候选":row.status==="unsupported"?"这种标记暂时无法迁移":row.type==="Text"?"请给便签选择位置":"尚未选定新版位置";
+  const hint=old?(row.type==="Text"?"独立便签":"请查看标记在原稿中的位置"):row.type==="Text"&&has?"便签位置已选定":"";
+  const name=old?project.a.file.name:project.b.file.name;
+  const find=!old&&has&&!showChoices(row)?'<button class="quiet" id="findAnother">'+icon("lens")+'另找位置</button>':"";
+  const filename='<bdi class="sheetName">'+esc(name)+'</bdi>';
+  return '<section class="paper '+side+'"><div class="paperTop"><div title="'+esc(name)+'"><b>'+title+
+    '</b>'+(has?' <span>第 '+(p+1)+' 页</span>':'')+filename+'</div>'+find+(has?'<button class="quiet" id="zoom'+side+'" aria-label="放大'+title+'第 '+(p+1)+' 页">'+icon("area")+'放大</button>':'')+'</div>'+
+    (has?'<button class="crop" id="crop'+side+'" aria-label="放大'+title+'原页"><canvas id="canvas'+side+'"></canvas></button>':
+    '<div class="noTarget">'+icon("lens")+'<p>'+empty+'</p>'+(row.status==="unsupported"?"":'<button class="soft" id="findEmpty">手动找位置</button>')+'</div>')+
+    '<div class="excerpt">'+(html||(hint?'<span class="quietText">'+hint+'</span>':""))+'</div></section>';
 }
 function noteMarkup(row){
   const notes=row.replies.map(r=>'<div class="reply"><b>'+esc(r.author||"回复")+'</b> '+esc(r.body)+'</div>').join("");
@@ -218,14 +280,24 @@ function noteMarkup(row){
 function switchMarkup(row){
   if(row.status==="unsupported")return "";
   let html="";
-  if(row.choices.length>1){
-    html+='<div class="alternates"><span>新版候选</span>'+
-    row.choices.map((c,i)=>'<button class="pickAlt" data-alt="'+i+'" title="'+esc(short(clipText(project.b,c.to),80))+'" aria-pressed="'+(i===row.chosen)+'">'+
-      (i+1)+' · 第 '+rangePages(c.to)+' 页'+(c.evidence==="manual"?" 手选":c.exact?" 同文":" 改写")+'</button>').join("")+'</div>';
+  const search=chosen(row)?'<button class="quiet" id="findAnother">'+icon("lens")+'另找位置</button>':"";
+  if(showChoices(row)){
+    html='<div class="alternates"><div class="refineHead"><h3>新版候选位置</h3>'+search+'</div>'+
+    row.choices.map((c,i)=>{
+      const quote=simplify(clipText(project.b,c.to)||"手动放置便签");
+      const subhead=headingText(project.b,c.to,c.label);
+      const label=subhead?'<em>'+esc(short(subhead,26))+'</em>':"";
+      const kind=c.evidence==="manual"?"手选":c.exact?"同文":"改写";
+      return '<button class="pickAlt" data-alt="'+i+'" title="'+esc(short(quote,220))+'" aria-pressed="'+(i===row.chosen)+'">'+
+        '<i aria-hidden="true">'+(i===row.chosen?icon("check"):"")+'</i><b>第 '+rangePages(c.to)+' 页</b><span>'+kind+'</span><bdi>'+label+esc(short(quote,66))+'</bdi></button>';
+    }).join("")+'</div>';
   }
+  return html?'<section class="refine">'+html+'</section>':"";
+}
+function crossPageMarkup(row){
   const s=chosen(row);
-  if(s?.tail)html='<div class="alternates pageTabs"><span>查看两页</span>'+[s,s.tail].map((part,i)=>'<button class="pickAlt" data-half="'+i+'" aria-pressed="'+(!!row.secondPage===!!i)+'">第 '+(part.page+1)+' 页</button>').join("")+'</div>'+html;
-  return '<div class="refine">'+html+(chosen(row)?'<button class="quiet" id="findAnother">'+icon("lens")+'另找位置</button>':"")+'</div>';
+  if(!s?.tail)return "";
+  return '<div class="pageTabs"><span>新版跨页</span>'+[s,s.tail].map((part,i)=>'<button data-half="'+i+'" aria-pressed="'+(!!row.secondPage===!!i)+'">第 '+(part.page+1)+' 页</button>').join("")+'</div>';
 }
 async function preview(side,row,token){
   const canvas=$("canvas"+side);
@@ -235,31 +307,37 @@ async function preview(side,row,token){
   try{
     const q=old?row.quad:await destination(book,s);
     if(token!==paintToken)return;
-    await renderPage(book,old?row.page:s.page,q,canvas,false,!(old&&(row.issue==="shape"||row.type==="Text")));
+    await renderPage(book,old?row.page:s.page,q,canvas,wholePage,!(old&&(row.issue==="shape"||row.type==="Text")));
   }catch(e){
     if(token===paintToken&&canvas.isConnected)canvas.parentNode.textContent="预览失败，点击查看原页";
   }
 }
 function paint(){
   if(!project)return;
-  const row=rowAt();
   const token=++paintToken;
+  if(!refreshSide()){
+    put("focus",'<div class="nothing">'+icon("lens")+'<h2>没有匹配的批注</h2><p>换个关键词，或返回全部批注。</p><button class="soft" id="allAgain">回到全部批注</button></div>');
+    put("decision","");
+    listen("allAgain",()=>{mode="all";resetSearch();paint()});return;
+  }
+  const row=rowAt();
   const s=chosen(row);
   const reason=s?.tail?"split":row.manual?(row.type==="Text"?"pinned":"manual"):row.reason;
   const connected=s&&row.status!=="unsupported";
-  refreshSide();
-  const [was,now,signals]=annotatedDiff(row);
-  const explanation=issues[reason]||"请检查原文和新版的对应位置。";
-  put("focus",'<div class="explain '+(row.status==="same"&&!row.manual?"calm":"")+'">'+
-    esc(explanation)+comparisonNote(row,signals)+supportText(row)+'</div><div class="papers">'+card("old",row,was)+card("new",row,now)+'</div>'+
-    switchMarkup(row)+noteMarkup(row));
+  const [was,now,signals,delta]=annotatedDiff(row);
+  const explanation=row.manual&&row.reason==="outside"?"所选位置在原段之外。请核对对象和笔记是否仍然适用。":issues[reason]||"请检查原文和新版的对应位置。";
+  const lead=delta?'<div class="revision"><del>'+esc(delta.before)+'</del>'+icon("go")+'<ins>'+esc(delta.after)+'</ins></div>':"";
+  const message='<div class="explain '+(row.status==="same"&&!row.manual?"calm":"")+'">'+lead+'<p>'+
+    esc(explanation)+'</p>'+comparisonNote(row,signals)+'</div>';
+  const spread='<div class="papers">'+folioPreview("old",row,was)+folioPreview("new",row,now)+'</div>';
+  const foot='<div class="readerNotes'+(showChoices(row)?" hasAlt":"")+'">'+(showChoices(row)?switchMarkup(row):"")+noteMarkup(row)+'</div>';
+  put("focus",'<div class="deskPage">'+message+crossPageMarkup(row)+spread+supportText(row)+foot+'</div>');
   $("focus").scrollTop=0;
-  if(matchMedia("(max-width: 760px)").matches)window.scrollTo(0,0);
   for(const side of ["old","new"]){
     if(!$("canvas"+side))continue;
     listen("crop"+side,()=>fullPage(side));
     listen("zoom"+side,()=>fullPage(side));
-    void preview(side,row,token);
+    if(!textOnly)void preview(side,row,token);
   }
   for(const id of ["findEmpty","findAnother"])if($(id))listen(id,findTarget);
   if($("editNote"))listen("editNote",editNote);
@@ -278,7 +356,7 @@ function paint(){
   if($("finish"))listen("finish",exportOptions);
 }
 
-function snapshot(r){return {index:r.index,chosen:r.chosen,manual:!!r.manual,choices:r.choices,action:r.action,body:r.body}}
+function snapshot(r){return {index:r.index,secondPage:!!r.secondPage,chosen:r.chosen,manual:!!r.manual,choices:r.choices,action:r.action,body:r.body}}
 function applyRows(rows,fn,next=true){
   const prev={index:active,states:rows.map(snapshot)};
   log.push(prev);if(log.length>60)log.shift();
@@ -286,7 +364,10 @@ function applyRows(rows,fn,next=true){
   dirty=true;
   if(next||!matchesMode(rowAt())){
     let remaining=project.rows.filter(r=>!r.action&&matchesMode(r));
-    if(!remaining.length){mode="all";remaining=project.rows.filter(r=>!r.action)}
+    if(!remaining.length){
+      if(listQuery)toast("搜索结果已处理完，已返回全部批注。");
+      resetSearch();mode="all";remaining=project.rows.filter(r=>!r.action)
+    }
     if(remaining.length)active=(remaining.find(r=>r.index>active)||remaining[0]).index;
     else{mode="all";toast("核对完毕。你可以导出副本，也可以返回查看每一条。")}
   }
@@ -304,7 +385,7 @@ function approve(row){
 function selectAlternate(i){
   const r=rowAt();
   if(!r.choices[i]||r.chosen===i)return;
-  applyRows([r],row=>{row.chosen=i;row.secondPage=false;row.action="";row.manual=i!==0||row.choices[i].evidence==="manual"},false);
+  applyRows([r],row=>{row.chosen=i;row.secondPage=false;row.action="";row.manual=!row.preselect||i!==0||row.choices[i].evidence==="manual"},false);
 }
 function editNote(){
   const r=rowAt();
@@ -313,6 +394,64 @@ function editNote(){
   $("noteBody").value=r.body;$("noteBody").focus();
 }
 function setupReview(){
+  // Re-rasterise only the visible pair when the reading column really
+  // changes width. The previous canvas remains in place until then.
+  let sizeTimer,previousWidth=0;
+  const resize=new ResizeObserver(([entry])=>{
+    const width=Math.round(entry.contentRect.width);
+    if(width===previousWidth)return;
+    const first=previousWidth===0;
+    previousWidth=width;
+    clearTimeout(sizeTimer);
+    if(first||!width||!project||textOnly)return;
+    const ticket=paintToken;
+    sizeTimer=setTimeout(()=>{
+      if(!project||textOnly||ticket!==paintToken)return;
+      for(const side of ["old","new"]){
+        const current=$("canvas"+side);
+        if(!current)continue;
+        const fresh=document.createElement("canvas");
+        fresh.id=current.id;
+        fresh.width=current.width;fresh.height=current.height;
+        current.replaceWith(fresh);
+        void preview(side,rowAt(),ticket);
+      }
+    },170);
+  });
+  resize.observe($("workspace"));
+  const findInList=()=>{
+    if(!project)return;
+    listQuery=searchWords($("listSearch").value);
+    paint();
+  };
+  const focusSearch=()=>{
+    if(compactSidebar())openSide();
+    $("listSearch").focus();
+  };
+  function clear(){
+    resetSearch();findInList();focusSearch();
+  }
+  $("listSearch").addEventListener("input",e=>{
+    if(!e.isComposing)findInList();
+  });
+  $("listSearch").addEventListener("compositionend",findInList);
+  $("listSearch").addEventListener("keydown",e=>{
+    if(e.isComposing)return;
+    if(e.key==="Escape"){
+      e.preventDefault();
+      if($("listSearch").value)clear();
+      else{closeSide();$("focus").focus({preventScroll:true})}
+    }
+    if(e.key==="Enter"){
+      e.preventDefault();
+      if(matchesMode(rowAt())){closeSide();$("focus").focus({preventScroll:true})}
+    }
+  });
+  listen("clearSearch",clear);
+  for(const name of ["spread","passage","text"])
+    listen(name+"View",()=>{if($(name+"View").getAttribute("aria-pressed")!=="true"){setView(name);paint()}});
+  closeSide();
+  matchMedia("(max-width: 830px)").addEventListener("change",closeSide);
   listen("openSide",openSide);listen("closeSide",closeSide);listen("shade",closeSide);
   $("list").onclick=e=>{
     const entry=e.target.closest("[data-row]");if(entry)navigate(Number(entry.dataset.row));
@@ -333,7 +472,7 @@ function setupReview(){
     })
   }
   listen("batch",()=>{
-    const arr=readyRows();
+    const arr=visibleBatch();
     if(!arr.length)return;
     modal("批量确认 "+arr.length+" 条？",
       '<p>这些标记的原文、周边内容和位置已通过检查。相同的句子仍可能有不同含义，导出前可以在“已处理”中抽查。</p>'+
@@ -343,12 +482,14 @@ function setupReview(){
   listen("undo",()=>{
     const last=log.pop();if(!last)return;
     for(const obj of last.states)Object.assign(project.rows[obj.index],obj);
-    mode="all";active=last.index;dirty=true;paint();toast("已撤销上一次操作。");
+    mode="all";resetSearch();active=last.index;dirty=true;paint();toast("已撤销上一次操作。");
   });
   listen("exportBtn",exportOptions);
   window.addEventListener("keydown",e=>{
     if(!project||$("modal").open||e.target.matches("input,textarea,select")||e.altKey||e.metaKey||e.ctrlKey)return;
+    if(e.key==="/"){e.preventDefault();focusSearch();return}
     if(e.key==="Escape")closeSide();
+    if($("sidebar").classList.contains("open"))return;
     if(e.key==="ArrowLeft")$("prev").click();
     if(e.key==="ArrowRight")$("next").click();
   });

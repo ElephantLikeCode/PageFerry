@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' blob:; worker-src blob:; style-src 'unsafe-inline' blob:; connect-src blob:; img-src data: blob:; font-src data: blob:; object-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#f8f7f0">
+<meta name="theme-color" content="#f7f5ee">
 <title>页渡 PageFerry · PDF 批注迁移</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23145c50'/%3E%3Cpath fill='%23ffcf63' d='M5 18 14 5v13zm13-14 9 13h-9zM3 20h26l-5 6H9z'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231a3fa6'/%3E%3Cpath fill='%23faf9f3' d='M5 18 14 5v13zm13-14 9 13h-9zM3 20h26l-5 6H9z'/%3E%3C/svg%3E">
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -31,12 +31,16 @@
 <symbol id="i-undo" viewBox="0 0 24 24"><path d="M3 10h11a5 5 0 1 1 0 10h-4M8 5l-5 5 5 5"/></symbol>
 <symbol id="i-adv" viewBox="0 0 24 24"><path d="m4 12 4 4L17 7M13 16l8-8"/></symbol>
 <symbol id="i-skip" viewBox="0 0 24 24"><path d="M5 6v12l10-6ZM19 6v12"/></symbol>
-<symbol id="i-ferry" viewBox="0 0 44 44">
-<path d="M5 24 19 5l-1 20M24 3v22l14-1Z" fill="#f9f4e2" stroke-width="2.25"/>
-<path d="M26 9v13l9-1Z" fill="#ffbc45" stroke="none"/>
-<path d="m3 27 38-1-7.5 9H11Z" fill="#177563" stroke-width="2.4"/>
-<path d="M4 40q6-5 12-1t12-1q6-4 12 0" fill="none" stroke-width="2.4"/>
-</symbol></defs></svg>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M3 12h18M12 3v18"/></symbol>
+<symbol id="i-text" viewBox="0 0 24 24"><path d="M4 8V5h16v3m-8-3v14m-4 0h8"/></symbol>
+<symbol id="i-focus" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM6 10h12M6 14h9"/></symbol>
+<symbol id="i-pages" viewBox="0 0 24 24"><path d="M2 4h8v16H2zM14 4h8v16h-8z"/></symbol>
+<symbol id="i-ferry" viewBox="0 0 46 42">
+  <path fill="currentColor" stroke="none" d="M4 23Q13 15 20 2l-1 18Zm18-19q13 2 19 17-13-3-20 1 3-8 1-18ZM0 24q11-2 22 3 11-5 24-3l-10 11q-6-1-14 4-6-5-12-4Z"/>
+  <circle fill="var(--seal)" stroke="none" cx="37" cy="6" r="5.4"/>
+  <path stroke="var(--base)" fill="none" stroke-width="1.3" d="M6 27q9 0 16 4 8-4 17-4M9 31q6-1 13 4 7-5 14-4"/>
+</symbol>
+</defs></svg>
 <header class="mast"><div class="topline">
 <div class="logo"><svg class="ic" aria-hidden="true"><use href="#i-ferry"/></svg><b>页渡</b><span>PageFerry</span></div>
 <div id="topProject" hidden><span id="sampleFlag" hidden>内置示例</span><span id="topName"></span></div>
@@ -47,104 +51,81 @@
 <button class="primary" hidden id="exportBtn"><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg><span>导出副本</span><b id="trackN">0</b></button>
 </div></div></header>
 <main id="home" class="home">
-<div class="intro">
-  <div class="headline">
-    <h1>把<span>批注</span>带到新版 PDF</h1>
-    <p>书换版了，或是文稿又改了一轮？<br>找回旧版里划过的重点和笔记，核对后保存到新版。</p>
-  </div>
-  <svg class="boat" aria-hidden="true" viewBox="0 0 428 215" fill="none" stroke="#1c3736" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round">
-<path fill="#ede8d6" stroke="none" d="M39 169c-9-37 55-41 92-29 70 22 113-35 200-13 61 15 70 60 16 64-68 6-110-10-179 4C91 210 49 181 39 169Z"/>
-<circle cx="319" cy="67" r="38.5" fill="#ffca58" stroke="none"/>
-<path d="M308 78q7-8 15-3c1-16 20-20 26-7q13-3 17 9h14" fill="#faf8ef"/>
-<path d="M48 77q5-8 16-7 10-19 28-4 10-6 20 5l13 1M51 84l29-1m282 3 12 1" stroke-width="1.6"/>
-<path d="M241 25q7-4 14 4 6-11 15-9m-3 20q6-2 11 4 3-7 10-7M92 30q8-4 16 5 5-10 14-8"/>
-<path d="M200 64Q123 7 58 114" stroke-dasharray="3.2 6.2" stroke-width="1.8"/>
-<g transform="rotate(-13 171 77)">
-<path d="M119 122V29h58l23 21v73Z" fill="#fffdf6"/>
-<path d="m177 29-1 24 24-3" fill="#eddca9"/>
-<path d="M128 44h32m-32 10h27m-28 11h50m-50 10h28" stroke-width="2" stroke="#718984"/>
-<path d="M127 64h30" stroke="#e7a627" stroke-width="8" opacity=".75"/>
-</g>
-<path d="m148 123 7-78 72 5 19 21-4 59Z" fill="#faf7eb"/>
-<path d="m227 50-2 21h21" fill="#bddecd"/>
-<path d="m167 63 38 2m-39 10 44 2m-45 9 58 2m-59 8 43 2" stroke="#738580"/>
-<path d="m166 85 46 2" stroke="#ffc64c" stroke-width="9" opacity=".82"/>
-<g transform="rotate(4 265 99)">
-<path d="M238 132V86h47l13 43Z" fill="#ee6d46"/>
-<path d="M239 125V90h42l6 33Z" fill="#fffbec"/>
-<path d="M249 93h13v15h-13Zm18 0h12l4 15h-16Z" fill="#7ac6b3"/>
-<path d="M234 84q0-5 5-5h43l5 9h-53Z" fill="#164f45"/>
-<path d="M249 79V45m0 2 27-4-5 8 7 6-29 5" fill="#f4754d"/>
-<path d="M250 115h7"/>
-</g>
-<path d="m80 116 55 3 138 1 70-7-6 17-32 36-181 1-29-20Z" fill="#167968"/>
-<path d="m80 116 55 3 138 1 70-7-5 13-76 6-174-3Z" fill="#fffbef"/>
-<path d="m95 146 225 3-15 17-181 1Z" fill="#163d39"/>
-<path d="M119 134q15-12 25 0m145-1q10-10 22-3"/>
-<g fill="#ffbd42"><circle cx="167" cy="137" r="5"/><circle cx="188" cy="137" r="5"/></g>
-<circle cx="256" cy="139" r="15" fill="#fffdf5"/><circle cx="256" cy="139" r="8" fill="#146455"/>
-<circle cx="256" cy="139" r="11.5" stroke="#ef6843" stroke-width="5" stroke-dasharray="9.03 9.03"/>
-<path d="m79 133-15-5m4 14-25-2m326-16 14-7M53 153l-22-1"/>
-<path d="M15 168q18-12 36-3t33 0 31 0 32 0 32 0 32 0 32 0 32 0 32 0 32 0 32 0 33 0" fill="#f6f5ec"/>
-<path d="M84 178q15 8 26-1 12 7 23 1m22 12q13 6 25-1 14 6 26-1m83-8q12 5 25-2 11 9 26 0m-113-3 30-1M59 192l23-1m172 2h19" stroke="#288776" stroke-width="2"/>
-<g transform="translate(346 119) rotate(15)"><path d="M0 34V15q8-12 16 0v19" fill="#ef713f"/><path d="m1 22 14 1v6H1Z" fill="#fffdf5"/><path d="M8 8V2m-13 8-5-6m30 5 6-7"/></g>
-</svg>
-</div>
-<section class="loader" aria-label="选择两份 PDF">
-<div class="well" id="wellA">
-<button type="button" class="filePick" id="pickA"><svg class="sheet" aria-hidden="true" viewBox="0 0 76 68" stroke="#213f3a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none">
-<path d="m15 12 34-5 10 10 4 39-45 7z" fill="#ffcf64" transform="rotate(-4 38 34)"/>
-<g transform="rotate(3 38 34)"><path d="M19 4h29l12 12v42H19Z" fill="#fffef8"/><path d="M48 4v13l12-1" fill="#fff1c6"/>
-<path d="M27 16h12m-12 8h24m-24 8h24m-24 8h19m-19 8h11" stroke="#668279"/>
-<path stroke="#ffbf3d" stroke-width="6" opacity=".83" d="M27 32h20m-20 8h13"/><path d="m47 43 16-20 6 5-16 20-9 5Z" fill="#fac151"/><path d="m44 53 3-10 6 5Z" fill="#fff7de"/><path d="m60 27 6 5"/></g></svg>
-<span class="roleLabel">旧版 PDF</span><span class="filename" id="nameA">带有高亮、划线或笔记的原文件</span>
-<span id="hintA" class="filehint"><svg class="ic" aria-hidden="true"><use href="#i-tray"/></svg><span>选择文件<span class="dragtip">或拖到这里</span></span></span></button>
-<input type="file" accept=".pdf,application/pdf" id="fileA" aria-label="旧版 PDF" hidden>
-<button hidden class="clear mini" id="removeA" aria-label="移除旧版 PDF"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button></div>
-<div class="pass"><button id="swap" class="mini" hidden aria-label="交换新旧 PDF" title="交换新旧 PDF"><svg class="ic" aria-hidden="true"><use href="#i-repeat"/></svg></button><svg aria-hidden="true" viewBox="0 0 54 26" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17Q23 5 47 12M38 4l10 8-11 7"/></svg></div>
-<div class="well" id="wellB">
-<button type="button" class="filePick" id="pickB"><svg class="sheet" aria-hidden="true" viewBox="0 0 76 68" stroke="#213f3a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none">
-<path d="m15 12 34-5 10 10 4 39-45 7z" fill="#a8d6c7" transform="rotate(-1 38 34)"/>
-<g transform="rotate(6 38 34)"><path d="M19 4h29l12 12v42H19Z" fill="#fffef8"/><path d="M48 4v13l12-1" fill="#dbefe7"/>
-<path d="M27 16h12m-12 8h24m-24 8h24m-24 8h19m-19 8h11" stroke="#668279"/>
-<path d="M57 32v12m-6-6h12" stroke="#087563" stroke-width="2.8"/><path d="M67 16v6m-3-3h6M12 35v6m-3-3h6"/></g></svg>
-<span class="roleLabel">新版 PDF</span><span class="filename" id="nameB">要接收这些批注的文件</span>
-<span id="hintB" class="filehint"><svg class="ic" aria-hidden="true"><use href="#i-tray"/></svg><span>选择文件<span class="dragtip">或拖到这里</span></span></span></button>
-<input type="file" accept=".pdf,application/pdf" id="fileB" aria-label="新版 PDF" hidden>
-<button hidden class="clear mini" id="removeB" aria-label="移除新版 PDF"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button></div>
-</section>
-<div id="formError" class="formError" role="alert" hidden></div>
-<div class="homeActions"><button class="primary big" id="start" disabled>开始核对 <svg class="ic" aria-hidden="true"><use href="#i-go"/></svg></button>
-<button class="quiet big" id="scan" hidden><svg class="ic" aria-hidden="true"><use href="#i-lens"/></svg> 查看旧版批注</button>
-<button class="quiet big" id="demo"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg> 先试试示例</button></div>
-<div class="homefoot"><span><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg> 文件只在当前浏览器内处理，原件保持不变。</span>
-<button id="moreInfo" class="textLink">能迁移哪些批注？</button></div>
-<noscript>请用启用了 JavaScript 的 Chrome 或 Edge 直接打开本文件。</noscript>
+ <div class="opening">
+  <section class="cover">
+    <h1 id="coverTitle">把<span class="circled">批注<svg viewBox="0 0 155 95" aria-hidden="true"><path d="M126 14C84-2 3 11 3 53s139 45 148-1C157 23 85-1 38 16"/></svg></span>带到<br>新版 <i>PDF</i><em>。</em></h1>
+    <p id="coverCopy">找回旧版的高亮、划线和笔记。<br>逐条核对，保存为一份带批注的新版。</p>
+    <!--FRONTIS-->
+  </section>
+  <section class="selection" aria-label="选择文件">
+    <div class="homeTabs" role="group" aria-label="选择用途"><button class="tab" id="transferMode" aria-pressed="true">迁移批注</button><button class="tab" id="readingMode" aria-pressed="false">单份摘录</button></div>
+    <p class="pickIntro" id="pickIntro">点选或拖入两份 PDF，旧版在前。</p>
+    <div id="fileShelf">
+      <div class="well" id="wellA">
+        <button class="filePick" id="pickA" type="button">
+          <span class="folio" aria-hidden="true">01</span>
+          <span class="pickCopy"><span class="roleLabel" id="roleA">旧版 PDF</span><bdi class="filename" id="nameA">已有批注的原稿</bdi></span>
+          <span id="hintA" class="filehint"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg> 选择文件</span>
+        </button>
+        <input type="file" accept=".pdf,application/pdf" id="fileA" aria-label="旧版 PDF" hidden>
+        <button hidden class="clear mini" id="removeA" aria-label="移除旧版 PDF"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
+      </div>
+      <div class="well" id="wellB">
+        <button class="filePick" id="pickB" type="button">
+          <span class="folio" aria-hidden="true">02</span>
+          <span class="pickCopy"><span class="roleLabel" id="roleB">新版 PDF</span><bdi class="filename" id="nameB">准备接收批注的修订稿</bdi></span>
+          <span id="hintB" class="filehint"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg> 选择文件</span>
+        </button>
+        <input type="file" accept=".pdf,application/pdf" id="fileB" aria-label="新版 PDF" hidden>
+        <button hidden class="clear mini" id="removeB" aria-label="移除新版 PDF"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
+      </div>
+    </div>
+    <div id="formError" class="formError" role="alert" hidden></div>
+    <div id="choiceActions"><button class="quiet" id="swap" hidden aria-label="交换新旧 PDF"><svg class="ic" aria-hidden="true"><use href="#i-repeat"/></svg>交换顺序</button>
+    <button id="scan" class="quiet" hidden><svg class="ic" aria-hidden="true"><use href="#i-lens"/></svg> 查看旧版批注</button></div>
+    <input hidden type="file" id="pairInput" aria-label="同时选择新旧 PDF" accept=".pdf,application/pdf" multiple>
+    <button class="primary big" id="start">开始核对 <svg class="ic" aria-hidden="true"><use href="#i-go"/></svg></button>
+    <div class="sampleIndex">
+      <p>先用示例试一遍</p>
+      <button id="demo"><b>潮汐岛观察手册</b><span id="demoLabel">高亮与笔记</span><svg class="ic" aria-hidden="true"><use href="#i-go"/></svg></button>
+      <button id="deskDemo"><b>风铃街服务指南</b><span id="deskLabel">原句被移到别页</span><svg class="ic" aria-hidden="true"><use href="#i-go"/></svg></button>
+    </div>
+    <noscript>请用启用了 JavaScript 的 Chrome 或 Edge 直接打开本文件。</noscript>
+  </section>
+ </div>
+ <footer class="homefoot"><span><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg>离线可用，文件留在本机。只导出副本，不覆盖原件。</span>
+  <button id="moreInfo" class="textLink">支持哪些批注？</button></footer>
 </main>
 <main id="processing" hidden>
   <div class="voyage"><svg class="ic" aria-hidden="true"><use href="#i-ferry"/></svg><h1 id="stage">正在读取文件</h1>
     <div class="statusbar"><i id="stageBar"></i></div><p id="stageDetail" role="status"></p><button id="cancel" class="soft">取消</button></div>
 </main>
 <main id="work" hidden>
-  <aside id="sidebar">
-    <div class="sideTop"><div class="rowhead"><h2>批注清单 <span id="total"></span></h2><button class="mini mdClose" id="closeSide" aria-label="收起清单"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+  <aside id="sidebar" aria-label="批注清单">
+    <div class="sideTop"><div class="rowhead"><h2>批注清单 <span id="total"></span></h2><button class="mini mdClose" id="closeSide" aria-label="关闭清单"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button></div>
     <div id="stats"></div><div class="statusbar"><i id="progress"></i></div>
-    <div id="filters" role="group" aria-label="筛选批注"></div></div>
-    <div id="list" aria-label="批注列表"></div>
+    <div class="listQuery"><svg class="ic" aria-hidden="true"><use href="#i-lens"/></svg><input id="listSearch" type="search" autocomplete="off" maxlength="180" aria-label="搜索原句、笔记或署名" placeholder="搜原句、笔记或署名" aria-keyshortcuts="/"><button id="clearSearch" class="mini" aria-label="清空搜索" hidden><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button><kbd id="searchKey">/</kbd></div>
+    <div id="filters" role="group" aria-label="筛选批注"></div><p id="searchStat" role="status" hidden></p></div>
+    <div id="list" role="region" aria-label="批注列表"></div>
     <div class="sideFoot"><button id="batch" class="soft"></button>
     <div id="scopeHint"></div></div>
   </aside>
   <button hidden id="shade" aria-label="关闭侧栏"></button>
   <div id="workspace">
     <div class="navi">
-    <button class="quiet" id="openSide"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg>清单</button>
+    <button class="quiet" id="openSide" aria-controls="sidebar"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg>清单</button>
     <div class="move"><button id="prev" title="上一条（←）" class="mini" aria-label="上一条"><svg class="ic" aria-hidden="true"><use href="#i-prev"/></svg></button>
-    <span id="counter"></span>
+    <span id="counter" aria-live="polite" aria-atomic="true"></span>
     <button id="next" title="下一条（→）" class="mini" aria-label="下一条"><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></button></div>
-    <div id="currentType"></div><button id="undo" class="quiet" title="撤销上次操作"><svg class="ic" aria-hidden="true"><use href="#i-undo"/></svg> 撤销</button>
+    <div id="currentType"></div>
+    <div id="views" role="group" aria-label="预览范围">
+      <button id="passageView" aria-pressed="true"><svg class="ic" aria-hidden="true"><use href="#i-focus"/></svg>段落</button>
+      <button id="textView" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-text"/></svg>文字</button>
+      <button id="spreadView" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-pages"/></svg>整页</button>
+    </div><button id="undo" class="quiet" title="撤销上次操作"><svg class="ic" aria-hidden="true"><use href="#i-undo"/></svg> 撤销</button>
     </div>
     <div id="alerts" hidden></div>
-    <article id="focus" aria-live="polite"></article>
+    <article id="focus" tabindex="-1"></article>
     <div class="decision" id="decision"></div>
   </div>
 </main>

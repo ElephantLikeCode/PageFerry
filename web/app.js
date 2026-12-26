@@ -51,18 +51,27 @@ function saveBlob(data,type,name) {
 }
 const fileBase=()=>project.b.file.name.replace(/\.pdf$/i,"").replace(/[\\/:*?"<>|]/g,"_").slice(0,120);
 function help(){
-  modal("怎样把批注带到新版？",'<div class="guide"><h3>先选两个文件</h3><p>旧版含你已做的标记，新版是希望继续阅读的文件。只有一份文件也可以。先选旧版，再点“查看旧版批注”，可以搜索并保存 Markdown 摘录。可在浏览器断网时操作。文件只在本机内存中处理，关闭或刷新页面会清空进度。</p>'+
-  (project?'':'<h3>旧句挪到另一页，会贴错吗？</h3><p>试试风铃街的第 8 条规则。切换“改写”和“同文”两个候选，看看哪一个属于常设服务点。<br><button class="textLink" id="deskDemo">打开跨页对照示例</button></p>')+
-  '<h3>核对重点和笔记</h3><p>支持 PDF 内嵌的高亮、下划线、删除线、波浪线，以及附在它们上的文字评论和常见回复。原文和周边文字对得上时可以批量确认。内容改过、位置不明或标记已存在时，建议打开新旧原页再决定。跨页候选可切换前后两页查看，导出时会分成两个标记，笔记只放在前页。</p>'+
-  '<h3>可以自己选位置</h3><p>点“另找位置”搜索新版中的词句，或在新版原页上选中起止文字。找不到时可以跳过，另存核对清单保留笔记。文字层的顺序与页面不一致时请优先查看原页。</p>'+
-  '<h3>导出一份新文件</h3><p>只写入你确认的标记，并保留新版已有的批注。原件不会被覆盖。导出前请留意笔记和作者姓名会跟随批注写入。已有数字签名或加密的新版无法直接写回。需要中途离开时，可在“导出副本”里点“保存进度”。下次选同一对 PDF 并开始核对，再在该菜单恢复。</p>'+
-  '<h3>目前的边界</h3><p>扫描图、已压平的批注以及只存在于阅读器数据库里的笔记无法直接定位。独立便签可手动放在新版页面上。手写、图章和图形可在清单中查看记录，暂不照搬。复杂排版、竖排、公式和换行改写请逐项检查。匹配结果没有经过人工语义审核。</p>'+
-  '<p class="samples"><button type="button" class="textLink" id="exampleOld">下载示例旧版</button><button type="button" class="textLink" id="exampleNew">下载示例新版</button></p><p class="small">页渡 PageFerry 0.1 · MoonBit / PDF.js / pdf-lib</p></div>',
+  modal("怎样把批注带到新版？",'<div class="guide"><h3>选一份还是两份？</h3><p>迁移时先选带批注的旧版，再选新版。一次选两份时，请核对顺序。只想整理笔记就用“单份摘录”，可以搜索并导出 Markdown 文件。</p>'+
+  (project?'':'<h3>旧句挪到另一页，会贴错吗？</h3><p>试试风铃街的第 8 条规则。切换“改写”和“同文”两个候选，看看哪一个属于常设服务点。<br><button class="textLink" id="helpExample">打开跨页对照示例</button></p>')+
+  '<h3>怎么看两版差异？</h3><p>预览中的黄色和蓝色分别是旧版标记和新版候选范围。下方对照文字用红色标出改掉的字，蓝色标出新增的字。原句相同也请核对标题与上下文。</p>'+
+  '<p>点“文字”专看原句和笔记，点“整页”看两版版面。左右键切换批注，按 / 搜索原句、笔记、回复或署名。搜索后的批量确认只处理筛选结果里符合条件的标记。</p>'+
+  '<h3>位置不确定怎么办？</h3><p>原文疑似删除或多处并列时，先不选位置。可选候选项，或搜索新版并依次点选首字、末字。也可以跳过，在核对清单里保留笔记。跨页建议会分成两个标记，笔记和回复只在第一页。</p>'+
+  '<h3>如何保存？</h3><p>“导出副本”只加入已确认的批注，会保留新版原有的标记。进度在关闭或刷新后清空，中途离开前请点“保存进度”，以后用相同的两份文件恢复。分享前请检查笔记、署名和附件。</p>'+
+  '<h3>可迁移的标记</h3><p>支持内嵌的高亮、下划线、删除线、波浪线、附带的评论与常见回复。独立便签需手选位置。图章、手绘和图形只保留可读记录。</p>'+
+  '<p>压平的标记、扫描图片和只存在于阅读器中的笔记无法直接定位。加密或有数字签名的新版不能写回。复杂排版请核对原页。</p>'+
+  '<p class="samples"><button type="button" class="textLink" id="exampleOld">下载示例旧版</button><button type="button" class="textLink" id="exampleNew">下载示例新版</button></p><p class="small">页渡 PageFerry 0.2 · MoonBit / PDF.js / pdf-lib</p></div>',
   [["第三方许可",async()=>saveBlob(await resource("terms"),"text/plain;charset=utf-8","PageFerry-LICENSES.txt"),"quiet"],["明白了",closeModal,"primary"]]);
-  if($("deskDemo"))listen("deskDemo",()=>openExample(true));
+  if($("helpExample"))listen("helpExample",()=>{chooseTask(false);openExample(true)});
   for(const [id,key,name] of [["exampleOld","demoA","初版"],["exampleNew","demoB","修订版"]])listen(id,async()=>saveBlob(await resource(key),"application/pdf","潮汐岛观察手册-"+name+".pdf"));
 }
-listen("help",help);listen("moreInfo",help);
+listen("deskDemo",()=>openExample(true));
+listen("help",help);
+listen("moreInfo",()=>modal("支持哪些批注？",
+  '<div class="guide"><h3>跟随文字迁移</h3><p>高亮、下划线、删除线和波浪线。常见的评论和回复可以一起带走，导出前可修改笔记。</p>'+
+  '<h3>需要你指定位置</h3><p>独立便签没有划线范围。打开新版原页，在空白处点一下即可放置。</p>'+
+  '<h3>保留文字记录</h3><p>手写、图章、文本框等图形可以出现在清单里，暂不复制外观。</p>'+
+  '<h3>读不到批注时</h3><p>先在阅读器里点一下高亮。若选不中，可能已经压成图片。阅读器内的私人笔记需要先导出为含批注的 PDF。可以用单份摘录检查读到了什么。</p></div>',
+  [["使用说明",help,"quiet"],["知道了",closeModal,"primary"]]));
 function step(id) {
   for(const which of ["home","processing","work"])hide(which,id!==which);
   const work=id==="work";
@@ -74,6 +83,36 @@ function step(id) {
 function formError(t){
   hide("formError",!t);setText("formError",t||"");
 }
+let readingOnly=false;
+const originalTitle=$("coverTitle").innerHTML,originalCopy=$("coverCopy").innerHTML;
+function chooseTask(read) {
+  readingOnly=read;
+  formError("");
+  $("home").classList.toggle("readingOnly",read);
+  $("transferMode").setAttribute("aria-pressed",String(!read));
+  $("readingMode").setAttribute("aria-pressed",String(read));
+  put("coverTitle",read?'从 <i>PDF</i> 摘出<br>批注和笔记<em>。</em>':originalTitle);
+  put("coverCopy",read?'查找高亮、划线、笔记和回复。<br>按原页码排好，保存成可编辑的文稿。':originalCopy);
+  setText("demoLabel",read?"查看笔记与回复":"高亮与笔记");
+  setText("deskLabel",read?"中英双语摘录":"原句被移到别页");
+  setText("pickIntro",read?"只需一份 PDF，就能查找批注、导出 Markdown 笔记。":"点选或拖入两份 PDF，旧版在前。");
+  setText("roleA",read?"带批注的 PDF":"旧版 PDF");
+  $("fileA").setAttribute("aria-label",$("roleA").textContent);
+  $("removeA").setAttribute("aria-label","移除"+$("roleA").textContent);
+  hide("wellB",read);
+  homeControls();
+}
+function homeControls(){
+  const a=files.A,b=files.B;
+  hide("swap",readingOnly||!a||!b);
+  hide("scan",readingOnly||!a);
+  hide("choiceActions",readingOnly||!a);
+  const caption=readingOnly?(a?"查看批注与摘录":"选择 PDF"):
+    !a&&!b?"同时选择两份 PDF":!a?"选择旧版 PDF":!b?"选择新版 PDF":"开始核对";
+  put("start",caption+icon("go"));
+}
+listen("transferMode",()=>chooseTask(false));
+listen("readingMode",()=>chooseTask(true));
 function selectFile(id,file){
   formError("");
   if(file&&(!file.name.toLowerCase().endsWith(".pdf")&&file.type!=="application/pdf")){
@@ -81,16 +120,27 @@ function selectFile(id,file){
   }
   if(file&&!file.size){formError("这个文件是空的，请重新选择。");return}
   files[id]=file;
+  if(!readingOnly)setText("pickIntro","点选或拖入两份 PDF，旧版在前。");
   $("well"+id).classList.toggle("ready",!!file);
   $("pick"+id).title=file?.name||"";
   $("file"+id).value="";
-  setText("name"+id,file?.name||(id==="A"?"带有高亮、划线或笔记的原文件":"要接收这些批注的文件"));
-  put("hint"+id,file?icon("check")+fsize(file.size)+" · 重新选择":icon("tray")+'<span>选择文件<span class="dragtip">或拖到这里</span></span>');
-  hide("remove"+id,!file);$("start").disabled=!files.A||!files.B;
-  hide("swap",!files.A||!files.B);
-  hide("demo",!!files.A);hide("scan",!files.A);
-
+  setText("name"+id,file?.name||(id==="A"?"已有批注的原稿":"准备接收批注的修订稿"));
+  put("hint"+id,file?icon("check")+fsize(file.size):icon("plus")+"选择文件");
+  hide("remove"+id,!file);homeControls();
 }
+function setPair(arr){
+  if(arr.length===1)return selectFile("A",arr[0]);
+  if(arr.length!==2||!arr.every(f=>f.size>0&&(f.type==="application/pdf"||/\.pdf$/i.test(f.name)))){
+    formError("请选择一份旧版和一份新版 PDF。");return
+  }
+  selectFile("A",arr[0]);selectFile("B",arr[1]);
+  setText("pickIntro","请核对新旧版本。顺序相反时，点下方「交换顺序」。");
+  toast("已放入两份 PDF，请核对新旧顺序。");
+}
+$("pairInput").onchange=e=>{
+  const arr=Array.from(e.target.files);e.target.value="";
+  if(arr.length)setPair(arr);
+};
 for(const id of ["A","B"]){
   listen("pick"+id,()=>$("file"+id).click());
   listen("remove"+id,()=>selectFile(id,null));
@@ -102,11 +152,8 @@ for(const id of ["A","B"]){
     e.preventDefault();well.classList.remove("over");
     const arr=Array.from(e.dataTransfer.files);
     if(arr.length===1)selectFile(id,arr[0]);
-    else if(arr.length===2){
-      if(!arr.every(f=>f.size>0&&(f.type==="application/pdf"||/\.pdf$/i.test(f.name)))){formError("请同时拖入两份有效的 PDF 文件。");return}
-      selectFile("A",arr[0]);selectFile("B",arr[1]);toast("已按拖入顺序放置，请确认新旧文件。")
-    }
-    else formError("请选择一份旧版和一份新版 PDF。");
+    else if(readingOnly){formError("单份摘录一次只读一份 PDF。");return}
+    else setPair(arr);
   };
 }
 for(const name of ["drop","dragover"])window.addEventListener(name,e=>e.preventDefault());
@@ -128,9 +175,9 @@ async function begin(oldFile,newFile,isDemo=false){
     loaded=await compareFiles(oldFile,newFile,advance,ctl.signal);
     ctl.signal.throwIfAborted();
     if(loaded.a.bytes.length===loaded.b.bytes.length&&loaded.a.bytes.every((v,k)=>v===loaded.b.bytes[k]))
-      throw Error("选择的两份 PDF 内容完全相同。请在右侧换成修订后的新版，以免重复添加批注。");
+      throw Error("选择的两份 PDF 内容完全相同。请换成修订后的新版，以免重复添加批注。");
     project={...loaded,isDemo};
-    active=0;mode="all";dirty=false;log=[];
+    active=0;mode="all";dirty=false;log=[];resetReviewView();
     step("work");paint();
   }catch(e){
     if(loaded){await loaded.a.destroy();await loaded.b.destroy()}
@@ -140,8 +187,15 @@ async function begin(oldFile,newFile,isDemo=false){
   }finally{abort=null;$("cancel").disabled=false}
 }
 listen("swap",()=>{const {A,B}=files;selectFile("A",B);selectFile("B",A);toast("已交换新旧文件。")});
-listen("start",()=>begin(files.A,files.B));
-listen("scan",inspectSource);
+listen("start",()=>{
+  if(!readingOnly&&!files.A&&!files.B)return $("pairInput").click();
+  if(!files.A)return $("fileA").click();
+  if(readingOnly)return inspectSource();
+  if(!files.B)return $("fileB").click();
+  return begin(files.A,files.B);
+});
+chooseTask(false);
+listen("scan",()=>inspectSource());
 listen("demo",()=>openExample(false));
 async function openExample(advanced=false){
   if(project||abort||$("demo").disabled)return;
@@ -150,6 +204,7 @@ async function openExample(advanced=false){
     const keys=advanced?["deskA","deskB"]:["demoA","demoB"];
     const title=advanced?"风铃街服务指南":"潮汐岛观察手册";
     const [a,b]=await Promise.all(keys.map(async (k,i)=>new File([await resource(k)],title+(i?" · 修订版.pdf":" · 初版.pdf"),{type:"application/pdf"})));
+    if(readingOnly){closeModal();await inspectSource(a);return}
     await begin(a,b,true);
     if(advanced&&project&&project.rows.length===12)navigate(7);
   }catch(e){formError(reportError(e))}
@@ -159,7 +214,7 @@ listen("cancel",()=>{if(abort){$("cancel").disabled=true;abort.abort()}});
 async function backHome(){
   closeModal();closeSide();
   const prev=project;project=null;log=[];dirty=false;paintToken++;
-  put("list","");put("focus","");put("decision","");setText("topName","");formError("");step("home");
+  resetReviewView();put("list","");put("focus","");put("decision","");setText("topName","");formError("");step("home");
   await prev?.a.destroy();await prev?.b.destroy();
 }
 listen("restart",()=>{

@@ -37,11 +37,12 @@ async function restoreSession(file){
       if(data.to&&chosen<0){
         choices.unshift({to:data.to.pin?{page:data.to.page,pin:true,x:data.to.x,y:data.to.y}:{page:data.to.page,start:data.to.start,end:data.to.end},exact:false,evidence:"manual"});chosen=0;manual=true;
       }
-      return {choices,chosen:Math.max(0,chosen),body:data.body??r.originalBody,action:data.action,manual};
+      if(!data.to||(!r.preselect&&!manual&&data.action!=="keep"))chosen=-1;
+      return {choices,secondPage:false,chosen,body:data.body??r.originalBody,action:data.action,manual};
     });
     modal("恢复已保存的进度？","<p>两个文件和批注编号都已核对。记录包含 "+changes.filter(x=>x.action==="keep").length+" 条已确认批注，会替换当前的选择和笔记。请只使用自己保存的进度文件。</p>",
       [["取消",closeModal],["恢复进度",()=>{
-        closeModal();mode="all";active=0;
+        closeModal();mode="all";resetSearch();active=0;
         applyRows(project.rows,r=>Object.assign(r,changes[r.index]),false);
         const first=project.rows.findIndex(r=>!r.action);if(first>=0)navigate(first);
         dirty=false;toast("已经恢复核对进度。")
@@ -66,9 +67,20 @@ function exportReport(){
     return '<article class="'+(r.action||"open")+'"><h2><em>'+String(k+1).padStart(2,"0")+'</em>　'+esc(kindTitle(r))+' · '+esc(r.manual?"手动定位":stateNames[r.status])+'<span>'+indicator+'</span></h2>'+flags+
      '<div class="compare"><div>'+head("旧版",r.page+1,left)+'<p>'+(old||(r.type==="Text"?"独立便签":"请查看原文件中的标记"))+'</p></div>'+
      '<div>'+(s?head(r.action==="keep"?"新版":"候选",rangePages(s),right)+'<p>'+(s.pin?"手动放置便签":next)+'</p>':'<small>新版</small><p>未定位</p>')+
-     '</div></div>'+supportText(r,true)+notes+(r.body!==r.originalBody?'<p class="message old">原笔记　'+esc(r.originalBody)+'</p>':"")+'</article>';
+     '</div></div>'+supportText(r)+notes+(r.body!==r.originalBody?'<p class="message old">原笔记　'+esc(r.originalBody)+'</p>':"")+'</article>';
   });
-  const style='*{box-sizing:border-box}body{margin:42px auto;padding:0 22px;max-width:940px;background:#faf9f3;color:#153b34;font:15px/1.7 system-ui,"Microsoft YaHei",sans-serif;overflow-wrap:anywhere}header{padding-bottom:20px;border-bottom:2px solid #326855}u{text-underline-offset:.22em}.support{margin:8px 0 14px;font-size:13px}.witness{display:grid;grid-template-columns:3em 1fr;color:#4c625b;gap:4px}.witness span{font-weight:bold}h1,h2,p{margin:0}h1{font-size:31px;letter-spacing:1px;margin:10px 0}small{font-size:13px;color:#506760}header span{display:inline-block;margin:13px 20px 5px 0;padding:4px 4px 0;border-bottom:5px solid #f2cb57}article{padding:22px 0;border-bottom:1px solid #cbd6cd;break-inside:avoid}h2{font-size:17px}em{font-style:normal;color:#788980;font-weight:500}h2 span{float:right;font-weight:600;color:#95521b}.keep h2 span{color:#087154}.skip h2 span{color:#647c6c}.reason{color:#874416;margin-top:8px;font-size:14px}.compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:13px 0}.compare div{background:#fffdf6;border-left:3px solid #eeba38;padding:10px 14px}.compare div+div{border-color:#378768}.compare p,.message{white-space:pre-wrap}mark{background:#f9da83;color:inherit}.compare div+div mark{background:#b4e5ca}.message{margin:5px 0}.old{font-size:13px;color:#65746a}footer{font-size:13px;color:#52675e;margin:20px 0}@media(max-width:540px){.compare{grid-template-columns:1fr}body{margin:18px auto}h1{font-size:24px}}@media print{body{margin:0;color:#142c21;background:white;font-size:11pt}*{print-color-adjust:exact}h2{break-after:avoid}}';
+  const style=`*{box-sizing:border-box}body{margin:42px auto;padding:0 24px;max-width:980px;background:#fffefa;color:#17203b;font:15px/1.7 system-ui,"Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+header{padding-bottom:20px;border-bottom:2px solid #1a3fb0}u{text-underline-offset:.22em}h1,h2,h3,p{margin:0}h1{font:700 32px "Noto Serif SC",serif;margin:8px 0}small{font-size:13px;color:#596176}
+header span{display:inline-block;margin:14px 22px 0 0;color:#1a3fb0}
+article{padding:22px 0;border-bottom:1px solid #b4bac6;break-inside:avoid}
+h2{font-size:17px}em{font:italic normal 22px Georgia,serif;color:#1a3fb0}h2 span{float:right;font-weight:600;color:#a83c21}.keep h2 span{color:#1a3fb0}.skip h2 span{color:#596176}
+.reason{color:#703816;margin:6px 0;font-size:14px}
+.compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:12px 0;padding:10px 0;border-block:1px solid #c9cad0}
+.compare p,.message{white-space:pre-wrap}.compare p{font:600 17px/1.7 "Noto Serif SC",serif}
+mark{background:#ffe0c2;color:#842717;text-decoration:line-through}.compare div+div mark{background:#d4e3ff;color:#123994;text-decoration:underline;text-underline-offset:.19em}
+.support{margin:8px 0 14px;font-size:13px}.support h3{display:inline;font-size:14px;margin-right:12px}.witness{display:grid;grid-template-columns:3em 1fr;color:#464c64;gap:4px;padding-top:6px}.witness span{font-weight:bold}.message{margin:5px 0}.old{font-size:13px;color:#596176}footer{font-size:13px;color:#596176;margin:20px 0}
+@media(max-width:570px){.compare{grid-template-columns:1fr;gap:8px}body{margin:18px auto;padding:0 16px}h1{font-size:25px}h2{font-size:15px}}
+@media print{body{margin:0;color:#17203b;background:white;font-size:11pt}*{print-color-adjust:exact}h2{break-after:avoid}}`;
   const report='<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+
     '<meta http-equiv="Content-Security-Policy" content="default-src \'none\';style-src \'unsafe-inline\'"><title>页渡 · 核对清单</title><style>'+style+'</style><body>'+
     '<header><small>页渡 PageFerry　/　'+esc(dated)+'</small><h1>批注核对清单</h1><p>'+esc(a.file.name)+'　→　'+esc(b.file.name)+'</p>'+

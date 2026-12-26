@@ -1,7 +1,6 @@
 // One-file mode is strictly read-only. It needs no placeholder target and
 // performs no cross-edition inference. Keep only text for the preview.
-async function inspectSource(){
-  const file=files.A;
+async function inspectSource(file=files.A){
   if(!file||abort||project)return;
   const ctl=abort=new AbortController();
   let old=null;

@@ -21,12 +21,12 @@ raw=buf.getvalue()
 face=fitz.Font(fontbuffer=raw)
 def rgb(s):
     return tuple(n/255 for n in bytes.fromhex(s))
-sea=rgb("14634F")
+sea=rgb("2448A1")
 red=rgb("A6422A")
-ink=rgb("1A302E")
-mid=rgb("536662")
-paper=rgb("FFFEFA")
-ochre=rgb("FFC34E")
+ink=rgb("15203C")
+mid=rgb("525D6F")
+paper=rgb("FFFFFE")
+ochre=rgb("FFBE56")
 def put(p,x,y,s,size=13,color=ink):
     size=min(size,495/face.text_length(s,1))
     p.insert_text((x,y),s,fontsize=size,fontname="DeskSans",color=color)
@@ -55,8 +55,11 @@ def section(doc,index,new,duplicate):
         left=("有关“"+topic+"”的业务，请前往西厅咖啡店旁的常设窗口。" if zh else "The desk handling "+topic+" is inside the west foyer by the cafeteria.")
         right=("如需对“"+topic+"”发起申诉，请填写文件夹中的复核表格。" if zh else "To appeal a decision about "+topic+", use the notice form in your folder.")
     put(p,50,228,left)
-    p.draw_rect((50,268,550,430),fill=rgb("EAF3ED" if not duplicate else "FCF0E5"),color=None)
-    p.draw_rect((50,268,54,430),fill=color,color=None)
+    p.draw_line((50,267),(550,267),color=mid,width=.5)
+    p.draw_line((50,430),(550,430),color=mid,width=.5)
+    # Folio ornament. The current passage is an unboxed part of the text.
+    for x in [498,510,522]:
+        p.draw_line((x,298),(x+9,290),color=color,width=1.1)
     modified = new and not duplicate
     label=("人工受理" if zh else "At a serviced counter") if modified else ("到店办理" if zh else "Walk-in customers")
     tail=("可到咨询台查看各项服务说明。" if zh else "Visit the help centre for further details.") if modified else ("请在前台查看纸质说明。" if zh else "Check the printed terms at the front desk.")

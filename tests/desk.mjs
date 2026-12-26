@@ -21,14 +21,15 @@ await run(async page=>{
    const correct=simple(await page.locator(".new .excerpt").innerText())===simple(z);
    const proposed=await page.locator("[data-alt]").count();
    const blocked=await row.locator(".badge.changed,.badge.review").count()===1;
-   assert.equal(await page.locator(".support summary").count(),1);
-   const label=(await loc("focus").innerText()).split("\n")[0];
+   assert.ok(await page.locator(".support .witness").isVisible());
+   assert.equal(await page.locator(".support summary").count(),0);
+   const label=await page.locator(".explain p").innerText();
    results.push({topic,correct,proposed,blocked,label});
    if(!correct||proposed<2||!blocked)continue;
    if(i===7){
      await page.waitForFunction(()=>document.querySelector("#canvasnew")?.width>300);
      await page.waitForTimeout(300);
-     await page.locator(".support summary").click();
+     assert.equal(await page.locator("details").count(),0);
      const block=await page.locator(".witness").innerText();
      assert.ok(block.includes("申诉")&&block.includes("常设窗口"),block);
      assert.equal(await page.locator(".new .excerpt mark").first().textContent(),"无需");

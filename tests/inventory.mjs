@@ -54,9 +54,9 @@ await run(async page=>{
  const safe=await saveTo("notes-escaped.md");
  assert.ok(safe.includes("&lt;svg&gt;")&&!safe.includes("<svg>")&&!safe.includes("![a]"));
  await tap("modalX");await tap("removeA");
- await tap("help");await tap("deskDemo");await id("work").waitFor();
+ await tap("deskDemo");await id("work").waitFor();
  await page.waitForFunction(()=>document.querySelector(".listItem.active")?.dataset.row==="7");
- await page.locator(".support summary").click();assert.match(await page.locator(".witness").innerText(),/常设窗口/);
+ assert.ok(await page.locator(".witness").isVisible());assert.match(await page.locator(".witness").innerText(),/常设窗口/);
  assert.equal(await id("trackN").textContent(),"0");
  console.log("Single-file inventory, search within replies, Markdown export, non-text sources, pagination, literal HTML, mobile and advanced demo verified.");
 },{qa:false,width:1200,height:890});

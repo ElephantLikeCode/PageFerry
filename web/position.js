@@ -11,7 +11,7 @@ async function findTarget(){
     closeModal();
     applyRows([row],r=>{
       r.choices=[{to:s,exact:false,evidence:"manual"},...r.choices.filter(c=>c.evidence!=="manual"&&spanKey(c.to)!==spanKey(s))];
-      r.chosen=0;r.action="";r.manual=true;
+      r.chosen=0;r.secondPage=false;r.action="";r.manual=true;
     },false);
   },"primary","usePick"]],"wide finder");
   const token=modalToken;
@@ -20,7 +20,7 @@ async function findTarget(){
     proposed=s;
     $("usePick").disabled=!s;
     if(pin){
-      setText("positionText",s?"便签放在第 "+(s.page+1)+" 页的绿色方框处。可再次点选。":short(row.body||"独立便签",85));
+      setText("positionText",s?"便签放在第 "+(s.page+1)+" 页的蓝色方框处。可再次点选。":short(row.body||"独立便签",85));
       return;
     }
     setText("positionText",s?"第 "+(s.page+1)+" 页 · "+short(clipText(book,s),135):"选择新版中要标记的文字。");
@@ -48,7 +48,7 @@ async function findTarget(){
         const q=pin?rectQuad(pinBounds(book,span)):quadFrom(book,span,grid);
         if(!q.length){setProposed(null);return}
         const coords=viewQuads(view,q);
-        paintQuads(ctx,coords,"rgba(46,212,142,.48)");
+        paintQuads(ctx,coords,"rgba(100,163,255,.50)");
         setProposed(span);
         if(scroll){
           const y=viewportBounds(coords)[1]*canvas.clientWidth/view.width;
@@ -81,7 +81,7 @@ async function findTarget(){
           while(start>0&&map.offsets[start]===map.offsets[start-1])start--;
           while(end<map.text.length&&map.offsets[end]===map.offsets[end-1])end++;
           show({page,start,end});first=null;
-          setText("manualHint","请核对绿色文字。再点原页可以重新选择。");
+          setText("manualHint","请核对蓝色文字。再点原页可以重新选择。");
         }
       };
     }catch(e){if(valid())setText("targetCanvas",reportError(e))}

@@ -29,8 +29,8 @@ def font_data():
 FACE=font_data()
 def color(h):
     return tuple(v/255 for v in bytes.fromhex(h))
-INK=color("172E35");SEA=color("10736A");MIST=color("52716E")
-PALE=color("E4F2EE");GOLD=color("FFCB54");PAPER=color("FFFDF7")
+INK=color("16213A");SEA=color("2546AC");MIST=color("525E74")
+PALE=color("EFF2FA");GOLD=color("FFCB54");PAPER=color("FFFFFE")
 MARKS={
  "记录潮水退去的时间":("highlight","出发之前先校准手表。","小禾","问过向导了，现场有时钟。"),
  "请在出发前两天提交名单。":("underline","这里还按上次的时间准备吗？","林曦",""),
@@ -42,7 +42,9 @@ MARKS={
 def text(page,x,y,s,size=14,ink=INK):
     page.insert_text((x,y),s,fontsize=size,fontname="NotoDemo",fontfile=None,color=ink)
 def section(page,y,label,lines):
-    page.draw_rect((55,y-12,59,y+1),fill=SEA,color=None)
+    page.draw_line((55,y-8),(63,y-8),width=1.4,color=SEA)
+    page.draw_line((55,y-4),(63,y-4),width=1.4,color=SEA)
+    page.draw_line((162,y-5),(505,y-5),width=.4,color=MIST)
     text(page,71,y,label,15,SEA)
     for n,s in enumerate(lines):
         text(page,55,y+32+n*24,s,14)
@@ -54,7 +56,8 @@ def base(doc,name,number,edition,title):
     p=doc.new_page(width=560,height=720)
     p.insert_font(fontname="NotoDemo",fontbuffer=FACE)
     p.draw_rect(p.rect,color=None,fill=PAPER)
-    p.draw_rect((0,0,560,151),color=None,fill=PALE)
+    p.draw_line((55,151),(505,151),width=1.0,color=SEA)
+    p.draw_circle((448,60),22,fill=color("ED5237"),color=None)
     wave(p,406,70,.97)
     text(p,55,44,"潮汐岛   /   岸边自然学校     ·     FIELD NOTES",11,SEA)
     text(p,53,101,title,27)

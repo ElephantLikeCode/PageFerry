@@ -1,0 +1,90 @@
+/* Only tasks requiring a choice or an uninterrupted view use a dialog. */
+dialog{padding:0;width:min(580px,94vw);max-width:100vw;max-height:92vh;max-height:92dvh;color:var(--ink);background:var(--page);border:1px solid var(--ink);overscroll-behavior:contain}
+dialog[open]{display:flex;flex-direction:column;box-shadow:0 12px 65px #101b3621}
+dialog::backdrop{background:#131d3963}
+body:has(dialog[open]){overflow:hidden}
+.modalTop,#modalActions,.utilities,.saveName,.viewTools,.findBar,.manualTools,.scanBar{display:flex;align-items:center;gap:12px}
+.modalTop{border-bottom:1px solid var(--ink);padding:14px 22px 14px 26px;justify-content:space-between;background:var(--base);flex:none}
+.modalTop h2{font:750 22px/1.4 var(--print)}
+#modalContent{overflow:auto;min-height:0;overflow-wrap:anywhere;line-height:1.78;padding:22px 26px;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#adb1bd transparent}
+#modalContent:empty{display:none}
+#modalContent p+p{margin-top:12px}
+#modalActions{padding:15px 24px;border-top:1px solid var(--rule);justify-content:flex-end;flex-wrap:wrap;background:var(--base);flex:none}
+#modalActions button{min-height:42px}
+.guide h3{font-size:16px;margin:24px 0 4px;color:var(--blue)}
+.guide h3:first-child{margin-top:0}
+.guide .textLink{min-height:34px}
+.guide p{font-size:14px}
+.samples,.utilities{display:flex;flex-wrap:wrap;gap:4px 22px}
+.small,.guide .small,.inlineWarn,.fileStatus{font-size:13px;color:var(--muted)}
+label{font-size:14px}
+textarea,#needle,#scanQuery,#manualP{display:block;border:1px solid var(--darkrule);background:white;line-height:1.55;border-radius:0;padding:8px 11px;font-size:15px}
+#noteBody{margin:13px 0 6px;display:block;width:100%;height:185px;max-height:40vh;resize:vertical}
+.summary{margin-bottom:18px}
+.summary b,.scanSummary b{font:750 22px/1.5 var(--print);color:var(--blue);margin-right:7px}
+.summary p,.scanDetail{font-size:14px;color:var(--muted);margin-top:6px}
+.saveName{border-block:1px solid var(--rule);padding:13px 0;font-weight:600;color:var(--blue)}
+.utilities{margin:15px 0 5px}
+.utilities button{min-height:32px}
+.trouble{color:var(--red)}
+.wide{width:min(934px,96vw);height:94dvh;max-height:94dvh}
+.wide #modalContent{background:#e6e6e1;flex:1;padding:0}
+.viewTools,.findTools,.scanBar{position:sticky;top:0;z-index:1;padding:9px 20px;background:var(--page);border-bottom:1px solid var(--rule);font-size:14px}
+.viewTools{justify-content:space-between}
+.viewSheet{overflow-x:auto;max-width:100%;overscroll-behavior:contain;padding:13px 20px 22px}
+#targetCanvas{margin:14px 20px 20px}
+#fullCanvas,#manualCanvas{display:block;width:100%;height:auto;background:white}
+#manualCanvas{cursor:crosshair}
+.findTools{padding-block:12px}
+#needle,#scanQuery{flex:1;min-width:0}
+.findBar{margin-bottom:8px}
+#manualP{display:inline-block;padding:3px 6px;width:66px;margin:0 4px;text-align:center}
+.manualTools{gap:5px;flex-wrap:wrap}
+#manualHint{font-size:14px;color:var(--muted);margin-left:10px}
+#positionText{margin-top:4px;font-size:14px;font-weight:600;color:var(--blue)}
+#hits{max-height:19vh;overflow:auto;font-size:14px;margin-block:9px;overscroll-behavior:contain}
+#hits button{width:100%;padding:9px 0;border-bottom:1px solid var(--rule);text-align:left;justify-content:flex-start;gap:16px}
+#hits b{white-space:nowrap}
+#hits button:hover{background:var(--wash)}
+#hits mark{background:#ffd58b;color:var(--ink)}
+.inventory{width:min(780px,94vw)}
+.inventory #modalContent{padding-top:0}
+.fileStatus{padding:16px 0 8px}
+.scanSummary{margin-bottom:2px}
+.scanWarn{font-size:14px;margin:10px 0;color:var(--muted)}
+.scanBar{top:0;padding:13px 0;border-bottom:1px solid var(--ink);margin-top:4px}
+#scanCount{white-space:nowrap;color:var(--muted)}
+.scanItem{display:grid;align-items:baseline;grid-template-columns:115px minmax(0,1fr);column-gap:14px;row-gap:5px;border-bottom:1px solid var(--rule);padding:18px 0}
+.scanItem h3{font-size:13px;font-weight:600;color:var(--blue)}
+.scanItem em{font-style:normal;font-weight:450;color:var(--red)}
+.scanItem p{font:600 18px/1.62 var(--print);white-space:pre-line}
+.scanMessage{grid-column:2;font-size:14px;white-space:pre-wrap;color:var(--muted);line-height:1.6}
+.scanMessage b{font-weight:600;color:var(--ink)}
+#scanMore{margin-top:16px}
+@media(max-width:620px){
+  dialog,.wide,.inventory{width:calc(100vw - 18px);max-height:94dvh}
+  .modalTop{padding:10px 10px 10px 15px}
+  .modalTop h2{font-size:18px}
+  #modalContent{padding:17px 15px;font-size:14px}
+  .utilities{gap:3px 15px}
+  #modalActions{padding:12px 14px;gap:7px}
+  #modalActions button{padding:7px 12px;font-size:14px}
+  .scanItem{display:block;padding:15px 0}
+  .scanItem p{margin:6px 0;font-size:17px}
+  .scanSummary b{font-size:19px}
+  .scanBar{padding:10px 0}
+  #scanQuery,#needle,#manualP,#noteBody{font-size:16px}
+  #scanQuery{width:100%}
+  .viewTools,.findTools{padding:9px 12px;font-size:13px}
+  .viewSheet{padding:8px}
+  .findBar{gap:8px;margin-bottom:5px}
+  .findBar label{display:none}
+  #targetCanvas{margin:6px}
+  #manualHint{margin-left:0;font-size:13px}
+  #positionText{font-size:13px;line-height:1.55;max-height:14vh;overflow:auto}
+  #hits{max-height:17vh}
+  #hits button{gap:5px}
+  .summary b{font-size:19px}
+}
+@media(max-height:545px){.findTools{position:relative}.modalTop,#modalActions{padding-block:6px}.wide{max-height:100dvh}}
+@media(max-width:370px){#modalActions button{padding-inline:9px;font-size:13px}.utilities{gap:2px 12px}.utilities button{font-size:13px}}
