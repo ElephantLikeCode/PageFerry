@@ -288,7 +288,8 @@ async function matchBooks(a,b,progress,signal) {
     if(other&&spanKey(other.from)!==spanKey(row.from)){
       flag(other,"collision");flag(row,"collision");
     }else claims.set(key,row);
-    const map=b.pages[target.page];
+    const typography=t=>t.replace(/[\r\n\t ]+/g," ").trim();
+    if(typography(clipText(a,row.from))!==typography(clipText(b,target)))flag(row,"typography");
     const twin=b.existing.find(x=>x.page===target.page&&x.type===row.type&&x.body===row.body);
     if(twin){
       const grid=await b.grid(target.page);
