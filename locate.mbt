@@ -25,10 +25,18 @@ fn locate_page(a : Book, b : Book, x : Span) -> Verdict {
   } else {
     None
   }
+  let place = if hits.length() > 1 && region is None {
+    titled_window(a, x, b)
+  } else {
+    None
+  }
   let pool = if hits.length() >= 120 {
     focused_hits(a, x, b, hits, region)
   } else {
     hits
+  }
+  if place is Some(y) && !pool.contains(y) {
+    pool.push(y)
   }
   let options : Array[Proposal] = []
   for y in pool {
@@ -43,7 +51,7 @@ fn locate_page(a : Book, b : Book, x : Span) -> Verdict {
     }
     // The matching body can rank a result first even when a changed
     // header still prevents it from being batch-confirmed.
-    let stable = region == Some(y)
+    let stable = region == Some(y) || place == Some(y)
     options.push({
       to: y,
       continuation: None,
@@ -216,18 +224,25 @@ fn locate_page(a : Book, b : Book, x : Span) -> Verdict {
     reason = "surrounding"
     flags.push(reason)
   }
-  // A two-character selection can occur hundreds of times. A page
-  // preserved exactly once on both sides supplies a better identity than
-  // the quote. It may corroborate an existing top hit, never replace it.
+  // Stronger evidence must point to the exact hit already ranked first.
+  // Do not rehabilitate any detected replacement, deletion or wider edit.
   if !clear &&
     !changed &&
     !deleted &&
-    q.length() == 2 &&
-    flags.contains("short") &&
-    flags.iter().all(flag => flag == "short" || flag == "many") &&
     best is Some(y) &&
-    same_sheet(a, x, b, y) {
-    return { status: "same", reason: "sheet", choices: winners, risks: [], }
+    corroborate(a, x, b, y, flags) is Some(why) {
+    return { status: "same", reason: why, choices: winners, risks: [], }
+  }
+  if !changed &&
+    !deleted &&
+    place is Some(y) &&
+    best == Some(y) &&
+    flags
+    .iter()
+    .all(f => {
+      f == "many" || f == "short" || f == "tie" || f == "claimed" || f == "weak"
+    }) {
+    return { status: "same", reason: "window", choices: winners, risks: [], }
   }
   let status = if changed {
     "changed"
