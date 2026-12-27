@@ -1,6 +1,6 @@
 """Optional, independent holdout for the bulk-transfer feature.
 
-Use the first six complete chapters, or four disjoint later chapters,
+Use the first six complete chapters, four disjoint later chapters, or the chapters in between,
 from two Python library references.
 Neither document, the location key, nor third party PDFs ship with the app.
 Mark selection uses PyMuPDF, never a PageFerry search result. A short or
@@ -17,25 +17,31 @@ from prose import stream,draw_boxes
 from shuffle import lines,under
 from carry import finish,digest,root,write
 
-def chapters(zips,version,final):
+def chapters(zips,version,final,middle=False):
     archive=zips/("py"+version+".zip")
     with ZipFile(archive) as z:
         name,=[n for n in z.namelist() if Path(n).name=="library.pdf"]
         with fitz.open(stream=z.read(name),filetype="pdf") as book:
             starts={s:p-1 for level,s,p in book.get_toc() if level==1}
-            first,last=(starts["Numeric and Mathematical Modules"],starts["Data Compression and Archiving"]) if final else (starts['Introduction'],starts['Binary Data Services'])
+            if middle:
+                first,last=starts["Binary Data Services"],starts["Numeric and Mathematical Modules"]
+            elif final:
+                first,last=starts["Numeric and Mathematical Modules"],starts["Data Compression and Archiving"]
+            else:
+                first,last=starts["Introduction"],starts["Binary Data Services"]
             assert 120<last-first<250
             d=fitz.open()
             d.insert_pdf(book,from_page=first,to_page=last-1,annots=False,links=False,widgets=False)
             return d,{"archive":digest(archive),"first":first+1,"last":last}
 
-def prepare(folder,final=False):
-    name="fresh" if final else "library"
-    a,m=chapters(folder,"12",final)
-    b,n=chapters(folder,"13",final)
+def prepare(folder,final=False,middle=False):
+    assert not (final and middle)
+    name="middle" if middle else "fresh" if final else "library"
+    a,m=chapters(folder,"12",final,middle)
+    b,n=chapters(folder,"13",final,middle)
     A,old,orig=stream(a)
     B,new,dest=stream(b)
-    rng=random.Random(19203782 if final else 26274039)
+    rng=random.Random(78400192 if middle else 19203782 if final else 26274039)
     ids=defaultdict(set)
     answers={}
     @lru_cache(maxsize=50)
@@ -133,4 +139,4 @@ def prepare(folder,final=False):
     finish(name,a,b,answers)
     write(root/name/"sources.json",[m,n])
 if __name__=="__main__":
-    prepare(Path(sys.argv[1]),"--final" in sys.argv[2:])
+    prepare(Path(sys.argv[1]),"--final" in sys.argv[2:],"--middle" in sys.argv[2:])

@@ -22,9 +22,15 @@ function annotatedDiff(r){
   const old=clipText(project.a,r.from),to=chosen(r);
   const next=clipText(project.b,to),choice=r.choices[r.chosen];
   if(r.manual||!r.frame||!choice?.frame||!to)return highlightDiff(old,next);
+  // Do not fuse an identical preceding numbered heading into the
+  // changed sentence. Keep any difference in that heading visible.
+  const prior=(p,s)=>p.raw.slice(Math.max(0,p.offsets[s.start]-320),p.offsets[s.start]).split("\n").at(-2);
+  const title=choice.evidence==="field"&&prior(project.a.pages[r.from.page],r.from);
+  const omit=title&&/^\s*\d{1,3}[.)、]\s*.{1,36}$/u.test(title)&&title===prior(project.b.pages[to.page],to);
   function sides(p,s,window) {
     const start=p.offsets[s.start],end=p.offsets[s.end];
-    const l=p.raw.slice(p.offsets[window.start],start);
+    let l=p.raw.slice(p.offsets[window.start],start);
+    if(omit)l=l.slice(l.lastIndexOf("\n")+1);
     const gap=p.raw.slice(start,end).match(/\s*$/u)[0];
     const right=gap+p.raw.slice(end,p.offsets[window.end]);
     return [l.trimStart().replace(/\s+/gu," "),right.trimEnd().replace(/\s+/gu," ")];
@@ -276,7 +282,7 @@ function switchMarkup(row){
   const pages=row.choices.map(c=>rangePages(c.to));
   const sections=sectionPair(row);
   const labels=row.choices.map((c,i)=>{
-    const type=c.evidence==="manual"?"手选":row.reason==="addition"&&i<2?(c.exact?"原范围":"含补充"):c.exact?"原句":"改写";
+    const type=c.evidence==="field"?"前后文有变":c.evidence==="manual"?"手选":row.reason==="addition"&&i<2?(c.exact?"原范围":"含补充"):c.exact?"原句":"改写";
     return '第 '+pages[i]+' 页 · '+(sections?sections[i]:type);
   });
   let html='<section class="refine"><h3>'+(row.reason==="addition"?"标记范围":"新版位置")+'</h3><div class="alternates">';

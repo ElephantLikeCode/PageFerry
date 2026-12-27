@@ -14,7 +14,7 @@ const file=current?"dist/PageFerry.html":process.argv[ref+1];
 const hash=createHash("sha256").update(fs.readFileSync(file)).digest("hex");
 if(!current)assert.equal(hash,JSON.parse(fs.readFileSync("docs/review03.json")).app_sha256);
 const small=process.argv.includes("--mobile");
-const directories=fs.readdirSync(root).filter(k=>fs.existsSync(path.join(root,k,"old.pdf"))&&(!process.argv.includes("--headers")||k.startsWith("header-"))&&(!process.argv.includes("--library")||k==="library")&&(!process.argv.includes("--fresh")||k==="fresh")&&
+const directories=fs.readdirSync(root).filter(k=>fs.existsSync(path.join(root,k,"old.pdf"))&&(!process.argv.includes("--headers")||k.startsWith("header-"))&&(!process.argv.includes("--library")||k==="library")&&(!process.argv.includes("--middle")||k==="middle")&&(!process.argv.includes("--fresh")||k==="fresh")&&
   (!small||["inbox","guard"].includes(k))).sort((a,b)=>Number(b==="inbox")-Number(a==="inbox"));
 await run(async page=>{
   page.on("dialog",d=>d.accept());

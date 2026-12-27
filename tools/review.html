@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<title>页渡 0.3｜同一条批注，最后落在哪里？</title>
+<title>页渡 0.4｜几百条批注，哪些需要你看？</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'">
@@ -78,7 +78,7 @@ dialog.zoom{width:96vw}dialog.zoom #big{max-height:none;max-width:none;min-width
 .methods li{display:grid;grid-template-columns:36px minmax(0,1fr);padding:.78em 0;border-top:1px solid var(--key)}
 .methods li:before{counter-increment:item;content:counter(item,decimal-leading-zero);font:italic 1.12em/1.55 var(--latin);color:var(--blue)}
 .sources{font-size:.9em;border-top:1px solid var(--key);margin-top:1.1em;padding-top:.8em;line-height:2;overflow-wrap:anywhere}
-.sources a{white-space:normal;margin-right:.7em;display:inline}
+.sources a{white-space:nowrap;margin-right:.7em;display:inline-block}
 @media(max-width:780px){
  body{font-size:16px}body>header,.page{width:calc(100% - 24px)}.page{padding:28px 24px 30px;margin-bottom:12px}
  .running{padding-bottom:24px}.pair,.facts,.duo{gap:18px}
@@ -137,84 +137,136 @@ dialog.zoom{width:96vw}dialog.zoom #big{max-height:none;max-width:none;min-width
  #changeList{gap:3mm 3.5mm;margin-top:5mm;grid-template-columns:12mm minmax(0,1fr)}
  .printonly img{border:1px solid var(--key)}
 }
+.workload{margin:22px 0 35px}
+.workload>div{display:grid;grid-template-columns:2.7em 1fr 7.3em;gap:14px;align-items:center;margin:10px 0}
+.workload>div span{font:italic 1.32em var(--latin)}
+.workload>div b{font-size:.92em;text-align:right}
+.lineTrack{height:15px;background:#eee9df}
+.lineTrack i{height:100%;display:block;background:var(--gray)}
+#afterFill{background:var(--blue)}
+#gainText{margin-top:14px}
+@media(max-width:570px){
+ .workload>div{gap:8px;grid-template-columns:1.9em 1fr 6.9em}
+ .workload{margin:18px 0 25px}#switchDataset{gap:3px 18px}
+}
+@media print{
+  #batch h3{margin-top:8mm}
+  #batch th,#batch td{padding-block:3.3mm}
+  #batch .lead{margin-bottom:8mm}
+  #results table th,#results table td{padding-block:2.3mm}
+  #results .fine{line-height:1.62}
+  #results .facts p{font-size:10.6pt}
+  #method .methods{margin:2mm 0}
+  #method .methods li{padding:2.6mm 0}
+  #changes .printshots{grid-template-columns:minmax(0,1fr) 22%}
+}
 </style>
 </head>
 <body id="top">
 <header>
 <a class="brand" href="#top">页渡 <i>PageFerry</i></a>
-<nav aria-label="实测目录"><a href="#results">看结果</a><a href="#changes">比版本</a><a href="#other">其他工具</a><a href="#method">怎么测</a></nav>
+<nav aria-label="实测目录"><a href="#results">比复核</a><a href="#changes">比版本</a><a href="#other">其他工具</a><a href="#method">怎么测</a></nav>
 <a href="PageFerry.html" id="openReader">打开页渡 ↗</a>
 </header>
 <main>
-<section class="page" id="story">
-<div class="running"><b><em>01</em> 两个去处</b><span>PageFerry 0.3 &nbsp; / &nbsp; 26 Dec 2026 UTC</span></div>
-<h1>原句还在。<br>批注该<span>跟着谁</span>走？</h1>
-<p class="lead">旧版第 8 页有条笔记，写着「请核对常设服务点的规定」。修订后，临时服务点沿用了原句，常设服务点却把「需要」改成了「无需」。</p>
-<div class="focus"><span>取件时<del class="old">需要</del>提供纸质凭证。</span><i>→</i><span>取件时<ins class="new">无需</ins>提供纸质凭证。</span></div>
-<div class="pair">
- <figure><b>Gamma PDF　<span class="old">第 5 页</span></b><button class="paper" data-shot="desk-gamma" aria-label="放大 Gamma 导出的第 5 页"><img alt="临时窗口仍保留需要，删除线落在这里" data-picture="desk-gamma"></button>
- <figcaption>默认导出。删除线跟着原句去了临时窗口，这条记录没有标成近似或丢失。</figcaption></figure>
- <figure><b>页渡　<span class="new">第 6 页</span></b><button class="paper" data-shot="desk-pageferry" aria-label="放大页渡导出的第 6 页"><img alt="常设窗口已改成无需，复核后在此标出删除线" data-picture="desk-pageferry"></button>
- <figcaption>逐条确认后导出。前后两句指向常设窗口。页渡列出两个去处，待人核实后才写入。</figcaption></figure>
+<section class="page" id="batch">
+<div class="running"><b><em>01</em> 批量迁移</b><span>PageFerry 0.4 &nbsp; / &nbsp; 27 Dec 2026 UTC</span></div>
+<h1 id="sampleTitle">416 条批注，<br>还要核对 <span>58 条</span>。</h1>
+<p id="sampleLead" class="lead">在预留的四章手册中，页渡自动迁移了 358 条。重读副本，位置全部吻合。剩下的 58 条包括 32 处改写，还有 26 条原文可定位，但证据不够。</p>
+<div class="screenonly">
+<div class="tabs" id="switchDataset" aria-label="选择样本" role="group">
+<button data-set="fresh" aria-pressed="true">预留四章</button><button data-set="middle">独立加测</button><button data-set="library">开发用六章</button><button data-set="inbox">模拟表单</button><button data-set="new_manuals">七份手册</button></div>
+<div class="workload" aria-live="polite"><div><span>0.3</span><div class="lineTrack"><i id="beforeFill"></i></div><b id="beforeTodo"></b></div>
+<div><span>0.4</span><div class="lineTrack"><i id="afterFill"></i></div><b id="afterTodo"></b></div><p class="fine" id="gainText"></p></div>
 </div>
-<h3>两个工具都能找到原句，分歧在于原来的对象。</h3>
-<p>在这份自制指南中，12 条批注都遇到了同一种陷阱。Gamma 全部跟着原句走。页渡把 12 处改写列为首选，全部留待确认。这里的确认由脚本执行。以上图片直接截取自导出 PDF，保留了实际删除线。</p>
-<h3>作者和笔记还在吗？</h3>
-<p>在这 12 条里，Gamma 导出保留了文字和批注类型，原署名和主题没有保留。页渡四项都保留了。另一个含回复的例子中，Gamma 把回复合进了父批注的文字，页渡保留了独立的回复关系。这里检验的是这一版软件的本地访客流程。</p>
-<div class="links"><button data-shot="desk-original">查看旧版第 8 页</button><button data-file="desk-old">下载旧版 PDF</button><button data-file="desk-new">下载新版 PDF</button></div>
-<footer><span>在页渡首页点「看改写」即可打开同一案例。</span><a href="#results">看更多样本 ↓</a></footer>
+<table id="coverage" aria-label="两版页渡，无需逐条核对并且写准的条数">
+<thead><tr><th>同一对输入</th><th>0.3 可批量</th><th>0.4 自动</th><th>仍需核对</th></tr></thead>
+<tbody>
+<tr><th scope="row">预留四章<small>含 32 处改写</small></th><td>321 / 416</td><td><strong>358 / 416</strong></td><td>58</td></tr>
+<tr><th scope="row">中间章节<small>完成匹配规则后加测</small></th><td>320 / 393</td><td>361 / 393</td><td>32</td></tr>
+<tr><th scope="row">前六章<small>用于分析和调整</small></th><td>302 / 416</td><td>355 / 416</td><td>61</td></tr>
+<tr><th scope="row">模拟表单<small>重复短词和重排较多</small></th><td>169 / 360</td><td>308 / 360</td><td>52</td></tr>
+<tr><th scope="row">另外七份手册<small>只选唯一的原句</small></th><td>200 / 214</td><td>200 / 214</td><td>14</td></tr>
+</tbody></table>
+<p class="fine note">分母含所有批注，两列只计自动或批量写入且位置正确的条目。预留四章的自动比例从 77.2% 提高到 86.1%。模拟表单特意集中难点，不能用它预测其他 PDF。</p>
+<h3>都逐条核对，结果一样吗？</h3>
+<p id="matched">预留四章中，Gamma 默认写准 371 条，45 条错位。修好提醒的 41 条后还错 7 条。页渡自动迁移 358 条，按预选确认 55 条，再补选 3 条。彻底纠正后两边都写准 416 条。</p>
+<h3>自己试一次</h3>
+<p>选好旧版和新版，勾选「自动迁移核对一致的批注」。页渡只列出剩余项目。点「抽查」可逐条看已处理的内容，也可撤回自动迁移的整批。导出副本时，待核对和跳过的标记都不会写入。</p>
+<div class="links"><button data-file="inbox-old">下载模拟旧版 · 360 条</button><button data-file="inbox-new">下载模拟新版</button><button data-shot="inbox-mobile">手机上的待办</button><button data-shot="inbox">电脑上的待办</button></div>
+<footer><span>同一套手册，三组章节互不重叠。批注由脚本添加。</span><a href="#results">如果两边都复核 ↓</a></footer>
 </section>
 <section class="page" id="results">
-<div class="running"><b><em>02</em> 同样的文件</b><span>Gamma 0.5.7 &nbsp; / &nbsp; PageFerry 0.3</span></div>
-<h2>原句没改，Gamma 很省事。</h2>
-<p class="lead">8 对 Python 手册中，Gamma 一次写准 256 条。页渡有 255 条能一起确认，还有一条要单独看。两边最终都写准了 96 条跨行高亮。</p>
-<table aria-label="目标页正确且覆盖字形完全相同的条数">
-<thead><tr><th scope="col">测试片段</th><th scope="col">Gamma 默认导出</th><th scope="col">页渡批量写准</th><th scope="col">页渡含逐条确认</th></tr></thead>
+<div class="running"><b><em>02</em> 同样的复核机会</b><span>Gamma PDF 0.5.7 &nbsp; / &nbsp; PageFerry 0.4</span></div>
+<h2>都逐条看完，两边都能写准。</h2>
+<p class="lead">另取 32 处真实改写。读者如果知道正确位置，愿意逐条纠正，两个工具都能全部放对。差别在于要自己找出多少错位。</p>
+<table aria-label="32 处改写，各种复核操作后写准的位置">
+<thead><tr><th>操作范围</th><th>Gamma 写准</th><th>页渡写准</th></tr></thead>
 <tbody>
-<tr><th scope="row">手册原句未改<small>单行与跨行</small></th><td>256 / 256</td><td>255 / 256</td><td>256 / 256</td></tr>
-<tr><th scope="row">相邻文字有变<small>首批 8 对手册</small></th><td>69 / 71</td><td>28 / 71</td><td>71 / 71</td></tr>
-<tr><th scope="row">再换 5 对手册<small>另抽不同位置</small></th><td>80 / 80</td><td>58 / 80</td><td>80 / 80</td></tr>
-<tr><th scope="row">论文原句唯一<small>外部标注可定位部分</small></th><td>19 / 19</td><td>13 / 19</td><td>19 / 19</td></tr>
-<tr><th scope="row">原文短句被改写<small>公开资料中的实际修订</small></th><td>3 / 32</td><td>0 / 32</td><td>24 / 32</td></tr>
+<tr><th scope="row">不做逐条判断<small>默认导出或自动迁移</small></th><td>3 / 32</td><td>0 / 32</td></tr>
+<tr><th scope="row">接受给出的位置<small>不自己重新圈选</small></th><td>3 / 32</td><td>24 / 32</td></tr>
+<tr><th scope="row">只修好软件提醒的条目<small>可查答案并重选</small></th><td>18 / 32</td><td>32 / 32</td></tr>
+<tr><th scope="row">全部检查并修正<small>可查答案并重选</small></th><td><strong>32 / 32</strong></td><td><strong>32 / 32</strong></td></tr>
 </tbody></table>
-<p class="fine note">“写准”要求目标页和选中字形完全吻合。最后一列由脚本确认页渡已预选的位置。它包含批量写准的条目。未写入和写错分别统计。各组有共用的资料和选题条件，不能相加推算总体准确率。</p>
-<div class="facts">
-<div><h3>32 处改写，值得多看一步</h3><p>Gamma 标出了 16 条丢失和 2 条近似，仍写进了默认导出件。3 条恰好写准的都带丢失标记。另有 14 条没带这两种提示，均未写准。</p><p>页渡全部要求复核，24 条有预选位置，8 条须自己选。另一次强制点击每条的首个候选，32 条都写准了。这一步不能代替人工判断。</p></div>
-<div><h3>多花的时间也要算</h3><p>另查 1,101 条公开资料中没改的原句。Gamma 直接写准 1,100 条，1 条落错页。页渡 1,043 条可批量写准，另外 58 条虽有正确的首选，仍需逐条决定。</p><p>所以只要版本换页、正文几乎不动，Gamma 往往更方便。需要核实适用对象时，页渡多出的确认步骤才更有价值。</p></div>
+<p class="fine note">只看写准条数会漏掉一件事。Gamma 默认写入 32 条，29 条范围或页码不对。页渡自动写入 0 条，32 条都等人核对。暂缓、写准和写错分别记账。</p>
+<div class="facts"><div><h3>Gamma 还要查 14 条</h3><p>16 条标成丢失，没给最近匹配。保留原位置碰巧对了 3 条。另有 2 条近似只覆盖了一部分。给这 18 条全部重新框选，仍有 14 条未提醒的错位，必须另行找出来。</p></div>
+<div><h3>页渡还要选 8 条</h3><p>24 条已选中建议位置，确认后全部写准。另 8 条没有预选。脚本逐条点首个候选，再确认导出，8 条都对。不能把这 32 条算成自动迁移。</p></div></div>
+<h3>只看软件提醒，会漏掉多少？</h3>
+<p>合并两段留出的手册，共 809 条。Gamma 提醒 68 条，未提醒的 741 条里有 11 条错位。页渡要求看 90 条，自动迁移的 719 条未发现错位。若都逐条纠正，两边都写准 809 条。</p>
+<h3>原句清晰时，Gamma 也有优势</h3>
+<p>另查公开资料中 1,101 条未改的原句。Gamma 默认写准 1,100 条，有 1 条错页。页渡 0.4 自动写准 1,063 条，暂缓 38 条。还有一组 24 条轻微改写，Gamma 的近似位置全对，可批量接受。页渡仍要求逐条核对。</p>
+<footer><span>脚本模拟知道正确答案的复核者，不代表真人耗时或成功率。</span><a href="#story">看一条实际批注 ↓</a></footer>
+</section>
+<section class="page" id="story">
+<div class="running"><b><em>03</em> 同一处落笔</b><span>12 annotations &nbsp; / &nbsp; checked exports</span></div>
+<h2>原句还在，批注该跟着谁走？</h2>
+<p class="lead">旧版第 8 页有条笔记，写着「请核对常设服务点的规定」。修订后，临时服务点沿用原句，常设服务点却把「需要」改成了「无需」。</p>
+<div class="focus"><span>取件时<del class="old">需要</del>提供纸质凭证。</span><i>→</i><span>取件时<ins class="new">无需</ins>提供纸质凭证。</span></div>
+<div class="pair">
+ <figure><b>Gamma 重新框选　<span class="new">第 6 页</span></b><button class="paper" data-shot="desk-corrected" aria-label="放大 Gamma 重新框选后的第 6 页"><img alt="Gamma 复核后正确标在常设窗口" data-picture="desk-corrected"></button>
+ <figcaption>默认跟着原句去了第 5 页，没有提示。模拟读者找到第 6 页，重新框选后再导出。</figcaption></figure>
+ <figure><b>页渡确认建议　<span class="new">第 6 页</span></b><button class="paper" data-shot="desk-approved" aria-label="放大页渡复核后的第 6 页"><img alt="页渡确认后标在常设窗口" data-picture="desk-approved"></button>
+ <figcaption>把第 6 页列在首位，等待读者确认。保留第 5 页的同句作为备选。</figcaption></figure>
 </div>
-<footer><span>默认导出、批量确认和逐条确认，是三种不同的工作量。</span><a href="#changes">看三个版本 ↓</a></footer>
+<h3>两份副本中，删除线都在「无需」这一句。</h3>
+<p>同一份虚构指南中，12 条都遇到了相似问题。Gamma 默认选了另一处对象，重新定位 12 次后全部正确。页渡提示 12 条，确认建议后全部正确。图片取自实际导出件的同一个区域。</p>
+<h3>作者和评论还在吗？</h3>
+<p>两份副本都保留了 12 条评论和批注类型。Gamma 本地访客流程没有保留原作者和主题，页渡两项都保留了 12 条。这个结论只适用于本轮文件与版本。</p>
+<div class="links"><button data-shot="desk-original">看旧版第 8 页</button><button data-shot="desk-gamma">看 Gamma 默认的第 5 页</button><button data-file="desk-old">下载旧版</button><button data-file="desk-new">下载新版</button></div>
+<footer><span>在页渡首页点「看改写」即可打开同一案例。</span><a href="#changes">看四个版本 ↓</a></footer>
 </section>
 <section class="page" id="changes">
-<div class="running"><b><em>03</em> 改版前后</b><span>0.1 &nbsp; / &nbsp; 0.2 &nbsp; / &nbsp; 0.3</span></div>
-<h2>一条批注，只读一遍。</h2>
-<p class="lead">同一条「需要 → 无需」，核对区从 258 个非空白字符减到 104 个。390 × 844 的手机视口里，原来还要向下滚 295 像素，现在一屏能看完这个示例。</p>
+<div class="running"><b><em>04</em> 改版前后</b><span>0.1 &nbsp; / &nbsp; 0.2 &nbsp; / &nbsp; 0.3 &nbsp; / &nbsp; 0.4</span></div>
+<h2>先看有疑问的几条。</h2>
+<p class="lead">选好两份文件后，可启用自动迁移。点「抽查」，即使原来只画了两个字母，也可以看到它所在的句子。图中 ID 从第 1 页移到了第 25 页。</p>
 <div class="screenonly">
  <div class="bar">
- <div class="tabs" aria-label="切换页渡版本" role="group"><button data-v="1">0.1</button><button data-v="2">0.2</button><button data-v="3">0.3</button></div>
+ <div class="tabs" aria-label="切换页渡版本" role="group"><button data-v="1">0.1</button><button data-v="2">0.2</button><button data-v="3">0.3</button><button data-v="4">0.4</button></div>
  <div class="tabs" aria-label="切换界面" role="group"><button data-view="laptop">电脑核对</button><button data-view="mobile">手机核对</button><button data-view="home">首页</button><button data-view="mobile-home">手机首页</button></div>
  </div>
- <button id="gallery" aria-label="放大所选版本截图"><img id="preview" alt="页渡 0.3 电脑核对区"></button>
+ <button id="gallery" aria-label="放大所选版本截图"><img id="preview" alt="页渡 0.4 电脑抽查区"></button>
  <p id="screenCopy" aria-live="polite"></p>
 </div>
-<div class="printonly"><div class="printshots"><img data-picture="3-laptop" alt="页渡 0.3 的电脑端"><img data-picture="3-mobile" alt="页渡 0.3 的窄屏界面"></div><p class="fine">页渡 0.3 电脑和窄屏实测。随附的离线网页可以切换三个版本的电脑和手机截图。</p></div>
+<div class="printonly"><div class="printshots"><img data-picture="4-laptop" alt="页渡 0.4 的电脑端"><img data-picture="4-mobile" alt="页渡 0.4 的窄屏界面"></div><p class="fine">图为 360 条手册的抽查界面。离线网页可切换四版截图。</p></div>
 <div id="changeList">
 <b>0.1</b><p>双栏看原页，能把高亮、划线和笔记带到新副本。说明、截图和批注同时占据主画面。</p>
 <b>0.2</b><p>突出改变的字词和定位依据。前后文常能帮忙排除相同原句，但一个句子可能在截图、摘录和候选中反复出现。</p>
-<b>0.3</b><p>默认只放两行对照，改动处直接标色。候选尽量显示对象名称，点「看前后文」再读依据。改动总览能筛选写过批注的段落，点一条就回到核对处。</p>
+<b>0.3</b><p>把新旧文字放在一起。点「改动总览」查看所有标记，从任一条返回所在位置。</p>
+<b>0.4</b><p>通过检查的标记自动迁移，剩下的列入待办。可以抽查、撤回自动项、保存后继续。先前手动确认的记录会保留。</p>
 </div>
-<p class="printonly note">回到首页点「看改写」试第 8 条。再点「改动总览」，选择第 6 条。英文 <del class="old">includes</del> 和 <ins class="new">excludes</ins> 现在会按整词标明差异。只看这两条，导出计数仍是零，确认之后才会改变。</p>
+
 <div class="links"><button data-shot="index">改动总览</button><button data-shot="index-mobile">手机总览</button><button data-shot="passage">段落视图</button><button data-shot="context">前后文</button><button data-shot="twins">同页分辨部门</button></div>
-<footer><span>统计范围为核对正文，不含侧栏、工具栏及截图内的文字。手机采用浏览器视口模拟。</span><a href="#other">看其他工具 ↓</a></footer>
+<footer><span>0.1 至 0.3 演示同一条改写，0.4 演示批量抽查。窄屏使用浏览器模拟。</span><a href="#other">看其他工具 ↓</a></footer>
 </section>
 <section class="page" id="other">
-<div class="running"><b><em>04</em> 其他工具</b><span>160 single-line &nbsp; / &nbsp; 96 multi-line</span></div>
+<div class="running"><b><em>05</em> 其他工具</b><span>160 single-line &nbsp; / &nbsp; 96 multi-line</span></div>
 <h2>高亮跨行时，选区很容易变长。</h2>
-<p class="lead">让六种工具处理同一批 256 条手册高亮。比如最后一行只选了开头几个词，多涂一个词也算范围不符。后两项仅检查工具给出的候选位置。</p>
+<p class="lead">复用 0.3 的对照文件，在页渡 0.4 重跑 256 条手册高亮。比如最后一行只选了开头几个词，多涂一个词也算范围不符。后两项仅检查工具给出的候选位置。</p>
 <table aria-label="手册高亮的单行与跨行结果">
 <thead><tr><th scope="col">工具和操作</th><th scope="col">单行写准或选准</th><th scope="col">跨行写准或选准</th><th scope="col">合计</th></tr></thead>
 <tbody>
 <tr><th scope="row">Gamma PDF<small>本地默认导出</small></th><td>160 / 160</td><td>96 / 96</td><td>256 / 256</td></tr>
-<tr><th scope="row">页渡 0.3<small>批量确认</small></th><td>159 / 160</td><td>96 / 96</td><td>255 / 256</td></tr>
+<tr><th scope="row">页渡 0.4<small>自动条件</small></th><td>159 / 160</td><td>96 / 96</td><td>255 / 256</td></tr>
 <tr><th scope="row">PDF Annotation Cloner<small>按内容对齐，替换空白目标的批注</small></th><td>150 / 160</td><td>90 / 96</td><td>240 / 256</td></tr>
 <tr><th scope="row">maforn<small>默认命令行</small></th><td>128 / 160</td><td>5 / 96</td><td>133 / 256</td></tr>
 <tr><th scope="row">MarginCarry<small>匹配核心 · 候选</small></th><td>149 / 160</td><td>84 / 96</td><td>233 / 256</td></tr>
@@ -228,20 +280,21 @@ dialog.zoom{width:96vw}dialog.zoom #big{max-height:none;max-width:none;min-width
 <footer><span>每种工具都有各自的输入要求。候选质量和实际 PDF 写入效果分开解读。</span><a href="#method">看方法 ↓</a></footer>
 </section>
 <section class="page" id="method">
-<div class="running"><b><em>05</em> 复核与边界</b><span>63 pairs &nbsp; / &nbsp; local replay</span></div>
-<h2>哪些地方真的变好了？</h2>
-<p class="lead">原句前后新增几个词，页渡 0.2 有时会把新词也涂上。0.3 保留原范围和扩展范围，交给读者选择。另抽的 80 处中，按预选位置确认后从 77 条写准提高到 80 条，仍有 22 条不能批量确认。</p>
+<div class="running"><b><em>06</em> 复核与边界</b><span>Local replay &nbsp; / &nbsp; 27 Dec 2026</span></div>
+<h2>什么证据足够自动迁移？</h2>
+<p class="lead">短词先核对整页或连续上下文，目录标题还要能反查到正文。改写、删除、同一位置有多个来源、字形或坐标不可靠时，留给人判断。</p>
 <div class="duo">
- <div><h3>同一页，两种人</h3><p>新做的 32 条中英双语样本里，维修与采购共用相同的说明。8 处改写和 8 处删除，Gamma 都跟着旧句到了另一处。页渡 0.2 和 0.3 都把改写列在前面、删除留空。0.3 把部门名直接写在两个选项上。</p></div>
+ <div><h3>同一页，两种人</h3><p>32 条双语模拟批注中，24 条可迁移，8 条应留空。Gamma 复核时移动 12 条、舍弃 8 条。页渡先自动带入 12 条，再确认 12 条。两份最终副本都写准 24 条，删除处都没贴上去。</p></div>
  <figure><button class="paper" data-shot="twins"><img alt="不同适用对象的同页批注候选" data-picture="twins"></button><figcaption>同为第 23 页，两个候选分属不同部门。</figcaption></figure>
 </div>
-<h3>短词怎样少点几次</h3>
-<p>整页文字和分行都没变、在两份文件中各出现一次，且两字标记仍在同一位置时，页渡会再核实原始文本和坐标。换页测试中，可批量写准的从 499 / 635 增至 614 / 635。162 条重复页仍全部暂缓。Gamma 的默认导出写准 512 / 635，其中 1 条带丢失标记。</p><p>页渡另用 293 条新选区复查。238 条有唯一目标，其中 234 条可批量写准，其余 4 条和全部 55 条重复页标记仍需核对。此组没有跑 Gamma。</p>
 <ol class="methods">
-<li><span><strong>固定输入。</strong> 核对了 63 对输入文件的 SHA-256。Gamma 在本机服务器导入旧批注、替换附件、等待完成再导出。页渡在断网的浏览器中运行。不同工具只在共同覆盖的样本上比较。</span></li>
-<li><span><strong>重新读回。</strong> 用 PyMuPDF 检查 PDF 实际覆盖的字形。部分材料参与过开发，许多批注是脚本添加的，不能当成随机用户样本或独立盲测。已删除、重复、改写分开看。</span></li>
+<li><span><strong>确定正确位置。</strong> 长文档来自 Python 3.12.11 与 3.13.7 手册。每组有 192 条唯一原句、192 条短词或重复词组，另加 9 或 32 处改写。只检验选中的文字，不能推断条款原意。</span></li>
+<li><span><strong>分开两种操作。</strong> 先不看参考位置，接受工具原有建议。之后用已知目标模拟无误的复核者。通过 Gamma 本地接口重选范围，通过页渡浏览器界面确认。没测真人耗时。</span></li>
+<li><span><strong>读回新副本。</strong> 页码和覆盖字形都要对，多选、漏选、错页分开计。乱序和旋转测试里，635 个有唯一目标的选区有 619 个自动写准，另有 162 个重复页选区全部暂缓。</span></li>
 </ol>
+<p class="fine">使用公开资料与虚构示例。样本有筛选，部分用于开发。未发现错写不等于所有 PDF 都准确。涉及金额、时限、权限或签字的文件，导出前仍建议抽查。</p>
 <div class="sources">项目与资料　
+<a href="https://gammapdf.com/docs/">Gamma 复核说明</a>
 <a href="https://github.com/tim4431/gamma">Gamma PDF</a>
 <a href="https://github.com/Hypercub3/pdf-annotation-cloner">Cloner</a>
 <a href="https://github.com/maforn/pdf-annotations-transfer">maforn</a>
@@ -249,8 +302,8 @@ dialog.zoom{width:96vw}dialog.zoom #big{max-height:none;max-width:none;min-width
 <a href="https://github.com/youngfly93/pdfanno">pdfanno</a>
 <a href="https://docs.python.org/3/archives/">Python 文档归档</a>
 <a href="https://github.com/0then0/margincarry/blob/10a54e4f15f606e1dcea5f9de899982043b67ceb/validation/corpus.json">论文标注集</a></div>
-<div class="links"><button id="downloadData">保存实测数据及文件指纹</button><button id="print">打印这五页</button></div>
-<footer><span>页渡 0.3.0　·　数据与示例已嵌入网页。查阅外部项目需要联网。</span><a href="#top">返回开头 ↑</a></footer>
+<div class="links"><button id="downloadData">保存实测数据及文件指纹</button><button id="print">打印这六页</button></div>
+<footer><span>页渡 0.4.0　·　数据与示例已嵌入网页。查阅外部项目需要联网。</span><a href="#top">返回开头 ↑</a></footer>
 </section>
 </main>
 <dialog id="zoom" aria-labelledby="pictureName"><div class="bar"><span id="pictureName"></span><button id="magnify">看原尺寸</button><button id="closePic">关闭</button></div><img id="big" alt=""></dialog>
@@ -263,25 +316,64 @@ for(const table of all("table")){
  const titles=Array.from(table.tHead.rows[0].cells).map(e=>e.textContent);
  for(const row of table.tBodies[0].rows)Array.from(row.cells).slice(1).forEach((c,i)=>c.dataset.key=titles[i+1]);
 }
+const originalLead=$("sampleLead").textContent,originalMatch=$("matched").textContent;
+const leads={
+ fresh:originalLead,
+ middle:"调整完匹配规则后，再换同一套手册的中间章节。393 条中，自动写入的 361 条都对。9 处改写全留给读者判断。",
+ library:"开发阶段使用前六章。新版能多处理 53 条，其中 48 条是反复出现的短词。这里的结果用来解释改进，另外两组用于检验。",
+ inbox:"虚构的交接手册，表单高度相似。自动写准 308 条。剩余 52 条中，16 条已删除，16 条对应重复页，10 条有意义变化，10 条缺少充分证据。",
+ new_manuals:"另外七份手册只挑了两版中各出现一次的原句。两版都有 14 条需要核对。这批没有改善。"
+};
+const pairs={
+ fresh:originalMatch,
+ middle:"Gamma 默认写准 365 条，修好提示项后还有 4 条错位。页渡自动写准 361 条，确认预选后共写准 391 条，另需补选 2 条。充分复核后两边都写准 393 条。",
+ library:"Gamma 默认写准 359 条，接受建议后 360 条，修好提示项后仍有 18 条错位。页渡自动写准 355 条，逐条确认预选后共写准 407 条。充分复核后两边都写准 416 条。",
+ inbox:"Gamma 默认写准 43 条，纠正提醒项后写准 203 条。页渡自动写准 308 条，确认另外 20 条预选项后写准 328 条。全部核对并按需纠正后，两边都写准 328 条，另 32 条留空。",
+ new_manuals:"这七份只做页渡新旧版对照。下文另有八份手册的同文件对照，含 Gamma PDF 和其他四个工具。"
+};
+let activeSet="fresh",savedSet;
+window.addEventListener("beforeprint",()=>{savedSet=activeSet;setSample("fresh")});
+window.addEventListener("afterprint",()=>setSample(savedSet||"fresh"));
+function setSample(name){
+ activeSet=name;
+ const item=data.bulk[name]||data.summary[name],count=item.n;
+ for(const [k,mode] of [["before","old"],["after","current"]]){
+   const n=item[mode].correct;
+   $(k+"Fill").style.width=(100*n/count)+"%";
+   $(k+"Todo").textContent="待核对 "+(count-n)+" 条";
+ }
+ const gain=item.current.correct-item.old.correct;
+ $("sampleTitle").firstChild.nodeValue=count+" 条批注，";
+ $("sampleTitle").querySelector("span").textContent=(count-item.current.correct)+" 条";
+ $("sampleLead").textContent=leads[name];$("matched").textContent=pairs[name];
+ $("gainText").textContent=count+" 条中，蓝色部分是新版已自动写准的 "+item.current.correct+" 条。"+
+   (gain?"比旧版少核对 "+gain+" 条。":"两版剩余工作量相同。");
+ for(const el of all("[data-set]"))el.setAttribute("aria-pressed",String(el.dataset.set===name));
+}
+for(const el of all("[data-set]"))el.onclick=()=>setSample(el.dataset.set);
+setSample("fresh");
 const versions={
  1:"第一版把说明、截图和核对按钮放进同一个工作台。",
  2:"第二版把改动提到上方，同时展开图片、摘录和定位依据。",
- 3:"第三版先读文字对照，想看版式时再切到段落或整页。"
+ 3:"第三版先读文字对照，想看版式时再切到段落或整页。",
+ 4:"第四版可以直接抽查自动处理的标记，也能立即只查看待办。"
 };
 const notes={
+ "desk-corrected":"Gamma 重新框选后 · 第 6 页","desk-approved":"页渡确认后 · 第 6 页",
+ "inbox-mobile":"手机 · 52 条待办","inbox":"电脑 · 52 条待办",
  "desk-gamma":"Gamma 导出 · 第 5 页 · 临时窗口",
  "desk-original":"旧版第 8 页 · 常设窗口",
  "desk-pageferry":"页渡确认后导出 · 第 6 页 · 常设窗口",
  "index":"改动总览","index-mobile":"手机总览","twins":"同页的不同部门","passage":"段落视图","context":"查看前后文"
 };
-let v=3,view="laptop",shot;
+let v=4,view="laptop",shot;
 function change(){
  const src=v+"-"+view;
  for(const b of all("[data-v]"))b.setAttribute("aria-pressed",String(+b.dataset.v===v));
  for(const b of all("[data-view]"))b.setAttribute("aria-pressed",String(b.dataset.view===view));
  const title="页渡 0."+v+" · "+all("[data-view]").find(b=>b.dataset.view===view).textContent;
  $("preview").src=screens[src];$("preview").alt=title;
- $("screenCopy").textContent=title+"。"+(view.includes("home")?["","从两份文件开始，入口分散在不同区域。","把示例和文件选择放在开头。","迁移批注、单份摘录分开。可以先试改写或笔记。"][v]:versions[v])+" 点图放大。";
+ $("screenCopy").textContent=title+"。"+(view.includes("home")?["","从两份文件开始，入口分散在不同区域。","把示例和文件选择放在开头。","迁移批注、单份摘录分开。可以先试改写或笔记。","选好新旧两份 PDF，勾选自动迁移。"][v]:versions[v])+" 点图放大。";
 }
 all("[data-v]").forEach(b=>b.onclick=()=>{v=+b.dataset.v;change()});
 all("[data-view]").forEach(b=>b.onclick=()=>{view=b.dataset.view;change()});
@@ -304,7 +396,7 @@ function download(name,mime,bytes){
  a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),20000);
 }
 for(const b of all("[data-file]"))b.onclick=()=>download(b.dataset.file+".pdf","application/pdf",Uint8Array.from(atob(documents[b.dataset.file]),c=>c.charCodeAt(0)));
-$("downloadData").onclick=()=>download("PageFerry-0.3-results.json","application/json",JSON.stringify(data,null,2)+"\n");
+$("downloadData").onclick=()=>download("PageFerry-0.4-results.json","application/json",JSON.stringify(data,null,2)+"\n");
 $("print").onclick=()=>window.print();
 </script>
 </body></html>

@@ -17,7 +17,7 @@
     "report:02": "npm run build && node tools/compare-page.mjs && node tests/report.mjs",
     "screenshots": "npm run build && node tests/capture.mjs",
     "test:sections": "npm run build && python tests/sections.py qa/departments && node tests/sections.mjs && python tests/sections.py qa/departments --verify",
-    "test:bulk": "npm run build && python tests/carry.py && node tests/carry.mjs && python tests/carry.py --check current && node tests/carry.mjs --mobile && node tests/autoflow.mjs",
+    "test:bulk": "npm run build && python tests/carry.py && node tests/carry.mjs && python tests/carry.py --check current && node tests/carry.mjs --mobile && node tests/autoflow.mjs && node tests/field_review.mjs",
     "test:gamma-review": "python tests/gamma_review.py desk sections",
     "test:gamma": "python tests/gamma_local.py"
   },

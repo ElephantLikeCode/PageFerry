@@ -1,0 +1,4591 @@
+{
+  "app_sha256": "0e384d2c85977240ab87acdb4db3ebbafc09005af821696969dc4107308c6e30",
+  "audit": {
+    "all": {
+      "auto": 1125,
+      "candidates": {
+        "exact": 1266,
+        "spurious": 16
+      },
+      "held": 157,
+      "n": 1282,
+      "policy": {
+        "ambiguous": 1,
+        "auto": 1166,
+        "changed": 100,
+        "deleted": 15
+      },
+      "reason": {
+        "aligned": 1098,
+        "heading": 16,
+        "passage": 4,
+        "window": 7
+      },
+      "written": {
+        "exact": 1125
+      }
+    },
+    "by_group": {
+      "control-ambiguous": {
+        "auto": 0,
+        "candidates": {
+          "spurious": 1
+        },
+        "held": 1,
+        "n": 1,
+        "policy": {
+          "ambiguous": 1
+        },
+        "reason": {},
+        "written": {}
+      },
+      "control-auto": {
+        "auto": 11,
+        "candidates": {
+          "exact": 12
+        },
+        "held": 1,
+        "n": 12,
+        "policy": {
+          "auto": 12
+        },
+        "reason": {
+          "aligned": 11
+        },
+        "written": {
+          "exact": 11
+        }
+      },
+      "control-changed": {
+        "auto": 0,
+        "candidates": {
+          "exact": 8
+        },
+        "held": 8,
+        "n": 8,
+        "policy": {
+          "changed": 8
+        },
+        "reason": {},
+        "written": {}
+      },
+      "control-deleted": {
+        "auto": 0,
+        "candidates": {
+          "spurious": 3
+        },
+        "held": 3,
+        "n": 3,
+        "policy": {
+          "deleted": 3
+        },
+        "reason": {},
+        "written": {}
+      },
+      "fcom-auto": {
+        "auto": 3,
+        "candidates": {
+          "exact": 5
+        },
+        "held": 2,
+        "n": 5,
+        "policy": {
+          "auto": 5
+        },
+        "reason": {
+          "aligned": 3
+        },
+        "written": {
+          "exact": 3
+        }
+      },
+      "fresh-keep": {
+        "auto": 12,
+        "candidates": {
+          "exact": 12
+        },
+        "held": 0,
+        "n": 12,
+        "policy": {
+          "auto": 12
+        },
+        "reason": {
+          "aligned": 12
+        },
+        "written": {
+          "exact": 12
+        }
+      },
+      "fresh-reassign": {
+        "auto": 0,
+        "candidates": {
+          "exact": 12
+        },
+        "held": 12,
+        "n": 12,
+        "policy": {
+          "changed": 12
+        },
+        "reason": {},
+        "written": {}
+      },
+      "fresh-revise": {
+        "auto": 0,
+        "candidates": {
+          "exact": 12
+        },
+        "held": 12,
+        "n": 12,
+        "policy": {
+          "changed": 12
+        },
+        "reason": {},
+        "written": {}
+      },
+      "fresh-rewrite": {
+        "auto": 0,
+        "candidates": {
+          "exact": 12
+        },
+        "held": 12,
+        "n": 12,
+        "policy": {
+          "changed": 12
+        },
+        "reason": {},
+        "written": {}
+      },
+      "fresh-switch": {
+        "auto": 12,
+        "candidates": {
+          "exact": 12
+        },
+        "held": 0,
+        "n": 12,
+        "policy": {
+          "auto": 12
+        },
+        "reason": {
+          "aligned": 12
+        },
+        "written": {
+          "exact": 12
+        }
+      },
+      "held-delete": {
+        "auto": 0,
+        "candidates": {
+          "spurious": 12
+        },
+        "held": 12,
+        "n": 12,
+        "policy": {
+          "deleted": 12
+        },
+        "reason": {},
+        "written": {}
+      },
+      "held-edited": {
+        "auto": 0,
+        "candidates": {
+          "exact": 12
+        },
+        "held": 12,
+        "n": 12,
+        "policy": {
+          "changed": 12
+        },
+        "reason": {},
+        "written": {}
+      },
+      "held-moved": {
+        "auto": 12,
+        "candidates": {
+          "exact": 12
+        },
+        "held": 0,
+        "n": 12,
+        "policy": {
+          "auto": 12
+        },
+        "reason": {
+          "aligned": 12
+        },
+        "written": {
+          "exact": 12
+        }
+      },
+      "held-rewrite": {
+        "auto": 0,
+        "candidates": {
+          "exact": 12
+        },
+        "held": 12,
+        "n": 12,
+        "policy": {
+          "changed": 12
+        },
+        "reason": {},
+        "written": {}
+      },
+      "held-same": {
+        "auto": 12,
+        "candidates": {
+          "exact": 12
+        },
+        "held": 0,
+        "n": 12,
+        "policy": {
+          "auto": 12
+        },
+        "reason": {
+          "aligned": 12
+        },
+        "written": {
+          "exact": 12
+        }
+      },
+      "revisions": {
+        "auto": 0,
+        "candidates": {
+          "exact": 32
+        },
+        "held": 32,
+        "n": 32,
+        "policy": {
+          "changed": 32
+        },
+        "reason": {},
+        "written": {}
+      },
+      "unchanged": {
+        "auto": 1063,
+        "candidates": {
+          "exact": 1101
+        },
+        "held": 38,
+        "n": 1101,
+        "policy": {
+          "auto": 1101
+        },
+        "reason": {
+          "aligned": 1036,
+          "heading": 16,
+          "passage": 4,
+          "window": 7
+        },
+        "written": {
+          "exact": 1063
+        }
+      }
+    },
+    "by_pair": {
+      "control": {
+        "auto": 11,
+        "candidates": {
+          "exact": 20,
+          "spurious": 4
+        },
+        "held": 13,
+        "n": 24,
+        "policy": {
+          "ambiguous": 1,
+          "auto": 12,
+          "changed": 8,
+          "deleted": 3
+        },
+        "reason": {
+          "aligned": 11
+        },
+        "written": {
+          "exact": 11
+        }
+      },
+      "fcom": {
+        "auto": 3,
+        "candidates": {
+          "exact": 5
+        },
+        "held": 2,
+        "n": 5,
+        "policy": {
+          "auto": 5
+        },
+        "reason": {
+          "aligned": 3
+        },
+        "written": {
+          "exact": 3
+        }
+      },
+      "holdout": {
+        "auto": 24,
+        "candidates": {
+          "exact": 48,
+          "spurious": 12
+        },
+        "held": 36,
+        "n": 60,
+        "policy": {
+          "auto": 24,
+          "changed": 24,
+          "deleted": 12
+        },
+        "reason": {
+          "aligned": 24
+        },
+        "written": {
+          "exact": 24
+        }
+      },
+      "outline-c-api": {
+        "auto": 50,
+        "candidates": {
+          "exact": 50
+        },
+        "held": 0,
+        "n": 50,
+        "policy": {
+          "auto": 50
+        },
+        "reason": {
+          "aligned": 45,
+          "heading": 5
+        },
+        "written": {
+          "exact": 50
+        }
+      },
+      "outline-cn60": {
+        "auto": 44,
+        "candidates": {
+          "exact": 51
+        },
+        "held": 7,
+        "n": 51,
+        "policy": {
+          "auto": 51
+        },
+        "reason": {
+          "aligned": 41,
+          "heading": 3
+        },
+        "written": {
+          "exact": 44
+        }
+      },
+      "outline-howto-functional": {
+        "auto": 12,
+        "candidates": {
+          "exact": 12
+        },
+        "held": 0,
+        "n": 12,
+        "policy": {
+          "auto": 12
+        },
+        "reason": {
+          "aligned": 9,
+          "window": 3
+        },
+        "written": {
+          "exact": 12
+        }
+      },
+      "outline-howto-logging": {
+        "auto": 18,
+        "candidates": {
+          "exact": 18
+        },
+        "held": 0,
+        "n": 18,
+        "policy": {
+          "auto": 18
+        },
+        "reason": {
+          "aligned": 18
+        },
+        "written": {
+          "exact": 18
+        }
+      },
+      "outline-howto-logging-cookbook": {
+        "auto": 30,
+        "candidates": {
+          "exact": 32
+        },
+        "held": 2,
+        "n": 32,
+        "policy": {
+          "auto": 32
+        },
+        "reason": {
+          "aligned": 28,
+          "heading": 2
+        },
+        "written": {
+          "exact": 30
+        }
+      },
+      "outline-howto-regex": {
+        "auto": 18,
+        "candidates": {
+          "exact": 18
+        },
+        "held": 0,
+        "n": 18,
+        "policy": {
+          "auto": 18
+        },
+        "reason": {
+          "aligned": 18
+        },
+        "written": {
+          "exact": 18
+        }
+      },
+      "outline-howto-unicode": {
+        "auto": 10,
+        "candidates": {
+          "exact": 10
+        },
+        "held": 0,
+        "n": 10,
+        "policy": {
+          "auto": 10
+        },
+        "reason": {
+          "aligned": 10
+        },
+        "written": {
+          "exact": 10
+        }
+      },
+      "outline-using": {
+        "auto": 44,
+        "candidates": {
+          "exact": 50
+        },
+        "held": 6,
+        "n": 50,
+        "policy": {
+          "auto": 50
+        },
+        "reason": {
+          "aligned": 38,
+          "heading": 6
+        },
+        "written": {
+          "exact": 44
+        }
+      },
+      "real-cn60": {
+        "auto": 85,
+        "candidates": {
+          "exact": 100
+        },
+        "held": 15,
+        "n": 100,
+        "policy": {
+          "auto": 100
+        },
+        "reason": {
+          "aligned": 85
+        },
+        "written": {
+          "exact": 85
+        }
+      },
+      "real-cn604": {
+        "auto": 100,
+        "candidates": {
+          "exact": 100
+        },
+        "held": 0,
+        "n": 100,
+        "policy": {
+          "auto": 100
+        },
+        "reason": {
+          "aligned": 100
+        },
+        "written": {
+          "exact": 100
+        }
+      },
+      "real-extending": {
+        "auto": 118,
+        "candidates": {
+          "exact": 120
+        },
+        "held": 2,
+        "n": 120,
+        "policy": {
+          "auto": 120
+        },
+        "reason": {
+          "aligned": 118
+        },
+        "written": {
+          "exact": 118
+        }
+      },
+      "real-faq": {
+        "auto": 119,
+        "candidates": {
+          "exact": 120
+        },
+        "held": 1,
+        "n": 120,
+        "policy": {
+          "auto": 120
+        },
+        "reason": {
+          "aligned": 117,
+          "window": 2
+        },
+        "written": {
+          "exact": 119
+        }
+      },
+      "real-paper": {
+        "auto": 58,
+        "candidates": {
+          "exact": 60
+        },
+        "held": 2,
+        "n": 60,
+        "policy": {
+          "auto": 60
+        },
+        "reason": {
+          "aligned": 58
+        },
+        "written": {
+          "exact": 58
+        }
+      },
+      "real-reference": {
+        "auto": 120,
+        "candidates": {
+          "exact": 120
+        },
+        "held": 0,
+        "n": 120,
+        "policy": {
+          "auto": 120
+        },
+        "reason": {
+          "aligned": 119,
+          "passage": 1
+        },
+        "written": {
+          "exact": 120
+        }
+      },
+      "real-tutorial": {
+        "auto": 120,
+        "candidates": {
+          "exact": 120
+        },
+        "held": 0,
+        "n": 120,
+        "policy": {
+          "auto": 120
+        },
+        "reason": {
+          "aligned": 118,
+          "window": 2
+        },
+        "written": {
+          "exact": 120
+        }
+      },
+      "real-using": {
+        "auto": 117,
+        "candidates": {
+          "exact": 120
+        },
+        "held": 3,
+        "n": 120,
+        "policy": {
+          "auto": 120
+        },
+        "reason": {
+          "aligned": 114,
+          "passage": 3
+        },
+        "written": {
+          "exact": 117
+        }
+      },
+      "rev-faq": {
+        "auto": 0,
+        "candidates": {
+          "exact": 4
+        },
+        "held": 4,
+        "n": 4,
+        "policy": {
+          "changed": 4
+        },
+        "reason": {},
+        "written": {}
+      },
+      "rev-howto-descriptor": {
+        "auto": 0,
+        "candidates": {
+          "exact": 2
+        },
+        "held": 2,
+        "n": 2,
+        "policy": {
+          "changed": 2
+        },
+        "reason": {},
+        "written": {}
+      },
+      "rev-howto-enum": {
+        "auto": 0,
+        "candidates": {
+          "exact": 1
+        },
+        "held": 1,
+        "n": 1,
+        "policy": {
+          "changed": 1
+        },
+        "reason": {},
+        "written": {}
+      },
+      "rev-paper": {
+        "auto": 0,
+        "candidates": {
+          "exact": 5
+        },
+        "held": 5,
+        "n": 5,
+        "policy": {
+          "changed": 5
+        },
+        "reason": {},
+        "written": {}
+      },
+      "rev-reference": {
+        "auto": 0,
+        "candidates": {
+          "exact": 5
+        },
+        "held": 5,
+        "n": 5,
+        "policy": {
+          "changed": 5
+        },
+        "reason": {},
+        "written": {}
+      },
+      "rev-tutorial": {
+        "auto": 0,
+        "candidates": {
+          "exact": 4
+        },
+        "held": 4,
+        "n": 4,
+        "policy": {
+          "changed": 4
+        },
+        "reason": {},
+        "written": {}
+      },
+      "rev-using": {
+        "auto": 0,
+        "candidates": {
+          "exact": 11
+        },
+        "held": 11,
+        "n": 11,
+        "policy": {
+          "changed": 11
+        },
+        "reason": {},
+        "written": {}
+      },
+      "unseen": {
+        "auto": 24,
+        "candidates": {
+          "exact": 60
+        },
+        "held": 36,
+        "n": 60,
+        "policy": {
+          "auto": 24,
+          "changed": 36
+        },
+        "reason": {
+          "aligned": 24
+        },
+        "written": {
+          "exact": 24
+        }
+      }
+    }
+  },
+  "bulk": {
+    "fresh": {
+      "by_class": {
+        "current": {
+          "phrase": {
+            "correct": 185,
+            "held": 7
+          },
+          "repeated": {
+            "correct": 92,
+            "held": 4
+          },
+          "revision": {
+            "blocked": 32
+          },
+          "term": {
+            "correct": 81,
+            "held": 15
+          }
+        },
+        "old": {
+          "phrase": {
+            "correct": 185,
+            "held": 7
+          },
+          "repeated": {
+            "correct": 91,
+            "held": 5
+          },
+          "revision": {
+            "blocked": 32
+          },
+          "term": {
+            "correct": 45,
+            "held": 51
+          }
+        }
+      },
+      "current": {
+        "blocked": 32,
+        "correct": 358,
+        "held": 26
+      },
+      "current_pdf": "a27d557592c3857285b86a4941a4b94f0c5d9a748f35be9ca691d23ca9078f6e",
+      "n": 416,
+      "old": {
+        "blocked": 32,
+        "correct": 321,
+        "held": 63
+      },
+      "old_pdf": "a7c0fa76c90d228910cd035556c9705473bfe7a61c27ece9526b3f0ba9839870",
+      "origins": [
+        {
+          "archive": "0aa8f54825a192326de0e1f51bada27b27aee7c977884216426f814582dd2218",
+          "first": 349,
+          "last": 570
+        },
+        {
+          "archive": "49b32ef0556e44ee4511cb08b82234bf7b8eb79e7167bcc509eb7c7298be78a8",
+          "first": 361,
+          "last": 592
+        }
+      ],
+      "pairs": {
+        "blocked->blocked": 32,
+        "correct->correct": 321,
+        "held->correct": 37,
+        "held->held": 26
+      },
+      "policy": {
+        "location": 384,
+        "review": 32
+      }
+    },
+    "guard": {
+      "by_class": {
+        "current": {
+          "amount": {
+            "blocked": 4
+          },
+          "case": {
+            "blocked": 4
+          },
+          "different": {
+            "blocked": 4
+          },
+          "duration": {
+            "blocked": 4
+          },
+          "negative": {
+            "blocked": 4
+          },
+          "owner": {
+            "blocked": 4
+          },
+          "person": {
+            "blocked": 4
+          },
+          "phrase": {
+            "blocked": 4
+          },
+          "polarity": {
+            "blocked": 4
+          },
+          "qualifier": {
+            "blocked": 4
+          },
+          "range": {
+            "blocked": 4
+          },
+          "unit": {
+            "blocked": 4
+          }
+        },
+        "old": {
+          "amount": {
+            "blocked": 4
+          },
+          "case": {
+            "blocked": 4
+          },
+          "different": {
+            "blocked": 4
+          },
+          "duration": {
+            "blocked": 4
+          },
+          "negative": {
+            "blocked": 4
+          },
+          "owner": {
+            "blocked": 4
+          },
+          "person": {
+            "blocked": 4
+          },
+          "phrase": {
+            "blocked": 4
+          },
+          "polarity": {
+            "blocked": 4
+          },
+          "qualifier": {
+            "blocked": 4
+          },
+          "range": {
+            "blocked": 4
+          },
+          "unit": {
+            "blocked": 4
+          }
+        }
+      },
+      "current": {
+        "blocked": 48
+      },
+      "current_pdf": null,
+      "n": 48,
+      "old": {
+        "blocked": 48
+      },
+      "old_pdf": null,
+      "pairs": {
+        "blocked->blocked": 48
+      },
+      "policy": {
+        "review": 48
+      }
+    },
+    "header-edition": {
+      "by_class": {
+        "current": {
+          "edition": {
+            "correct": 8
+          }
+        },
+        "old": {
+          "edition": {
+            "held": 8
+          }
+        }
+      },
+      "current": {
+        "correct": 8
+      },
+      "current_pdf": "5a7d5c4777bc181d7a86e48f9d0addc47797a299620959a70fc3677546819a05",
+      "n": 8,
+      "old": {
+        "held": 8
+      },
+      "old_pdf": null,
+      "pairs": {
+        "held->correct": 8
+      },
+      "policy": {
+        "auto": 8
+      }
+    },
+    "header-inside": {
+      "by_class": {
+        "current": {
+          "inside": {
+            "blocked": 8
+          }
+        },
+        "old": {
+          "inside": {
+            "blocked": 8
+          }
+        }
+      },
+      "current": {
+        "blocked": 8
+      },
+      "current_pdf": null,
+      "n": 8,
+      "old": {
+        "blocked": 8
+      },
+      "old_pdf": null,
+      "pairs": {
+        "blocked->blocked": 8
+      },
+      "policy": {
+        "review": 8
+      }
+    },
+    "header-local": {
+      "by_class": {
+        "current": {
+          "local": {
+            "blocked": 8
+          }
+        },
+        "old": {
+          "local": {
+            "blocked": 8
+          }
+        }
+      },
+      "current": {
+        "blocked": 8
+      },
+      "current_pdf": null,
+      "n": 8,
+      "old": {
+        "blocked": 8
+      },
+      "old_pdf": null,
+      "pairs": {
+        "blocked->blocked": 8
+      },
+      "policy": {
+        "review": 8
+      }
+    },
+    "header-mixedcase": {
+      "by_class": {
+        "current": {
+          "mixedcase": {
+            "blocked": 8
+          }
+        },
+        "old": {
+          "mixedcase": {
+            "blocked": 8
+          }
+        }
+      },
+      "current": {
+        "blocked": 8
+      },
+      "current_pdf": null,
+      "n": 8,
+      "old": {
+        "blocked": 8
+      },
+      "old_pdf": null,
+      "pairs": {
+        "blocked->blocked": 8
+      },
+      "policy": {
+        "review": 8
+      }
+    },
+    "header-owners": {
+      "by_class": {
+        "current": {
+          "owners": {
+            "blocked": 8
+          }
+        },
+        "old": {
+          "owners": {
+            "blocked": 8
+          }
+        }
+      },
+      "current": {
+        "blocked": 8
+      },
+      "current_pdf": null,
+      "n": 8,
+      "old": {
+        "blocked": 8
+      },
+      "old_pdf": null,
+      "pairs": {
+        "blocked->blocked": 8
+      },
+      "policy": {
+        "review": 8
+      }
+    },
+    "header-single": {
+      "by_class": {
+        "current": {
+          "single": {
+            "blocked": 1
+          }
+        },
+        "old": {
+          "single": {
+            "blocked": 1
+          }
+        }
+      },
+      "current": {
+        "blocked": 1
+      },
+      "current_pdf": null,
+      "n": 1,
+      "old": {
+        "blocked": 1
+      },
+      "old_pdf": null,
+      "pairs": {
+        "blocked->blocked": 1
+      },
+      "policy": {
+        "review": 1
+      }
+    },
+    "howto-annotations": {
+      "by_class": {
+        "current": {
+          "line": {
+            "correct": 20
+          },
+          "wrap": {
+            "correct": 12
+          }
+        },
+        "old": {
+          "line": {
+            "correct": 20
+          },
+          "wrap": {
+            "correct": 12
+          }
+        }
+      },
+      "current": {
+        "correct": 32
+      },
+      "current_pdf": "37e5e8766aeb5cc6b4ffeb1d314635a701954f066db62727f08db58892d4c585",
+      "n": 32,
+      "old": {
+        "correct": 32
+      },
+      "old_pdf": "47e8abff7a667d444ed47253835951dc62d590defba60bc1acf9437d64f7b0e5",
+      "pairs": {
+        "correct->correct": 32
+      },
+      "policy": {
+        "location": 32
+      }
+    },
+    "howto-argparse-optparse": {
+      "by_class": {
+        "current": {
+          "line": {
+            "correct": 15,
+            "held": 5
+          },
+          "wrap": {
+            "correct": 2
+          }
+        },
+        "old": {
+          "line": {
+            "correct": 15,
+            "held": 5
+          },
+          "wrap": {
+            "correct": 2
+          }
+        }
+      },
+      "current": {
+        "correct": 17,
+        "held": 5
+      },
+      "current_pdf": "e663ba20d4ee0ac53b5ad08fa50f390f186874ccafa8162fa6642b679e311aaf",
+      "n": 22,
+      "old": {
+        "correct": 17,
+        "held": 5
+      },
+      "old_pdf": "526adb84e6a2c2ff594e2f611e154fffb49e20e507f83d18fab5a342cde9b66c",
+      "pairs": {
+        "correct->correct": 17,
+        "held->held": 5
+      },
+      "policy": {
+        "location": 22
+      }
+    },
+    "howto-instrumentation": {
+      "by_class": {
+        "current": {
+          "line": {
+            "correct": 20
+          },
+          "wrap": {
+            "correct": 12
+          }
+        },
+        "old": {
+          "line": {
+            "correct": 20
+          },
+          "wrap": {
+            "correct": 12
+          }
+        }
+      },
+      "current": {
+        "correct": 32
+      },
+      "current_pdf": "54c4073f7d961c4cab25237924f6fc8fa0254b665646052e314c1ecb8d55200f",
+      "n": 32,
+      "old": {
+        "correct": 32
+      },
+      "old_pdf": "80eb7c1a716de5878fc9e77552beeda9e8f911a062b9f0ff29de3e740c244b7a",
+      "pairs": {
+        "correct->correct": 32
+      },
+      "policy": {
+        "location": 32
+      }
+    },
+    "howto-isolating-extensions": {
+      "by_class": {
+        "current": {
+          "line": {
+            "correct": 19,
+            "held": 1
+          },
+          "wrap": {
+            "correct": 12
+          }
+        },
+        "old": {
+          "line": {
+            "correct": 19,
+            "held": 1
+          },
+          "wrap": {
+            "correct": 12
+          }
+        }
+      },
+      "current": {
+        "correct": 31,
+        "held": 1
+      },
+      "current_pdf": "91670fea557cf333c2b6290574bbe04362fafad89d904697325008c8a779d2f8",
+      "n": 32,
+      "old": {
+        "correct": 31,
+        "held": 1
+      },
+      "old_pdf": "1407350d55768cae43b2fe172e9c4a01a76e0e88fc2baf8a6ff70ebffb3c5684",
+      "pairs": {
+        "correct->correct": 31,
+        "held->held": 1
+      },
+      "policy": {
+        "location": 32
+      }
+    },
+    "howto-mro": {
+      "by_class": {
+        "current": {
+          "line": {
+            "correct": 20
+          },
+          "wrap": {
+            "correct": 12
+          }
+        },
+        "old": {
+          "line": {
+            "correct": 20
+          },
+          "wrap": {
+            "correct": 12
+          }
+        }
+      },
+      "current": {
+        "correct": 32
+      },
+      "current_pdf": "0f52987ba347dba56f4dcf59f21452df8dac0781a5395b92e8ca0119c9db788a",
+      "n": 32,
+      "old": {
+        "correct": 32
+      },
+      "old_pdf": "ce2ce64b582c15c5dadab6befdb9748fe37169cb2f6c4c27a30f3a68a911b32b",
+      "pairs": {
+        "correct->correct": 32
+      },
+      "policy": {
+        "location": 32
+      }
+    },
+    "howto-perf_profiling": {
+      "by_class": {
+        "current": {
+          "line": {
+            "correct": 20
+          },
+          "wrap": {
+            "correct": 11,
+            "held": 1
+          }
+        },
+        "old": {
+          "line": {
+            "correct": 20
+          },
+          "wrap": {
+            "correct": 11,
+            "held": 1
+          }
+        }
+      },
+      "current": {
+        "correct": 31,
+        "held": 1
+      },
+      "current_pdf": "c81e60e1692c2e8b7d7a3591ce7d0a1a3da61e223302b73e3b89a4b04c3e6e78",
+      "n": 32,
+      "old": {
+        "correct": 31,
+        "held": 1
+      },
+      "old_pdf": "80ded05fec4d90a6c91070e322e6ba2d0af858694bf0c719ef4aa3953a9b2553",
+      "pairs": {
+        "correct->correct": 31,
+        "held->held": 1
+      },
+      "policy": {
+        "location": 32
+      }
+    },
+    "inbox": {
+      "by_class": {
+        "current": {
+          "duration": {
+            "blocked": 5
+          },
+          "folio": {
+            "correct": 88,
+            "held": 8
+          },
+          "intact": {
+            "correct": 118,
+            "held": 2
+          },
+          "negation": {
+            "blocked": 5
+          },
+          "partial": {
+            "correct": 30
+          },
+          "removed": {
+            "blocked": 16
+          },
+          "twin": {
+            "blocked": 16
+          },
+          "wrap": {
+            "correct": 72
+          }
+        },
+        "old": {
+          "duration": {
+            "blocked": 5
+          },
+          "folio": {
+            "correct": 44,
+            "held": 52
+          },
+          "intact": {
+            "correct": 116,
+            "held": 4
+          },
+          "negation": {
+            "blocked": 5
+          },
+          "partial": {
+            "held": 30
+          },
+          "removed": {
+            "blocked": 16
+          },
+          "twin": {
+            "blocked": 16
+          },
+          "wrap": {
+            "correct": 9,
+            "held": 63
+          }
+        }
+      },
+      "current": {
+        "blocked": 42,
+        "correct": 308,
+        "held": 10
+      },
+      "current_pdf": "b1e9dc7e8977fdb2f10c97736e6c03aa62eb9aa87efe86c0cf26788b2fcd00ca",
+      "n": 360,
+      "old": {
+        "blocked": 42,
+        "correct": 169,
+        "held": 149
+      },
+      "old_pdf": "7e27ab74dfd9adcdc7c17b6da6b29529d5f0051c94f114e5702bb92077ca8ff6",
+      "pairs": {
+        "blocked->blocked": 42,
+        "correct->correct": 169,
+        "held->correct": 139,
+        "held->held": 10
+      },
+      "policy": {
+        "auto": 318,
+        "review": 42
+      }
+    },
+    "library": {
+      "by_class": {
+        "current": {
+          "phrase": {
+            "correct": 184,
+            "held": 8
+          },
+          "repeated": {
+            "correct": 92,
+            "held": 4
+          },
+          "revision": {
+            "blocked": 32
+          },
+          "term": {
+            "correct": 79,
+            "held": 17
+          }
+        },
+        "old": {
+          "phrase": {
+            "correct": 184,
+            "held": 8
+          },
+          "repeated": {
+            "correct": 87,
+            "held": 9
+          },
+          "revision": {
+            "blocked": 32
+          },
+          "term": {
+            "correct": 31,
+            "held": 65
+          }
+        }
+      },
+      "current": {
+        "blocked": 32,
+        "correct": 355,
+        "held": 29
+      },
+      "current_pdf": "74d121526ac4b9ebe0a09454ecea54a7e6c7f66326fc67834d317ec99165b368",
+      "n": 416,
+      "old": {
+        "blocked": 32,
+        "correct": 302,
+        "held": 82
+      },
+      "old_pdf": "a472b6e6aa5b5fd80d21d676b81877a3d06d078413bf732904693301dadbe2fa",
+      "origins": [
+        {
+          "archive": "0aa8f54825a192326de0e1f51bada27b27aee7c977884216426f814582dd2218",
+          "first": 27,
+          "last": 200
+        },
+        {
+          "archive": "49b32ef0556e44ee4511cb08b82234bf7b8eb79e7167bcc509eb7c7298be78a8",
+          "first": 27,
+          "last": 206
+        }
+      ],
+      "pairs": {
+        "blocked->blocked": 32,
+        "correct->correct": 302,
+        "held->correct": 53,
+        "held->held": 29
+      },
+      "policy": {
+        "location": 384,
+        "review": 32
+      }
+    },
+    "middle": {
+      "by_class": {
+        "current": {
+          "phrase": {
+            "correct": 191,
+            "held": 1
+          },
+          "repeated": {
+            "correct": 92,
+            "held": 4
+          },
+          "revision": {
+            "blocked": 9
+          },
+          "term": {
+            "correct": 78,
+            "held": 18
+          }
+        },
+        "old": {
+          "phrase": {
+            "correct": 191,
+            "held": 1
+          },
+          "repeated": {
+            "correct": 87,
+            "held": 9
+          },
+          "revision": {
+            "blocked": 9
+          },
+          "term": {
+            "correct": 42,
+            "held": 54
+          }
+        }
+      },
+      "current": {
+        "blocked": 9,
+        "correct": 361,
+        "held": 23
+      },
+      "current_pdf": "516e20d481e00c2598c2612a8fa3cc2da084f7deef3f693d37a9ddc46c2a130a",
+      "n": 393,
+      "old": {
+        "blocked": 9,
+        "correct": 320,
+        "held": 64
+      },
+      "old_pdf": "5b4e4cf031317859ecb8bf6d626f3a558c3cb6aa2c6bc71d920590c81e4c0213",
+      "origins": [
+        {
+          "archive": "0aa8f54825a192326de0e1f51bada27b27aee7c977884216426f814582dd2218",
+          "first": 201,
+          "last": 348
+        },
+        {
+          "archive": "49b32ef0556e44ee4511cb08b82234bf7b8eb79e7167bcc509eb7c7298be78a8",
+          "first": 207,
+          "last": 360
+        }
+      ],
+      "pairs": {
+        "blocked->blocked": 9,
+        "correct->correct": 320,
+        "held->correct": 41,
+        "held->held": 23
+      },
+      "policy": {
+        "location": 384,
+        "review": 9
+      }
+    },
+    "whatsnew": {
+      "by_class": {
+        "current": {
+          "line": {
+            "correct": 15,
+            "held": 5
+          },
+          "wrap": {
+            "correct": 10,
+            "held": 2
+          }
+        },
+        "old": {
+          "line": {
+            "correct": 15,
+            "held": 5
+          },
+          "wrap": {
+            "correct": 10,
+            "held": 2
+          }
+        }
+      },
+      "current": {
+        "correct": 25,
+        "held": 7
+      },
+      "current_pdf": "ed3663379e60723f89c417309acd8be9b73c1b472a870967a67fadce15f148d1",
+      "n": 32,
+      "old": {
+        "correct": 25,
+        "held": 7
+      },
+      "old_pdf": "0168ace5bc6dfa05bf4dc999dd88f619c6cfb4f0e5256b779256e22703758822",
+      "pairs": {
+        "correct->correct": 25,
+        "held->held": 7
+      },
+      "policy": {
+        "location": 32
+      }
+    }
+  },
+  "date": "2026-12-27",
+  "engine_build_sha256": "25cfb27bd67b2651e510e8e13f020c61f4e00fb76c81919e1d50602aeb44a9e6",
+  "form_stress_history": {
+    "before_field_app": "13ae66cffd5e0bb6fcd6aa7f5e107faabcb3b5cb9bf48c6a9d08240980f92020",
+    "before_field_auto": 306,
+    "blind_first": {
+      "auto": 306,
+      "by_action": {
+        "auto": {
+          "exact": 306
+        },
+        "confirm": {
+          "exact": 12,
+          "wrong_page": 10
+        },
+        "unselected": {
+          "absent": 32
+        }
+      },
+      "by_group": {
+        "duration": {
+          "wrong_page": 5
+        },
+        "folio": {
+          "exact": 96
+        },
+        "intact": {
+          "exact": 120
+        },
+        "negation": {
+          "wrong_page": 5
+        },
+        "partial": {
+          "exact": 30
+        },
+        "removed": {
+          "absent": 16
+        },
+        "twin": {
+          "absent": 16
+        },
+        "wrap": {
+          "exact": 72
+        }
+      },
+      "confirmed": 22,
+      "outcomes": {
+        "absent": 32,
+        "exact": 318,
+        "wrong_page": 10
+      },
+      "pdf": "a2712057add9427b8399c7d081295e70026344617459e9c8b5c35376a3d98fe2",
+      "total": 360
+    },
+    "corrected": {
+      "auto": 306,
+      "by_action": {
+        "auto": {
+          "exact": 306
+        },
+        "confirm": {
+          "exact": 22
+        },
+        "unselected": {
+          "absent": 32
+        }
+      },
+      "by_group": {
+        "duration": {
+          "exact": 5
+        },
+        "folio": {
+          "exact": 96
+        },
+        "intact": {
+          "exact": 120
+        },
+        "negation": {
+          "exact": 5
+        },
+        "partial": {
+          "exact": 30
+        },
+        "removed": {
+          "absent": 16
+        },
+        "twin": {
+          "absent": 16
+        },
+        "wrap": {
+          "exact": 72
+        }
+      },
+      "confirmed": 22,
+      "outcomes": {
+        "absent": 32,
+        "exact": 328
+      },
+      "pdf": "a1f7566810f1ee3ee2030e87ce6cfeebc23a0cfb6052ecf6f5fb676db1e8fd4b",
+      "total": 360
+    }
+  },
+  "gamma_files": {
+    "audit-control": {
+      "all": "39ff4eb4cfff28efccb73fd457aa1fa815a41926e989211b3c48ac90dd524a61",
+      "flagged": "28d62ebf43c508601307a34d08b4c0d1e76caf54b6a046256532100900079a12",
+      "raw": "55ec6c61c4ac38611c4dd626fad7488b75c871c36151a8c42a525d91320bc287",
+      "suggested": "55ec6c61c4ac38611c4dd626fad7488b75c871c36151a8c42a525d91320bc287"
+    },
+    "audit-holdout": {
+      "all": "8b56d9c7158247a950700b024c7e957a28d146b57bd204c5cb9a6b7282a09ea5",
+      "flagged": "c48b5dbda17c0a8ad6ace57af0fd74f0c2ae55ca01bd59889efa33b6620c7a05",
+      "raw": "befcaf212ae4d9fdb99768e2146887d07cb7be6b6e9659eec7d8eca50747a88c",
+      "suggested": "befcaf212ae4d9fdb99768e2146887d07cb7be6b6e9659eec7d8eca50747a88c"
+    },
+    "audit-real-extending": {
+      "all": "6bace94307a5bad38383645fdc1e00bfeee6d20bb2aad1c5527e9730935958ad",
+      "flagged": "1960e5593cc0879d1dbf355061c296267471869c1e373253584b5b9d7f4c3769",
+      "raw": "1960e5593cc0879d1dbf355061c296267471869c1e373253584b5b9d7f4c3769",
+      "suggested": "1960e5593cc0879d1dbf355061c296267471869c1e373253584b5b9d7f4c3769"
+    },
+    "audit-rev-faq": {
+      "all": "8e512e82844549bba8023ef4782e3942be016d58e19a1ed7ce9b4b03c12b4b0e",
+      "flagged": "0f0bb9ca32e5b98d906263d005d4a083c6fec3f7700f1b1ae9c6e31119e8257c",
+      "raw": "21892e9d673eee5b1f2cf866f60763b13bb6cf3599db9f9d9f836921cdcf92b4",
+      "suggested": "21892e9d673eee5b1f2cf866f60763b13bb6cf3599db9f9d9f836921cdcf92b4"
+    },
+    "audit-rev-howto-descriptor": {
+      "all": "54b855cd368fce2d3f08339602ba1b263dbe71fa47cff556703defcef3400c5c",
+      "flagged": "e88612d9cfe1ffd2c273272174ce9aad0ca74c941808cdcada2a1fd113815e3c",
+      "raw": "df8ce5143aa6f4eed20ced8973e5c1c94a3769edab83d258e71b9f10c03fc1f7",
+      "suggested": "df8ce5143aa6f4eed20ced8973e5c1c94a3769edab83d258e71b9f10c03fc1f7"
+    },
+    "audit-rev-howto-enum": {
+      "all": "85cdc339b528bbaa3375dbb74b01f04a6702a37803daafbb4a0fb4305c13ca94",
+      "flagged": "8ae06c965692ea956d82381615602cfe494d38684482d01b768cb4812933af47",
+      "raw": "8ae06c965692ea956d82381615602cfe494d38684482d01b768cb4812933af47",
+      "suggested": "8ae06c965692ea956d82381615602cfe494d38684482d01b768cb4812933af47"
+    },
+    "audit-rev-paper": {
+      "all": "ee9d0875764c2285055ba7e5b5999d289863844e943932f4d57b3c1067f2d610",
+      "flagged": "816b6212a5d356c60addd11d72f3e0b5587993a100b2c8c31066a283991fe3c5",
+      "raw": "bfdbc3efe8a4a8ae9a231faa02ded1ac2027a952feea2ad586b98a4d0754b96f",
+      "suggested": "bfdbc3efe8a4a8ae9a231faa02ded1ac2027a952feea2ad586b98a4d0754b96f"
+    },
+    "audit-rev-reference": {
+      "all": "90617895a41247fcbb88c08e152da2399eb6e3512ae9ba1a97ab3bb9125495f3",
+      "flagged": "6099aabb34a960e88bddc1c9b3324469779e0f2bb2e09c6fdd739d576e3a7144",
+      "raw": "218ccf9aca6f657e7007b5226f3fc901fa1c647f425260474c11a523e51eae8a",
+      "suggested": "218ccf9aca6f657e7007b5226f3fc901fa1c647f425260474c11a523e51eae8a"
+    },
+    "audit-rev-tutorial": {
+      "all": "6b33733b28163633d03ad41ca465fc91b1d23a82975e2e3801e6aefc99467e01",
+      "flagged": "6d0c1a7cf4a18e3c94866f7ddff38b9dee105dcc83fcc712daf2742b85c003f4",
+      "raw": "9785172429c0d00a729b7be4a196d64f00da9cf3f5765746738b867390f1206b",
+      "suggested": "9785172429c0d00a729b7be4a196d64f00da9cf3f5765746738b867390f1206b"
+    },
+    "audit-rev-using": {
+      "all": "99f9283b4c222f20833571aba36cd3949abdcc127538587fe377bfb043d8e760",
+      "flagged": "c355a24d50d99dd93e4f84bc6983d09b6042d4dedea903c228950d280572d55e",
+      "raw": "30766f6087be9279a31f2c07a14c74c730e5fc0208505db1ee677c5225f13141",
+      "suggested": "30766f6087be9279a31f2c07a14c74c730e5fc0208505db1ee677c5225f13141"
+    },
+    "audit-unseen": {
+      "all": "0da12efebd813b2963af8c9b429b7879cf2bfd6abb3e397b8a6d0faee8395cc9",
+      "flagged": "93502bc6f1a0ff340a4324844e1fc50afccd0e7a166804fd6b960b678ba41145",
+      "raw": "415c1ec90c5ef806b982d8c7157a0c99d138c82693916dfdb424d3c015ebe60e",
+      "suggested": "415c1ec90c5ef806b982d8c7157a0c99d138c82693916dfdb424d3c015ebe60e"
+    },
+    "changed": {
+      "all": "2b201a1d085d332395c25522916eb3b15c46f8eca5ed0dfe1b37686bb2b31abd",
+      "flagged": "2b201a1d085d332395c25522916eb3b15c46f8eca5ed0dfe1b37686bb2b31abd",
+      "raw": "2b201a1d085d332395c25522916eb3b15c46f8eca5ed0dfe1b37686bb2b31abd",
+      "suggested": "2b201a1d085d332395c25522916eb3b15c46f8eca5ed0dfe1b37686bb2b31abd"
+    },
+    "desk": {
+      "all": "ba23f4a4766a79949336b2801376bc20ef762ac2778c39ee7c16414a83f27c15",
+      "flagged": "4094a6dacf9708dbc5615e79413f8fbf88966f769bd94803f0913288a39626fa",
+      "raw": "4094a6dacf9708dbc5615e79413f8fbf88966f769bd94803f0913288a39626fa",
+      "suggested": "4094a6dacf9708dbc5615e79413f8fbf88966f769bd94803f0913288a39626fa"
+    },
+    "fresh": {
+      "all": "2b39376210e079e2e6ebcdf9bdbf6cec3869b463ff9b7fb510e5fbf611da520f",
+      "flagged": "ea60744a18f4522a7ec3f82edbf99a70935e70c466dce26ea60b83dc0d17fa9f",
+      "raw": "6b5d83e3b9a3a8d8fc9e6b17aec1a77b73d2bf0c42d5c81be758e600f95b2ec2",
+      "suggested": "6b5d83e3b9a3a8d8fc9e6b17aec1a77b73d2bf0c42d5c81be758e600f95b2ec2"
+    },
+    "inbox": {
+      "all": "ab8a31ce28141f04a00051a248bb241b507c73081754355e0b06c28e9f092a95",
+      "flagged": "5aa157a9dc0509f7687166e74e53e3c2cfcb509d3f86a8449a49083750fb1044",
+      "raw": "691fe049db360a21d892eedb0614e1e1458001ff0d2b8531869e2771365aaed2",
+      "suggested": "691fe049db360a21d892eedb0614e1e1458001ff0d2b8531869e2771365aaed2"
+    },
+    "library": {
+      "all": "5730e12ce835ba88caa7502779560c6430ef1474c13fac21e048c90e0995979c",
+      "flagged": "cbefb47b1be4d70f18a30537352409d16696e61c726f0a4b24f6abded0998c14",
+      "raw": "fac0874fb124c7e51eb0492e367de3975f84f3f97d56c47e0f7e7531c6833f20",
+      "suggested": "17e4fab32b2bb0472155eb326e87791fb6422f766857c845216b52b9975f31c3"
+    },
+    "middle": {
+      "all": "018c63abaa0a4b04a3dd2f7f2b8af55c66e87bee2c9446f95d2821332605def3",
+      "flagged": "8ed5244be2853072c4dcbfaab81ff7e2b3193dce01451e992361a70dbdf98b85",
+      "raw": "be6e18b53e01b9c5d3f09d45edcde0d9579621c2d1511c8494a866139df3a5d8",
+      "suggested": "be6e18b53e01b9c5d3f09d45edcde0d9579621c2d1511c8494a866139df3a5d8"
+    },
+    "removed": {
+      "all": "59766b8bd6502dc3e9e04fddd16ef504f914e2a12f347db9e9cf4f831f34053f",
+      "flagged": "4289aadad181ded497f5b358059f8831da3ae3ce6b88ad8a2d320cefa7e53d81",
+      "raw": "4289aadad181ded497f5b358059f8831da3ae3ce6b88ad8a2d320cefa7e53d81",
+      "suggested": "4289aadad181ded497f5b358059f8831da3ae3ce6b88ad8a2d320cefa7e53d81"
+    },
+    "sections": {
+      "all": "e8cfdd4e165a157a67ec6b63fc74641628fbc77441077986588eed8f8d4d731d",
+      "flagged": "ff5e3bab364654754246067dbba05dc62ebe8f187f06571392cc5c4f12ea13a8",
+      "raw": "ff5e3bab364654754246067dbba05dc62ebe8f187f06571392cc5c4f12ea13a8",
+      "suggested": "ff5e3bab364654754246067dbba05dc62ebe8f187f06571392cc5c4f12ea13a8"
+    }
+  },
+  "gamma_review": {
+    "audit-control": {
+      "actions": {
+        "all": {
+          "outcomes": {
+            "exact": 20,
+            "none": 4
+          },
+          "target_met": 24
+        },
+        "flagged": {
+          "outcomes": {
+            "elsewhere": 1,
+            "exact": 18,
+            "none": 1,
+            "spurious": 3,
+            "wrong_page": 1
+          },
+          "target_met": 19
+        },
+        "raw": {
+          "outcomes": {
+            "elsewhere": 1,
+            "exact": 18,
+            "spurious": 4,
+            "wrong_page": 1
+          },
+          "target_met": 18
+        },
+        "suggested": {
+          "outcomes": {
+            "elsewhere": 1,
+            "exact": 18,
+            "spurious": 4,
+            "wrong_page": 1
+          },
+          "target_met": 18
+        }
+      },
+      "by_flag": {
+        "lost": {
+          "spurious": 1
+        },
+        "plain": {
+          "elsewhere": 1,
+          "exact": 11,
+          "spurious": 3,
+          "wrong_page": 1
+        },
+        "rough": {
+          "exact": 7
+        }
+      },
+      "by_group": {
+        "controls-ambiguous": {
+          "spurious": 1
+        },
+        "controls-auto": {
+          "elsewhere": 1,
+          "exact": 11
+        },
+        "controls-changed": {
+          "exact": 7,
+          "wrong_page": 1
+        },
+        "controls-deleted": {
+          "spurious": 3
+        }
+      },
+      "by_policy": {
+        "ambiguous": {
+          "spurious": 1
+        },
+        "auto": {
+          "elsewhere": 1,
+          "exact": 11
+        },
+        "changed": {
+          "exact": 7,
+          "wrong_page": 1
+        },
+        "deleted": {
+          "spurious": 3
+        }
+      },
+      "flags": {
+        "lost": 1,
+        "plain": 16,
+        "rough": 7
+      },
+      "n": 24,
+      "not_flagged_wrong": 5,
+      "ops": {
+        "accept": 7,
+        "discard": 4,
+        "move": 2,
+        "unchanged": 11
+      }
+    },
+    "audit-holdout": {
+      "actions": {
+        "all": {
+          "outcomes": {
+            "exact": 48,
+            "none": 12
+          },
+          "target_met": 60
+        },
+        "flagged": {
+          "outcomes": {
+            "elsewhere": 7,
+            "exact": 41,
+            "none": 9,
+            "spurious": 3
+          },
+          "target_met": 50
+        },
+        "raw": {
+          "outcomes": {
+            "elsewhere": 7,
+            "exact": 31,
+            "spurious": 12,
+            "wrong_page": 10
+          },
+          "target_met": 31
+        },
+        "suggested": {
+          "outcomes": {
+            "elsewhere": 7,
+            "exact": 31,
+            "spurious": 12,
+            "wrong_page": 10
+          },
+          "target_met": 31
+        }
+      },
+      "by_flag": {
+        "plain": {
+          "elsewhere": 7,
+          "exact": 24,
+          "spurious": 3
+        },
+        "rough": {
+          "exact": 7,
+          "spurious": 9,
+          "wrong_page": 10
+        }
+      },
+      "by_group": {
+        "held-delete": {
+          "spurious": 12
+        },
+        "held-edited": {
+          "elsewhere": 1,
+          "exact": 7,
+          "wrong_page": 4
+        },
+        "held-moved": {
+          "exact": 12
+        },
+        "held-rewrite": {
+          "elsewhere": 6,
+          "wrong_page": 6
+        },
+        "held-same": {
+          "exact": 12
+        }
+      },
+      "by_policy": {
+        "auto": {
+          "exact": 24
+        },
+        "changed": {
+          "elsewhere": 7,
+          "exact": 7,
+          "wrong_page": 10
+        },
+        "deleted": {
+          "spurious": 12
+        }
+      },
+      "flags": {
+        "plain": 34,
+        "rough": 26
+      },
+      "n": 60,
+      "not_flagged_wrong": 10,
+      "ops": {
+        "accept": 7,
+        "discard": 12,
+        "move": 17,
+        "unchanged": 24
+      }
+    },
+    "audit-real-extending": {
+      "actions": {
+        "all": {
+          "outcomes": {
+            "exact": 120
+          },
+          "target_met": 120
+        },
+        "flagged": {
+          "outcomes": {
+            "exact": 119,
+            "wrong_page": 1
+          },
+          "target_met": 119
+        },
+        "raw": {
+          "outcomes": {
+            "exact": 119,
+            "wrong_page": 1
+          },
+          "target_met": 119
+        },
+        "suggested": {
+          "outcomes": {
+            "exact": 119,
+            "wrong_page": 1
+          },
+          "target_met": 119
+        }
+      },
+      "by_flag": {
+        "plain": {
+          "exact": 119,
+          "wrong_page": 1
+        }
+      },
+      "by_group": {
+        "passage": {
+          "exact": 80
+        },
+        "repeat": {
+          "exact": 39,
+          "wrong_page": 1
+        }
+      },
+      "by_policy": {
+        "auto": {
+          "exact": 119,
+          "wrong_page": 1
+        }
+      },
+      "flags": {
+        "plain": 120
+      },
+      "n": 120,
+      "not_flagged_wrong": 1,
+      "ops": {
+        "move": 1,
+        "unchanged": 119
+      }
+    },
+    "audit-rev-faq": {
+      "actions": {
+        "all": {
+          "outcomes": {
+            "exact": 4
+          },
+          "target_met": 4
+        },
+        "flagged": {
+          "outcomes": {
+            "exact": 3,
+            "wrong_page": 1
+          },
+          "target_met": 3
+        },
+        "raw": {
+          "outcomes": {
+            "exact": 1,
+            "wrong_page": 3
+          },
+          "target_met": 1
+        },
+        "suggested": {
+          "outcomes": {
+            "exact": 1,
+            "wrong_page": 3
+          },
+          "target_met": 1
+        }
+      },
+      "by_flag": {
+        "lost": {
+          "exact": 1,
+          "wrong_page": 2
+        },
+        "plain": {
+          "wrong_page": 1
+        }
+      },
+      "by_group": {
+        "revised": {
+          "exact": 1,
+          "wrong_page": 3
+        }
+      },
+      "by_policy": {
+        "changed": {
+          "exact": 1,
+          "wrong_page": 3
+        }
+      },
+      "flags": {
+        "lost": 3,
+        "plain": 1
+      },
+      "n": 4,
+      "not_flagged_wrong": 1,
+      "ops": {
+        "move": 4
+      }
+    },
+    "audit-rev-howto-descriptor": {
+      "actions": {
+        "all": {
+          "outcomes": {
+            "exact": 2
+          },
+          "target_met": 2
+        },
+        "flagged": {
+          "outcomes": {
+            "exact": 1,
+            "wrong_page": 1
+          },
+          "target_met": 1
+        },
+        "raw": {
+          "outcomes": {
+            "elsewhere": 1,
+            "wrong_page": 1
+          },
+          "target_met": 0
+        },
+        "suggested": {
+          "outcomes": {
+            "elsewhere": 1,
+            "wrong_page": 1
+          },
+          "target_met": 0
+        }
+      },
+      "by_flag": {
+        "lost": {
+          "elsewhere": 1
+        },
+        "plain": {
+          "wrong_page": 1
+        }
+      },
+      "by_group": {
+        "revised": {
+          "elsewhere": 1,
+          "wrong_page": 1
+        }
+      },
+      "by_policy": {
+        "changed": {
+          "elsewhere": 1,
+          "wrong_page": 1
+        }
+      },
+      "flags": {
+        "lost": 1,
+        "plain": 1
+      },
+      "n": 2,
+      "not_flagged_wrong": 1,
+      "ops": {
+        "move": 2
+      }
+    },
+    "audit-rev-howto-enum": {
+      "actions": {
+        "all": {
+          "outcomes": {
+            "exact": 1
+          },
+          "target_met": 1
+        },
+        "flagged": {
+          "outcomes": {
+            "wrong_page": 1
+          },
+          "target_met": 0
+        },
+        "raw": {
+          "outcomes": {
+            "wrong_page": 1
+          },
+          "target_met": 0
+        },
+        "suggested": {
+          "outcomes": {
+            "wrong_page": 1
+          },
+          "target_met": 0
+        }
+      },
+      "by_flag": {
+        "plain": {
+          "wrong_page": 1
+        }
+      },
+      "by_group": {
+        "revised": {
+          "wrong_page": 1
+        }
+      },
+      "by_policy": {
+        "changed": {
+          "wrong_page": 1
+        }
+      },
+      "flags": {
+        "plain": 1
+      },
+      "n": 1,
+      "not_flagged_wrong": 1,
+      "ops": {
+        "move": 1
+      }
+    },
+    "audit-rev-paper": {
+      "actions": {
+        "all": {
+          "outcomes": {
+            "exact": 5
+          },
+          "target_met": 5
+        },
+        "flagged": {
+          "outcomes": {
+            "exact": 4,
+            "wrong_page": 1
+          },
+          "target_met": 4
+        },
+        "raw": {
+          "outcomes": {
+            "elsewhere": 2,
+            "partial": 2,
+            "wrong_page": 1
+          },
+          "target_met": 0
+        },
+        "suggested": {
+          "outcomes": {
+            "elsewhere": 2,
+            "partial": 2,
+            "wrong_page": 1
+          },
+          "target_met": 0
+        }
+      },
+      "by_flag": {
+        "lost": {
+          "elsewhere": 2
+        },
+        "plain": {
+          "wrong_page": 1
+        },
+        "rough": {
+          "partial": 2
+        }
+      },
+      "by_group": {
+        "revised": {
+          "elsewhere": 2,
+          "partial": 2,
+          "wrong_page": 1
+        }
+      },
+      "by_policy": {
+        "changed": {
+          "elsewhere": 2,
+          "partial": 2,
+          "wrong_page": 1
+        }
+      },
+      "flags": {
+        "lost": 2,
+        "plain": 1,
+        "rough": 2
+      },
+      "n": 5,
+      "not_flagged_wrong": 1,
+      "ops": {
+        "move": 5
+      }
+    },
+    "audit-rev-reference": {
+      "actions": {
+        "all": {
+          "outcomes": {
+            "exact": 5
+          },
+          "target_met": 5
+        },
+        "flagged": {
+          "outcomes": {
+            "elsewhere": 1,
+            "exact": 1,
+            "wrong_page": 3
+          },
+          "target_met": 1
+        },
+        "raw": {
+          "outcomes": {
+            "elsewhere": 1,
+            "exact": 1,
+            "wrong_page": 3
+          },
+          "target_met": 1
+        },
+        "suggested": {
+          "outcomes": {
+            "elsewhere": 1,
+            "exact": 1,
+            "wrong_page": 3
+          },
+          "target_met": 1
+        }
+      },
+      "by_flag": {
+        "lost": {
+          "exact": 1
+        },
+        "plain": {
+          "elsewhere": 1,
+          "wrong_page": 3
+        }
+      },
+      "by_group": {
+        "revised": {
+          "elsewhere": 1,
+          "exact": 1,
+          "wrong_page": 3
+        }
+      },
+      "by_policy": {
+        "changed": {
+          "elsewhere": 1,
+          "exact": 1,
+          "wrong_page": 3
+        }
+      },
+      "flags": {
+        "lost": 1,
+        "plain": 4
+      },
+      "n": 5,
+      "not_flagged_wrong": 4,
+      "ops": {
+        "move": 5
+      }
+    },
+    "audit-rev-tutorial": {
+      "actions": {
+        "all": {
+          "outcomes": {
+            "exact": 4
+          },
+          "target_met": 4
+        },
+        "flagged": {
+          "outcomes": {
+            "exact": 3,
+            "wrong_page": 1
+          },
+          "target_met": 3
+        },
+        "raw": {
+          "outcomes": {
+            "exact": 1,
+            "wrong_page": 3
+          },
+          "target_met": 1
+        },
+        "suggested": {
+          "outcomes": {
+            "exact": 1,
+            "wrong_page": 3
+          },
+          "target_met": 1
+        }
+      },
+      "by_flag": {
+        "lost": {
+          "exact": 1,
+          "wrong_page": 2
+        },
+        "plain": {
+          "wrong_page": 1
+        }
+      },
+      "by_group": {
+        "revised": {
+          "exact": 1,
+          "wrong_page": 3
+        }
+      },
+      "by_policy": {
+        "changed": {
+          "exact": 1,
+          "wrong_page": 3
+        }
+      },
+      "flags": {
+        "lost": 3,
+        "plain": 1
+      },
+      "n": 4,
+      "not_flagged_wrong": 1,
+      "ops": {
+        "move": 4
+      }
+    },
+    "audit-rev-using": {
+      "actions": {
+        "all": {
+          "outcomes": {
+            "exact": 11
+          },
+          "target_met": 11
+        },
+        "flagged": {
+          "outcomes": {
+            "elsewhere": 2,
+            "exact": 6,
+            "wrong_page": 3
+          },
+          "target_met": 6
+        },
+        "raw": {
+          "outcomes": {
+            "elsewhere": 2,
+            "wrong_page": 9
+          },
+          "target_met": 0
+        },
+        "suggested": {
+          "outcomes": {
+            "elsewhere": 2,
+            "wrong_page": 9
+          },
+          "target_met": 0
+        }
+      },
+      "by_flag": {
+        "lost": {
+          "wrong_page": 6
+        },
+        "plain": {
+          "elsewhere": 2,
+          "wrong_page": 3
+        }
+      },
+      "by_group": {
+        "revised": {
+          "elsewhere": 2,
+          "wrong_page": 9
+        }
+      },
+      "by_policy": {
+        "changed": {
+          "elsewhere": 2,
+          "wrong_page": 9
+        }
+      },
+      "flags": {
+        "lost": 6,
+        "plain": 5
+      },
+      "n": 11,
+      "not_flagged_wrong": 5,
+      "ops": {
+        "move": 11
+      }
+    },
+    "audit-unseen": {
+      "actions": {
+        "all": {
+          "outcomes": {
+            "exact": 60
+          },
+          "target_met": 60
+        },
+        "flagged": {
+          "outcomes": {
+            "elsewhere": 13,
+            "exact": 47
+          },
+          "target_met": 47
+        },
+        "raw": {
+          "outcomes": {
+            "elsewhere": 13,
+            "exact": 33,
+            "wrong_page": 14
+          },
+          "target_met": 33
+        },
+        "suggested": {
+          "outcomes": {
+            "elsewhere": 13,
+            "exact": 33,
+            "wrong_page": 14
+          },
+          "target_met": 33
+        }
+      },
+      "by_flag": {
+        "plain": {
+          "elsewhere": 13,
+          "exact": 24
+        },
+        "rough": {
+          "exact": 9,
+          "wrong_page": 14
+        }
+      },
+      "by_group": {
+        "fresh-keep": {
+          "exact": 12
+        },
+        "fresh-reassign": {
+          "elsewhere": 1,
+          "exact": 4,
+          "wrong_page": 7
+        },
+        "fresh-revise": {
+          "exact": 5,
+          "wrong_page": 7
+        },
+        "fresh-rewrite": {
+          "elsewhere": 12
+        },
+        "fresh-switch": {
+          "exact": 12
+        }
+      },
+      "by_policy": {
+        "auto": {
+          "exact": 24
+        },
+        "changed": {
+          "elsewhere": 13,
+          "exact": 9,
+          "wrong_page": 14
+        }
+      },
+      "flags": {
+        "plain": 37,
+        "rough": 23
+      },
+      "n": 60,
+      "not_flagged_wrong": 13,
+      "ops": {
+        "accept": 9,
+        "move": 27,
+        "unchanged": 24
+      }
+    },
+    "changed": {
+      "actions": {
+        "all": {
+          "outcomes": {
+            "exact": 24
+          },
+          "target_met": 24
+        },
+        "flagged": {
+          "outcomes": {
+            "exact": 24
+          },
+          "target_met": 24
+        },
+        "raw": {
+          "outcomes": {
+            "exact": 24
+          },
+          "target_met": 24
+        },
+        "suggested": {
+          "outcomes": {
+            "exact": 24
+          },
+          "target_met": 24
+        }
+      },
+      "by_flag": {
+        "rough": {
+          "exact": 24
+        }
+      },
+      "by_group": {
+        "changed": {
+          "exact": 24
+        }
+      },
+      "by_policy": {
+        "changed": {
+          "exact": 24
+        }
+      },
+      "flags": {
+        "rough": 24
+      },
+      "n": 24,
+      "not_flagged_wrong": 0,
+      "ops": {
+        "accept": 24
+      }
+    },
+    "desk": {
+      "actions": {
+        "all": {
+          "outcomes": {
+            "exact": 12
+          },
+          "target_met": 12
+        },
+        "flagged": {
+          "outcomes": {
+            "other_owner": 12
+          },
+          "target_met": 0
+        },
+        "raw": {
+          "outcomes": {
+            "other_owner": 12
+          },
+          "target_met": 0
+        },
+        "suggested": {
+          "outcomes": {
+            "other_owner": 12
+          },
+          "target_met": 0
+        }
+      },
+      "by_flag": {
+        "plain": {
+          "other_owner": 12
+        }
+      },
+      "by_group": {
+        "desk": {
+          "other_owner": 12
+        }
+      },
+      "by_policy": {
+        "changed": {
+          "other_owner": 12
+        }
+      },
+      "flags": {
+        "plain": 12
+      },
+      "n": 12,
+      "not_flagged_wrong": 12,
+      "ops": {
+        "move": 12
+      }
+    },
+    "fresh": {
+      "actions": {
+        "all": {
+          "outcomes": {
+            "exact": 416
+          },
+          "target_met": 416
+        },
+        "flagged": {
+          "outcomes": {
+            "exact": 409,
+            "other_range": 2,
+            "wrong_page": 5
+          },
+          "target_met": 409
+        },
+        "raw": {
+          "outcomes": {
+            "exact": 371,
+            "other_range": 4,
+            "wrong_page": 41
+          },
+          "target_met": 371
+        },
+        "suggested": {
+          "outcomes": {
+            "exact": 371,
+            "other_range": 4,
+            "wrong_page": 41
+          },
+          "target_met": 371
+        }
+      },
+      "by_flag": {
+        "lost": {
+          "other_range": 1,
+          "wrong_page": 34
+        },
+        "plain": {
+          "exact": 368,
+          "other_range": 2,
+          "wrong_page": 5
+        },
+        "rough": {
+          "exact": 3,
+          "other_range": 1,
+          "wrong_page": 2
+        }
+      },
+      "by_group": {
+        "phrase": {
+          "exact": 192
+        },
+        "repeated": {
+          "exact": 96
+        },
+        "revision": {
+          "exact": 3,
+          "other_range": 3,
+          "wrong_page": 26
+        },
+        "term": {
+          "exact": 80,
+          "other_range": 1,
+          "wrong_page": 15
+        }
+      },
+      "by_policy": {
+        "auto": {
+          "exact": 368,
+          "other_range": 1,
+          "wrong_page": 15
+        },
+        "changed": {
+          "exact": 3,
+          "other_range": 3,
+          "wrong_page": 26
+        }
+      },
+      "flags": {
+        "lost": 35,
+        "plain": 375,
+        "rough": 6
+      },
+      "n": 416,
+      "not_flagged_wrong": 7,
+      "ops": {
+        "accept": 3,
+        "move": 45,
+        "unchanged": 368
+      }
+    },
+    "fresh-rewrite": {
+      "actions": {
+        "all": {
+          "outcomes": {
+            "exact": 12
+          },
+          "target_met": 12
+        },
+        "flagged": {
+          "outcomes": {
+            "elsewhere": 12
+          },
+          "target_met": 0
+        },
+        "raw": {
+          "outcomes": {
+            "elsewhere": 12
+          },
+          "target_met": 0
+        },
+        "suggested": {
+          "outcomes": {
+            "elsewhere": 12
+          },
+          "target_met": 0
+        }
+      },
+      "by_flag": {
+        "plain": {
+          "elsewhere": 12
+        }
+      },
+      "by_group": {
+        "fresh-rewrite": {
+          "elsewhere": 12
+        }
+      },
+      "by_policy": {
+        "changed": {
+          "elsewhere": 12
+        }
+      },
+      "flags": {
+        "plain": 12
+      },
+      "n": 12,
+      "not_flagged_wrong": 12,
+      "ops": {
+        "move": 12
+      }
+    },
+    "inbox": {
+      "actions": {
+        "all": {
+          "outcomes": {
+            "exact": 328,
+            "none": 32
+          },
+          "target_met": 360
+        },
+        "flagged": {
+          "outcomes": {
+            "exact": 203,
+            "none": 16,
+            "spurious": 16,
+            "wrong_page": 125
+          },
+          "target_met": 219
+        },
+        "raw": {
+          "outcomes": {
+            "exact": 43,
+            "spurious": 32,
+            "wrong_page": 285
+          },
+          "target_met": 43
+        },
+        "suggested": {
+          "outcomes": {
+            "exact": 43,
+            "spurious": 32,
+            "wrong_page": 285
+          },
+          "target_met": 43
+        }
+      },
+      "by_flag": {
+        "lost": {
+          "exact": 4,
+          "spurious": 16,
+          "wrong_page": 160
+        },
+        "plain": {
+          "exact": 39,
+          "spurious": 16,
+          "wrong_page": 125
+        }
+      },
+      "by_group": {
+        "duration": {
+          "wrong_page": 5
+        },
+        "folio": {
+          "exact": 19,
+          "wrong_page": 77
+        },
+        "intact": {
+          "exact": 15,
+          "wrong_page": 105
+        },
+        "negation": {
+          "wrong_page": 5
+        },
+        "partial": {
+          "wrong_page": 30
+        },
+        "removed": {
+          "spurious": 16
+        },
+        "twin": {
+          "spurious": 16
+        },
+        "wrap": {
+          "exact": 9,
+          "wrong_page": 63
+        }
+      },
+      "by_policy": {
+        "ambiguous": {
+          "spurious": 16
+        },
+        "auto": {
+          "exact": 43,
+          "wrong_page": 275
+        },
+        "changed": {
+          "wrong_page": 10
+        },
+        "deleted": {
+          "spurious": 16
+        }
+      },
+      "flags": {
+        "lost": 180,
+        "plain": 180
+      },
+      "n": 360,
+      "not_flagged_wrong": 141,
+      "ops": {
+        "discard": 32,
+        "move": 289,
+        "unchanged": 39
+      }
+    },
+    "library": {
+      "actions": {
+        "all": {
+          "outcomes": {
+            "exact": 416
+          },
+          "target_met": 416
+        },
+        "flagged": {
+          "outcomes": {
+            "exact": 398,
+            "other_range": 6,
+            "wrong_page": 12
+          },
+          "target_met": 398
+        },
+        "raw": {
+          "outcomes": {
+            "exact": 359,
+            "other_range": 10,
+            "wrong_page": 47
+          },
+          "target_met": 359
+        },
+        "suggested": {
+          "outcomes": {
+            "exact": 360,
+            "other_range": 10,
+            "wrong_page": 46
+          },
+          "target_met": 360
+        }
+      },
+      "by_flag": {
+        "closest": {
+          "other_range": 1,
+          "wrong_page": 2
+        },
+        "lost": {
+          "wrong_page": 32
+        },
+        "plain": {
+          "exact": 359,
+          "other_range": 6,
+          "wrong_page": 12
+        },
+        "rough": {
+          "other_range": 3,
+          "wrong_page": 1
+        }
+      },
+      "by_group": {
+        "phrase": {
+          "exact": 191,
+          "other_range": 1
+        },
+        "repeated": {
+          "exact": 95,
+          "other_range": 1
+        },
+        "revision": {
+          "exact": 1,
+          "other_range": 6,
+          "wrong_page": 25
+        },
+        "term": {
+          "exact": 72,
+          "other_range": 2,
+          "wrong_page": 22
+        }
+      },
+      "by_policy": {
+        "auto": {
+          "exact": 358,
+          "other_range": 4,
+          "wrong_page": 22
+        },
+        "changed": {
+          "exact": 1,
+          "other_range": 6,
+          "wrong_page": 25
+        }
+      },
+      "flags": {
+        "closest": 3,
+        "lost": 32,
+        "plain": 377,
+        "rough": 4
+      },
+      "n": 416,
+      "not_flagged_wrong": 18,
+      "ops": {
+        "accept": 1,
+        "move": 56,
+        "unchanged": 359
+      }
+    },
+    "middle": {
+      "actions": {
+        "all": {
+          "outcomes": {
+            "exact": 393
+          },
+          "target_met": 393
+        },
+        "flagged": {
+          "outcomes": {
+            "exact": 389,
+            "other_range": 2,
+            "wrong_page": 2
+          },
+          "target_met": 389
+        },
+        "raw": {
+          "outcomes": {
+            "exact": 365,
+            "other_range": 5,
+            "wrong_page": 23
+          },
+          "target_met": 365
+        },
+        "suggested": {
+          "outcomes": {
+            "exact": 365,
+            "other_range": 5,
+            "wrong_page": 23
+          },
+          "target_met": 365
+        }
+      },
+      "by_flag": {
+        "lost": {
+          "exact": 1,
+          "other_range": 1,
+          "wrong_page": 21
+        },
+        "plain": {
+          "exact": 362,
+          "other_range": 2,
+          "wrong_page": 2
+        },
+        "rough": {
+          "exact": 2,
+          "other_range": 2
+        }
+      },
+      "by_group": {
+        "phrase": {
+          "exact": 191,
+          "other_range": 1
+        },
+        "repeated": {
+          "exact": 96
+        },
+        "revision": {
+          "exact": 2,
+          "other_range": 3,
+          "wrong_page": 4
+        },
+        "term": {
+          "exact": 76,
+          "other_range": 1,
+          "wrong_page": 19
+        }
+      },
+      "by_policy": {
+        "auto": {
+          "exact": 363,
+          "other_range": 2,
+          "wrong_page": 19
+        },
+        "changed": {
+          "exact": 2,
+          "other_range": 3,
+          "wrong_page": 4
+        }
+      },
+      "flags": {
+        "lost": 23,
+        "plain": 366,
+        "rough": 4
+      },
+      "n": 393,
+      "not_flagged_wrong": 4,
+      "ops": {
+        "accept": 2,
+        "move": 29,
+        "unchanged": 362
+      }
+    },
+    "removed": {
+      "actions": {
+        "all": {
+          "outcomes": {
+            "none": 24
+          },
+          "target_met": 24
+        },
+        "flagged": {
+          "outcomes": {
+            "spurious": 24
+          },
+          "target_met": 0
+        },
+        "raw": {
+          "outcomes": {
+            "spurious": 24
+          },
+          "target_met": 0
+        },
+        "suggested": {
+          "outcomes": {
+            "spurious": 24
+          },
+          "target_met": 0
+        }
+      },
+      "by_flag": {
+        "plain": {
+          "spurious": 24
+        }
+      },
+      "by_group": {
+        "removed": {
+          "spurious": 24
+        }
+      },
+      "by_policy": {
+        "deleted": {
+          "spurious": 24
+        }
+      },
+      "flags": {
+        "plain": 24
+      },
+      "n": 24,
+      "not_flagged_wrong": 24,
+      "ops": {
+        "discard": 24
+      }
+    },
+    "revisions": {
+      "actions": {
+        "all": {
+          "outcomes": {
+            "exact": 32
+          },
+          "target_met": 32
+        },
+        "flagged": {
+          "outcomes": {
+            "elsewhere": 3,
+            "exact": 18,
+            "wrong_page": 11
+          },
+          "target_met": 18
+        },
+        "raw": {
+          "outcomes": {
+            "elsewhere": 6,
+            "exact": 3,
+            "partial": 2,
+            "wrong_page": 21
+          },
+          "target_met": 3
+        },
+        "suggested": {
+          "outcomes": {
+            "elsewhere": 6,
+            "exact": 3,
+            "partial": 2,
+            "wrong_page": 21
+          },
+          "target_met": 3
+        }
+      },
+      "by_flag": {
+        "lost": {
+          "elsewhere": 3,
+          "exact": 3,
+          "wrong_page": 10
+        },
+        "plain": {
+          "elsewhere": 3,
+          "wrong_page": 11
+        },
+        "rough": {
+          "partial": 2
+        }
+      },
+      "by_group": {
+        "revised": {
+          "elsewhere": 6,
+          "exact": 3,
+          "partial": 2,
+          "wrong_page": 21
+        }
+      },
+      "by_policy": {
+        "changed": {
+          "elsewhere": 6,
+          "exact": 3,
+          "partial": 2,
+          "wrong_page": 21
+        }
+      },
+      "flags": {
+        "lost": 16,
+        "plain": 14,
+        "rough": 2
+      },
+      "n": 32,
+      "not_flagged_wrong": 14,
+      "ops": {
+        "move": 32
+      }
+    },
+    "sections": {
+      "actions": {
+        "all": {
+          "outcomes": {
+            "exact": 24,
+            "none": 8
+          },
+          "target_met": 32
+        },
+        "flagged": {
+          "outcomes": {
+            "exact": 12,
+            "other_range": 12,
+            "spurious": 8
+          },
+          "target_met": 12
+        },
+        "raw": {
+          "outcomes": {
+            "exact": 12,
+            "other_range": 12,
+            "spurious": 8
+          },
+          "target_met": 12
+        },
+        "suggested": {
+          "outcomes": {
+            "exact": 12,
+            "other_range": 12,
+            "spurious": 8
+          },
+          "target_met": 12
+        }
+      },
+      "by_flag": {
+        "plain": {
+          "exact": 12,
+          "other_range": 12,
+          "spurious": 8
+        }
+      },
+      "by_group": {
+        "deleted": {
+          "spurious": 8
+        },
+        "rewrite": {
+          "other_range": 8
+        },
+        "single": {
+          "exact": 8
+        },
+        "twins": {
+          "exact": 4,
+          "other_range": 4
+        }
+      },
+      "by_policy": {
+        "auto": {
+          "exact": 12,
+          "other_range": 4
+        },
+        "changed": {
+          "other_range": 8
+        },
+        "deleted": {
+          "spurious": 8
+        }
+      },
+      "flags": {
+        "plain": 32
+      },
+      "n": 32,
+      "not_flagged_wrong": 20,
+      "ops": {
+        "discard": 8,
+        "move": 12,
+        "unchanged": 12
+      }
+    }
+  },
+  "inputs": {
+    "audit-control": [
+      "df65d3f4d5e1ba7c577228c2351a9afa3b01141d4349b8fd375df0b8431baf15",
+      "420842782d00310180a5f51ce2460101d776010ea8bc87462bf827e38749773d"
+    ],
+    "audit-fcom": [
+      "cd8f11cab3886755d2c71134b161b0a1a4fa7800ef20720dce3e68937ecd7651",
+      "2f151ec389c69e78c3c452947bb6649a0fb773407e33f6124a3e4fb84e52a7fe"
+    ],
+    "audit-holdout": [
+      "15ecd7407f98e89b5a1ff393b846071d298fa06e38b5a1355855802e50936ede",
+      "12f5def13742a58bd74e2aa55ccafebdb973447361d2efe9a5ac1d29e789fa60"
+    ],
+    "audit-outline-c-api": [
+      "04bb9ac8acf58ae0dd7ec7c3acef3db5fd7b9bd019c84d5d8a02eda686598c32",
+      "dcc79483a2ceff7fcdb28a4d59a91b04667caa6ddcdb10856af60fbf3bb5355b"
+    ],
+    "audit-outline-cn60": [
+      "2d4371604dd822a23c08e48cdd1c9b8bc6aa6fe31e7da432aabb18052b8565e3",
+      "d4ddfad4f296168c9ac18270afa2838bdde088fe04c7d2da35a97c77b529ca05"
+    ],
+    "audit-outline-howto-functional": [
+      "3335522134a992247cd8cee5a5aafe495545fb92829057f6c9b6c1cf8b5811b1",
+      "c430d1408171c179693f583b1c3e561c4087543e5bbd6082a5e82676531610d4"
+    ],
+    "audit-outline-howto-logging": [
+      "d8e9397a500ded6daa7f87c1104578619ec515485ddea837af1797928299c37c",
+      "d8afd66bce529c8f82542bffc61e202b33b1e7b23b2dd1b3941f16f72820347d"
+    ],
+    "audit-outline-howto-logging-cookbook": [
+      "4ad68a9dce0424099cdbf92f50ca8dfa094f668fb6f9f780698410f07f89cf33",
+      "3a2bc62477e72e78e881b85824ab806fdb575c0612b4460f48c8065144270089"
+    ],
+    "audit-outline-howto-regex": [
+      "8c1f8846adbd6f85596ae814f5bc948ff65839184ab34225b7423db9f8b2272b",
+      "ec9e6f63896fabe1bcd03204cb84f725ae9a9a61ac5db3b47e03c664ea9495b2"
+    ],
+    "audit-outline-howto-unicode": [
+      "b62930082595c1869d972f8a9c5234d700cae02f449808efa98b016905b5e6cf",
+      "21782da06c89acd4ef845291b8e1f9a0d533c6b60595d3a613b6379be9e42dbc"
+    ],
+    "audit-outline-using": [
+      "ede5572b83ff890d29f232dd85277c9b882de273275db4e3568c664125ef1bbd",
+      "dc7a8f89c340b8b6fd3f740da34bb5bba27b6bf65012f9abdf2fc31f227612fb"
+    ],
+    "audit-real-cn60": [
+      "ec1911b6d1bb56c54078b066e2ac4eabe53e4d6533af083614a14ca893d9be9f",
+      "d4ddfad4f296168c9ac18270afa2838bdde088fe04c7d2da35a97c77b529ca05"
+    ],
+    "audit-real-cn604": [
+      "149e62c8c2b581da65a690fc75f6240cf44398896fd744b51d0f5696a4cbe46b",
+      "d4ddfad4f296168c9ac18270afa2838bdde088fe04c7d2da35a97c77b529ca05"
+    ],
+    "audit-real-extending": [
+      "6c27b5ba09775257e73e7284b434849b2187a56e6c4aa2be7d4c48a8993e41cd",
+      "b950bf1ab6e3f1eae02cf0edac484964da452461e4167fc14fb14a085d83142a"
+    ],
+    "audit-real-faq": [
+      "0de62e6a019fc2af0228ae766106e2cfb7da24e20ef980f8ef98d2690cc37fbe",
+      "32364f6eccd18632f5e11f8563493a8f9dcc4ac3ee539b1e6096b2a2d0bb39e8"
+    ],
+    "audit-real-paper": [
+      "2629f0a133b7c02ffb48996b4a5e6050157d29e403dd2823a4a8a2a6b082bf8e",
+      "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697"
+    ],
+    "audit-real-reference": [
+      "5eeed77321d2c56da0a83c1d3015e11ed06c5b4351df860a40ca5a2037c36455",
+      "1c559274b7a0384b33273d465e5002d43132766209ac9ba2b8a62965e2304f0d"
+    ],
+    "audit-real-tutorial": [
+      "0f074551c7247e1e07cf58b9d6204702b3f79abeb99a84283b2ed945324f1bdc",
+      "7e934cd7d3acbe31d5590391148231b2d185a92d0b843d4daee82913ec1907ef"
+    ],
+    "audit-real-using": [
+      "ce6d651b2e0132d29d52e46a3881f0b48bc367d0abddfaff677a165e43ea29d2",
+      "dc7a8f89c340b8b6fd3f740da34bb5bba27b6bf65012f9abdf2fc31f227612fb"
+    ],
+    "audit-rev-faq": [
+      "5cb2ca2c0b47039c0158e2f2d83346a04216421b9817ee5d0679e1d6b014bc43",
+      "32364f6eccd18632f5e11f8563493a8f9dcc4ac3ee539b1e6096b2a2d0bb39e8"
+    ],
+    "audit-rev-howto-descriptor": [
+      "a293103cf23715c40e032e85e650ee0258ff5746da28b649a77ab7d70d56af4d",
+      "9861a52bd340a55d73cc1b13ccee8d09ba4ec7a0a4ce323428afd9fae0178e41"
+    ],
+    "audit-rev-howto-enum": [
+      "5c475f1769b895401f62e71a95118aee0f78190cba6f5d7351d8cb5bbd7aa504",
+      "ce3635c6838d9f42f7f09b62b109bd5c71da7c363d7249a205238cabb7203a3e"
+    ],
+    "audit-rev-paper": [
+      "c970522e8cfc92c409ce19040f5933a379b124877281a3b1d8846eae3a7d6533",
+      "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697"
+    ],
+    "audit-rev-reference": [
+      "f972afe53d961e72434999fbe154a5199172b89bb50349dfce1c95f1bc7c3792",
+      "1c559274b7a0384b33273d465e5002d43132766209ac9ba2b8a62965e2304f0d"
+    ],
+    "audit-rev-tutorial": [
+      "8df34f9134bc6d3a6693b012dcb191e8a3fb40188f68046abb09deb3b5f1937e",
+      "7e934cd7d3acbe31d5590391148231b2d185a92d0b843d4daee82913ec1907ef"
+    ],
+    "audit-rev-using": [
+      "4125e53d63f36d535d10d6077794d9e8b1207b64228abf81a015856780b2b6c9",
+      "dc7a8f89c340b8b6fd3f740da34bb5bba27b6bf65012f9abdf2fc31f227612fb"
+    ],
+    "audit-unseen": [
+      "1fa76ddf449ff06860fb97978436abb49ea2cde59c36e7635e2c2f2205fafd9c",
+      "5081b4ae54ea178affa867a28677c0fb7742c1cfcf2a3cd0a5b7b939306a25f1"
+    ],
+    "changed": [
+      "c88124762bb1edfd5e9381755e2d67a71d845c6be346b4b570aa24d229ca7aa0",
+      "6dddf9dbfc90414510b1eb55ba495092fc18255b0c68cc25ffda53adc0b510cd"
+    ],
+    "desk": [
+      "19fca4af02a9db66fc16802e63e0dc608fb120d6c50d4013be7db65d624232ea",
+      "eb652a71b3b0cab286eb633bcd4f354280dc8f630ef7e008085797a07a7a016a"
+    ],
+    "fresh": [
+      "654918d0f2c25cf3efb7dcf425f0db379a1084234a186c0444ce141c13e7936d",
+      "c2c713148f143ca74ba2528a8e02a2bdcab7b23b42c29b76e999286b825630e8"
+    ],
+    "further-extending": [
+      "812cc60ed961f4af3390269b24bae3e58deb4b6ff631b718babcf892d022a9ad",
+      "b950bf1ab6e3f1eae02cf0edac484964da452461e4167fc14fb14a085d83142a"
+    ],
+    "further-faq": [
+      "b5bc5b65bc62af64a7b7c55898e7d00365806266556ee6b2faa327b1b8fc24c6",
+      "32364f6eccd18632f5e11f8563493a8f9dcc4ac3ee539b1e6096b2a2d0bb39e8"
+    ],
+    "further-reference": [
+      "7a73165caf08c43468e04a92bedb888c3156525ff2945de4db7af01a178b9ec7",
+      "1c559274b7a0384b33273d465e5002d43132766209ac9ba2b8a62965e2304f0d"
+    ],
+    "further-tutorial": [
+      "44c49b27db00ad042e1c44185e2630e00cb7883df3cffe6740ddf7c039a7b716",
+      "7e934cd7d3acbe31d5590391148231b2d185a92d0b843d4daee82913ec1907ef"
+    ],
+    "further-using": [
+      "80e82de236627ae648e90dab0f5bc6924014e1aa1d5ac4d8323ad07d2a0ef654",
+      "dc7a8f89c340b8b6fd3f740da34bb5bba27b6bf65012f9abdf2fc31f227612fb"
+    ],
+    "guard": [
+      "3bfbcc2edd986dde1909ae971712918abf096be5ae0d0784768f5c03fea53183",
+      "33d7e67a5535ed5b306a46dcc28f8d82cb226fa31e705ec36c7e45f8653e5c2e"
+    ],
+    "header-edition": [
+      "0ef06456822de392c86e6c67d6923a944e3c24d27734348f62fc5d46089f3982",
+      "5d1a3e1d583831cc74e4581cb3477250e0ac966d1c30a5a50a38ef57bbd9ca9a"
+    ],
+    "header-inside": [
+      "0ef06456822de392c86e6c67d6923a944e3c24d27734348f62fc5d46089f3982",
+      "a7848634335a5b9bc15be7c86a68cbebd802c9ca92f38d36d739e08a3796b643"
+    ],
+    "header-local": [
+      "0ef06456822de392c86e6c67d6923a944e3c24d27734348f62fc5d46089f3982",
+      "defae785ed8138c2ef9c7f6eba94e7094094eac426bcca5ad9df541275d2470e"
+    ],
+    "header-mixedcase": [
+      "0ef06456822de392c86e6c67d6923a944e3c24d27734348f62fc5d46089f3982",
+      "32596c21ea0e8683ea52fed0e0b25b42008074e335c75f1b7535c4e0471ff23b"
+    ],
+    "header-owners": [
+      "876cafc51eae92463f6e76f23ed5c6ef3354aa3d56f2e97654008528f44874ce",
+      "6c44ba0be8c2639936b7f2edae936cd0eb5ee3734824a9e5144d4b23c591496b"
+    ],
+    "header-single": [
+      "72dd04b84970074a3c29dd005d1fecad7f5402878173f21b41e6ad00644e2d74",
+      "1ce2de1ab240125aeaab48e942c43e637b5e8fbcab5185910a21a1fc0f725efa"
+    ],
+    "howto-annotations": [
+      "4d698c4604e25006711dfc289e9bdc01d0232d75e19ba29c807c0a467532aebe",
+      "24bcf3c386378a07074c257379d601979ae0e7de4b2a121e7bd53426fcc152cc"
+    ],
+    "howto-argparse-optparse": [
+      "cab01dc1455c97cac9f573d2a67db8b2ca5b8a9f933e7324a46f51ef2a8da2ca",
+      "d1a7130c49e4de12b3aa01b63d3a65a6f1d876378ca962d75e1154c4d6039c8d"
+    ],
+    "howto-instrumentation": [
+      "d60eeafb98636824c95bd030f0fe9db7fac12e3973cc788824b4c01887214c62",
+      "8d25af07b040f46ae8a24c1707a060a81a2937f1b350a9628a2f7062c90786f2"
+    ],
+    "howto-isolating-extensions": [
+      "63404e3f91e2a102da658172a6d4ce49d6c0d2800e661d798fb623040f09ccbc",
+      "ceccefef30a55c6f8cc3d6d88ab52ecb4886d65cf53221c5510e252c916794fb"
+    ],
+    "howto-mro": [
+      "50b271b208d382fe2cb1f3ac42c8a18abfb85852b5376d11ec7eb4cec9b3e0b3",
+      "631842c194b0f3703fd56a49baaa7a74a62c65ec7e0fa2d449223139385f9ed4"
+    ],
+    "howto-perf_profiling": [
+      "2300dd84d3661eb6b89767cd4b18fe8e931b55e3fe02a73b96fea3dd5e31aa2c",
+      "33113bc9e94ebad83bc1d88cbe09434090355aa34d041dcc1efb6f2d8488ab4b"
+    ],
+    "inbox": [
+      "3a7f0ed4867483996050987104d67f00546a8b07602e246abd4416324f825354",
+      "013e22f8f42e11d1d375e768cbae14c0306512381859dffb1c27c6cbc2ef2609"
+    ],
+    "library": [
+      "afba1fcf9a02a8b5e61cd6174a09b8523a7fa052c4efb13dffd189dd23037fdf",
+      "5fc7eba1f6be74bda9556eac4bbedcb1cae90a58f2d82cc7b962019cca84b27d"
+    ],
+    "middle": [
+      "a5a076478d372456ff43ded580b81d9aae999616102bcea9054c0cf9e98d076a",
+      "2a7a99c7124f5820b5f4c39bb3cdc836711646d0014743d0cedcbbd5aeacc1c5"
+    ],
+    "neighbors-clinic": [
+      "863a54310de01901a7535d8f44f85ea8844bcaa548d339d18eed87aa0a735ddf",
+      "797051972c74cb6cc822c7f1cb52b93727feb13c7829961de15d3ec9d54152b6"
+    ],
+    "neighbors-descriptor": [
+      "6c6b7e80a27531018c23b2d5d5f6016bc0549047f1a1afc632b34d7c21bf92b4",
+      "9861a52bd340a55d73cc1b13ccee8d09ba4ec7a0a4ce323428afd9fae0178e41"
+    ],
+    "neighbors-enum": [
+      "9e74877f90c4e55ff158a51fb57b281c6d8f817fe64cc711b02205c2e5ec26e5",
+      "ce3635c6838d9f42f7f09b62b109bd5c71da7c363d7249a205238cabb7203a3e"
+    ],
+    "neighbors-functional": [
+      "3f8542f876de7057e1141469525262d8814621850325f61615531f5180d205ad",
+      "c430d1408171c179693f583b1c3e561c4087543e5bbd6082a5e82676531610d4"
+    ],
+    "neighbors-logging": [
+      "3bb06180c859cd6262ce994344d6d1e98cb90231b658996c485b97d2e40a2deb",
+      "d8afd66bce529c8f82542bffc61e202b33b1e7b23b2dd1b3941f16f72820347d"
+    ],
+    "neighbors-logging-cookbook": [
+      "a33e28faa7e49c2456af8f674aadfff9fd4f67cef8021a0ac088df82a7ee2ecd",
+      "3a2bc62477e72e78e881b85824ab806fdb575c0612b4460f48c8065144270089"
+    ],
+    "neighbors-regex": [
+      "e28d3d35b2972b1edf9c2c974f21c29b97ca136d1af95835a8211962c47a0952",
+      "ec9e6f63896fabe1bcd03204cb84f725ae9a9a61ac5db3b47e03c664ea9495b2"
+    ],
+    "neighbors-unicode": [
+      "20bff73673bbf871dbd987f59b33b7adf034796fd8537e201bcc85a8345fff3f",
+      "21782da06c89acd4ef845291b8e1f9a0d533c6b60595d3a613b6379be9e42dbc"
+    ],
+    "prose-howto-argparse": [
+      "13888f2889744ea4a160c203f052caf8eb0af2a0b540f2be4086b8e2ea1c96cb",
+      "0b32f7fbd64e28b374ed6cddde10d08793f0088691e67ea8a21c321ab8fe53df"
+    ],
+    "prose-howto-curses": [
+      "db656c3d0fa78eaab59d16d6f04cac75c1099d9b21acef1d5826c566fe7e18e5",
+      "6516a2a0c8468b4e26785bb515802fdcc820909f4a2ff57218510a5c98e1e400"
+    ],
+    "prose-howto-gdb_helpers": [
+      "cf48405b1479f4177f86ffb0fa954029b0ce10fc2178884d38230baa2c62bed0",
+      "6022eadabda490ac2c37dc577651e1e3b266da5b1fa789bc82daaca8eb8bc7a3"
+    ],
+    "prose-howto-ipaddress": [
+      "508ce6bfec277e8f9a01510cd73df18127d30b49d406551d6bdb745d0e5e309a",
+      "64bec76ee9ad8abd6adfe4daa2b5b9fecbda68ca660ba239566bdff130b5c9c2"
+    ],
+    "prose-howto-sockets": [
+      "5108398ccc1eea64631ac6d898ec8c1ed04f15c4b62a3b166bcb2b1143355506",
+      "a3b03ab289390da5339a11b8610238146ef9807e6214dbb03e15f3f19b3fbe3b"
+    ],
+    "prose-howto-sorting": [
+      "0ed50e1bbb77b839562764a473260ff665b3543b6783c1070a64b64758007b8b",
+      "4fca5aafe1f8a736a8e76898b25439b818293fddd769afd54055810a484cdf12"
+    ],
+    "prose-howto-urllib2": [
+      "426531130bc2f23a428283f14cb437480191770a4dc1c71a92b19841655e25eb",
+      "eaa2574ada71d531a895009ae38bd5dbd34dde5bae569838326f97de3944e550"
+    ],
+    "prose-installing": [
+      "2e03510772954e162602bb77faa91b70b7096318c543407f36680f12b0d7d849",
+      "6540365fc7ec015e779a9b870159783d950a403df6294a412e371770ae65a22f"
+    ],
+    "removed": [
+      "c88124762bb1edfd5e9381755e2d67a71d845c6be346b4b570aa24d229ca7aa0",
+      "59766b8bd6502dc3e9e04fddd16ef504f914e2a12f347db9e9cf4f831f34053f"
+    ],
+    "sections": [
+      "b43ef6bae46cbd79aeae3e21d1da4fad7d39242f4030333b062c342dff412d87",
+      "91c5bfa34c4d9180fdf007e05f5553b3345a10e3b13809eda83e4c15909be812"
+    ],
+    "shuffle": [
+      "199b944844bb10c2fc06b33b37bd98b12369b253000f476102cba7c46ad507ee",
+      "5b071c5f2e78e3273dccfd2084eacdf480d0fa4004c8f2aefb30e2aae033a2b5"
+    ],
+    "shuffle-lab": [
+      "acd6058e27f3763111f542c49084c95a0d99e1744280434b788cadb79e15649c",
+      "781877f1c682e65155594ece57b3670ccdaa72e958ad1e58006a47136c7a7dad"
+    ],
+    "shuffle-validate": [
+      "5f65de24f133fce2ceef827eb1e16e5c50fd090a345aa618fa8e3c3a6fc63988",
+      "5588e5c4153682aae28f4f2d3d4f6fb15f05371f138ffe072155efd6752cf434"
+    ],
+    "whatsnew": [
+      "44f69770781df0e063d93ab38afbb8f3f72e1e41891ec9cb8cbfcda7d61c0d0a",
+      "57d4c10bf1c08eef715e19657c5ad99032c64462cb500f241115c473fbf39e16"
+    ]
+  },
+  "pageferry_reviewed": {
+    "desk": {
+      "author_kept": 12,
+      "comment_kept": 12,
+      "correct": 12,
+      "missing": 0,
+      "subject_kept": 12,
+      "type_kept": 12
+    },
+    "further-offered-batch": {
+      "exact": 62,
+      "none": 18
+    },
+    "further-offered-each": {
+      "exact": 80
+    },
+    "neighbors-offered-batch": {
+      "exact": 28,
+      "none": 43
+    },
+    "neighbors-offered-each": {
+      "exact": 71
+    },
+    "revision-full-batch": {
+      "none": 32
+    },
+    "revision-full-each": {
+      "exact": 32
+    },
+    "revision-offered-batch": {
+      "none": 32
+    },
+    "revision-offered-each": {
+      "exact": 24,
+      "none": 8
+    },
+    "sections": {
+      "batch": {
+        "deleted": {
+          "held": 8
+        },
+        "rewrite": {
+          "held": 8
+        },
+        "single": {
+          "exact": 8
+        },
+        "twins": {
+          "exact": 4,
+          "held": 4
+        }
+      },
+      "each": {
+        "deleted": {
+          "held": 8
+        },
+        "rewrite": {
+          "exact": 8
+        },
+        "single": {
+          "exact": 8
+        },
+        "twins": {
+          "exact": 8
+        }
+      }
+    }
+  },
+  "pending_review": {
+    "fresh": {
+      "after_choice": {
+        "auto": 358,
+        "by_action": {
+          "auto": {
+            "exact": 358
+          },
+          "confirm": {
+            "exact": 58
+          }
+        },
+        "by_group": {
+          "phrase": {
+            "exact": 192
+          },
+          "repeated": {
+            "exact": 96
+          },
+          "revision": {
+            "exact": 32
+          },
+          "term": {
+            "exact": 96
+          }
+        },
+        "confirmed": 58,
+        "outcomes": {
+          "exact": 416
+        },
+        "pdf": "dd6e198715b7f8236dce1ce70bc28e660aa6fd9087a38adb3b7fb4a31bcd9b5b",
+        "total": 416
+      },
+      "after_preselected": {
+        "auto": 358,
+        "by_action": {
+          "auto": {
+            "exact": 358
+          },
+          "confirm": {
+            "exact": 55
+          },
+          "unselected": {
+            "held": 3
+          }
+        },
+        "by_group": {
+          "phrase": {
+            "exact": 192
+          },
+          "repeated": {
+            "exact": 96
+          },
+          "revision": {
+            "exact": 29,
+            "held": 3
+          },
+          "term": {
+            "exact": 96
+          }
+        },
+        "confirmed": 55,
+        "outcomes": {
+          "exact": 413,
+          "held": 3
+        },
+        "pdf": "a511a61afe63abf09c650a7e65732410d4e6c8c99f2d50b8ff3e346bc8cfb0e1",
+        "total": 416
+      }
+    },
+    "inbox": {
+      "after_choice": {
+        "auto": 308,
+        "by_action": {
+          "auto": {
+            "exact": 308
+          },
+          "confirm": {
+            "exact": 20
+          },
+          "unselected": {
+            "absent": 32
+          }
+        },
+        "by_group": {
+          "duration": {
+            "exact": 5
+          },
+          "folio": {
+            "exact": 96
+          },
+          "intact": {
+            "exact": 120
+          },
+          "negation": {
+            "exact": 5
+          },
+          "partial": {
+            "exact": 30
+          },
+          "removed": {
+            "absent": 16
+          },
+          "twin": {
+            "absent": 16
+          },
+          "wrap": {
+            "exact": 72
+          }
+        },
+        "confirmed": 20,
+        "outcomes": {
+          "absent": 32,
+          "exact": 328
+        },
+        "pdf": "f77f231c430a6d34a0b2bce060e0fc885498a0faa0aaaa528ba2d789eba9e7e4",
+        "total": 360
+      },
+      "after_preselected": {
+        "auto": 308,
+        "by_action": {
+          "auto": {
+            "exact": 308
+          },
+          "confirm": {
+            "exact": 20
+          },
+          "unselected": {
+            "absent": 32
+          }
+        },
+        "by_group": {
+          "duration": {
+            "exact": 5
+          },
+          "folio": {
+            "exact": 96
+          },
+          "intact": {
+            "exact": 120
+          },
+          "negation": {
+            "exact": 5
+          },
+          "partial": {
+            "exact": 30
+          },
+          "removed": {
+            "absent": 16
+          },
+          "twin": {
+            "absent": 16
+          },
+          "wrap": {
+            "exact": 72
+          }
+        },
+        "confirmed": 20,
+        "outcomes": {
+          "absent": 32,
+          "exact": 328
+        },
+        "pdf": "7d04c7db2104ab36a9a8298171d2fae1d9a090c797990cd3787f5aedc05c0205",
+        "total": 360
+      }
+    },
+    "library": {
+      "after_choice": {
+        "auto": 355,
+        "by_action": {
+          "auto": {
+            "exact": 355
+          },
+          "confirm": {
+            "exact": 61
+          }
+        },
+        "by_group": {
+          "phrase": {
+            "exact": 192
+          },
+          "repeated": {
+            "exact": 96
+          },
+          "revision": {
+            "exact": 32
+          },
+          "term": {
+            "exact": 96
+          }
+        },
+        "confirmed": 61,
+        "outcomes": {
+          "exact": 416
+        },
+        "pdf": "3b427a160087eb983a33c9bb76761ddb6bb4436e88d6249dcc60f0e9d773db8c",
+        "total": 416
+      },
+      "after_preselected": {
+        "auto": 355,
+        "by_action": {
+          "auto": {
+            "exact": 355
+          },
+          "confirm": {
+            "exact": 52
+          },
+          "unselected": {
+            "held": 9
+          }
+        },
+        "by_group": {
+          "phrase": {
+            "exact": 192
+          },
+          "repeated": {
+            "exact": 96
+          },
+          "revision": {
+            "exact": 24,
+            "held": 8
+          },
+          "term": {
+            "exact": 95,
+            "held": 1
+          }
+        },
+        "confirmed": 52,
+        "outcomes": {
+          "exact": 407,
+          "held": 9
+        },
+        "pdf": "5e21116a44b3447e1eb8c0b0fcd9eaa84c65a4ea33041149275802191d5a352d",
+        "total": 416
+      }
+    },
+    "middle": {
+      "after_choice": {
+        "auto": 361,
+        "by_action": {
+          "auto": {
+            "exact": 361
+          },
+          "confirm": {
+            "exact": 32
+          }
+        },
+        "by_group": {
+          "phrase": {
+            "exact": 192
+          },
+          "repeated": {
+            "exact": 96
+          },
+          "revision": {
+            "exact": 9
+          },
+          "term": {
+            "exact": 96
+          }
+        },
+        "confirmed": 32,
+        "outcomes": {
+          "exact": 393
+        },
+        "pdf": "e1478f34fde62ee98d3178289c70431143d38e7a8a753797e4cea99645dade28",
+        "total": 393
+      },
+      "after_preselected": {
+        "auto": 361,
+        "by_action": {
+          "auto": {
+            "exact": 361
+          },
+          "confirm": {
+            "exact": 30
+          },
+          "unselected": {
+            "held": 2
+          }
+        },
+        "by_group": {
+          "phrase": {
+            "exact": 192
+          },
+          "repeated": {
+            "exact": 95,
+            "held": 1
+          },
+          "revision": {
+            "exact": 8,
+            "held": 1
+          },
+          "term": {
+            "exact": 96
+          }
+        },
+        "confirmed": 30,
+        "outcomes": {
+          "exact": 391,
+          "held": 2
+        },
+        "pdf": "98dda65954d06dcb8a09589be04814c45499c05b1a4625bc2514a4047a0d3c7e",
+        "total": 393
+      }
+    }
+  },
+  "previous_sha256": "d51980788c19c1574c36e526ddce0ebbc85bf91b30d7f256731f594a61dfbc1c",
+  "prose": {
+    "all": {
+      "batch": {
+        "exact": 255,
+        "held": 1
+      },
+      "far": 0,
+      "first": {
+        "exact": 256
+      },
+      "n": 256
+    },
+    "line": {
+      "batch": {
+        "exact": 159,
+        "held": 1
+      },
+      "far": 0,
+      "first": {
+        "exact": 160
+      },
+      "n": 160
+    },
+    "wrap": {
+      "batch": {
+        "exact": 96
+      },
+      "far": 0,
+      "first": {
+        "exact": 96
+      },
+      "n": 96
+    }
+  },
+  "shuffle": {
+    "shuffle": {
+      "by_width": {
+        "12": {
+          "batch": 18,
+          "exact": 18,
+          "first_exact": 23,
+          "first_page": 23,
+          "n": 23,
+          "unsafe": 0
+        },
+        "2": {
+          "batch": 10,
+          "exact": 10,
+          "first_exact": 23,
+          "first_page": 23,
+          "n": 23,
+          "unsafe": 0
+        },
+        "24": {
+          "batch": 18,
+          "exact": 18,
+          "first_exact": 23,
+          "first_page": 23,
+          "n": 23,
+          "unsafe": 0
+        },
+        "38": {
+          "batch": 18,
+          "exact": 18,
+          "first_exact": 23,
+          "first_page": 23,
+          "n": 23,
+          "unsafe": 0
+        },
+        "5": {
+          "batch": 18,
+          "exact": 18,
+          "first_exact": 23,
+          "first_page": 23,
+          "n": 23,
+          "unsafe": 0
+        }
+      },
+      "duplicate_pages": {
+        "batch": 0,
+        "exact": 0,
+        "first_exact": 25,
+        "first_page": 25,
+        "n": 25,
+        "unsafe": 0
+      },
+      "reasons": {
+        "aligned": 72,
+        "sheet": 10,
+        "short": 8,
+        "tie": 25
+      },
+      "total": {
+        "batch": 82,
+        "exact": 82,
+        "first_exact": 115,
+        "first_page": 115,
+        "n": 115,
+        "unsafe": 0
+      },
+      "unique_pages": {
+        "batch": 82,
+        "exact": 82,
+        "first_exact": 90,
+        "first_page": 90,
+        "n": 90,
+        "unsafe": 0
+      }
+    },
+    "shuffle-lab": {
+      "by_width": {
+        "12": {
+          "batch": 59,
+          "exact": 59,
+          "first_exact": 74,
+          "first_page": 74,
+          "n": 74,
+          "unsafe": 0
+        },
+        "2": {
+          "batch": 56,
+          "exact": 56,
+          "first_exact": 75,
+          "first_page": 75,
+          "n": 75,
+          "unsafe": 0
+        },
+        "24": {
+          "batch": 57,
+          "exact": 57,
+          "first_exact": 72,
+          "first_page": 72,
+          "n": 72,
+          "unsafe": 0
+        },
+        "38": {
+          "batch": 55,
+          "exact": 55,
+          "first_exact": 70,
+          "first_page": 70,
+          "n": 71,
+          "unsafe": 0
+        },
+        "5": {
+          "batch": 60,
+          "exact": 60,
+          "first_exact": 75,
+          "first_page": 75,
+          "n": 75,
+          "unsafe": 0
+        }
+      },
+      "duplicate_pages": {
+        "batch": 0,
+        "exact": 0,
+        "first_exact": 75,
+        "first_page": 75,
+        "n": 75,
+        "unsafe": 0
+      },
+      "reasons": {
+        "aligned": 231,
+        "fragment": 1,
+        "many": 13,
+        "sheet": 56,
+        "short": 2,
+        "tie": 64
+      },
+      "total": {
+        "batch": 287,
+        "exact": 287,
+        "first_exact": 366,
+        "first_page": 366,
+        "n": 367,
+        "unsafe": 0
+      },
+      "unique_pages": {
+        "batch": 287,
+        "exact": 287,
+        "first_exact": 291,
+        "first_page": 291,
+        "n": 292,
+        "unsafe": 0
+      }
+    },
+    "shuffle-validate": {
+      "by_width": {
+        "12": {
+          "batch": 50,
+          "exact": 50,
+          "first_exact": 62,
+          "first_page": 62,
+          "n": 62,
+          "unsafe": 0
+        },
+        "2": {
+          "batch": 49,
+          "exact": 49,
+          "first_exact": 66,
+          "first_page": 66,
+          "n": 66,
+          "unsafe": 0
+        },
+        "24": {
+          "batch": 50,
+          "exact": 50,
+          "first_exact": 62,
+          "first_page": 62,
+          "n": 62,
+          "unsafe": 0
+        },
+        "38": {
+          "batch": 50,
+          "exact": 50,
+          "first_exact": 61,
+          "first_page": 61,
+          "n": 61,
+          "unsafe": 0
+        },
+        "5": {
+          "batch": 51,
+          "exact": 51,
+          "first_exact": 64,
+          "first_page": 64,
+          "n": 64,
+          "unsafe": 0
+        }
+      },
+      "duplicate_pages": {
+        "batch": 0,
+        "exact": 0,
+        "first_exact": 62,
+        "first_page": 62,
+        "n": 62,
+        "unsafe": 0
+      },
+      "reasons": {
+        "aligned": 196,
+        "claimed": 1,
+        "many": 13,
+        "sheet": 54,
+        "tie": 51
+      },
+      "total": {
+        "batch": 250,
+        "exact": 250,
+        "first_exact": 315,
+        "first_page": 315,
+        "n": 315,
+        "unsafe": 0
+      },
+      "unique_pages": {
+        "batch": 250,
+        "exact": 250,
+        "first_exact": 253,
+        "first_page": 253,
+        "n": 253,
+        "unsafe": 0
+      }
+    }
+  },
+  "sources03": {
+    "data_sha256": "bed733a042d1b0d0d026bfb41a7df4107482cade2d66ee81c6ac4ef32218ec9b",
+    "other_tools": {
+      "anno": {
+        "changed": {
+          "wrong_range": 24
+        },
+        "line-manual": {
+          "exact": 157,
+          "wrong_range": 3
+        },
+        "polish": {
+          "exact": 24
+        },
+        "preface": {
+          "exact": 24
+        },
+        "proof": {
+          "wrong_range": 2
+        },
+        "removed": {
+          "absent_picked": 24
+        },
+        "repeated": {
+          "exact": 24
+        },
+        "wrap": {
+          "review_no_letters": 12,
+          "wrong_range": 12
+        },
+        "wrap-manual": {
+          "no_letters": 3,
+          "wrong_range": 93
+        }
+      },
+      "cloner": {
+        "editions": {
+          "changed": {
+            "disjoint": 1,
+            "missing": 23
+          },
+          "polish": {
+            "exact": 1,
+            "missing": 23
+          },
+          "preface": {
+            "exact": 1,
+            "missing": 23
+          },
+          "removed": {
+            "absent_written": 1,
+            "missing": 23
+          },
+          "repeated": {
+            "disjoint": 1,
+            "missing": 23
+          },
+          "wrap": {
+            "missing": 23,
+            "partial": 1
+          }
+        },
+        "line": {
+          "exact": 31,
+          "missing": 129
+        },
+        "manuals": {
+          "disjoint": 1,
+          "exact": 63,
+          "missing": 192
+        },
+        "wrap": {
+          "disjoint": 1,
+          "exact": 32,
+          "missing": 63
+        }
+      },
+      "fixed_replace": {
+        "editions": {
+          "changed": {
+            "disjoint": 24
+          },
+          "polish": {
+            "disjoint": 24
+          },
+          "preface": {
+            "wrong_page": 24
+          },
+          "removed": {
+            "absent_written": 24
+          },
+          "repeated": {
+            "disjoint": 24
+          },
+          "wrap": {
+            "disjoint": 24
+          }
+        },
+        "line": {
+          "disjoint": 5,
+          "exact": 135,
+          "other_range": 1,
+          "wrong_page": 19
+        },
+        "manuals": {
+          "disjoint": 11,
+          "exact": 212,
+          "other_range": 1,
+          "wrong_page": 32
+        },
+        "wrap": {
+          "disjoint": 6,
+          "exact": 77,
+          "wrong_page": 13
+        }
+      },
+      "maforn": {
+        "editions": {
+          "changed": {
+            "disjoint": 24
+          },
+          "polish": {
+            "exact": 24
+          },
+          "preface": {
+            "exact": 24
+          },
+          "removed": {
+            "absent_written": 24
+          },
+          "repeated": {
+            "extra": 24
+          },
+          "wrap": {
+            "exact": 12,
+            "partial": 1,
+            "wrong_page": 11
+          }
+        },
+        "line": {
+          "exact": 128,
+          "extra": 32
+        },
+        "manuals": {
+          "exact": 133,
+          "extra": 123
+        },
+        "wrap": {
+          "exact": 5,
+          "extra": 91
+        }
+      },
+      "margin": {
+        "changed": {
+          "wrong_range": 24
+        },
+        "line-manual": {
+          "exact": 149,
+          "held": 11
+        },
+        "polish": {
+          "exact": 24
+        },
+        "preface": {
+          "exact": 24
+        },
+        "proof": {
+          "exact": 2
+        },
+        "removed": {
+          "absent_picked": 24
+        },
+        "repeated": {
+          "exact": 12,
+          "held": 12
+        },
+        "wrap": {
+          "exact": 12,
+          "held": 12
+        },
+        "wrap-manual": {
+          "exact": 84,
+          "held": 12
+        }
+      },
+      "replace": {
+        "editions": {
+          "changed": {
+            "disjoint": 12,
+            "missing": 12
+          },
+          "polish": {
+            "disjoint": 4,
+            "exact": 14,
+            "partial": 6
+          },
+          "preface": {
+            "disjoint": 4,
+            "exact": 14,
+            "partial": 6
+          },
+          "removed": {
+            "absent_written": 12,
+            "missing": 12
+          },
+          "repeated": {
+            "disjoint": 12,
+            "missing": 12
+          },
+          "wrap": {
+            "disjoint": 4,
+            "exact": 4,
+            "partial": 16
+          }
+        },
+        "line": {
+          "disjoint": 3,
+          "exact": 150,
+          "other_range": 1,
+          "wrong_page": 6
+        },
+        "manuals": {
+          "disjoint": 7,
+          "exact": 240,
+          "missing": 1,
+          "other_range": 1,
+          "wrong_page": 7
+        },
+        "wrap": {
+          "disjoint": 4,
+          "exact": 90,
+          "missing": 1,
+          "wrong_page": 1
+        }
+      }
+    },
+    "real_unchanged": {
+      "gamma_export": {
+        "exact_plain": 1100,
+        "wrong_page_plain": 1
+      },
+      "n": 1101,
+      "pageferry_batch": {
+        "exact": 1043
+      },
+      "pageferry_first_candidate": {
+        "exact": 1101
+      },
+      "pageferry_held": 58
+    }
+  },
+  "summary": {
+    "guard": {
+      "current": {
+        "blocked": 81,
+        "correct": 8
+      },
+      "n": 89,
+      "old": {
+        "blocked": 81,
+        "held": 8
+      }
+    },
+    "long": {
+      "current": {
+        "blocked": 73,
+        "correct": 1074,
+        "held": 78
+      },
+      "n": 1225,
+      "old": {
+        "blocked": 73,
+        "correct": 943,
+        "held": 209
+      }
+    },
+    "new_manuals": {
+      "current": {
+        "correct": 200,
+        "held": 14
+      },
+      "n": 214,
+      "old": {
+        "correct": 200,
+        "held": 14
+      }
+    }
+  },
+  "toolchain": {
+    "cloner": "1.2.2 @ e90432f83cd6f15e239374527f2ab9d8ebf7b263",
+    "gamma": "0.5.7 @ 2d41018eb4fb3aa275fe372d7fd947e62fc88926",
+    "image_sha256": "beba7a51bf6123b97825585687b5bd9a77fadf8212c39d46e61dabd2b1382b75",
+    "maforn": "e45f454b9ae01a200ecdb03abc631b3fc9f3d240",
+    "margincarry": "0.10.0 @ 10a54e4f15f606e1dcea5f9de899982043b67ceb",
+    "pdfanno": "0.2.2 @ 2c3339467a13c24fe5927bd2cfd1e189f4d82033"
+  },
+  "version": "0.4.0",
+  "wall_time_pairs_ms": [
+    {
+      "end": 27553,
+      "k": "fresh",
+      "n": 321,
+      "v": 3,
+      "work": 26999
+    },
+    {
+      "end": 27059,
+      "k": "fresh",
+      "n": 358,
+      "v": 4,
+      "work": 27048
+    },
+    {
+      "end": 23410,
+      "k": "fresh",
+      "n": 358,
+      "v": 4,
+      "work": 23404
+    },
+    {
+      "end": 20803,
+      "k": "fresh",
+      "n": 321,
+      "v": 3,
+      "work": 20592
+    },
+    {
+      "end": 3676,
+      "k": "inbox",
+      "n": 169,
+      "v": 3,
+      "work": 3375
+    },
+    {
+      "end": 4267,
+      "k": "inbox",
+      "n": 308,
+      "v": 4,
+      "work": 4263
+    },
+    {
+      "end": 3124,
+      "k": "inbox",
+      "n": 308,
+      "v": 4,
+      "work": 3121
+    },
+    {
+      "end": 3178,
+      "k": "inbox",
+      "n": 169,
+      "v": 3,
+      "work": 2888
+    }
+  ]
+}

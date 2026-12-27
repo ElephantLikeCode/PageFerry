@@ -7,7 +7,7 @@ import path from "node:path";
 import {createHash} from "node:crypto";
 const dir=path.resolve(process.argv[2]||"dist"),dest="qa/report";
 const channel=process.env.PAGEFERRY_BROWSER||"chrome";
-const testData=JSON.parse(fs.readFileSync("docs/review03.json","utf8"));
+const testData=JSON.parse(fs.readFileSync("docs/review04.json","utf8"));
 fs.mkdirSync(dest,{recursive:true});
 const browser=await chromium.launch({channel,headless:true});
 const issues=[];
@@ -20,7 +20,7 @@ try{
  ctx.on("request",req=>{if(/^https?:/.test(req.url()))issues.push(req.url())});
  await page.goto(pathToFileURL(path.join(dir,"PageFerry-review.html")).href);
  await page.evaluate(()=>Promise.all([...document.images].filter(i=>i.src).map(i=>i.decode())));
- assert.equal(await q(".page").count(),5);assert.equal(await q("table").count(),2);
+ assert.equal(await q(".page").count(),6);assert.equal(await q("table").count(),3);
  assert.match(await q("#results tbody").innerText(),/24 \/ 32/);
  const size=async width=>{
    await page.setViewportSize({width,height:width<640?844:920});
@@ -35,13 +35,20 @@ try{
      await page.screenshot({path:dest+"/top-"+w+".png"});
    }
  }
+ for(const [set,expected] of [["library","61"],["inbox","52"],["middle","32"],["new_manuals","14"],["fresh","58"]]){
+   await q('[data-set="'+set+'"]').click();
+   assert.equal(await id("afterTodo").innerText(),"待核对 "+expected+" 条");
+   assert.match(await id("sampleTitle").innerText(),new RegExp(expected+" 条"));
+   if(set==="middle")assert.match(await id("matched").innerText(),/365 条/);
+   await size(320);
+ }
  const pictures=new Set();
  for(const view of ["home","mobile-home","laptop","mobile"]){
-  for(const v of [1,2,3]){
+  for(const v of [1,2,3,4]){
     await q('[data-view="'+view+'"]').click();await q('[data-v="'+v+'"]').click();
     await id("preview").evaluate(i=>i.decode());
     const src=await id("preview").getAttribute("src");
-    const file=v===3?"docs/v03/"+(view==="mobile-home"?"start-mobile":view):"docs/images/"+(v===1?"v01-":"")+view;
+    const file=v===4?"docs/v04/"+view:v===3?"docs/v03/"+(view==="mobile-home"?"start-mobile":view):"docs/images/"+(v===1?"v01-":"")+view;
     assert.equal(src,"data:image/png;base64,"+fs.readFileSync(file+".png").toString("base64"));
     pictures.add(src.slice(-160));
     assert.match(await id("screenCopy").innerText(),new RegExp("0\\."+v));
@@ -50,13 +57,13 @@ try{
     await id("magnify").click();await page.keyboard.press("Escape");assert.equal(await id("zoom").isVisible(),false);
   }
  }
- assert.equal(pictures.size,12);
+ assert.equal(pictures.size,16);
  await size(1280);
  for(const b of await q("[data-shot]").all()){
    await b.click();await id("big").evaluate(i=>i.decode());
    assert.ok(await id("big").evaluate(i=>i.naturalWidth>320));await id("closePic").click();
  }
- for(const k of ["desk-old","desk-new","data"]){
+ for(const k of ["desk-old","desk-new","inbox-old","inbox-new","data"]){
    const pending=page.waitForEvent("download");
    await (k==="data"?id("downloadData"):q('[data-file="'+k+'"]')).click();
    const d=await pending;
@@ -83,5 +90,5 @@ try{
    if(process.argv[2])assert.equal(actual,testData.app_sha256);
  }
  assert.deepEqual(issues,[]);
- console.log(channel,"offline companion: 16 widths, 12 version views, 8 detail photographs, downloads and print layout OK.");
+ console.log(channel,"offline companion: 16 widths, 16 version views, sample switcher and PDF previews, downloads and print layout OK.");
 }finally{await browser.close()}
