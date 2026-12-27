@@ -70,7 +70,7 @@ if(has("examples/before.pdf") && has("examples/after.pdf")){
 }
 const testing=process.argv.includes("--qa");
 if(!testing&&!assets.demoA)throw Error("Build the example PDFs first.");
-const modules=["boot","reader","writer","review","overview","position","session","inventory","app"];
+const modules=["boot","reader","writer","review","automatic","overview","position","session","inventory","app"];
 const code=modules.filter(p=>!testing||has("web/"+p+".js")).map(p=>source("web/"+p+".js")).join("\n");
 const html=has("web/index.html")?source("web/index.html").replace("<!--FRONTIS-->",()=>source("web/frontis.svg")):'<!doctype html><html><meta charset="utf-8"><body><!--PAGEFERRY--></body></html>';
 const css=["style","desk","panels","overview"].map(n=>source("web/"+n+".css")).join("\n");

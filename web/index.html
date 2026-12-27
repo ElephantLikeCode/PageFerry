@@ -84,6 +84,8 @@
     <div id="choiceActions"><button class="quiet" id="swap" hidden aria-label="交换新旧 PDF"><svg class="ic" aria-hidden="true"><use href="#i-repeat"/></svg>交换顺序</button>
     <button id="scan" class="quiet" hidden><svg class="ic" aria-hidden="true"><use href="#i-lens"/></svg> 查看旧版批注</button></div>
     <input hidden type="file" id="pairInput" aria-label="同时选择新旧 PDF" accept=".pdf,application/pdf" multiple>
+    <label id="autoOption" hidden><input id="autoSafe" type="checkbox" autocomplete="off">
+      <span>自动迁移核对一致的批注</span></label>
     <button class="primary big" id="start">开始核对 <svg class="ic" aria-hidden="true"><use href="#i-go"/></svg></button>
     <div class="sampleIndex">
       <p>试用示例</p>
@@ -95,7 +97,7 @@
  </div>
  <footer class="homefoot"><span>只生成副本，原件不变。</span><nav aria-label="了解页渡">
   <button id="moreInfo" class="textLink">支持哪些批注？</button>
-  <button id="changes" class="textLink">版本变化 · 0.3</button></nav></footer>
+  <button id="changes" class="textLink">版本变化 · 0.4</button></nav></footer>
 </main>
 <main id="processing" hidden>
   <div class="voyage"><svg class="ic" aria-hidden="true"><use href="#i-ferry"/></svg><h1 id="stage">正在读取文件</h1>
@@ -126,6 +128,7 @@
     </div><button id="undo" aria-label="撤销" class="quiet" title="撤销上次操作"><svg class="ic" aria-hidden="true"><use href="#i-undo"/></svg><span>撤销</span></button>
     </div>
     <div id="alerts" hidden></div>
+    <div id="autoStatus" hidden><span id="autoCount" role="status"></span><span class="autoActions"><button class="textLink" id="retractAuto" hidden>撤回这批</button><button class="textLink" id="reviewAuto"></button></span></div>
     <article id="focus" tabindex="-1"></article>
     <div class="decision" id="decision"></div>
   </div>

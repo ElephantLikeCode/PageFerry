@@ -303,6 +303,65 @@ function verifyEdge(row,b){
     delete row.frame;delete narrow.frame;
   }
 }
+// Only the running book title may differ by an explicit release number.
+// This exception is restricted to a passage with independently unique
+// left AND right anchors. A one-off chapter, account or date is not a title.
+const runningEditions=new WeakMap();
+function editionHeader(book,page,title){
+  if(book.pages.length<6||title.length>180||!page.lines[1])return "";
+  const name=title.match(/^(.{12,}?(?:\bRelease|\bVersion|版本)\s*)[0-9]+(?:\.[0-9]+){1,3}$/iu)?.[1];
+  if(!name)return "";
+  let counts=runningEditions.get(book);
+  if(!counts){
+    counts=new Map();
+    for(const p of book.pages){
+      if(!p.lines[1])continue;
+      const t=normalizeSpaces(describe(p,0,p.lines[1]));
+      counts.set(t,(counts.get(t)||0)+1);
+    }
+    runningEditions.set(book,counts);
+  }
+  return (counts.get(title)||0)*3>=book.pages.length*2?name:"";
+}
+// Normalization is used for search only. Stronger positional evidence is
+// checked against the actual selected PDF characters and their surroundings
+// before it can make a decision. A single missing page invalidates uniqueness.
+function verifyWitness(a,src,b,dst,reason){
+  const p=a.pages[src.page],q=b.pages[dst.page];
+  if(a.failed.length||b.failed.length||p.uncertain.length||q.uncertain.length||dst.tail)return false;
+  const raw=(pg,i,j)=>normalizeSpaces(describe(pg,i,j));
+  if(reason==="sheet")return p.raw===q.raw;
+  if(reason==="reflow")return normalizeSpaces(p.raw)===normalizeSpaces(q.raw);
+  if(reason==="folio"){
+    const x=p.lines.at(-1),y=q.lines.at(-1);
+    return /^[0-9]{1,5}$/.test(describe(p,x,p.text.length))&&
+      /^[0-9]{1,5}$/.test(describe(q,y,q.text.length))&&raw(p,0,x)===raw(q,0,y);
+  }
+  if(reason==="passage"||reason==="window"){
+    const n=reason==="window"?64:88;
+    if(raw(p,src.start-n,src.end+n)!==raw(q,dst.start-n,dst.end+n))return false;
+    const oldHead=raw(p,0,p.lines[1]),newHead=raw(q,0,q.lines[1]);
+    if(oldHead===newHead)return true;
+    if(reason!=="passage"||src.start-n<=p.lines[1]||dst.start-n<=q.lines[1])return false;
+    const title=editionHeader(a,p,oldHead);
+    return !!title&&title===editionHeader(b,q,newHead);
+  }
+  if(reason==="heading"){
+    const title=(pg,s)=>describe(pg,pg.lines.findLast(k=>k<=s.start),s.start);
+    const prefix=/^[0-9]{1,3}(?:\.[0-9]{1,3})+$/u;
+    return prefix.test(title(p,src))&&prefix.test(title(q,dst))&&
+      raw(p,src.end,src.end+72)===raw(q,dst.end,dst.end+72);
+  }
+  if(reason==="index_entry"){
+    const entry=(pg,s)=>{
+      const i=pg.lines.findLastIndex(v=>v<=s.start);
+      return [i-1,i,i+1].map(k=>raw(pg,pg.lines[k],pg.lines[k+1]??pg.text.length)
+        .replace(/(?:\. *){5,}[0-9]{1,5}$/u,"").trim());
+    };
+    return JSON.stringify(entry(p,src))===JSON.stringify(entry(q,dst));
+  }
+  return false;
+}
 async function matchBooks(a,b,progress,signal) {
   const rows=a.rows;
   const results=await dispatchCore(a,b,rows.map(r=>r.from),progress,signal);
@@ -334,12 +393,10 @@ async function matchBooks(a,b,progress,signal) {
     if(!target)continue;
     if(!validTarget(b,row,target))throw Error("发现越界的候选位置，已停止处理。");
     fact.uncertain||=uncertainAt(b.pages[target.page],target)||(!!target.tail&&uncertainAt(b.pages[target.tail.page],target.tail));
-    if(row.reason==="sheet"){
-      const old=a.pages[row.from.page],next=b.pages[target.page];
-      if(a.failed.length||b.failed.length||old.uncertain.length||next.uncertain.length||old.raw!==next.raw){
-        row.reason=fact.reason="short";row.status=fact.status="review";
-        row.risks=fact.risks=["short"];
-      }
+    if(["sheet","reflow","folio","passage","window","heading","index_entry"].includes(row.reason)&&
+       !verifyWitness(a,row.from,b,target,row.reason)){
+      row.reason=fact.reason=row.reason==="sheet"?"short":"unverified";
+      row.status=fact.status="review";row.risks=fact.risks=[row.reason];
     }
     if(row.status==="same"&&!fact.uncertain){
       const g=await b.grid(target.page);

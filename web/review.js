@@ -121,7 +121,14 @@ const issues={
   claimed:"新版这句话更像是旧版的另一处原文，可能与当前批注无关。",
   scope:"相同的文字出现在不同小标题下。请打开原页，确认属于同一部分。",
   tie:"有多处几乎相同的内容。请选择正确位置。",
-  sheet:"整页文字与分行一致，短词仍在原位置。",
+  sheet:"整页文字与分行一致，标记仍在原位置。",
+  reflow:"整页文字相同，换行后仍能唯一定位到这处原文。",
+  folio:"不计独立的页末编号，两版正文完整对应，标记离编号较远。",
+  passage:"前后两段原文和所在位置都能相互印证。",
+  window:"页标题唯一，原文及两边的连续文字也只对应这一处。",
+  heading:"两版目录都指向这处标题，下文开头相同。批注不包含编号。",
+  index_entry:"相邻目录项一致，正文中也各有唯一的对应标题。",
+  unverified:"简化后的文字能对上，原始排版或字符仍需核对。",
   short:"标记文字较短，容易和其他段落混淆。",
   weak:"原句仍在，但附近文字变化较大。请检查前后文。",
   many:"相同内容出现很多次，这里只列出部分候选。",
@@ -143,7 +150,7 @@ const markTitle=r=>clipText(project.a,r.from)||r.body||localizedKind[r.type]||r.
 const kindTitle=r=>localizedKind[r.type]||r.type||"其他";
 const simplify=t=>String(t).replace(/\s+/g," ").trim();
 const short=(t,n=90)=>t?.length>n?t.slice(0,n)+"…":t;
-const statusOf=r=>r.action==="keep"?"已确认":r.action==="skip"?"已跳过":r.manual?"手动定位":stateNames[r.status];
+const statusOf=r=>r.byRule?"自动迁移":r.action==="keep"?"已确认":r.action==="skip"?"已跳过":r.manual?"手动定位":stateNames[r.status];
 const badge=r=>'<span class="badge '+(r.action||(r.manual?"manual":r.status))+'">'+esc(statusOf(r))+'</span>';
 const readyRows=()=>project.rows.filter(r=>r.batch&&!r.action&&!r.manual&&r.status==="same"&&r.chosen===0&&r.choices[0]?.exact);
 let listQuery="",wholePage=false,textOnly=true;
@@ -152,7 +159,7 @@ const searchWords=s=>simplify(s).normalize("NFKC").trim().toLowerCase();
 const matchQuery=r=>!listQuery||[markTitle(r),r.author,r.body,...r.replies.flatMap(c=>[c.body,c.author])].some(s=>searchWords(s||"").includes(listQuery));
 const needsReview=r=>!r.action&&(r.status!=="same"||r.manual);
 function matchesMode(r){
-  return (mode==="all"||mode==="open"&&!r.action||mode==="risk"&&needsReview(r)||mode==="done"&&!!r.action)&&matchQuery(r);
+  return (mode==="all"||mode==="open"&&!r.action||mode==="risk"&&needsReview(r)||mode==="done"&&!!r.action||mode==="automatic"&&r.byRule)&&matchQuery(r);
 }
 function resetSearch(){
   listQuery="";
@@ -197,6 +204,7 @@ function refreshSide(){
   setText("stats",done===n?"已处理完":"余 "+(n-done)+" 条");
   $("progress").style.width=100*done/Math.max(n,1)+"%";
   setText("trackN",kept);
+  const auto=autoSummary(rows,done);
   put("filters",[["all","全部"],["open","待办"],["risk","需核对"],["done","已处理"]].map(([m,t])=>
      '<button data-filter="'+m+'" aria-pressed="'+(mode===m)+'"'+((m==="open"&&done===n||m==="done"&&!done||m==="risk"&&!risk&&mode!=="risk")?' disabled':'')+'>'+t+'</button>').join(""));
   const items=rows.filter(matchesMode);
@@ -226,8 +234,9 @@ function refreshSide(){
   if(b.failed.length)notices.push("新版有 "+b.failed.length+" 页未能提取文字。");
   if(project.a.failed.length)notices.push("旧版有 "+project.a.failed.length+" 页未能提取文字。");
   hide("alerts",!notices.length);setText("alerts",notices.join(" "));
-  setText("counter",items.length?(active+1)+" / "+n:"0 / "+n);
   const pos=items.findIndex(r=>r.index===active);
+  setText("counter",auto&&(mode==="open"||mode==="automatic")?
+    (pos+1)+" / "+items.length:items.length?(active+1)+" / "+n:"0 / "+n);
   $("prev").disabled=pos<=0;$("next").disabled=pos<0||pos>=items.length-1;
   $("overview").disabled=!rows.length;
   return !!items.length;
@@ -246,6 +255,7 @@ function folioPreview(side,row,html){
   const hint=old?(row.type==="Text"?"独立便签":"请查看原标记"):row.type==="Text"&&has?"便签已定位":"";
   const name=old?project.a.file.name:project.b.file.name;
   const label=has?'<button class="sheetLink" id="zoom'+side+'" title="'+esc(name)+'" aria-label="查看'+title+'第 '+(p+1)+' 页原稿"><b>'+title+'</b><span>第 '+(p+1)+' 页</span>'+icon("area")+'</button>':'<b>'+title+'</b>';
+  if(textOnly&&row.byRule&&html&&span&&!span.tail&&span.end-span.start<=16)html=spotExcerpt(old?project.a:project.b,span,html);
   const word=html||(hint?'<span class="quietText">'+hint+'</span>':"");
   const excerpt=has?'<div class="excerpt" dir="auto">'+word+'</div>':'<div class="noTarget"><p>'+empty+'</p>'+(row.status==="unsupported"?"":'<button class="textLink" id="findEmpty">手动找位置</button>')+'</div>';
   return '<section class="paper '+side+'"><div class="paperTop">'+label+'</div>'+
@@ -315,7 +325,7 @@ function paint(){
   const [was,now,signals]=annotatedDiff(row);
   const explanation=readingHint(row,reason,signals);
   const context=row.from&&row.type!=="Text"?'<button class="textLink" id="contextInfo">看前后文</button>':"";
-  const alt=switchMarkup(row);
+  const alt=row.byRule?"":switchMarkup(row);
   const message='<div class="explain"><p>'+esc(explanation)+'</p>'+context+(!showChoices(row)?alt:"")+'</div>';
   const heading='<div class="readLabel"><h2>'+esc(readingTitle(row,reason))+'</h2>'+
     '<span>'+esc(kindTitle(row))+(row.action?' · '+esc(statusOf(row)):"")+'</span></div>';
@@ -347,12 +357,13 @@ function paint(){
   if($("finish"))listen("finish",exportOptions);
 }
 
-function snapshot(r){return {index:r.index,secondPage:!!r.secondPage,chosen:r.chosen,manual:!!r.manual,choices:r.choices,action:r.action,body:r.body}}
+function snapshot(r){return {index:r.index,byRule:!!r.byRule,secondPage:!!r.secondPage,chosen:r.chosen,manual:!!r.manual,choices:r.choices,action:r.action,body:r.body}}
 function applyRows(rows,fn,next=true){
   const prev={index:active,states:rows.map(snapshot)};
   log.push(prev);if(log.length>60)log.shift();
-  for(const r of rows)fn(r);
+  for(const r of rows){r.byRule=false;fn(r)}
   dirty=true;
+  if(mode==="automatic"&&!rowAt().byRule)mode=rowAt().action?"all":"open";
   if(next||!matchesMode(rowAt())){
     let remaining=project.rows.filter(r=>!r.action&&matchesMode(r));
     if(!remaining.length){
@@ -462,6 +473,7 @@ function setupReview(){
       const dest=items[items.findIndex(r=>r.index===active)+step];if(dest)navigate(dest.index);
     })
   }
+  setupAutoReview();
   listen("batch",()=>{
     const arr=visibleBatch();
     if(!arr.length)return;

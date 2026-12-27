@@ -31,3 +31,21 @@ dialog.contextSheet{width:min(706px,94vw)}
  #indexTurn{gap:8px}#indexTurn button{padding-inline:2px}
  .contextInfo .aroundText,.contextInfo .contextLine p{font-size:16px}
 }
+
+/* Only shown after the pair has been selected. */
+#autoOption{display:flex;align-items:center;gap:11px;min-height:42px;margin:19px 0 -13px;cursor:pointer;font-size:15px}
+#autoOption input{width:19px;height:19px;margin:0;accent-color:var(--blue);cursor:pointer}
+#autoOption:has(:checked){color:var(--blue);font-weight:600}
+#autoStatus{display:flex;flex:none;justify-content:space-between;align-items:center;gap:8px;padding:0 clamp(16px,2.6vw,50px);border-bottom:1px solid var(--rule);font-size:14px;color:var(--ink);background:var(--base)}
+#autoStatus button{min-height:40px;padding:0 4px;font-size:inherit;white-space:nowrap}
+@media(max-width:570px){
+ #autoStatus{padding:0 14px;font-size:13px}
+ #autoStatus button{min-height:38px}
+ #autoOption{margin-top:15px}
+}
+.autoActions{display:flex;gap:clamp(7px,1.3vw,20px);align-items:center}
+#retractAuto{color:var(--red)}
+.spotText{display:block;font-size:clamp(18px,1.6vw,23px);font-weight:400;line-height:1.74;letter-spacing:0}
+.spotText u{font-weight:700;background:#ffedb9;color:var(--ink)}
+.new .spotText u{background:#d9e8ff;color:#153e99}
+@media(max-width:570px){.spotText{font-size:17px}}

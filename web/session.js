@@ -10,7 +10,7 @@ async function fingerprints(){
 async function saveSession(){
   const docs=await fingerprints();
   const data={format:"pageferry/1",docs,rows:project.rows.map(r=>({
-    id:r.id,action:r.action,to:chosen(r)||null,manual:!!r.manual,body:r.body===r.originalBody?null:r.body
+    id:r.id,action:r.action,byRule:!!r.byRule,to:chosen(r)||null,manual:!!r.manual,body:r.body===r.originalBody?null:r.body
   }))};
   saveBlob(JSON.stringify(data),"application/json",fileBase()+".pageferry.json");
   dirty=false;closeModal();toast("核对进度已导出。下次选择同一对 PDF 后可以恢复。");
@@ -38,13 +38,17 @@ async function restoreSession(file){
         choices.unshift({to:data.to.pin?{page:data.to.page,pin:true,x:data.to.x,y:data.to.y}:{page:data.to.page,start:data.to.start,end:data.to.end},exact:false,evidence:"manual"});chosen=0;manual=true;
       }
       if(!data.to||(!r.preselect&&!manual&&data.action!=="keep"))chosen=-1;
-      return {choices,secondPage:false,chosen,body:data.body??r.originalBody,action:data.action,manual};
+      // Never promote an untrusted session's manual choice to automatic.
+      const byRule=data.byRule===true&&data.action==="keep"&&data.body===null&&
+        !manual&&r.batch&&r.status==="same"&&chosen===0&&!!choices[0]?.exact;
+      return {choices,byRule,secondPage:false,chosen,body:data.body??r.originalBody,action:data.action,manual};
     });
     modal("恢复已保存的进度？","<p>两个文件和批注编号都已核对。记录包含 "+changes.filter(x=>x.action==="keep").length+" 条已确认批注，会替换当前的选择和笔记。请只使用自己保存的进度文件。</p>",
       [["取消",closeModal],["恢复进度",()=>{
         closeModal();mode="all";resetSearch();active=0;
         applyRows(project.rows,r=>Object.assign(r,changes[r.index]),false);
-        const first=project.rows.findIndex(r=>!r.action);if(first>=0)navigate(first);
+        const first=project.rows.findIndex(r=>!r.action);
+        if(first>=0){if(project.rows.some(r=>r.byRule))mode="open";navigate(first)}
         dirty=false;toast("已经恢复核对进度。")
       },"primary","restoreOK"]]);
   }catch(e){setText("saveHint","无法恢复。"+reportError(e))}
@@ -94,9 +98,11 @@ function exportOptions(){
   const skipped=rows.filter(r=>r.action==="skip").length;
   const open=rows.length-kept.length-skipped;
   const n=kept.length;
+  const auto=kept.filter(r=>r.byRule).length;
   const notes=kept.reduce((a,r)=>a+r.replies.length,0);
   const extra=kept.filter(r=>chosen(r)?.tail).length;
   const summary='<div class="summary"><b>'+n+' 条批注</b> 写入副本'+(notes?"，附带 "+notes+" 条回复":"")+
+      (auto?'<p>自动迁移 '+auto+' 条，手动确认 '+(n-auto)+' 条。</p>':'')+
       '<p>'+skipped+' 条已跳过，'+open+' 条尚未确认。它们不会进入 PDF。</p></div>'+
       (extra?'<p>有 '+extra+' 条跨页，共生成 '+(n+extra)+' 个标记。跨页笔记只附在第一处。</p>':'')+
       '<p>副本保留新版原有批注。笔记和署名也会跟随写入，分享前请核对内容。</p>'+

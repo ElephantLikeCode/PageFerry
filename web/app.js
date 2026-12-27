@@ -52,6 +52,7 @@ function saveBlob(data,type,name) {
 const fileBase=()=>project.b.file.name.replace(/\.pdf$/i,"").replace(/[\\/:*?"<>|]/g,"_").slice(0,120);
 function help(){
   modal("怎样把批注带到新版？",'<div class="guide"><h3>选一份还是两份？</h3><p>迁移时先选带批注的旧版，再选新版。一次选两份时，请核对顺序。只想整理笔记就用“单份摘录”，可以搜索并导出 Markdown 文件。</p>'+
+  '<h3>有几百条批注怎么办？</h3><p>选好两份文件后勾选“自动迁移核对一致的批注”。页渡会先处理原文、位置和上下文通过检查的标记，只列出需要你核对的部分。点“抽查”可以复核、撤回整批。保存进度后，也可以恢复自动迁移记录。改写、疑似重复和无法定位的批注不会自动写入。确认后再导出，原件不变。</p>'+
   (project?'':'<h3>旧句挪到另一页，会贴错吗？</h3><p>试试风铃街的第 8 条规则。切换第 6 页和第 5 页，看看哪个位置属于常设服务点。<br><button class="textLink" id="helpExample">打开跨页对照示例</button></p>')+
   '<h3>怎么看两版差异？</h3><p>“对照”里划掉的是旧字，蓝底是新字。细下划线标出原批注范围，其余是上下文。点“改动总览”可按改写、待定位或原文相同筛选。只对照有批注的片段。</p>'+
   '<p>点“段落”看两处原稿截图，黄色是旧标记，蓝色是新版候选。点“整页”看版面，点“前后文”核对位置。左右键切换批注，按 / 搜索原句、笔记、回复或署名。搜索后的批量确认只处理筛选结果里符合条件的标记。</p>'+
@@ -59,7 +60,7 @@ function help(){
   '<h3>如何保存？</h3><p>“导出副本”只加入已确认的批注，会保留新版原有的标记。进度在关闭或刷新后清空，中途离开前请点“保存进度”，以后用相同的两份文件恢复。分享前请检查笔记、署名和附件。</p>'+
   '<h3>可迁移的标记</h3><p>支持内嵌的高亮、下划线、删除线、波浪线、附带的评论与常见回复。独立便签需手选位置。图章、手绘和图形只保留可读记录。</p>'+
   '<p>压平的标记、扫描图片和只存在于阅读器中的笔记无法直接定位。加密或有数字签名的新版不能写回。复杂排版请核对原页。</p>'+
-  '<p class="samples"><button type="button" class="textLink" id="exampleOld">下载示例旧版</button><button type="button" class="textLink" id="exampleNew">下载示例新版</button></p><p class="small">页渡 PageFerry 0.3 · MoonBit / PDF.js / pdf-lib</p></div>',
+  '<p class="samples"><button type="button" class="textLink" id="exampleOld">下载示例旧版</button><button type="button" class="textLink" id="exampleNew">下载示例新版</button></p><p class="small">页渡 PageFerry 0.4 · MoonBit / PDF.js / pdf-lib</p></div>',
   [["第三方许可",async()=>saveBlob(await resource("terms"),"text/plain;charset=utf-8","PageFerry-LICENSES.txt"),"quiet"],["明白了",closeModal,"primary"]]);
   if($("helpExample"))listen("helpExample",()=>{chooseTask(false);openExample(true)});
   for(const [id,key,name] of [["exampleOld","demoA","初版"],["exampleNew","demoB","修订版"]])listen(id,async()=>saveBlob(await resource(key),"application/pdf","潮汐岛观察手册-"+name+".pdf"));
@@ -67,6 +68,7 @@ function help(){
 listen("deskDemo",()=>openExample(true));
 listen("help",help);
 listen("changes",()=>modal("页渡的版本变化",'<div class="guide">'+
+  '<h3>0.4　只核对有疑问的批注</h3><p>选好两份文件，勾选“自动迁移核对一致的批注”。打开后直接看剩余项。换行或页码改变，仍能结合整页和上下文确认更多短标记。可抽查或整批撤销。</p>'+
   '<h3>0.3　看清改了什么</h3><p>一处只显示一组新旧文字。可以从改动总览跳到任一批注。新版多写了一段时，优先保留原来标出的短语，较长的范围仍可手选。</p>'+
   '<h3>0.2　避免贴错地方</h3><p>原句挪到别的章节时，结合前后文找回改写的位置。出现多处相似内容，留给你选。</p>'+
   '<h3>0.1　把批注带过去</h3><p>在本地读取两份 PDF，核对高亮、划线和笔记，保存一份新副本。</p></div>',
@@ -110,12 +112,15 @@ function chooseTask(read) {
 function homeControls(){
   const a=files.A,b=files.B;
   hide("swap",readingOnly||!a||!b);
+  hide("autoOption",readingOnly||!a||!b);
+  if(readingOnly||!a||!b)$("autoSafe").checked=false;
   hide("scan",readingOnly||!a);
   hide("choiceActions",readingOnly||!a);
   const caption=readingOnly?(a?"查看批注与摘录":"选择 PDF"):
-    !a&&!b?"同时选择两份 PDF":!a?"选择旧版 PDF":!b?"选择新版 PDF":"开始核对";
+    !a&&!b?"同时选择两份 PDF":!a?"选择旧版 PDF":!b?"选择新版 PDF":$("autoSafe").checked?"迁移并核对剩余项":"开始核对";
   put("start",caption+icon("go"));
 }
+$("autoSafe").addEventListener("change",homeControls);
 listen("transferMode",()=>chooseTask(false));
 listen("readingMode",()=>chooseTask(true));
 function selectFile(id,file){
@@ -124,6 +129,7 @@ function selectFile(id,file){
     formError("请选择 PDF 文件，或先将文档导出为 PDF。");return;
   }
   if(file&&!file.size){formError("这个文件是空的，请重新选择。");return}
+  if(files[id]!==file)$("autoSafe").checked=false;
   files[id]=file;
   if(!readingOnly)setText("pickIntro","拖入文件，或在下方选择。");
   $("well"+id).classList.toggle("ready",!!file);
@@ -183,7 +189,8 @@ async function begin(oldFile,newFile,isDemo=false){
       throw Error("选择的两份 PDF 内容完全相同。请换成修订后的新版，以免重复添加批注。");
     project={...loaded,isDemo};
     active=0;mode="all";dirty=false;log=[];resetReviewView();
-    step("work");paint();
+    step("work");
+    if(!isDemo&&$("autoSafe").checked)carryReady();else paint();
   }catch(e){
     if(loaded){await loaded.a.destroy();await loaded.b.destroy()}
     project=null;
@@ -218,6 +225,7 @@ async function openExample(advanced=false){
 listen("cancel",()=>{if(abort){$("cancel").disabled=true;abort.abort()}});
 async function backHome(){
   closeModal();closeSide();
+  $("autoSafe").checked=false;homeControls();
   const prev=project;project=null;log=[];dirty=false;paintToken++;
   resetReviewView();put("list","");put("focus","");put("decision","");setText("topName","");formError("");step("home");
   await prev?.a.destroy();await prev?.b.destroy();
