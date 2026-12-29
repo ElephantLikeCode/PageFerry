@@ -1,0 +1,10 @@
+// Recount anonymous outcomes offline. Never part of the reader or the published library.
+import {
+  "moonbitlang/core/json",
+}
+
+pkgtype(kind: "foreign_library")
+
+options(
+  link: { "js": { "format": "esm" } },
+)

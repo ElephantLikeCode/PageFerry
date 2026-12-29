@@ -1,6 +1,6 @@
 # 页渡 · 引文校勘实验版
 
-[下载预览版](https://github.com/ElephantLikeCode/PageFerry/releases/download/folio-preview-1/PageFerry-Folio.zip)　[试用说明](START-HERE.txt)　[研究结果与反例](study.zh.md)　[MoonBit 移植复验](citation-port.zh.md)　[构建基础阅读器](../build.md)　[回到项目](../../README.md)
+[当前离线版](https://pageferry.100elephants.top/PageFerry-Folio.zip)　[试用说明](START-HERE.txt)　[新论文与反例](validation.zh.md)　[早期 48 篇](study.zh.md)　[MoonBit 移植复验](citation-port.zh.md)　[构建基础阅读器](../build.md)　[回到项目](../../README.md)
 
 ## 先看一处可能改变结论的改动
 
@@ -9,11 +9,19 @@
 ![校样中位误差从 3.2 改为 5.2，旧版第 2 页变成新版第 3 页](comparison.png)
 
 1. 标注第 3 条时，读者划了 *median error*。两个版本中划线文字一样，紧邻的值从 3.2 mm 变为 5.2 mm。
-2. 点右箭头看第 4 条。调整后的差异是否显著，取决于新版中多出来的一个 *not*。两个位置都能找到，是否沿用旧批注仍需判断。
+2. 在「改动总览」选「用词与符号」，看第 4 条。新版中多出来的一个 *not* 改变了报告的统计结论。两个位置都能找到，是否沿用旧批注仍需判断。
 3. 点「导出副本」。保持初始决定时，PDF 写入 3 条批注。其余 2 条保留在复核队列里。可另存[引文对照示例](concordance.md)，查看旧版、候选和已确认的页码。
 4. 回到首页，点「试迁移 360 条」。在「改动总览」点「数字有变」会筛出 5 条。这个筛选要求摘录中只有一处数字替换，也可能命中编号或年份。它不判断单位、统计含义或全文改动。
 
-[起始页](home.png)　[窄屏核对否定词](narrow.png)　[按数字变化筛选](numbers.png)
+[起始页](home.png)　[手机上找到新增的 not](wording.png)　[原页对照](narrow.png)　[按数字变化筛选](numbers.png)
+
+## 几百条批注，先核对哪几条
+
+使用「试迁移 360 条」时，310 条已自动迁移，50 条待核对。点「抽查」再选「随机抽样」，每批最多看 12 条，期间不会抽到重复条目。先读左右两段，也可以点「看原页」。如果归属不对，点「退回待办」，导出的批注会少一条。撤销后，数量会恢复。
+
+![在同一个窗口核对旧版第 4 页与新版第 9 页的高亮](inspection.png)
+
+只有自动迁移的单段文字参与抽样。跨页、分段、手写批注要回原页检查。保存的抽样统计只包含格式和数量，不含文件名、摘录或笔记。统计不能代替对关键引文的逐条核对。
 
 ## 哪些改变会触发核对
 
@@ -24,12 +32,15 @@
 
 ## 复验
 
-按照[构建说明](../build.md)准备固定版本的工具链并生成 Desk 和 QA 文件。下列命令在仓库根目录执行。构建器分别核对两份基础文件的 SHA-256，并检查实验阅读器和评测页中的匹配代码一致。公开 HTML 不带评测接口。复现预览版 1 时使用对应发布标签。主分支使用 0.10.0 引文模块，评测程序会按构建摘要分开保存两版结果。
+按照[构建说明](../build.md)准备固定版本的工具链并生成 Desk 和 QA 文件。下列命令在仓库根目录执行。构建器分别核对两份基础文件的 SHA-256，并检查实验阅读器和评测页中的匹配代码一致。公开 HTML 不带评测接口。复现预览版 1 时使用对应发布标签。主分支使用 0.11.0 开发版源码。[Mooncakes 0.10.0](https://mooncakes.io/docs/ElephantLikeCode/page_ferry@0.10.0) 仍可独立安装。复验新旧网页时同时核对完整文件的摘要和定位模块的摘要。
 
 ```sh
 python tools/build_offline.py
+moon build --target js --release
 node tools/folio.mjs
+node tests/folio-export.mjs
 node tests/folio-paper.mjs
+node tests/folio-inspection.mjs
 node tests/proof.mjs --folio --sample
 node tests/proof.mjs --folio
 python tests/inbox_check.py qa/folio-ui-sample/inbox1360.pdf qa/folio-ui-sample/inbox375.pdf
@@ -47,6 +58,9 @@ python tools/folio_package.py
 | 人工对照 | `folio_controls.py` 生成 3 个可放行样例与 20 个应留待核对的反例。对反例检查的是是否放行，不能把它直接解释为落点错误。 |
 | 开发与诊断 | `folio_holdout.py --fetch --prepare` 分层抽取 24 篇论文，不重复先前的 32 篇。检视结果后这组用于修正算法。 |
 | 独立复验 | `folio_confirm.py --fetch --prepare` 从剩余文章中抽取另外 24 篇，分层数量受剩余样本限制。 |
+| 第四批 | `folio_remaining.py --fetch --prepare` 纳入同一目录剩余的 35 对论文。参见[构建与计分约定](../../tests/benchmark/folio-fourth.json)。 |
+| 第五批 | `folio_volumes.py --fetch --prepare` 从另外八个论文集各抽四篇。参见[构建与计分约定](../../tests/benchmark/folio-fifth.json)。 |
+| 专项反例 | 分别在不同的空目录运行 `press_controls.py`、`press_counters.py`、`press_counters.py --supplement`、`leaf_controls.py`。样例和实测分开计数。 |
 | 补测 | 若遇到文本含空字符的索引失败，另建 `PF_LAB`，执行 `folio_supplement.py <原目录>`。分页查找取代空字符分隔。输入 PDF 保持不变，保留最初失败的记录。 |
 
 仅在明确允许从 [ACL Anthology](https://aclanthology.org/) 下载资料时使用 `--fetch`。已有下载可脱机执行 `--prepare`。选取和定位规则沿用[论文参照说明](../../tests/benchmark/acl-reference.md)。每组准备好后，通过 `python tests/benchmark/folio_compare.py` 分别执行两版并重新读取输出 PDF。另行搭建隔离的本机 Gamma 实例后，才可选用 `--gamma` 对照。普通阅读器不会连接该服务。

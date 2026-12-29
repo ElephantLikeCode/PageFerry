@@ -53,8 +53,14 @@ moon run cmd/quote --target wasm-gc -- --before "North gate: 14 days. South gate
 | 比较候选、上下文和跨页位置 | [MoonBit 定位](../locate.mbt) 与 [跨页处理](../breaks.mbt) | [错位原句示例](../cmd/walkthrough/main.mbt) |
 | 核对数字、出版行、五页实测页脚、生成引文对照 | [MoonBit 引文库](../citation/) | [页脚与图形测试](../citation/series_test.mbt) |
 | 用字形坐标反选文字、处理冲突 | [MoonBit 几何](../geometry.mbt) 与 [复核](../review.mbt) | [底层接口](../pkg.generated.mbti) |
+| 核对会议日期、卷名、首尾页号及首页全文 | [印刷页核对](../citation/leaf.mbt) | [日期与卷次反例](../citation/leaf_test.mbt) |
+| 分批抽样、撤回与统计 | [抽样](../inspection/sampling.mbt) | [抽样测试](../inspection/sampling_test.mbt) |
+| 回读副本，检查重复、缺项、内容和坐标 | [导出清单](../inspection/export.mbt) | [故障测试](../tests/folio-export.mjs) |
+| 按篇比较精确、近似、待办和未知 | [复算器](../study/score.mbt) | [匿名数据与读法](folio/validation.zh.md) |
 | 解析 PDF、交互、部分版式规则、写出副本 | [浏览器端](../web/)与 [MoonBit 桥接](../bridge/folio/)，使用 PDF.js 和 pdf-lib | [离线阅读器测试](../tests/folio-paper.mjs) |
 | 构造样例、历史实验、独立回读 | [Python 和 JavaScript 复验程序](../tests/benchmark/) | [复验说明](folio/README.md) |
+
+主分支的抽样、导出核对和扩展引文检查使用 0.11.0 开发版。已发布的 [0.10.0](https://mooncakes.io/docs/ElephantLikeCode/page_ferry@0.10.0) 对应[首次发布时的源码](https://github.com/ElephantLikeCode/PageFerry/tree/1226d3995ef48b626163a61dbf6e0ecb16890f56)。复算器在研究目录独立构建，不随核心包发布。
 
 ## 检查独立模块
 

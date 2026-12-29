@@ -27,13 +27,14 @@ engines = {
     "pffolio": ("Folio", "68e750b1a96ff19d96ba107d5c00a77006b95e71f37de68b15a500fc0ac3ce8e"),
     "pfcitation": ("Folio", "f8c049914c3216b9ed3ce545cf480aad48d41752e744749ec9976dc05f1c024a"),
     "pfproofread": ("Folio", "36b666a97ca4222ad99b3e7db032252e615f5afd4b4e66dfe660e64fa1f8c092"),
+    "pfreadback": ("Folio", "6d89d6a8ca2da438a6804484d90513d7cb71121adb9a656d49b9b45e048ac19e"),
 }
 
 
 def current_folio():
     """Do not reuse a score or run directory for a different engine."""
     actual = sha(root/"qa"/"PageFerry-Folio.html")
-    for key in ("pffolio", "pfcitation", "pfproofread"):
+    for key in ("pffolio", "pfcitation", "pfproofread", "pfreadback"):
         if actual == engines[key][1]:
             return key
     raise ValueError("Unverified Folio build. Check the compiler and the source revision.")
@@ -73,7 +74,7 @@ def run(method):
     counts=Counter()
     api=None
     for key, lock in sources():
-        assert re.fullmatch(r"(?:f[abc]\d{2,3}|p[cde]\d{3})",key)
+        assert re.fullmatch(r"(?:f[abc]\d{2,3}|fd\d{2}|p[cdel]\d{3})",key)
         folder=base/"pairs"/key
         assert sha(folder/"lock.json")==lock
         item=read(folder/"lock.json")
@@ -107,7 +108,7 @@ def run(method):
             if run_info.get("code") in (401,403,429,507):
                 raise RuntimeError("Local service stopped the study")
         result=read(receipt)
-        if method in ("pfcitation","pfproofread") and result.get("qa") != engines[method][1]:
+        if method in ("pfcitation","pfproofread","pfreadback") and result.get("qa") != engines[method][1]:
             raise ValueError("The stored run used a different Folio build.")
         assert result["input_sha256"]==[sha(p) for p in files]
         assert all(sha(output/f)==value for f,value in result["out"].items())

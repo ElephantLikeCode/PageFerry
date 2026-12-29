@@ -72,6 +72,29 @@ python tests/trybook.py --proof --check
 
 自测页对虚构材料执行六种变换，同页复制和页渡各有六行。测试会检查每一行的计数。图像化且位置不变时，同页复制在六条中全部命中，页渡全部暂缓。这个反例有助于判断什么时候应直接保留原坐标。
 
+## 引文校勘版与复算器
+
+在上面的离线构建完成后，生成 Folio 的正式页面与测试页面。打包步骤验证待分发页面的完整摘要。故障注入只在测试脚本中发生，模拟重复写出、回复指向错误、可见性改变等情况。历史实验固定了 `package.json` 的内容，这里单独运行新增测试。
+
+```sh
+moon build --target js --release
+node tools/folio.mjs
+node tests/folio-export.mjs
+node tests/folio-paper.mjs
+node tests/folio-inspection.mjs
+node tests/proof.mjs --folio --sample
+python tests/inbox_check.py qa/folio-ui-sample/inbox1360.pdf qa/folio-ui-sample/inbox375.pdf
+python tools/folio_package.py
+```
+
+仅复算匿名逐条记录时，无需 PDF、Python、浏览器或第三方 npm 包。下列命令会在本机使用 MoonBit 和 Node.js 打印结果。完整资料和局限见[复验报告](folio/validation.zh.md)。
+
+```sh
+moon build study --target js --release
+node tools/folio-recount.mjs fifth
+node tools/folio-recount.mjs --json
+```
+
 ## 研究记录
 
 运行 `node tools/results.mjs`、`node tools/brief.mjs`、`node tools/workload.mjs` 可以从仓库内的结果生成三份离线报告。原始出版物、个人文件及第三方程序不随仓库发布。逐项说明见[研究目录](../tests/benchmark/README.md)。
