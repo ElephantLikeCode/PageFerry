@@ -32,6 +32,14 @@ node tests/desk.mjs
 
 ## 重现离线双栏版
 
+已安装锁文件依赖时，可直接运行下列命令。它会执行下面的编译和扩展步骤，额外构建单份 PDF 自测页，最后产出 `dist/PageFerry-Desk.zip`。压缩包只包含两个核验过的 HTML、使用说明、许可证与摘要清单。浏览器验收测试需要另行执行。
+
+**在 Linux 上**，推荐运行上面的核心库与基础阅读器流程。第一次 [Ubuntu 自动构建](https://github.com/ElephantLikeCode/PageFerry/actions/runs/52441302686) 中基础版导出测试通过，但构建摘要与 Windows 有差异。双栏版的固定构建按下方 Windows 环境复现。使用已打包的 HTML 时无需 MoonBit 工具链。
+
+```sh
+python tools/build_offline.py
+```
+
 记录环境为 Windows x64、Moon 0.1.20261218 (6ec65ea)、moonc v1.0.0-rc3+59b6157b9、Node.js 22.11.0、npm 10.9.0 和 Python 3.12。先按上一节安装依赖。源码和所有中间产物均按原有摘要核对。若其他版本的编译器或压缩库产生不同字节，扩展构建会停止。可独立构建基础阅读器。保留原摘要，避免把其他构建的结果当作已测版本的证据。
 
 ```sh
@@ -54,9 +62,14 @@ node tests/proof.mjs --desk --sample
 
 ```sh
 python tests/inbox_check.py qa/desk-ui-sample/inbox1360.pdf qa/desk-ui-sample/inbox375.pdf
+python tests/trybook.py
+node tests/trybook.mjs --proof
+python tests/trybook.py --proof --check
 ```
 
 同一份演示在两个窗口分别执行。每次导出应有 310 条位置和文字均匹配。待办的 50 条中有 10 条内容改写、16 条目标重复、16 条目标缺失，另有 8 条可定位但被留待核对。这是同一份虚构样例的回归测试。
+
+自测页对虚构材料执行六种变换，同页复制和页渡各有六行。测试会检查每一行的计数。图像化且位置不变时，同页复制在六条中全部命中，页渡全部暂缓。这个反例有助于判断什么时候应直接保留原坐标。
 
 ## 研究记录
 

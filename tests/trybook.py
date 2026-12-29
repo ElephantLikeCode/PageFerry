@@ -4,7 +4,8 @@ No student material or network access. Run before and after tests/trybook.mjs.
 from pathlib import Path
 import csv,sys,math,collections
 import fitz
-ROOT=Path('qa/trybook')
+PROOF='--proof' in sys.argv
+ROOT=Path('qa/try-proof' if PROOF else 'qa/trybook')
 PRIVATE='NOT-FOR-EXPORT-93247'
 def make():
     ROOT.mkdir(parents=True,exist_ok=True)
@@ -135,7 +136,10 @@ def check():
             else:
                 assert same(v,w);geom['geometry']+=1
         for i in range(len(result)):assert raw_img(new[i])==raw_img(result[i])
-    for mode,n in [('insert',24),('summary',10)]:
+    modes=['same','insert','order','mixed','raster']
+    if PROOF:
+        modes.append('inset')
+    for mode,n in [('insert',24),('summary',2*len(modes))]:
         with open(ROOT/('practice-'+mode+'.csv'),'r',encoding='utf-8-sig',newline='')as f:
             data=list(csv.reader(f))
             assert len(data)==n+1,(mode,len(data))
@@ -144,6 +148,27 @@ def check():
         if mode=='insert':
             assert all(k[0]==mode and k[2].startswith('PF-Q-')for k in data[1:])
             assert collections.Counter(k[8]for k in data[1:])=={'位置吻合':12,'位置有偏差':6,'没有带走':6}
+        elif PROOF:
+            # One row per (transformation, method), including the control
+            # that wins on the image-only fixture. A row count alone can
+            # conceal duplicates or a missing transformation.
+            methods=['页渡自动迁移','同页复制']
+            records={(r[1],r[2]):r for r in data[1:]}
+            assert set(records)=={(m,t) for m in modes for t in methods}
+            for (change,method),row in records.items():
+                assert row[0]=='双栏校对版' and row[3]=='已完成'
+                control=method==methods[1]
+                if change=='mixed':
+                    written=3 if control else 0
+                    expected=[0,0,0,0,6,3,written,3,written,0,0,0]
+                else:
+                    missed=6 if change=='raster' and not control else 0
+                    shifted=6 if control and change in ('order','insert','inset') else 0
+                    expected=[6,6-missed-shifted,shifted,missed]+[0]*8
+                assert list(map(int,row[4:]))==expected,(change,method,row)
+            print("Checked all 12 Practice rows, including the same-page control.")
     print('MuPDF. 19/19 identified marks on original pages. 6 + 360 + 12 marks on shifted pages.',dict(geom))
 if __name__=='__main__':
+    if PROOF and '--check' not in sys.argv:
+        raise SystemExit('Generate inputs without --proof, run node tests/trybook.mjs --proof, then use --proof --check.')
     check() if '--check'in sys.argv else make()

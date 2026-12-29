@@ -2,6 +2,8 @@
 
 An offline reader for bringing embedded PDF highlights, comments and replies into a new edition. The interface is currently in Chinese. A single local HTML file contains the engine, PDF reader and writer, fonts, character maps and five fictional examples.
 
+**[Download Desk and Practice](https://github.com/ElephantLikeCode/PageFerry/releases/download/desk-0.9.9/PageFerry-Desk.zip)** · [MoonBit library](../README.moon.md) · [Source and tests](../README.md)
+
 ## Current local package
 
 Open **PageFerry-Desk.html** to use the latest local extension. The ordinary PDF
@@ -10,6 +12,9 @@ allows a separate Zotero author and tag list in the PDF. These fields can reveal
 additional names and categories when you share the file. Reopen the copy before
 importing it. PageFerry has no access to the library or the Zotero database.
 If necessary, [export a PDF with embedded annotations](https://www.zotero.org/support/kb/annotations_in_database) from the original reader first.
+
+The separate reports below can be generated from the source checkout. The
+download ZIP contains only Desk, Practice, instructions, checksums and licenses.
 
 Use **PageFerry-Workload.html** to compare equal numbers of decisions across
 nine cohorts. Each simulated reader knows the correct answer to the reviewed

@@ -1,5 +1,7 @@
 # 第一次用页渡
 
+**[下载双栏版和自测页](https://github.com/ElephantLikeCode/PageFerry/releases/download/desk-0.9.9/PageFerry-Desk.zip)**，解压后再打开。文中用于比较研究结果的额外报告可以[从源码生成](build.md)。
+
 在电脑上用 Chrome 或 Edge 打开 **PageFerry-Desk.html**，不需要联网。迁移需要带批注的旧版和新版。只有一个文件时，先用「单份摘录」查看其中的批注。
 
 **手边没有文件**，点「试迁移 360 条」。先看第 294 条。两份文件里都有同一句话，先找和旧版一致的站点，再看保存期限。点「抽查」还可以检查已经自动搬过来的例子。

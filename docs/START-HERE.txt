@@ -1,0 +1,38 @@
+页渡  ·  PageFerry Desk
+
+先解压。用桌面 Chrome 或 Edge 打开 PageFerry-Desk.html。
+无需安装、注册或上传文件。文件可以放在断网的电脑上使用。
+
+30 秒试用
+
+1. 点右上角「试迁移 360 条」。第一次运行需要加载本地 PDF 组件。
+2. 看第 294 条。旧版第 37 页和新版第 7 页都是 Station 136，
+   但期限从 30 天变为 90 天。换一个候选，看看原句在哪个站点出现。
+3. 点「抽查」核对自动迁移的批注。也可以撤回这一批，再逐项处理。
+4. 点「导出副本」。用阅读器重新打开副本，核对位置和评论。
+
+换成自己的 PDF
+
+两份文件时先放有批注的旧版，再放修订版。建议先用副本试用。
+如果只有一份 PDF，用「单份摘录」整理笔记，或打开 PageFerry-Practice.html，
+用它生成受控的插页、重排或缩版练习。练习分数无法预测真实修订效果。
+
+只保存在阅读器数据库里的笔记需要先导出为嵌入批注。
+没有 OCR。扫描件、复杂排版、重复段落和手写可能需要人工核对。
+程序不会清理目标 PDF 的脚本或附件。请使用可信文档。
+分享前请检查副本、进度和摘录里的评论、标签与署名。
+
+English
+
+Extract the archive. Open PageFerry-Desk.html in desktop Chrome or Edge.
+Choose 试迁移 360 条 to load a fictional handover manual. At annotation
+294, the same phrase appears under several stations and the retention
+period changed from 30 to 90 days. Review alternatives before exporting.
+PageFerry-Practice.html builds controlled revisions of a single document.
+The interface is in Chinese. No server or account is needed.
+
+Source and English guide
+https://github.com/ElephantLikeCode/PageFerry
+https://github.com/ElephantLikeCode/PageFerry/blob/main/docs/english.md
+
+Apache-2.0. See licenses/ and the license viewer under 使用说明.

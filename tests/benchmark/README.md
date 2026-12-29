@@ -9,8 +9,8 @@ PDF corpus. The application needs none of the research dependencies.
 
 The small replay uses the QA build of **0.5.8**, installed Chrome and
 Playwright, Python 3.12 and PyMuPDF 1.26.5. It does not need any other
-annotation app, Docker, an account, the historic builds or a private
-library. The QA and portable builds share a matching engine and writer.
+annotation app, Docker, an account or a private library. The instructions
+rebuild the recorded version from source. The QA and portable builds share a matching engine and writer.
 Only the former exposes programmatic test hooks. Use a trusted source tree.
 
 ```sh
