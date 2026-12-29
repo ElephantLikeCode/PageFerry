@@ -1,6 +1,8 @@
 # PageFerry
 
-An offline reader for bringing embedded PDF highlights, comments and replies into a new edition. The interface is currently in Chinese. A single local HTML file contains the engine, PDF reader and writer, fonts, character maps and five fictional examples.
+**[Try PageFerry in your browser](https://pageferry.100elephants.top/)** · Choose **试读这篇论文** to compare two revisions of a sample paper. No installation or account is required. PDF files stay in your browser.
+
+PageFerry brings embedded PDF highlights, comments and replies into a new edition. The interface is in Chinese. An offline version is also available.
 
 **[Download Desk and Practice](https://github.com/ElephantLikeCode/PageFerry/releases/download/desk-0.9.9/PageFerry-Desk.zip)** · [MoonBit library](../README.moon.md) · [Source and tests](../README.md)
 

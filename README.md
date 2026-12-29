@@ -1,8 +1,10 @@
 # 页渡 · PageFerry
 
+**[在线体验页渡](https://pageferry.100elephants.top/)**　打开后点「试读这篇论文」，无需登录或安装。PDF 只在你的浏览器中处理。
+
 **换了新版 PDF，旧版上划过的那句话还成立吗？**
 
-页渡在本机比对两个版本。能核实位置的批注可以批量迁移。文字改过、上下文对不上、同一句出现在多处时，可以并排查看原文和候选，自己决定保留哪一条。导出会生成新副本。
+页渡比对两个版本，把能核实位置的批注批量迁移到新副本。文字改过、上下文对不上、同一句出现在多处时，可以并排查看原文和候选，自己决定保留哪一条。
 
 **[独立运行 MoonBit 核心库](#独立运行-moonbit-核心库)**　用 `moon run cmd/walkthrough --target wasm-gc` 试一条容易贴错的批注。只需 MoonBit 工具链，无需准备 PDF。
 
@@ -12,11 +14,11 @@
 
 论文中划线的词没改，旁边的 3.2 变成了 5.2，下一句又多了一个 *not*。Folio 把这两处留给读者核对。可以筛出数字变化，另存一份不附个人笔记的 Markdown 引文对照。
 
-An offline reader and a reusable MoonBit library for moving highlights, comments and ink between PDF editions. The reader runs locally in a browser with a Chinese interface.
+[Try PageFerry online](https://pageferry.100elephants.top/) or use the offline reader. Both use the same MoonBit library to move highlights, comments and ink between PDF editions. The interface is in Chinese.
 
 ## 在 Folio 中校读论文
 
-解压后打开 **PageFerry-Folio.html**，点击「试读这篇论文」。先核对观测值，再看下一条引文。试读使用虚构论文，无需准备文件。
+在线版和解压后打开的 **PageFerry-Folio.html** 都有「试读这篇论文」。先核对观测值，再看下一条引文。试读使用虚构论文，无需准备文件。
 
 ![同一处观测值在两版中从 3.2 mm 变为 5.2 mm，页渡并排列出前后文](docs/folio/comparison.png)
 
