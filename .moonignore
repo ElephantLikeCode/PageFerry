@@ -1,4 +1,4 @@
-# Ship just the reusable MoonBit library, the standalone example and tests.
+# Ship just the reusable MoonBit library, standalone examples and tests.
 /*
 !/moon.mod
 !/moon.pkg
@@ -13,3 +13,18 @@
 !/cmd/walkthrough/moon.pkg
 !/cmd/walkthrough/*.mbt
 !/cmd/walkthrough/pkg.generated.mbti
+!/citation/
+/citation/*
+!/citation/moon.pkg
+!/citation/*.mbt
+!/citation/pkg.generated.mbti
+!/plaintext/
+/plaintext/*
+!/plaintext/moon.pkg
+!/plaintext/*.mbt
+!/plaintext/pkg.generated.mbti
+!/cmd/quote/
+/cmd/quote/*
+!/cmd/quote/moon.pkg
+!/cmd/quote/*.mbt
+!/cmd/quote/pkg.generated.mbti

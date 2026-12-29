@@ -1,6 +1,6 @@
 """Build and test an isolated copy of the MoonBit library. Never publish it."""
 from pathlib import Path
-from subprocess import run
+from subprocess import PIPE, run
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 import json
@@ -13,19 +13,55 @@ def moon(cwd, *args):
     run(["moon", *args], cwd=cwd, check=True)
 
 
+def check_consumer(work, target, version):
+    """Compile the public examples as a dependent module, without the repo."""
+    samples = re.findall(r"^```moonbit\n(.+?)^```", (target / "README.moon.md").read_text("utf-8"),
+                         re.MULTILINE | re.DOTALL)
+    if len(samples) != 2:
+        raise ValueError("Expected both library examples in the package README")
+    consumer = work / "consumer"
+    consumer.mkdir()
+    (work / "moon.work").write_text('members = ["library", "consumer"]\n', encoding="utf-8")
+    (consumer / "moon.mod").write_text(
+        'name = "local/reader"\nversion = "0.1.0"\n'
+        f'import {{ "ElephantLikeCode/page_ferry@{version}", }}\n', encoding="utf-8")
+    (consumer / "moon.pkg").write_text(
+        'import { "ElephantLikeCode/page_ferry" @ferry, '
+        '"ElephantLikeCode/page_ferry/plaintext", '
+        '"ElephantLikeCode/page_ferry/citation", } for "test"\n', encoding="utf-8")
+    probe = """
+test "library usage in the package README" {
+  assert_eq(check_value(), Some("3.2 → 5.2"))
+  assert_eq(@citation.number_caption("x 1%", "x 2%"), "1% → 2%")
+  let book : @ferry.Book = { pages: [{ text: "A single line.", lines: [0] }] }
+  let mark : @ferry.Span = { page: 0, start: 0, end: 13 }
+  guard inspect_revision(book, book, mark) is Some(v) else { fail("no verdict") }
+  assert_eq(v.choices[0].to.start, 0)
+}
+"""
+    (consumer / "usage_test.mbt").write_text("\n".join(samples + [probe]), encoding="utf-8")
+    for backend in ["js", "wasm-gc"]:
+        moon(consumer, "test", ".", "--target", backend, "--frozen")
+
+
 def main():
     manifest = (ROOT / "moon.mod").read_text("utf-8")
     version = re.search(r'^version = "([^"]+)"', manifest, re.MULTILINE).group(1)
-    if version != json.loads((ROOT / "package.json").read_text("utf-8"))["version"]:
-        raise ValueError("Library and browser package versions differ")
+    # The pinned Desk browser distribution has its own release series.
+    if not re.fullmatch(r"(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)", version):
+        raise ValueError("Expected a release version in moon.mod")
+    if 'name = "ElephantLikeCode/page_ferry"' not in manifest.splitlines():
+        raise ValueError("Check the registry namespace before packaging")
     archive = ROOT / "_build" / "publish" / f"ElephantLikeCode-page_ferry-{version}.zip"
     moon(ROOT, "package")
-    required = {"moon.mod", "moon.pkg", "pkg.generated.mbti", "README.moon.md", "LICENSE",
-                "cmd/walkthrough/moon.pkg", "cmd/walkthrough/pkg.generated.mbti"}
-    required.update(p.relative_to(ROOT).as_posix() for where in (ROOT, ROOT / "cmd/walkthrough")
-                    for p in where.glob("*.mbt"))
+    required = {"moon.mod", "README.moon.md", "LICENSE"}
+    for package_dir in (".", "citation", "plaintext", "cmd/walkthrough", "cmd/quote"):
+        base = ROOT / package_dir
+        files = [base / "moon.pkg", base / "pkg.generated.mbti", *base.glob("*.mbt")]
+        required.update(p.relative_to(ROOT).as_posix() for p in files)
     with TemporaryDirectory(prefix="pageferry-module-") as folder, ZipFile(archive) as package:
-        target = Path(folder)
+        work = Path(folder)
+        target = work / "library"
         names = package.namelist()
         if len(set(names)) != len(names) or set(names) != required:
             raise ValueError(f"Unexpected module contents: {set(names) ^ required}")
@@ -39,7 +75,19 @@ def main():
         print(f"{archive.name}: {len(names)} files, {archive.stat().st_size} bytes", flush=True)
         for backend in ["js", "wasm-gc"]:
             moon(target, "test", "--target", backend)
+            # Verify the public CLI, including argument handling in each runtime.
+            sample = run(["moon", "run", "cmd/quote", "--target", backend, "--",
+                          "--before", "At the inlet, the median error was 3.2 mm.",
+                          "--after", "An introduction.",
+                          "--after", "At the inlet, the median error was 5.2 mm.",
+                          "--quote", "median error", "--json"],
+                         cwd=target, check=True, stdout=PIPE, encoding="utf-8")
+            candidates = json.loads(sample.stdout)["candidates"]
+            if (len(candidates) != 1 or candidates[0]["target"]["page"] != 1
+                    or candidates[0]["numeric_change"] != "3.2 → 5.2"):
+                raise ValueError(f"Unexpected quotation result on {backend}")
         moon(target, "run", "cmd/walkthrough", "--target", "wasm-gc")
+        check_consumer(work, target, version)
 
 
 if __name__ == "__main__":

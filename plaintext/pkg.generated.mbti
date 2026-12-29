@@ -1,0 +1,72 @@
+// Generated file, DON'T EDIT IT
+package "ElephantLikeCode/page_ferry/plaintext"
+
+import {
+  "ElephantLikeCode/page_ferry/citation",
+  "moonbitlang/core/json",
+}
+
+// Values
+pub fn compare(Array[String], Array[String], String, prefix? : String, suffix? : String, page? : Int32) -> Result[Inspection, InputError]
+
+// Errors
+
+// Types and methods
+#derive(@json.ToJson)
+pub struct Candidate {
+  target : Range
+  continuation : Range?
+  excerpt : String
+  difference : Difference
+  normalized_exact : Bool
+  evidence : String
+  numeric_change : String
+}
+
+#derive(Eq, @json.ToJson)
+pub(all) enum Difference {
+  SameWindow
+  EditedContext
+  EditedSelection
+  SplitPage
+}
+
+type Document
+pub fn Document::inspect(Self, Self, Range) -> Result[Inspection, InputError]
+pub fn Document::new(Array[String]) -> Result[Self, InputError]
+pub fn Document::select(Self, String, prefix? : String, suffix? : String, page? : Int32) -> Result[Range, InputError]
+pub fn Document::slice(Self, Range) -> String?
+
+#derive(Eq)
+pub(all) enum InputError {
+  NoPages
+  InvalidPage
+  EmptySelection
+  InvalidBoundary
+  MissingSource
+  AmbiguousSource
+  LimitExceeded
+}
+
+#derive(@json.ToJson)
+pub struct Inspection {
+  source : Range
+  excerpt : String
+  alignment : String
+  reason : String
+  risks : Array[String]
+  candidates : Array[Candidate]
+  invalid_boundaries : Int32
+}
+pub fn Inspection::entry(Self, index? : Int32) -> @citation.Entry?
+
+#derive(Eq, @json.ToJson)
+pub(all) struct Range {
+  page : Int32
+  start : Int32
+  end : Int32
+}
+
+// Type aliases
+
+// Traits
