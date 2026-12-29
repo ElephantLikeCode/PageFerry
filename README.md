@@ -4,6 +4,8 @@
 
 页渡在本机比对两个版本。能核实位置的批注可以批量迁移。文字改过、上下文对不上、同一句出现在多处时，可以并排查看原文和候选，自己决定保留哪一条。导出会生成新副本。
 
+**[独立运行 MoonBit 核心库](#独立运行-moonbit-核心库)**　用 `moon run cmd/walkthrough --target wasm-gc` 试一条容易贴错的批注。只需 MoonBit 工具链，无需准备 PDF。
+
 **[下载 Folio 引文校勘预览版 ZIP](https://github.com/ElephantLikeCode/PageFerry/releases/download/folio-preview-1/PageFerry-Folio.zip)**　[校样演示](docs/folio/README.md)　[48 篇论文复验](docs/folio/study.zh.md)　[引文对照样例](docs/folio/concordance.md)
 
 **[下载 Desk 稳定版 ZIP](https://github.com/ElephantLikeCode/PageFerry/releases/download/desk-0.9.9/PageFerry-Desk.zip)**　[三分钟上手](docs/quickstart.zh.md)　[MoonBit 库](README.moon.md)　[实测与反例](docs/review05.zh.md)　[English](docs/english.md)
@@ -42,9 +44,9 @@ An offline reader and a reusable MoonBit library for moving highlights, comments
 
 这些结果的文档、批注来源和评分条件不同。详见[逐组结果与失败案例](docs/review05.zh.md)、[数据摘要](docs/review05.json)和[复验步骤](tests/benchmark/README.md)。
 
-## 在其他项目使用
+## 独立运行 MoonBit 核心库
 
-核心库 **ElephantLikeCode/page_ferry** 以 MoonBit 实现，可脱离网页和 PDF 库运行。下面的程序会在两个竞争位置中找出同一业务条款的改写，输出「需要 → 无需」和支持这一选择的上下文。
+[ElephantLikeCode/page_ferry](README.moon.md) 接受分好页的文字、行首位置和选区。用 MoonBit 工具链在仓库根目录运行[示例](cmd/walkthrough/main.mbt)。新版第 1 页保留原句，但业务窗口不同。第 2 页把「需要」改成「无需」，前后两行与旧版一致。程序把第 2 页列为第一候选，打印这两行依据，也保留第 1 页供比较。
 
 ```sh
 moon run cmd/walkthrough --target wasm-gc
@@ -57,7 +59,10 @@ moon test --target wasm-gc
 | [定位](locate.mbt) · [证据](evidence.mbt) · [差异](compare.mbt) | 找候选、核对上下文、显示改动 |
 | [几何](geometry.mbt) · [归属](page_ownership.mbt) · [复核](review.mbt) | 生成选区、处理冲突、分配复核任务 |
 | [接口](pkg.generated.mbti) · [独立示例](cmd/walkthrough/main.mbt) · [桥接](bridge/api.mbt) | 供 MoonBit 应用和浏览器调用 |
-| [浏览器](web/) · [构建](docs/build.md) | 使用 PDF.js 读取，使用 pdf-lib 写入副本。研究脚本和 UI 独立于库。 |
+| [浏览器](web/) · [构建](docs/build.md) | JavaScript 通过 PDF.js 读取、通过 pdf-lib 写入，负责交互和部分版式复核。 |
+| [实验脚本](tests/benchmark/) · [打包检查](tools/check_module.py) | Python 准备评测材料、独立回读结果，并验证核心库的发布包。 |
+
+阅读器通过 [MoonBit 桥接层](bridge/api.mbt) 调用同一个 `locate` 函数。要复验库能否独立运行，可执行 `python tools/check_module.py`。它运行 `moon package`，在临时目录只解开核心库、示例及配套文件，分别测试 JavaScript 和 Wasm GC 两个编译目标，再运行上述示例。
 
 [算法说明](docs/architecture.md) · [构建与验证](docs/build.md) · [持续集成](https://github.com/ElephantLikeCode/PageFerry/actions/workflows/verify.yml) · [贡献指南](CONTRIBUTING.md)
 
