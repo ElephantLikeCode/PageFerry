@@ -4,17 +4,21 @@
 
 页渡在本机比对两个版本。能核实位置的批注可以批量迁移。文字改过、上下文对不上、同一句出现在多处时，可以并排查看原文和候选，自己决定保留哪一条。导出会生成新副本。
 
-**[下载离线版 ZIP](https://github.com/ElephantLikeCode/PageFerry/releases/download/desk-0.9.9/PageFerry-Desk.zip)**　[三分钟上手](docs/quickstart.zh.md)　[MoonBit 库](README.moon.md)　[实测与反例](docs/review05.zh.md)　[English](docs/english.md)
+**[下载 Folio 引文校勘预览版 ZIP](https://github.com/ElephantLikeCode/PageFerry/releases/download/folio-preview-1/PageFerry-Folio.zip)**　[校样演示](docs/folio/README.md)　[48 篇论文复验](docs/folio/study.zh.md)　[引文对照样例](docs/folio/concordance.md)
 
-**[试读引文校勘版 Folio](docs/folio/README.md)**　[所有下载](https://github.com/ElephantLikeCode/PageFerry/releases)　[引文对照样例](docs/folio/concordance.md)
+**[下载 Desk 稳定版 ZIP](https://github.com/ElephantLikeCode/PageFerry/releases/download/desk-0.9.9/PageFerry-Desk.zip)**　[三分钟上手](docs/quickstart.zh.md)　[MoonBit 库](README.moon.md)　[实测与反例](docs/review05.zh.md)　[English](docs/english.md)
 
 论文中划线的词没改，旁边的 3.2 变成了 5.2，下一句又多了一个 *not*。Folio 把这两处留给读者核对。可以筛出数字变化，另存一份不附个人笔记的 Markdown 引文对照。
 
 An offline reader and a reusable MoonBit library for moving highlights, comments and ink between PDF editions. The reader runs locally in a browser with a Chinese interface.
 
-![第 294 条批注的原文没改，所在站点的保存期限从 30 天变成了 90 天](docs/desk/retention.png)
+## 在 Folio 中校读论文
 
-## 先试一次
+解压后打开 **PageFerry-Folio.html**，点击「试读这篇论文」。先核对观测值，再看下一条引文。试读使用虚构论文，无需准备文件。
+
+![同一处观测值在两版中从 3.2 mm 变为 5.2 mm，页渡并排列出前后文](docs/folio/comparison.png)
+
+## 在 Desk 稳定版试迁移 360 条
 
 解压后，用桌面 Chrome 或 Edge 打开 **PageFerry-Desk.html**。无需安装、账号或服务器。
 
@@ -22,7 +26,7 @@ An offline reader and a reusable MoonBit library for moving highlights, comments
 2. 看第 294 条。标记的文字仍是 *signed checklist*，但同一站点的保存期限从 30 天改为 90 天。新版其他站点还有完全一样的旧句子。
 3. 点「抽查」检查自动项，或者换候选、跳过、确认。点「导出副本」，在另一款阅读器里核对结果。
 
-[起始页](docs/desk/start.png) · [窄屏对照](docs/desk/narrow.png) · [旧版样例](examples/inbox-old.pdf) · [新版样例](examples/inbox-new.pdf)
+[起始页](docs/desk/start.png) · [第 294 条](docs/desk/retention.png) · [窄屏对照](docs/desk/narrow.png) · [旧版样例](examples/inbox-old.pdf) · [新版样例](examples/inbox-new.pdf)
 
 | 你手里的材料 | 从哪里开始 |
 | --- | --- |

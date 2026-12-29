@@ -1,0 +1,1854 @@
+{
+  "archive": {
+    "ac": {
+      "Desk": {
+        "editorial_defer": 41,
+        "joined_defer": 4,
+        "joined_exact": 1,
+        "printed_defer": 41,
+        "printed_exact": 1530,
+        "unknown_defer": 140,
+        "unknown_placed_unknown": 118
+      },
+      "Folio": {
+        "editorial": {
+          "defer": 41
+        },
+        "joined": {
+          "defer": 4,
+          "exact": 1
+        },
+        "printed": {
+          "defer": 37,
+          "exact": 1534
+        },
+        "unknown": {
+          "defer": 140,
+          "placed_unknown": 118
+        }
+      },
+      "n": 1875
+    },
+    "he": {
+      "Desk": {
+        "joined_defer": 1,
+        "printed_defer": 2,
+        "printed_exact": 50,
+        "unknown_defer": 54,
+        "unknown_placed_unknown": 7
+      },
+      "Folio": {
+        "joined": {
+          "defer": 1
+        },
+        "printed": {
+          "defer": 2,
+          "exact": 50
+        },
+        "unknown": {
+          "defer": 54,
+          "placed_unknown": 7
+        }
+      },
+      "n": 114
+    },
+    "hi": {
+      "Desk": {
+        "joined_exact": 1,
+        "printed_defer": 7,
+        "printed_exact": 94,
+        "unknown_defer": 46,
+        "unknown_placed_unknown": 20
+      },
+      "Folio": {
+        "joined": {
+          "exact": 1
+        },
+        "printed": {
+          "defer": 17,
+          "exact": 84
+        },
+        "unknown": {
+          "defer": 47,
+          "placed_unknown": 19
+        }
+      },
+      "n": 168
+    },
+    "hr": {
+      "Desk": {
+        "printed_defer": 5,
+        "printed_exact": 20,
+        "unknown_defer": 17,
+        "unknown_placed_unknown": 2
+      },
+      "Folio": {
+        "printed": {
+          "defer": 2,
+          "exact": 23
+        },
+        "unknown": {
+          "defer": 17,
+          "placed_unknown": 2
+        }
+      },
+      "n": 44
+    },
+    "tx": {
+      "Desk": {
+        "printed_defer": 120,
+        "printed_exact": 80,
+        "unknown_defer": 40
+      },
+      "Folio": {
+        "printed": {
+          "defer": 120,
+          "exact": 80
+        },
+        "unknown": {
+          "defer": 40
+        }
+      },
+      "n": 240
+    },
+    "zh": {
+      "Desk": {
+        "editorial_defer": 27,
+        "printed_defer": 92,
+        "printed_exact": 734,
+        "shorter_defer": 63,
+        "shorter_exact": 106,
+        "unknown_defer": 964,
+        "unknown_placed_unknown": 189
+      },
+      "Folio": {
+        "editorial": {
+          "defer": 27
+        },
+        "printed": {
+          "defer": 92,
+          "exact": 734
+        },
+        "shorter": {
+          "defer": 63,
+          "exact": 106
+        },
+        "unknown": {
+          "defer": 964,
+          "placed_unknown": 189
+        }
+      },
+      "n": 2175
+    }
+  },
+  "controls": {
+    "Desk": {
+      "printed": {
+        "defer": 2,
+        "exact": 1
+      },
+      "veto": {
+        "defer": 12,
+        "unsafe": 8
+      }
+    },
+    "Folio": {
+      "printed": {
+        "exact": 3
+      },
+      "veto": {
+        "defer": 20
+      }
+    }
+  },
+  "readerCommit": "91c6ee06444c7d8719b0c8b0cf68271fc56e0757",
+  "sets": {
+    "confirmation": {
+      "Desk": {
+        "allSuggestions": {
+          "editorial": {
+            "exact": 41
+          },
+          "joined": {
+            "defer": 1,
+            "exact": 14
+          },
+          "printed": {
+            "exact": 926,
+            "nearOnly": 1,
+            "partial": 1
+          },
+          "unknown": {
+            "defer": 7,
+            "placed_unknown": 144
+          }
+        },
+        "default": {
+          "editorial": {
+            "defer": 41
+          },
+          "joined": {
+            "defer": 13,
+            "exact": 2
+          },
+          "printed": {
+            "defer": 49,
+            "exact": 877,
+            "nearOnly": 1,
+            "partial": 1
+          },
+          "unknown": {
+            "defer": 64,
+            "placed_unknown": 87
+          }
+        },
+        "firstProposal": {
+          "editorial": {
+            "exact": 41
+          },
+          "joined": {
+            "defer": 1,
+            "exact": 14
+          },
+          "printed": {
+            "exact": 926,
+            "nearOnly": 1,
+            "partial": 1
+          },
+          "unknown": {
+            "defer": 7,
+            "placed_unknown": 144
+          }
+        }
+      },
+      "Folio": {
+        "allSuggestions": {
+          "editorial": {
+            "exact": 41
+          },
+          "joined": {
+            "defer": 1,
+            "exact": 14
+          },
+          "printed": {
+            "exact": 926,
+            "nearOnly": 1,
+            "partial": 1
+          },
+          "unknown": {
+            "defer": 7,
+            "placed_unknown": 144
+          }
+        },
+        "default": {
+          "editorial": {
+            "defer": 41
+          },
+          "joined": {
+            "defer": 13,
+            "exact": 2
+          },
+          "printed": {
+            "defer": 44,
+            "exact": 882,
+            "nearOnly": 1,
+            "partial": 1
+          },
+          "unknown": {
+            "defer": 64,
+            "placed_unknown": 87
+          }
+        },
+        "firstProposal": {
+          "editorial": {
+            "exact": 41
+          },
+          "joined": {
+            "defer": 1,
+            "exact": 14
+          },
+          "printed": {
+            "exact": 926,
+            "nearOnly": 1,
+            "partial": 1
+          },
+          "unknown": {
+            "defer": 7,
+            "placed_unknown": 144
+          }
+        }
+      },
+      "Gamma": {
+        "allSuggestions": {
+          "editorial": {
+            "exact": 2,
+            "extra": 25,
+            "nearOnly": 37,
+            "partial": 5,
+            "shift": 9
+          },
+          "joined": {
+            "exact": 15
+          },
+          "printed": {
+            "exact": 853,
+            "extra": 1,
+            "nearOnly": 74,
+            "partial": 73
+          },
+          "unknown": {
+            "placed_unknown": 151
+          }
+        },
+        "default": {
+          "editorial": {
+            "exact": 2,
+            "extra": 23,
+            "nearOnly": 36,
+            "partial": 6,
+            "shift": 10
+          },
+          "joined": {
+            "exact": 15
+          },
+          "printed": {
+            "exact": 853,
+            "extra": 1,
+            "nearOnly": 74,
+            "partial": 73
+          },
+          "unknown": {
+            "placed_unknown": 151
+          }
+        },
+        "plain": {
+          "editorial": {
+            "defer": 41
+          },
+          "joined": {
+            "exact": 15
+          },
+          "printed": {
+            "defer": 1,
+            "exact": 852,
+            "extra": 1,
+            "nearOnly": 74,
+            "partial": 73
+          },
+          "unknown": {
+            "defer": 23,
+            "placed_unknown": 128
+          }
+        }
+      },
+      "n": 1134,
+      "printedByPaper": {
+        "fb00": {
+          "Desk": 31,
+          "Folio": 31,
+          "Gamma": 29,
+          "n": 31
+        },
+        "fb02": {
+          "Desk": 56,
+          "Folio": 56,
+          "Gamma": 54,
+          "n": 56
+        },
+        "fb03": {
+          "Desk": 20,
+          "Folio": 20,
+          "Gamma": 23,
+          "n": 23
+        },
+        "fb10": {
+          "Desk": 53,
+          "Folio": 53,
+          "Gamma": 50,
+          "n": 53
+        },
+        "fb20": {
+          "Desk": 52,
+          "Folio": 52,
+          "Gamma": 44,
+          "n": 52
+        },
+        "fb21": {
+          "Desk": 40,
+          "Folio": 40,
+          "Gamma": 41,
+          "n": 45
+        },
+        "fb23": {
+          "Desk": 41,
+          "Folio": 41,
+          "Gamma": 39,
+          "n": 46
+        },
+        "fb24": {
+          "Desk": 49,
+          "Folio": 49,
+          "Gamma": 49,
+          "n": 54
+        },
+        "fb26": {
+          "Desk": 44,
+          "Folio": 44,
+          "Gamma": 39,
+          "n": 45
+        },
+        "fb27": {
+          "Desk": 51,
+          "Folio": 51,
+          "Gamma": 47,
+          "n": 51
+        },
+        "fb28": {
+          "Desk": 55,
+          "Folio": 55,
+          "Gamma": 51,
+          "n": 55
+        },
+        "fb30": {
+          "Desk": 17,
+          "Folio": 17,
+          "Gamma": 32,
+          "n": 34
+        },
+        "fb31": {
+          "Desk": 50,
+          "Folio": 50,
+          "Gamma": 49,
+          "n": 53
+        },
+        "fb32": {
+          "Desk": 57,
+          "Folio": 57,
+          "Gamma": 53,
+          "n": 57
+        },
+        "fb33": {
+          "Desk": 55,
+          "Folio": 55,
+          "Gamma": 52,
+          "n": 56
+        },
+        "fb34": {
+          "Desk": 47,
+          "Folio": 47,
+          "Gamma": 45,
+          "n": 48
+        },
+        "fb35": {
+          "Desk": 47,
+          "Folio": 52,
+          "Gamma": 48,
+          "n": 52
+        },
+        "fb36": {
+          "Desk": 54,
+          "Folio": 54,
+          "Gamma": 55,
+          "n": 58
+        },
+        "fb38": {
+          "Desk": 58,
+          "Folio": 58,
+          "Gamma": 53,
+          "n": 58
+        }
+      },
+      "printedTransitions": {
+        "defer->defer": 44,
+        "defer->exact": 5,
+        "exact->exact": 877,
+        "partial->partial": 1
+      }
+    },
+    "confirmationSupplement": {
+      "Desk": {
+        "allSuggestions": {
+          "editorial": {
+            "defer": 1,
+            "exact": 9
+          },
+          "joined": {
+            "exact": 4
+          },
+          "printed": {
+            "exact": 257
+          },
+          "unknown": {
+            "defer": 6,
+            "placed_unknown": 19
+          }
+        },
+        "default": {
+          "editorial": {
+            "defer": 10
+          },
+          "joined": {
+            "defer": 4
+          },
+          "printed": {
+            "defer": 7,
+            "exact": 250
+          },
+          "unknown": {
+            "defer": 14,
+            "placed_unknown": 11
+          }
+        },
+        "firstProposal": {
+          "editorial": {
+            "defer": 1,
+            "exact": 9
+          },
+          "joined": {
+            "exact": 4
+          },
+          "printed": {
+            "exact": 257
+          },
+          "unknown": {
+            "defer": 6,
+            "placed_unknown": 19
+          }
+        }
+      },
+      "Folio": {
+        "allSuggestions": {
+          "editorial": {
+            "defer": 1,
+            "exact": 9
+          },
+          "joined": {
+            "exact": 4
+          },
+          "printed": {
+            "exact": 257
+          },
+          "unknown": {
+            "defer": 6,
+            "placed_unknown": 19
+          }
+        },
+        "default": {
+          "editorial": {
+            "defer": 10
+          },
+          "joined": {
+            "defer": 4
+          },
+          "printed": {
+            "defer": 7,
+            "exact": 250
+          },
+          "unknown": {
+            "defer": 14,
+            "placed_unknown": 11
+          }
+        },
+        "firstProposal": {
+          "editorial": {
+            "defer": 1,
+            "exact": 9
+          },
+          "joined": {
+            "exact": 4
+          },
+          "printed": {
+            "exact": 257
+          },
+          "unknown": {
+            "defer": 6,
+            "placed_unknown": 19
+          }
+        }
+      },
+      "Gamma": {
+        "allSuggestions": {
+          "editorial": {
+            "extra": 4,
+            "nearOnly": 9,
+            "page": 1,
+            "partial": 1,
+            "shift": 4
+          },
+          "joined": {
+            "exact": 4
+          },
+          "printed": {
+            "disjoint": 1,
+            "exact": 226,
+            "nearOnly": 29,
+            "partial": 30
+          },
+          "unknown": {
+            "placed_unknown": 25
+          }
+        },
+        "default": {
+          "editorial": {
+            "extra": 4,
+            "nearOnly": 9,
+            "page": 1,
+            "partial": 1,
+            "shift": 4
+          },
+          "joined": {
+            "exact": 4
+          },
+          "printed": {
+            "disjoint": 1,
+            "exact": 226,
+            "nearOnly": 29,
+            "partial": 30
+          },
+          "unknown": {
+            "placed_unknown": 25
+          }
+        },
+        "plain": {
+          "editorial": {
+            "defer": 10
+          },
+          "joined": {
+            "exact": 4
+          },
+          "printed": {
+            "defer": 1,
+            "exact": 226,
+            "nearOnly": 29,
+            "partial": 30
+          },
+          "unknown": {
+            "defer": 7,
+            "placed_unknown": 18
+          }
+        }
+      },
+      "n": 296,
+      "printedByPaper": {
+        "fb01": {
+          "Desk": 54,
+          "Folio": 54,
+          "Gamma": 48,
+          "n": 54
+        },
+        "fb04": {
+          "Desk": 52,
+          "Folio": 52,
+          "Gamma": 42,
+          "n": 53
+        },
+        "fb22": {
+          "Desk": 40,
+          "Folio": 40,
+          "Gamma": 34,
+          "n": 41
+        },
+        "fb25": {
+          "Desk": 54,
+          "Folio": 54,
+          "Gamma": 54,
+          "n": 54
+        },
+        "fb37": {
+          "Desk": 50,
+          "Folio": 50,
+          "Gamma": 48,
+          "n": 55
+        }
+      },
+      "printedTransitions": {
+        "defer->defer": 7,
+        "exact->exact": 250
+      }
+    },
+    "confirmationTotal": {
+      "Desk": {
+        "allSuggestions": {
+          "editorial": {
+            "defer": 1,
+            "exact": 50
+          },
+          "joined": {
+            "defer": 1,
+            "exact": 18
+          },
+          "printed": {
+            "exact": 1183,
+            "nearOnly": 1,
+            "partial": 1
+          },
+          "unknown": {
+            "defer": 13,
+            "placed_unknown": 163
+          }
+        },
+        "default": {
+          "editorial": {
+            "defer": 51
+          },
+          "joined": {
+            "defer": 17,
+            "exact": 2
+          },
+          "printed": {
+            "defer": 56,
+            "exact": 1127,
+            "nearOnly": 1,
+            "partial": 1
+          },
+          "unknown": {
+            "defer": 78,
+            "placed_unknown": 98
+          }
+        },
+        "firstProposal": {
+          "editorial": {
+            "defer": 1,
+            "exact": 50
+          },
+          "joined": {
+            "defer": 1,
+            "exact": 18
+          },
+          "printed": {
+            "exact": 1183,
+            "nearOnly": 1,
+            "partial": 1
+          },
+          "unknown": {
+            "defer": 13,
+            "placed_unknown": 163
+          }
+        }
+      },
+      "Folio": {
+        "allSuggestions": {
+          "editorial": {
+            "defer": 1,
+            "exact": 50
+          },
+          "joined": {
+            "defer": 1,
+            "exact": 18
+          },
+          "printed": {
+            "exact": 1183,
+            "nearOnly": 1,
+            "partial": 1
+          },
+          "unknown": {
+            "defer": 13,
+            "placed_unknown": 163
+          }
+        },
+        "default": {
+          "editorial": {
+            "defer": 51
+          },
+          "joined": {
+            "defer": 17,
+            "exact": 2
+          },
+          "printed": {
+            "defer": 51,
+            "exact": 1132,
+            "nearOnly": 1,
+            "partial": 1
+          },
+          "unknown": {
+            "defer": 78,
+            "placed_unknown": 98
+          }
+        },
+        "firstProposal": {
+          "editorial": {
+            "defer": 1,
+            "exact": 50
+          },
+          "joined": {
+            "defer": 1,
+            "exact": 18
+          },
+          "printed": {
+            "exact": 1183,
+            "nearOnly": 1,
+            "partial": 1
+          },
+          "unknown": {
+            "defer": 13,
+            "placed_unknown": 163
+          }
+        }
+      },
+      "Gamma": {
+        "allSuggestions": {
+          "editorial": {
+            "exact": 2,
+            "extra": 29,
+            "nearOnly": 46,
+            "page": 1,
+            "partial": 6,
+            "shift": 13
+          },
+          "joined": {
+            "exact": 19
+          },
+          "printed": {
+            "disjoint": 1,
+            "exact": 1079,
+            "extra": 1,
+            "nearOnly": 103,
+            "partial": 103
+          },
+          "unknown": {
+            "placed_unknown": 176
+          }
+        },
+        "default": {
+          "editorial": {
+            "exact": 2,
+            "extra": 27,
+            "nearOnly": 45,
+            "page": 1,
+            "partial": 7,
+            "shift": 14
+          },
+          "joined": {
+            "exact": 19
+          },
+          "printed": {
+            "disjoint": 1,
+            "exact": 1079,
+            "extra": 1,
+            "nearOnly": 103,
+            "partial": 103
+          },
+          "unknown": {
+            "placed_unknown": 176
+          }
+        },
+        "plain": {
+          "editorial": {
+            "defer": 51
+          },
+          "joined": {
+            "exact": 19
+          },
+          "printed": {
+            "defer": 2,
+            "exact": 1078,
+            "extra": 1,
+            "nearOnly": 103,
+            "partial": 103
+          },
+          "unknown": {
+            "defer": 30,
+            "placed_unknown": 146
+          }
+        }
+      },
+      "n": 1430,
+      "printedByPaper": {
+        "fb00": {
+          "Desk": 31,
+          "Folio": 31,
+          "Gamma": 29,
+          "n": 31
+        },
+        "fb01": {
+          "Desk": 54,
+          "Folio": 54,
+          "Gamma": 48,
+          "n": 54
+        },
+        "fb02": {
+          "Desk": 56,
+          "Folio": 56,
+          "Gamma": 54,
+          "n": 56
+        },
+        "fb03": {
+          "Desk": 20,
+          "Folio": 20,
+          "Gamma": 23,
+          "n": 23
+        },
+        "fb04": {
+          "Desk": 52,
+          "Folio": 52,
+          "Gamma": 42,
+          "n": 53
+        },
+        "fb10": {
+          "Desk": 53,
+          "Folio": 53,
+          "Gamma": 50,
+          "n": 53
+        },
+        "fb20": {
+          "Desk": 52,
+          "Folio": 52,
+          "Gamma": 44,
+          "n": 52
+        },
+        "fb21": {
+          "Desk": 40,
+          "Folio": 40,
+          "Gamma": 41,
+          "n": 45
+        },
+        "fb22": {
+          "Desk": 40,
+          "Folio": 40,
+          "Gamma": 34,
+          "n": 41
+        },
+        "fb23": {
+          "Desk": 41,
+          "Folio": 41,
+          "Gamma": 39,
+          "n": 46
+        },
+        "fb24": {
+          "Desk": 49,
+          "Folio": 49,
+          "Gamma": 49,
+          "n": 54
+        },
+        "fb25": {
+          "Desk": 54,
+          "Folio": 54,
+          "Gamma": 54,
+          "n": 54
+        },
+        "fb26": {
+          "Desk": 44,
+          "Folio": 44,
+          "Gamma": 39,
+          "n": 45
+        },
+        "fb27": {
+          "Desk": 51,
+          "Folio": 51,
+          "Gamma": 47,
+          "n": 51
+        },
+        "fb28": {
+          "Desk": 55,
+          "Folio": 55,
+          "Gamma": 51,
+          "n": 55
+        },
+        "fb30": {
+          "Desk": 17,
+          "Folio": 17,
+          "Gamma": 32,
+          "n": 34
+        },
+        "fb31": {
+          "Desk": 50,
+          "Folio": 50,
+          "Gamma": 49,
+          "n": 53
+        },
+        "fb32": {
+          "Desk": 57,
+          "Folio": 57,
+          "Gamma": 53,
+          "n": 57
+        },
+        "fb33": {
+          "Desk": 55,
+          "Folio": 55,
+          "Gamma": 52,
+          "n": 56
+        },
+        "fb34": {
+          "Desk": 47,
+          "Folio": 47,
+          "Gamma": 45,
+          "n": 48
+        },
+        "fb35": {
+          "Desk": 47,
+          "Folio": 52,
+          "Gamma": 48,
+          "n": 52
+        },
+        "fb36": {
+          "Desk": 54,
+          "Folio": 54,
+          "Gamma": 55,
+          "n": 58
+        },
+        "fb37": {
+          "Desk": 50,
+          "Folio": 50,
+          "Gamma": 48,
+          "n": 55
+        },
+        "fb38": {
+          "Desk": 58,
+          "Folio": 58,
+          "Gamma": 53,
+          "n": 58
+        }
+      },
+      "printedTransitions": {
+        "defer->defer": 51,
+        "defer->exact": 5,
+        "exact->exact": 1127,
+        "partial->partial": 1
+      }
+    },
+    "development": {
+      "Desk": {
+        "allSuggestions": {
+          "editorial": {
+            "exact": 25,
+            "nearOnly": 1,
+            "partial": 1
+          },
+          "joined": {
+            "exact": 6
+          },
+          "printed": {
+            "exact": 957,
+            "extra": 1,
+            "nearOnly": 1
+          },
+          "unknown": {
+            "defer": 40,
+            "placed_unknown": 132
+          }
+        },
+        "default": {
+          "editorial": {
+            "defer": 26
+          },
+          "joined": {
+            "defer": 5,
+            "exact": 1
+          },
+          "printed": {
+            "defer": 29,
+            "exact": 928,
+            "extra": 1,
+            "nearOnly": 1
+          },
+          "unknown": {
+            "defer": 80,
+            "placed_unknown": 92
+          }
+        },
+        "firstProposal": {
+          "editorial": {
+            "exact": 25,
+            "nearOnly": 1,
+            "partial": 1
+          },
+          "joined": {
+            "exact": 6
+          },
+          "printed": {
+            "exact": 957,
+            "extra": 1,
+            "nearOnly": 1
+          },
+          "unknown": {
+            "defer": 40,
+            "placed_unknown": 132
+          }
+        }
+      },
+      "Folio": {
+        "allSuggestions": {
+          "editorial": {
+            "exact": 25,
+            "nearOnly": 1,
+            "partial": 1
+          },
+          "joined": {
+            "exact": 6
+          },
+          "printed": {
+            "exact": 958
+          },
+          "unknown": {
+            "defer": 40,
+            "placed_unknown": 132
+          }
+        },
+        "default": {
+          "editorial": {
+            "defer": 26
+          },
+          "joined": {
+            "defer": 5,
+            "exact": 1
+          },
+          "printed": {
+            "defer": 20,
+            "exact": 938
+          },
+          "unknown": {
+            "defer": 80,
+            "placed_unknown": 92
+          }
+        },
+        "firstProposal": {
+          "editorial": {
+            "exact": 25,
+            "nearOnly": 1,
+            "partial": 1
+          },
+          "joined": {
+            "exact": 6
+          },
+          "printed": {
+            "exact": 958
+          },
+          "unknown": {
+            "defer": 40,
+            "placed_unknown": 132
+          }
+        }
+      },
+      "Gamma": {
+        "allSuggestions": {
+          "editorial": {
+            "disjoint": 1,
+            "exact": 1,
+            "extra": 14,
+            "nearOnly": 22,
+            "partial": 3,
+            "shift": 7
+          },
+          "joined": {
+            "exact": 6
+          },
+          "printed": {
+            "disjoint": 1,
+            "exact": 887,
+            "extra": 1,
+            "nearOnly": 69,
+            "page": 1,
+            "partial": 68
+          },
+          "unknown": {
+            "defer": 6,
+            "placed_unknown": 166
+          }
+        },
+        "default": {
+          "editorial": {
+            "disjoint": 1,
+            "exact": 1,
+            "extra": 14,
+            "nearOnly": 22,
+            "partial": 3,
+            "shift": 7
+          },
+          "joined": {
+            "exact": 6
+          },
+          "printed": {
+            "disjoint": 1,
+            "exact": 887,
+            "extra": 1,
+            "nearOnly": 69,
+            "page": 1,
+            "partial": 68
+          },
+          "unknown": {
+            "defer": 6,
+            "placed_unknown": 166
+          }
+        },
+        "plain": {
+          "editorial": {
+            "defer": 25,
+            "exact": 1
+          },
+          "joined": {
+            "exact": 6
+          },
+          "printed": {
+            "defer": 2,
+            "exact": 886,
+            "extra": 1,
+            "nearOnly": 69,
+            "page": 1,
+            "partial": 68
+          },
+          "unknown": {
+            "defer": 52,
+            "placed_unknown": 120
+          }
+        }
+      },
+      "n": 1162,
+      "printedByPaper": {
+        "fa00": {
+          "Desk": 55,
+          "Folio": 55,
+          "Gamma": 49,
+          "n": 55
+        },
+        "fa01": {
+          "Desk": 55,
+          "Folio": 55,
+          "Gamma": 47,
+          "n": 55
+        },
+        "fa02": {
+          "Desk": 51,
+          "Folio": 51,
+          "Gamma": 49,
+          "n": 51
+        },
+        "fa03": {
+          "Desk": 42,
+          "Folio": 46,
+          "Gamma": 45,
+          "n": 50
+        },
+        "fa04": {
+          "Desk": 50,
+          "Folio": 50,
+          "Gamma": 47,
+          "n": 50
+        },
+        "fa05": {
+          "Desk": 5,
+          "Folio": 5,
+          "Gamma": 5,
+          "n": 6
+        },
+        "fa11": {
+          "Desk": 50,
+          "Folio": 50,
+          "Gamma": 47,
+          "n": 50
+        },
+        "fa12": {
+          "Desk": 59,
+          "Folio": 59,
+          "Gamma": 55,
+          "n": 59
+        },
+        "fa13": {
+          "Desk": 49,
+          "Folio": 49,
+          "Gamma": 38,
+          "n": 50
+        },
+        "fa14": {
+          "Desk": 49,
+          "Folio": 49,
+          "Gamma": 48,
+          "n": 50
+        },
+        "fa15": {
+          "Desk": 52,
+          "Folio": 52,
+          "Gamma": 48,
+          "n": 52
+        },
+        "fa21": {
+          "Desk": 35,
+          "Folio": 35,
+          "Gamma": 41,
+          "n": 46
+        },
+        "fa22": {
+          "Desk": 55,
+          "Folio": 55,
+          "Gamma": 53,
+          "n": 55
+        },
+        "fa23": {
+          "Desk": 57,
+          "Folio": 58,
+          "Gamma": 55,
+          "n": 58
+        },
+        "fa24": {
+          "Desk": 33,
+          "Folio": 33,
+          "Gamma": 35,
+          "n": 35
+        },
+        "fa25": {
+          "Desk": 57,
+          "Folio": 57,
+          "Gamma": 53,
+          "n": 57
+        },
+        "fa30": {
+          "Desk": 43,
+          "Folio": 43,
+          "Gamma": 41,
+          "n": 43
+        },
+        "fa31": {
+          "Desk": 28,
+          "Folio": 33,
+          "Gamma": 31,
+          "n": 33
+        },
+        "fa32": {
+          "Desk": 48,
+          "Folio": 48,
+          "Gamma": 47,
+          "n": 48
+        },
+        "fa35": {
+          "Desk": 55,
+          "Folio": 55,
+          "Gamma": 53,
+          "n": 55
+        }
+      },
+      "printedTransitions": {
+        "defer->defer": 20,
+        "defer->exact": 9,
+        "exact->exact": 928,
+        "extra->exact": 1
+      }
+    },
+    "developmentSupplement": {
+      "Desk": {
+        "allSuggestions": {
+          "editorial": {
+            "exact": 5
+          },
+          "joined": {
+            "exact": 2
+          },
+          "printed": {
+            "exact": 206
+          },
+          "unknown": {
+            "defer": 4,
+            "placed_unknown": 20
+          }
+        },
+        "default": {
+          "editorial": {
+            "defer": 5
+          },
+          "joined": {
+            "defer": 2
+          },
+          "printed": {
+            "defer": 8,
+            "exact": 198
+          },
+          "unknown": {
+            "defer": 12,
+            "placed_unknown": 12
+          }
+        },
+        "firstProposal": {
+          "editorial": {
+            "exact": 5
+          },
+          "joined": {
+            "exact": 2
+          },
+          "printed": {
+            "exact": 206
+          },
+          "unknown": {
+            "defer": 4,
+            "placed_unknown": 20
+          }
+        }
+      },
+      "Folio": {
+        "allSuggestions": {
+          "editorial": {
+            "exact": 5
+          },
+          "joined": {
+            "exact": 2
+          },
+          "printed": {
+            "exact": 206
+          },
+          "unknown": {
+            "defer": 4,
+            "placed_unknown": 20
+          }
+        },
+        "default": {
+          "editorial": {
+            "defer": 5
+          },
+          "joined": {
+            "defer": 2
+          },
+          "printed": {
+            "defer": 3,
+            "exact": 203
+          },
+          "unknown": {
+            "defer": 12,
+            "placed_unknown": 12
+          }
+        },
+        "firstProposal": {
+          "editorial": {
+            "exact": 5
+          },
+          "joined": {
+            "exact": 2
+          },
+          "printed": {
+            "exact": 206
+          },
+          "unknown": {
+            "defer": 4,
+            "placed_unknown": 20
+          }
+        }
+      },
+      "Gamma": {
+        "allSuggestions": {
+          "editorial": {
+            "exact": 1,
+            "extra": 3,
+            "nearOnly": 3,
+            "shift": 1
+          },
+          "joined": {
+            "exact": 2
+          },
+          "printed": {
+            "exact": 191,
+            "nearOnly": 15,
+            "partial": 15
+          },
+          "unknown": {
+            "placed_unknown": 24
+          }
+        },
+        "default": {
+          "editorial": {
+            "exact": 1,
+            "extra": 3,
+            "nearOnly": 3,
+            "shift": 1
+          },
+          "joined": {
+            "exact": 2
+          },
+          "printed": {
+            "exact": 191,
+            "nearOnly": 15,
+            "partial": 15
+          },
+          "unknown": {
+            "placed_unknown": 24
+          }
+        },
+        "plain": {
+          "editorial": {
+            "defer": 5
+          },
+          "joined": {
+            "exact": 2
+          },
+          "printed": {
+            "exact": 191,
+            "nearOnly": 15,
+            "partial": 15
+          },
+          "unknown": {
+            "defer": 9,
+            "placed_unknown": 15
+          }
+        }
+      },
+      "n": 237,
+      "printedByPaper": {
+        "fa10": {
+          "Desk": 44,
+          "Folio": 44,
+          "Gamma": 38,
+          "n": 44
+        },
+        "fa20": {
+          "Desk": 48,
+          "Folio": 48,
+          "Gamma": 49,
+          "n": 50
+        },
+        "fa33": {
+          "Desk": 52,
+          "Folio": 57,
+          "Gamma": 55,
+          "n": 57
+        },
+        "fa34": {
+          "Desk": 54,
+          "Folio": 54,
+          "Gamma": 49,
+          "n": 55
+        }
+      },
+      "printedTransitions": {
+        "defer->defer": 3,
+        "defer->exact": 5,
+        "exact->exact": 198
+      }
+    },
+    "developmentTotal": {
+      "Desk": {
+        "allSuggestions": {
+          "editorial": {
+            "exact": 30,
+            "nearOnly": 1,
+            "partial": 1
+          },
+          "joined": {
+            "exact": 8
+          },
+          "printed": {
+            "exact": 1163,
+            "extra": 1,
+            "nearOnly": 1
+          },
+          "unknown": {
+            "defer": 44,
+            "placed_unknown": 152
+          }
+        },
+        "default": {
+          "editorial": {
+            "defer": 31
+          },
+          "joined": {
+            "defer": 7,
+            "exact": 1
+          },
+          "printed": {
+            "defer": 37,
+            "exact": 1126,
+            "extra": 1,
+            "nearOnly": 1
+          },
+          "unknown": {
+            "defer": 92,
+            "placed_unknown": 104
+          }
+        },
+        "firstProposal": {
+          "editorial": {
+            "exact": 30,
+            "nearOnly": 1,
+            "partial": 1
+          },
+          "joined": {
+            "exact": 8
+          },
+          "printed": {
+            "exact": 1163,
+            "extra": 1,
+            "nearOnly": 1
+          },
+          "unknown": {
+            "defer": 44,
+            "placed_unknown": 152
+          }
+        }
+      },
+      "Folio": {
+        "allSuggestions": {
+          "editorial": {
+            "exact": 30,
+            "nearOnly": 1,
+            "partial": 1
+          },
+          "joined": {
+            "exact": 8
+          },
+          "printed": {
+            "exact": 1164
+          },
+          "unknown": {
+            "defer": 44,
+            "placed_unknown": 152
+          }
+        },
+        "default": {
+          "editorial": {
+            "defer": 31
+          },
+          "joined": {
+            "defer": 7,
+            "exact": 1
+          },
+          "printed": {
+            "defer": 23,
+            "exact": 1141
+          },
+          "unknown": {
+            "defer": 92,
+            "placed_unknown": 104
+          }
+        },
+        "firstProposal": {
+          "editorial": {
+            "exact": 30,
+            "nearOnly": 1,
+            "partial": 1
+          },
+          "joined": {
+            "exact": 8
+          },
+          "printed": {
+            "exact": 1164
+          },
+          "unknown": {
+            "defer": 44,
+            "placed_unknown": 152
+          }
+        }
+      },
+      "Gamma": {
+        "allSuggestions": {
+          "editorial": {
+            "disjoint": 1,
+            "exact": 2,
+            "extra": 17,
+            "nearOnly": 25,
+            "partial": 3,
+            "shift": 8
+          },
+          "joined": {
+            "exact": 8
+          },
+          "printed": {
+            "disjoint": 1,
+            "exact": 1078,
+            "extra": 1,
+            "nearOnly": 84,
+            "page": 1,
+            "partial": 83
+          },
+          "unknown": {
+            "defer": 6,
+            "placed_unknown": 190
+          }
+        },
+        "default": {
+          "editorial": {
+            "disjoint": 1,
+            "exact": 2,
+            "extra": 17,
+            "nearOnly": 25,
+            "partial": 3,
+            "shift": 8
+          },
+          "joined": {
+            "exact": 8
+          },
+          "printed": {
+            "disjoint": 1,
+            "exact": 1078,
+            "extra": 1,
+            "nearOnly": 84,
+            "page": 1,
+            "partial": 83
+          },
+          "unknown": {
+            "defer": 6,
+            "placed_unknown": 190
+          }
+        },
+        "plain": {
+          "editorial": {
+            "defer": 30,
+            "exact": 1
+          },
+          "joined": {
+            "exact": 8
+          },
+          "printed": {
+            "defer": 2,
+            "exact": 1077,
+            "extra": 1,
+            "nearOnly": 84,
+            "page": 1,
+            "partial": 83
+          },
+          "unknown": {
+            "defer": 61,
+            "placed_unknown": 135
+          }
+        }
+      },
+      "n": 1399,
+      "printedByPaper": {
+        "fa00": {
+          "Desk": 55,
+          "Folio": 55,
+          "Gamma": 49,
+          "n": 55
+        },
+        "fa01": {
+          "Desk": 55,
+          "Folio": 55,
+          "Gamma": 47,
+          "n": 55
+        },
+        "fa02": {
+          "Desk": 51,
+          "Folio": 51,
+          "Gamma": 49,
+          "n": 51
+        },
+        "fa03": {
+          "Desk": 42,
+          "Folio": 46,
+          "Gamma": 45,
+          "n": 50
+        },
+        "fa04": {
+          "Desk": 50,
+          "Folio": 50,
+          "Gamma": 47,
+          "n": 50
+        },
+        "fa05": {
+          "Desk": 5,
+          "Folio": 5,
+          "Gamma": 5,
+          "n": 6
+        },
+        "fa10": {
+          "Desk": 44,
+          "Folio": 44,
+          "Gamma": 38,
+          "n": 44
+        },
+        "fa11": {
+          "Desk": 50,
+          "Folio": 50,
+          "Gamma": 47,
+          "n": 50
+        },
+        "fa12": {
+          "Desk": 59,
+          "Folio": 59,
+          "Gamma": 55,
+          "n": 59
+        },
+        "fa13": {
+          "Desk": 49,
+          "Folio": 49,
+          "Gamma": 38,
+          "n": 50
+        },
+        "fa14": {
+          "Desk": 49,
+          "Folio": 49,
+          "Gamma": 48,
+          "n": 50
+        },
+        "fa15": {
+          "Desk": 52,
+          "Folio": 52,
+          "Gamma": 48,
+          "n": 52
+        },
+        "fa20": {
+          "Desk": 48,
+          "Folio": 48,
+          "Gamma": 49,
+          "n": 50
+        },
+        "fa21": {
+          "Desk": 35,
+          "Folio": 35,
+          "Gamma": 41,
+          "n": 46
+        },
+        "fa22": {
+          "Desk": 55,
+          "Folio": 55,
+          "Gamma": 53,
+          "n": 55
+        },
+        "fa23": {
+          "Desk": 57,
+          "Folio": 58,
+          "Gamma": 55,
+          "n": 58
+        },
+        "fa24": {
+          "Desk": 33,
+          "Folio": 33,
+          "Gamma": 35,
+          "n": 35
+        },
+        "fa25": {
+          "Desk": 57,
+          "Folio": 57,
+          "Gamma": 53,
+          "n": 57
+        },
+        "fa30": {
+          "Desk": 43,
+          "Folio": 43,
+          "Gamma": 41,
+          "n": 43
+        },
+        "fa31": {
+          "Desk": 28,
+          "Folio": 33,
+          "Gamma": 31,
+          "n": 33
+        },
+        "fa32": {
+          "Desk": 48,
+          "Folio": 48,
+          "Gamma": 47,
+          "n": 48
+        },
+        "fa33": {
+          "Desk": 52,
+          "Folio": 57,
+          "Gamma": 55,
+          "n": 57
+        },
+        "fa34": {
+          "Desk": 54,
+          "Folio": 54,
+          "Gamma": 49,
+          "n": 55
+        },
+        "fa35": {
+          "Desk": 55,
+          "Folio": 55,
+          "Gamma": 53,
+          "n": 55
+        }
+      },
+      "printedTransitions": {
+        "defer->defer": 23,
+        "defer->exact": 14,
+        "exact->exact": 1126,
+        "extra->exact": 1
+      }
+    }
+  },
+  "testBuild": "68e750b1a96ff19d96ba107d5c00a77006b95e71f37de68b15a500fc0ac3ce8e"
+}

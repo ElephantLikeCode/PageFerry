@@ -1,6 +1,6 @@
 # 页渡 · 引文校勘实验版
 
-[试用说明](START-HERE.txt)　[构建基础阅读器](../build.md)　[回到项目](../../README.md)
+[下载预览版](https://github.com/ElephantLikeCode/PageFerry/releases/download/folio-preview-1/PageFerry-Folio.zip)　[试用说明](START-HERE.txt)　[研究结果与反例](study.zh.md)　[构建基础阅读器](../build.md)　[回到项目](../../README.md)
 
 ## 先看一处可能改变结论的改动
 
