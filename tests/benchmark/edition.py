@@ -24,6 +24,10 @@ def materialize(ver,start=None):
     for k,v in records[order[0]]['sources'].items():
         f=(start/k).resolve()
         require(start in f.parents,k)
+        # The online package now points to the public repository and a
+        # library-specific README. Reconstruct the recorded manifest verbatim.
+        if k=='moon.mod' and start==root:
+            f=folder/'fixtures'/'moon.mod.0.9.9.txt'
         val=f.read_bytes().replace(b'\r\n',b'\n')
         require(digest(val)==v,k)
         data[k]=val

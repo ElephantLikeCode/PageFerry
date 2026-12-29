@@ -1,0 +1,65 @@
+# 构建与复验
+
+从项目根目录执行。以下命令不需要用户文档、用户数据、MoonBit365 账号或发布权限。首次下载编译器和 npm 依赖需要联网。
+
+## 独立使用 MoonBit
+
+```sh
+moon check --target js
+moon check --target wasm-gc
+moon test --target js
+moon test --target wasm-gc
+moon run cmd/walkthrough --target wasm-gc
+python tools/check_module.py
+```
+
+最后一条命令用 Python 3.10 以上版本和 MoonBit 工具链生成本地模块包，检查内容，在空目录解开包，分别用两个后端运行测试和示例。它不登录或上传。示例输出应保留第一页的同句备选，同时把第二页由「需要」改成「无需」的条款交给读者判断。
+
+模块的 [API 说明](../README.moon.md) 与浏览器入口分开。打包范围由 [发布过滤文件](../.moonignore) 和 [独立检查](../tools/check_module.py) 共同约束。包内有核心库、白盒测试、示例、接口、说明和许可证。仓库另有浏览器桥接测试，所以完整工程和模块包的测试数量不同。
+
+## 基础阅读器
+
+```sh
+npm ci --ignore-scripts --omit=optional --no-audit --no-fund
+npm test
+npm run build
+node tests/desk.mjs
+```
+
+最后一项用本机 Chrome 离线读取两版虚构的社区服务指南，检查 12 条复用原句的改写、候选切换、导出记录和带批注副本。可设置 `PAGEFERRY_BROWSER=msedge`。PowerShell 若不允许调用 npm 脚本，可用 `npm.cmd`。
+
+`dist/PageFerry.html` 是 0.9.9 基础阅读器。双栏版在此基础上加入若干经独立核查的扩展。只有 `dist/PageFerry-Desk.html` 对应首页展示的 360 条内置交接记录。`qa/` 下的文件带测试接口，请勿分发。
+
+## 重现离线双栏版
+
+记录环境为 Windows x64、Moon 0.1.20261218 (6ec65ea)、moonc v1.0.0-rc3+59b6157b9、Node.js 22.11.0、npm 10.9.0 和 Python 3.12。先按上一节安装依赖。源码和所有中间产物均按原有摘要核对。若其他版本的编译器或压缩库产生不同字节，扩展构建会停止。可独立构建基础阅读器。保留原摘要，避免把其他构建的结果当作已测版本的证据。
+
+```sh
+moon build --target js --release
+node tools/pack.mjs
+node tools/pack.mjs --qa
+python tools/experiments.py
+node tools/reader.mjs
+node tools/zotero.mjs
+node tools/print.mjs
+node tools/plate.mjs
+node tools/guard.mjs
+node tools/letters.mjs
+node tools/proof.mjs
+node tools/desk.mjs
+node tests/proof.mjs --desk --sample
+```
+
+安装 [研究依赖](../tests/requirements.txt) 后可以通过另一套 PDF 实现检查导出副本。推荐使用独立的 Python 虚拟环境。此步不需要获取外部论文。
+
+```sh
+python tests/inbox_check.py qa/desk-ui-sample/inbox1360.pdf qa/desk-ui-sample/inbox375.pdf
+```
+
+同一份演示在两个窗口分别执行。每次导出应有 310 条位置和文字均匹配。待办的 50 条中有 10 条内容改写、16 条目标重复、16 条目标缺失，另有 8 条可定位但被留待核对。这是同一份虚构样例的回归测试。
+
+## 研究记录
+
+运行 `node tools/results.mjs`、`node tools/brief.mjs`、`node tools/workload.mjs` 可以从仓库内的结果生成三份离线报告。原始出版物、个人文件及第三方程序不随仓库发布。逐项说明见[研究目录](../tests/benchmark/README.md)。
+
+[自动检查](../.github/workflows/verify.yml) 在 Linux 上使用当前稳定编译器，覆盖核心、模块包、JS 接口、基础版的离线 PDF 导出及历史源文件校验。双栏版的固定构建和两种视口下的独立读回是发布前的额外检查。

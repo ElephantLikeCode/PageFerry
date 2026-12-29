@@ -1,0 +1,13 @@
+// Generated file, DON'T EDIT IT
+package "ElephantLikeCode/page_ferry/bridge/carryover"
+
+// Values
+pub fn continuous_section(FixedArray[Double], FixedArray[Double], FixedArray[Double], Int32, Int32, Int32, Int32) -> Int32
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

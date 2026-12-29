@@ -1,0 +1,13 @@
+// Generated file, DON'T EDIT IT
+package "ElephantLikeCode/page_ferry/bridge/series"
+
+// Values
+pub fn serial_pair(FixedArray[Double], FixedArray[Double], FixedArray[Double], Int32, Int32, Int32, Int32) -> Bool
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

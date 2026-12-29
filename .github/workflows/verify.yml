@@ -1,0 +1,51 @@
+name: Check, build and test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pageferry-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '22.11.0'
+          package-manager-cache: false
+      - name: Install the stable MoonBit toolchain
+        run: |
+          curl --fail --silent --show-error --location --retry 3 \
+            https://cli.moonbitlang.com/install/unix.sh -o "$RUNNER_TEMP/install-moon.sh"
+          bash "$RUNNER_TEMP/install-moon.sh"
+          echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
+      - name: Check the library and its browser adapters
+        run: |
+          moon version --all
+          moon check --target js
+          moon check --target wasm-gc
+      - name: Test the installable archive without the browser or lab
+        run: python3 tools/check_module.py
+      - name: Test both targets and the JS bridge
+        run: |
+          npm ci --ignore-scripts --omit=optional --no-audit --no-fund
+          npm test
+      - name: Build the base reader and check an offline PDF export
+        run: |
+          npm run build
+          node tests/desk.mjs
+          test -s qa/desk-approved.pdf
+          test -s qa/desk-report.html
+      - name: Check the recorded study inputs
+        run: python3 tests/benchmark/edition.py 0.5.8

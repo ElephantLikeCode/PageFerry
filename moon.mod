@@ -2,7 +2,9 @@ name = "ElephantLikeCode/page_ferry"
 
 version = "0.9.9"
 
-readme = "README.md"
+readme = "README.moon.md"
+
+repository = "https://github.com/ElephantLikeCode/PageFerry"
 
 license = "Apache-2.0"
 

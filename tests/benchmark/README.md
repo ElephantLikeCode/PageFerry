@@ -14,12 +14,23 @@ library. The QA and portable builds share a matching engine and writer.
 Only the former exposes programmatic test hooks. Use a trusted source tree.
 
 ```sh
+python tests/benchmark/edition.py 0.5.8
+cd local/edition-0.5.8
 npm ci --omit=optional --ignore-scripts --no-audit --no-fund
-npm run build
+moon build --target js --release
+node tools/pack.mjs
 node tools/pack.mjs --qa
+cd ../..
+python tests/benchmark/edition.py 0.5.8 --verify
 python -m pip install -r tests/requirements.txt
 python tests/benchmark/reproduce.py ar36 --manifest
 ```
+
+Historical replay uses the recorded module manifest in
+[`fixtures`](fixtures/moon.mod.0.9.9.txt). The public module now points to
+a separate library guide. Its metadata must not change the study receipts.
+Every historical source and both outputs are checked against the original
+digests. See the [build notes](../../docs/build.md) for the tested toolchain.
 
 The last command just prints the three required names, URLs and SHA-256
 hashes. Put matching copies in one folder and run one of the following.
