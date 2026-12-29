@@ -1,6 +1,6 @@
 # 页渡 · 引文校勘实验版
 
-[下载预览版](https://github.com/ElephantLikeCode/PageFerry/releases/download/folio-preview-1/PageFerry-Folio.zip)　[试用说明](START-HERE.txt)　[研究结果与反例](study.zh.md)　[构建基础阅读器](../build.md)　[回到项目](../../README.md)
+[下载预览版](https://github.com/ElephantLikeCode/PageFerry/releases/download/folio-preview-1/PageFerry-Folio.zip)　[试用说明](START-HERE.txt)　[研究结果与反例](study.zh.md)　[MoonBit 移植复验](citation-port.zh.md)　[构建基础阅读器](../build.md)　[回到项目](../../README.md)
 
 ## 先看一处可能改变结论的改动
 
@@ -24,7 +24,7 @@
 
 ## 复验
 
-按照[构建说明](../build.md)准备固定版本的工具链并生成 Desk 和 QA 文件。下列命令在仓库根目录执行。构建器分别核对两份基础文件的 SHA-256，并检查实验阅读器和评测页中的匹配代码一致。公开 HTML 不带评测接口。
+按照[构建说明](../build.md)准备固定版本的工具链并生成 Desk 和 QA 文件。下列命令在仓库根目录执行。构建器分别核对两份基础文件的 SHA-256，并检查实验阅读器和评测页中的匹配代码一致。公开 HTML 不带评测接口。复现预览版 1 时使用对应发布标签。主分支使用 0.10.0 引文模块，评测程序会按构建摘要分开保存两版结果。
 
 ```sh
 python tools/build_offline.py
@@ -36,7 +36,7 @@ python tests/inbox_check.py qa/folio-ui-sample/inbox1360.pdf qa/folio-ui-sample/
 python tools/folio_package.py
 ```
 
-测试在离线、临时 Chromium 上下文运行。举例用的两版论文由 [folio-paper.mjs](../../tools/folio-paper.mjs) 生成。单独的 [MoonBit 检查](../../bridge/folio/folio.mbt)对不同的编译目标使用同一批测试。PDF 解析和写入分别用 PDF.js 和 pdf-lib。
+测试在离线、临时 Chromium 上下文运行。举例用的两版论文由 [folio-paper.mjs](../../tools/folio-paper.mjs) 生成。独立的 [MoonBit 引文库](../../citation/)对不同的编译目标使用同一批测试。PDF 解析和写入分别用 PDF.js 和 pdf-lib。
 
 ### 独立样本的准备与回读
 

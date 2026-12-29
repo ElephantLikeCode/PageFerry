@@ -4,6 +4,8 @@
 
 PageFerry brings embedded PDF highlights, comments and replies into a new edition. The interface is in Chinese. An offline version is also available.
 
+For text alone, run `moon run cmd/quote --target wasm-gc` from the repository root. The [MoonBit API](../README.moon.md) returns offsets into your original strings, alternative locations and nearby changes. No browser or PDF engine is required.
+
 **[Download Desk and Practice](https://github.com/ElephantLikeCode/PageFerry/releases/download/desk-0.9.9/PageFerry-Desk.zip)** · [MoonBit library](../README.moon.md) · [Source and tests](../README.md)
 
 ## Current local package

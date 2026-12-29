@@ -6,7 +6,7 @@
 
 页渡比对两个版本，把能核实位置的批注批量迁移到新副本。文字改过、上下文对不上、同一句出现在多处时，可以并排查看原文和候选，自己决定保留哪一条。
 
-**[独立运行 MoonBit 核心库](#独立运行-moonbit-核心库)**　用 `moon run cmd/walkthrough --target wasm-gc` 试一条容易贴错的批注。只需 MoonBit 工具链，无需准备 PDF。
+**[独立运行 MoonBit 核心库](#独立运行-moonbit-核心库)**　用 `moon run cmd/quote --target wasm-gc` 看一句引文换页后，旁边的数值如何改变。也能换成自己的文字，无需 PDF、浏览器或 npm。
 
 **[下载 Folio 引文校勘预览版 ZIP](https://github.com/ElephantLikeCode/PageFerry/releases/download/folio-preview-1/PageFerry-Folio.zip)**　[校样演示](docs/folio/README.md)　[48 篇论文复验](docs/folio/study.zh.md)　[引文对照样例](docs/folio/concordance.md)
 
@@ -48,23 +48,27 @@
 
 ## 独立运行 MoonBit 核心库
 
-[ElephantLikeCode/page_ferry](README.moon.md) 接受分好页的文字、行首位置和选区。用 MoonBit 工具链在仓库根目录运行[示例](cmd/walkthrough/main.mbt)。新版第 1 页保留原句，但业务窗口不同。第 2 页把「需要」改成「无需」，前后两行与旧版一致。程序把第 2 页列为第一候选，打印这两行依据，也保留第 1 页供比较。
+[ElephantLikeCode/page_ferry](README.moon.md) 包含定位、引文校勘和纯文本接口。在仓库根目录运行下面的命令，第一条会显示两段原文、实际页序和 `3.2 → 5.2`。第二条展示另一种陷阱。新版第一页保留了旧句，业务窗口却不同。第二页把「需要」改成「无需」，前后两行与旧版一致，程序把它列为第一候选。
 
 ```sh
+moon run cmd/quote --target wasm-gc
 moon run cmd/walkthrough --target wasm-gc
 moon test --target js
 moon test --target wasm-gc
 ```
 
+[换成自己的引文](docs/moonbit.zh.md) · [纯文本接口](plaintext/pkg.generated.mbti) · [校勘接口](citation/pkg.generated.mbti) · [打包范围](.moonignore)
+
 | 代码入口 | 负责的工作 |
 | --- | --- |
 | [定位](locate.mbt) · [证据](evidence.mbt) · [差异](compare.mbt) | 找候选、核对上下文、显示改动 |
 | [几何](geometry.mbt) · [归属](page_ownership.mbt) · [复核](review.mbt) | 生成选区、处理冲突、分配复核任务 |
+| [纯文本](plaintext/) · [引文检查](citation/) · [命令行](cmd/quote/) | 找回原文偏移，区分选区变化和上下文变化，检查印刷页码与出版行，生成引文对照 |
 | [接口](pkg.generated.mbti) · [独立示例](cmd/walkthrough/main.mbt) · [桥接](bridge/api.mbt) | 供 MoonBit 应用和浏览器调用 |
 | [浏览器](web/) · [构建](docs/build.md) | JavaScript 通过 PDF.js 读取、通过 pdf-lib 写入，负责交互和部分版式复核。 |
 | [实验脚本](tests/benchmark/) · [打包检查](tools/check_module.py) | Python 准备评测材料、独立回读结果，并验证核心库的发布包。 |
 
-阅读器通过 [MoonBit 桥接层](bridge/api.mbt) 调用同一个 `locate` 函数。要复验库能否独立运行，可执行 `python tools/check_module.py`。它运行 `moon package`，在临时目录只解开核心库、示例及配套文件，分别测试 JavaScript 和 Wasm GC 两个编译目标，再运行上述示例。
+阅读器通过 [MoonBit 桥接层](bridge/api.mbt) 调用同一个 `locate` 函数。要复验库能否独立运行，可执行 `python tools/check_module.py`。它运行 `moon package`，在临时目录只解开核心库、示例及配套文件，分别测试 JavaScript 和 Wasm GC 两个编译目标，再用两种目标实测命令行输出。仓库另含浏览器、研究脚本和历史复验资料，这些均不随 MoonBit 模块发布。
 
 [算法说明](docs/architecture.md) · [构建与验证](docs/build.md) · [持续集成](https://github.com/ElephantLikeCode/PageFerry/actions/workflows/verify.yml) · [贡献指南](CONTRIBUTING.md)
 
