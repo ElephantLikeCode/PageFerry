@@ -1,12 +1,56 @@
 // Generated file, DON'T EDIT IT
 package "ElephantLikeCode/page_ferry/bridge/folio"
 
-// Values
-pub fn abstract_record(String, String, String, String, String, String, String, String) -> Bool
+import {
+  "ElephantLikeCode/page_ferry/citation",
+}
 
-pub fn folio_series(Int32, String, String, String, String, String) -> Bool
+// Values
+pub fn append(@citation.PageSeries, Int32, String, FixedArray[Int32], FixedArray[Double], FixedArray[Double], Double) -> Bool
+
+pub fn changed(String, String) -> Bool
+
+pub fn close_quad(FixedArray[Double], FixedArray[Double]) -> Bool
+
+pub fn cover(String, Int32, Int32) -> FixedArray[Int32]
+
+pub fn ending(String, Int32, Int32) -> Bool
+
+pub fn expects(@citation.PageSeries, Int32, String, Int32, FixedArray[Int32]) -> Bool
+
+pub fn explain(String, Bool, Bool) -> String
+
+pub fn first(@citation.PageSeries) -> Int32
+
+pub fn heading(String, String, Int32, Int32, Int32, Int32) -> Bool
+
+pub fn literal(String) -> String
+
+pub fn make_index(FixedArray[String]) -> @citation.PassageIndex
+
+pub fn moved(String, String) -> Bool
+
+pub fn number_change(String, String) -> String
+
+pub fn offset(@citation.AbstractSite?) -> Int32
 
 pub fn paired_passage(String, String, String, String, String, String) -> Bool
+
+pub fn passage(String, String, String) -> String
+
+pub fn plan(String, String, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Bool) -> FixedArray[Int32]
+
+pub fn proof(@citation.AbstractSite?, @citation.AbstractSite?, String, String, String, String) -> String
+
+pub fn report(String) -> String
+
+pub fn same_boundary(FixedArray[Double], Int32, Int32, FixedArray[Double], Int32, Int32, String, String) -> Bool
+
+pub fn series(Int32, Bool) -> @citation.PageSeries
+
+pub fn site(String, FixedArray[String], FixedArray[Int32], Int32, Int32) -> @citation.AbstractSite?
+
+pub fn unique(@citation.PassageIndex, String) -> Bool
 
 // Errors
 

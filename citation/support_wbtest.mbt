@@ -1,5 +1,5 @@
 ///|
-test "a printed sequence, not a singleton numeric section label" {
+test "a five-sheet printed sequence rejects standalone numeric section labels" {
   assert_true(folio_series(16, "14", "15", "16", "17", "18"))
   assert_false(folio_series(16, "14", "15", "16", "16", "18"))
   assert_false(folio_series(16, "14", "15", "016", "17", "18"))

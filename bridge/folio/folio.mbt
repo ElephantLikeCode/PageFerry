@@ -1,58 +1,53 @@
 ///|
-/// Printed numerals can be headings or quantities. A single page does not
-/// establish a folio. Only accept five independently extracted leaf numbers
-/// in reading order, all agreeing with the physical sequence.
-#export_name("folioSeries")
-pub fn folio_series(
-  center : Int32,
-  a : String,
-  b : String,
-  c : String,
-  d : String,
-  e : String,
+/// Keep the reader's PDF objects on the JavaScript side. Opaque handles
+/// carry only the data needed for a single text or page-level check.
+#export_name("pageSeries")
+pub fn series(start : Int32, trailing : Bool) -> @citation.PageSeries {
+  @citation.PageSeries::new(start, if trailing { Trailing } else { Leading })
+}
+
+///|
+#export_name("expectsLabel")
+pub fn expects(
+  s : @citation.PageSeries,
+  index : Int32,
+  label : String,
+  units : Int32,
+  lines : FixedArray[Int32],
 ) -> Bool {
-  if center < 3 || center > 9997 {
-    return false
-  }
-  let items = [a, b, c, d, e]
-  for i in 0..<5 {
-    if items[i] != (center + i - 2).to_string() {
-      return false
-    }
-  }
-  true
+  s.expects(index, label, units, lines)
 }
 
 ///|
-fn alphabetic(code : Int32) -> Bool {
-  (code >= 65 && code <= 90) || (code >= 97 && code <= 122)
+#export_name("appendLeaf")
+pub fn append(
+  s : @citation.PageSeries,
+  index : Int32,
+  label : String,
+  lines : FixedArray[Int32],
+  g : FixedArray[Double],
+  view : FixedArray[Double],
+  unit : Double,
+) -> Bool {
+  s.append(index, label, lines, g, view, unit)
 }
 
 ///|
-/// Require distinct prose on both sides. Punctuation, ordering, signs,
-/// case, and printed word boundaries must round trip without edits.
-fn flank(s : String, other : String) -> Bool {
-  if s != other || s.length() < 80 || s.length() > 300 {
-    return false
-  }
-  let mut letters = 0
-  let mut words = 0
-  let mut word = false
-  for i in 0..<s.length() {
-    let c = s[i].to_int()
-    let inside = alphabetic(c)
-    if inside {
-      letters += 1
-      if !word {
-        words += 1
-      }
-    }
-    if c < 32 || (c >= 8234 && c <= 8238) || (c >= 8294 && c <= 8297) {
-      return false
-    }
-    word = inside
-  }
-  letters >= 50 && words >= 7
+#export_name("firstLabel")
+pub fn first(s : @citation.PageSeries) -> Int32 {
+  s.base().unwrap_or(0)
+}
+
+///|
+#export_name("passageIndex")
+pub fn make_index(pages : FixedArray[String]) -> @citation.PassageIndex {
+  @citation.PassageIndex::new(pages)
+}
+
+///|
+#export_name("uniquePassage")
+pub fn unique(index : @citation.PassageIndex, key : String) -> Bool {
+  index.classify(key) == Unique
 }
 
 ///|
@@ -65,54 +60,125 @@ pub fn paired_passage(
   before : String,
   after : String,
 ) -> Bool {
-  if quote.length() < 18 ||
-    quote.length() > 1500 ||
-    quote != other ||
-    start == finish {
-    return false
-  }
-  let mut count = 0
-  for i in 0..<quote.length() {
-    if alphabetic(quote[i].to_int()) {
-      count += 1
-    }
-  }
-  count >= 12 && flank(start, before) && flank(finish, after)
+  @citation.paired_passage(quote, other, start, finish, before, after)
 }
 
 ///|
-/// Only the metadata line is allowed to change. The caller checks the
-/// physical title page, a stable two-line title, the abstract heading,
-/// a unique target and a verified selection before this decision.
-#export_name("abstractRecord")
-pub fn abstract_record(
-  first : String,
-  second : String,
-  next_first : String,
-  next_second : String,
-  heading : String,
-  next_heading : String,
-  anchor : String,
-  next_anchor : String,
+#export_name("movedPage")
+pub fn moved(a : String, b : String) -> Bool {
+  let left : @citation.MovedPage = @json.from_json(@json.parse(a)) catch {
+    _ => return false
+  }
+  let right : @citation.MovedPage = @json.from_json(@json.parse(b)) catch {
+    _ => return false
+  }
+  @citation.moved_page(left, right)
+}
+
+///|
+#export_name("headingAlert")
+pub fn heading(
+  a : String,
+  b : String,
+  x : Int32,
+  y : Int32,
+  n : Int32,
+  m : Int32,
 ) -> Bool {
-  if first != next_first ||
-    second != next_second ||
-    first.length() < 16 ||
-    second.length() < 12 ||
-    first.length() + second.length() < 48 ||
-    first.length() + second.length() > 340 ||
-    first == second ||
-    heading != next_heading ||
-    (heading != "Abstract" && heading != "ABSTRACT") ||
-    anchor.length() < 48 ||
-    anchor != next_anchor {
-    return false
+  @citation.heading_alert(a, b, x, y, n, m)
+}
+
+///|
+#export_name("editionChange")
+pub fn changed(a : String, b : String) -> Bool {
+  @citation.edition_change(a, b) is Some(_)
+}
+
+///|
+#export_name("abstractSite")
+pub fn site(
+  stamp : String,
+  lines : FixedArray[String],
+  breaks : FixedArray[Int32],
+  start : Int32,
+  end : Int32,
+) -> @citation.AbstractSite? {
+  @citation.abstract_site(stamp, lines, breaks, start, end)
+}
+
+///|
+#export_name("abstractStart")
+pub fn offset(site : @citation.AbstractSite?) -> Int32 {
+  match site {
+    Some(s) => s.offset
+    None => -1
   }
-  let mut count = 0
-  for i in 0..<first.length() {
-    if alphabetic(first[i].to_int()) {
-      count += 1
-    }
+}
+
+///|
+#export_name("abstractProof")
+pub fn proof(
+  a : @citation.AbstractSite?,
+  b : @citation.AbstractSite?,
+  old_id : String,
+  new_id : String,
+  old_lead : String,
+  new_lead : String,
+) -> String {
+  guard a is Some(x) else { return "" }
+  guard b is Some(y) else { return "" }
+  match @citation.verify_abstract(x, y, old_id, new_id, old_lead, new_lead) {
+    Some(Publication) => "folio_publication"
+    Some(Dateline) => "folio_dateline"
+    None => ""
   }
-  count >= 12
+}
+
+///|
+#export_name("printPlan")
+pub fn plan(
+  a : String,
+  b : String,
+  p : Int32,
+  l : Int32,
+  n : Int32,
+  m : Int32,
+  x : Int32,
+  y : Int32,
+  first : Int32,
+  next : Int32,
+  ligature : Bool,
+) -> FixedArray[Int32] {
+  match @citation.print_plan(a, b, p, l, n, m, x, y, first, next, ligature) {
+    None => []
+    Some(CompareType) => [0]
+    Some(CompareRange(left, right)) => [left, right]
+  }
+}
+
+///|
+#export_name("ligatureEnding")
+pub fn ending(s : String, start : Int32, end : Int32) -> Bool {
+  @citation.ligature_ending(s, start, end)
+}
+
+///|
+#export_name("sharedBoundary")
+pub fn same_boundary(
+  a : FixedArray[Double],
+  x : Int32,
+  y : Int32,
+  b : FixedArray[Double],
+  l : Int32,
+  r : Int32,
+  old : String,
+  next : String,
+) -> Bool {
+  @citation.shared_boundary(a, x, y, b, l, r, old, next)
+}
+
+///|
+#export_name("closeQuad")
+pub fn close_quad(a : FixedArray[Double], b : FixedArray[Double]) -> Bool {
+  @citation.close_quad(a, b)
 }

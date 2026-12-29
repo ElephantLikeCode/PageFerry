@@ -12,7 +12,7 @@ const sha=v=>createHash("sha256").update(v).digest("hex");
 const read=f=>fs.readFileSync(path.join(root,f),"utf8").replace(/\r\n/g,"\n");
 const js=read("web/folio.js")+"\n"+read("web/folio-guards.js");
 const bridge=read("_build/js/release/build/bridge/folio/folio.js");
-assert(bridge.includes("folioSeries")&&!bridge.includes("</script")&&!js.includes("</script"));
+assert(bridge.includes("pageSeries")&&bridge.includes("concordance")&&!bridge.includes("</script")&&!js.includes("</script"));
 const encoded=gzipSync(bridge,{level:9}).toString("base64");
 const engines=[];
 for(const [dir,src,pin] of [
@@ -27,6 +27,8 @@ for(const [dir,src,pin] of [
     s=s.slice(0,i)+b+s.slice(i+a.length);
   }
   one('"module":"','"folio":"'+encoded+'","module":"');
+  const ready="    return {core,pdf,lib,load,coreURL};";
+  one(ready,"    citation=await loadCitations();\n"+ready);
   const at="function reprintNumber(x){";
   one(at,js+"\n"+at);
   const match='    if(row.status==="same"&&fact.exact&&!fact.uncertain){';

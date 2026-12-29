@@ -141,6 +141,7 @@ try{
      if(!book){
        assert.match(md,/自动迁移 310 条/);
        assert.match(md,/待核对 50 条/);
+       assert.equal((md.match(/ · 未定位$/gm)||[]).length,32);
        const item=md.split("### 294 · ")[1].split("### ")[0];
        assert.match(item,/旧版第 37 页 → 候选第 7 页/);
        assert.match(item,/数字有变　30 → 90/);

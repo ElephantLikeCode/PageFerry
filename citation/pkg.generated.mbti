@@ -1,0 +1,171 @@
+// Generated file, DON'T EDIT IT
+package "ElephantLikeCode/page_ferry/citation"
+
+import {
+  "moonbitlang/core/json",
+}
+
+// Values
+pub fn abstract_record(String, String, String, String, String, String, String, String) -> Bool
+
+pub fn abstract_site(String, FixedArray[String], FixedArray[Int32], Int32, Int32) -> AbstractSite?
+
+pub fn close_quad(FixedArray[Double], FixedArray[Double]) -> Bool
+
+pub fn concordance(Array[Entry]) -> String
+
+pub fn edition_change(String, String) -> EditionChange?
+
+pub fn evidence(String, Bool, Bool) -> Evidence?
+
+pub fn folio_series(Int32, String, String, String, String, String) -> Bool
+
+pub fn heading_alert(String, String, Int32, Int32, Int32, Int32) -> Bool
+
+pub fn imprint(String) -> Imprint?
+
+pub fn ligature_ending(String, Int32, Int32) -> Bool
+
+pub fn literal(String) -> String
+
+pub fn moved_page(MovedPage, MovedPage) -> Bool
+
+pub fn number_caption(String, String) -> String
+
+pub fn number_cover(String, Int32, Int32) -> NumberToken?
+
+pub fn number_edit(String, String) -> NumberEdit?
+
+pub fn page_words(String, String) -> Bool
+
+pub fn paired_passage(String, String, String, String, String, String) -> Bool
+
+pub fn passage(String, String, String) -> String
+
+pub fn print_plan(String, String, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Bool) -> PrintPlan?
+
+pub fn renumbered_range(Imprint, Imprint, Int32, Int32) -> Bool
+
+pub fn shared_boundary(FixedArray[Double], Int32, Int32, FixedArray[Double], Int32, Int32, String, String) -> Bool
+
+pub fn verify_abstract(AbstractSite, AbstractSite, String, String, String, String) -> EditionChange?
+
+// Errors
+
+// Types and methods
+pub struct AbstractSite {
+  offset : Int32
+  position : Int32
+  preceding : String
+  stamp : String
+  first : String
+  second : String
+  heading : String
+}
+
+#derive(Eq)
+pub(all) enum Decision {
+  Pending
+  Kept
+  Automatic
+  Skipped
+}
+
+#derive(Eq)
+pub(all) enum EditionChange {
+  Publication
+  Dateline
+}
+
+pub(all) struct Entry {
+  decision : Decision
+  source : Excerpt
+  target : Excerpt?
+  visual : Bool
+  proof : Evidence?
+  headings : (String, String)?
+}
+
+#derive(Eq)
+pub(all) enum Evidence {
+  Sequence
+  PageRange
+  Typography
+  StatusChange
+  DateChange
+}
+pub fn Evidence::message(Self) -> String
+
+#derive(@json.FromJson)
+pub(all) struct Excerpt {
+  first : Int32
+  last : Int32
+  text : String
+}
+
+#derive(Eq, @json.ToJson)
+pub(all) struct Imprint {
+  volume : String
+  first : Int32
+  last : Int32
+}
+
+#derive(Eq)
+pub(all) enum LabelOrder {
+  Leading
+  Trailing
+}
+
+#derive(@json.FromJson)
+pub(all) struct MovedPage {
+  page : Int32
+  start : Int32
+  boundary : Int32
+  units : Int32
+  label : String
+  printed : String
+  words : String
+  opening : String
+  closing : String
+}
+
+#derive(Eq, @json.ToJson)
+pub(all) struct NumberEdit {
+  before : NumberToken
+  after : NumberToken
+}
+
+#derive(Eq, @json.ToJson)
+pub(all) struct NumberToken {
+  start : Int32
+  end : Int32
+  text : String
+}
+
+#derive(Eq)
+pub(all) enum Occurrence {
+  Absent
+  Unique
+  Repeated
+  Unverified
+}
+
+type PageSeries
+pub fn PageSeries::append(Self, Int32, String, FixedArray[Int32], FixedArray[Double], FixedArray[Double], Double) -> Bool
+pub fn PageSeries::base(Self) -> Int32?
+pub fn PageSeries::expects(Self, Int32, String, Int32, FixedArray[Int32]) -> Bool
+pub fn PageSeries::new(Int32, LabelOrder) -> Self
+
+type PassageIndex
+pub fn PassageIndex::classify(Self, String) -> Occurrence
+pub fn PassageIndex::new(FixedArray[String], budget? : Int32) -> Self
+
+#derive(Eq)
+pub(all) enum PrintPlan {
+  CompareRange(Int32, Int32)
+  CompareType
+}
+
+// Type aliases
+
+// Traits

@@ -25,7 +25,18 @@ import grade
 engines = {
     "pfdesk": ("Proof", "44b09ea2cae4bfe8694640c738dee762de7fa426eb36580b4d5c7c538be6f0e8"),
     "pffolio": ("Folio", "68e750b1a96ff19d96ba107d5c00a77006b95e71f37de68b15a500fc0ac3ce8e"),
+    "pfcitation": ("Folio", "f8c049914c3216b9ed3ce545cf480aad48d41752e744749ec9976dc05f1c024a"),
 }
+
+
+def current_folio():
+    """Do not reuse a score or run directory for a different engine."""
+    actual = sha(root/"qa"/"PageFerry-Folio.html")
+    for key in ("pffolio", "pfcitation"):
+        if actual == engines[key][1]:
+            return key
+    raise ValueError("Unverified Folio build. Check the compiler and the source revision.")
+
 
 def sources():
     prepared = base / "prepared"
@@ -82,6 +93,8 @@ def run(method):
                 raise ValueError("Incomplete previous attempt. Preserve the evidence and use a separate output tree.")
             tick=time.monotonic()
             run_info=dict(tool=method,key=key,input_sha256=item["input_sha256"])
+            if method in engines:
+                run_info["qa"] = engines[method][1]
             try:
                 trial(method,files,output,api)
                 run_info.update(ok=True)
@@ -93,6 +106,8 @@ def run(method):
             if run_info.get("code") in (401,403,429,507):
                 raise RuntimeError("Local service stopped the study")
         result=read(receipt)
+        if method == "pfcitation" and result.get("qa") != engines[method][1]:
+            raise ValueError("The stored run used a different Folio build.")
         assert result["input_sha256"]==[sha(p) for p in files]
         assert all(sha(output/f)==value for f,value in result["out"].items())
         with fitz.open(files[1]) as doc:
@@ -111,7 +126,8 @@ def run(method):
         print(*parts,n)
 
 if __name__=="__main__":
+    folio = current_folio()
     run("pfdesk")
-    run("pffolio")
+    run(folio)
     if "--gamma" in sys.argv:
         run("gamma")

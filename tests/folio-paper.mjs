@@ -43,6 +43,7 @@ try{
   };
   await save("concordance",out+width+".md");
   const text=fs.readFileSync(out+width+".md","utf8");
+  assert.equal(text,fs.readFileSync(new URL("../docs/folio/concordance.md",import.meta.url),"utf8").replace(/\r\n/g,"\n"));
   assert.match(text,/数字有变　3\.2 → 5\.2/);
   assert.match(text,/was not 〔significant after adjustment〕/);
   assert.match(text,/候选第 3 页/);

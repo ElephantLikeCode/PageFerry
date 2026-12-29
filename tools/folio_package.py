@@ -4,7 +4,8 @@ import io
 from zipfile import ZipFile, ZipInfo
 from build_offline import ROOT, DIST, NOTICES, digest
 
-pins = {"PageFerry-Folio.html": "0bbcc33eb29260c9ac3f49f2b0717703ad4ef7898c3c6c12fe5c45775df7727a"}
+# The original pinned build remains available at tag folio-preview-1.
+pins = {"PageFerry-Folio.html": "937a4a5d6f76e79cd1c98c014912d045a71d7205f48352447f0c83fa59c6e5b2"}
 
 def pack():
     files = {}
