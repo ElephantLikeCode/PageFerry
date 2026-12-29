@@ -6,6 +6,10 @@
 
 **[下载离线版 ZIP](https://github.com/ElephantLikeCode/PageFerry/releases/download/desk-0.9.9/PageFerry-Desk.zip)**　[三分钟上手](docs/quickstart.zh.md)　[MoonBit 库](README.moon.md)　[实测与反例](docs/review05.zh.md)　[English](docs/english.md)
 
+**[试读引文校勘版 Folio](docs/folio/README.md)**　[所有下载](https://github.com/ElephantLikeCode/PageFerry/releases)　[引文对照样例](docs/folio/concordance.md)
+
+论文中划线的词没改，旁边的 3.2 变成了 5.2，下一句又多了一个 *not*。Folio 把这两处留给读者核对。可以筛出数字变化，另存一份不附个人笔记的 Markdown 引文对照。
+
 An offline reader and a reusable MoonBit library for moving highlights, comments and ink between PDF editions. The reader runs locally in a browser with a Chinese interface.
 
 ![第 294 条批注的原文没改，所在站点的保存期限从 30 天变成了 90 天](docs/desk/retention.png)

@@ -8,15 +8,20 @@ import {createHash} from "node:crypto";
 import fs from "node:fs";
 import assert from "node:assert/strict";
 const sha=f=>createHash("sha256").update(fs.readFileSync(f)).digest("hex");
-const desk=process.argv.includes("--desk");
+const folio=process.argv.includes("--folio");
+const desk=folio||process.argv.includes("--desk");
 const book=process.argv.slice(2).find(x=>!x.startsWith("--"));
 const builtIn=process.argv.includes("--sample");
 assert(!builtIn||desk&&!book);
 const saved=path.resolve("dist/PageFerry-Proof.html");
-const dist=desk?path.resolve("dist/PageFerry-Desk.html"):saved,out=path.resolve("qa/"+(desk?"desk":"proof")+"-ui"+(book?"":builtIn?"-sample":"-inbox"));
+const dist=folio?path.resolve("dist/PageFerry-Folio.html"):desk?path.resolve("dist/PageFerry-Desk.html"):saved;
+const out=path.resolve("qa/"+(folio?"folio":desk?"desk":"proof")+"-ui"+(book?"":builtIn?"-sample":"-inbox"));
 assert.equal(sha(saved),"19902ef5514ac29625e080aa474df152d08d10271e561e008a0d9be6c4f2375e");
 assert(!fs.readFileSync(dist,"utf8").includes("window.testing"));
-if(desk){
+if(folio){
+  const engine=f=>fs.readFileSync(f,"utf8").split("const DATA = {")[1].split("  return {a,b,rows,names};")[0];
+  assert(engine(dist).length>1000000&&engine(dist)===engine("qa/PageFerry-Folio.html"));
+}else if(desk){
   const engine=f=>fs.readFileSync(f,"utf8").split("const DATA = {")[1].split("// The review state lives only for this tab.")[0];
   assert(engine(saved).length>1000000&&engine(saved)===engine(dist));
 }
@@ -43,7 +48,7 @@ try{
      await page.setViewportSize({width,height});
    };
    await page.goto(pathToFileURL(dist).href);
-   assert.match(await page.title(),/双栏校对版/);
+   assert.match(await page.title(),folio?/引文校勘版/:/双栏校对版/);
    await check("home");
    const paths=book?["old","new"].map(x=>path.join(book,"pairs",pair,x+".pdf")):["examples/inbox-old.pdf","examples/inbox-new.pdf"];
    const before=paths.map(sha);
@@ -74,6 +79,21 @@ try{
    if(builtIn){
      assert(await el("sampleFlag").isVisible()||width<750);
      assert.match(await el("focus").innerText(),/30/);assert.match(await el("focus").innerText(),/90/);
+     if(folio){
+       assert.deepEqual(await page.locator(".excerpt mark").allTextContents(),["30","90"]);
+       assert.deepEqual(await page.locator(".excerpt u").allTextContents(),["signed checklist","signed checklist"]);
+       assert.match(await page.locator(".changedNumber").innerText(),/30 → 90/);
+       await el("overview").click();
+       const numbers=page.locator("#indexFilters [data-slice=number]");
+       await numbers.click({timeout:8000});
+       assert.equal(await numbers.getAttribute("aria-pressed"),"true");
+       const entry=page.locator('#indexRows [data-jump="293"]');
+       assert(await entry.count()===1);
+       assert.deepEqual(await entry.locator("mark").allTextContents(),["30","90"]);
+       await check("numbers");
+       await page.keyboard.press("Escape");
+       await el("overview").waitFor({state:"visible"});
+     }
      await el("reviewAuto").click();
      assert(await el("retractAuto").isVisible());
      await el("reviewAuto").click();
@@ -110,6 +130,24 @@ try{
    await el("exportBtn").click();
    await el("savePDF").waitFor();
    await check("export");
+   if(folio){
+     const pending=page.waitForEvent("download");
+     await el("concordance").click();
+     const file=await pending;
+     assert.equal(file.suggestedFilename(),"PageFerry-引文对照.md");
+     const md=fs.readFileSync(await file.path(),"utf8");
+     assert.equal((md.match(/^### \d+ · /gm)||[]).length,book?60:360);
+     assert(!/case-\d{4}|inbox-(old|new)\.pdf|交班记录|<script/i.test(md));
+     if(!book){
+       assert.match(md,/自动迁移 310 条/);
+       assert.match(md,/待核对 50 条/);
+       const item=md.split("### 294 · ")[1].split("### ")[0];
+       assert.match(item,/旧版第 37 页 → 候选第 7 页/);
+       assert.match(item,/数字有变　30 → 90/);
+       assert.match(item,/signed checklist.*30 days/);
+       assert.match(item,/signed checklist.*90 days/);
+     }
+   }
    const download=page.waitForEvent("download");
    await el("savePDF").click();
    const f=path.join(out,(book?pair:"inbox")+width+".pdf");

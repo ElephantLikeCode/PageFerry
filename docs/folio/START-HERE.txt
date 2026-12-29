@@ -1,0 +1,36 @@
+页渡 PageFerry · 引文校勘实验版
+
+解压后用桌面 Chrome 或 Edge 打开 PageFerry-Folio.html。无需安装或登录。
+文件只在浏览器内处理。请使用可信的 PDF，保留原件。
+
+一分钟试读
+
+1. 点「试读这篇论文」。这是一篇虚构的潮位观测论文，数据用于演示。
+   新版插入一页，5 条批注中有 3 条自动保留，2 条留给你核对。
+2. 第 3 条的 median error 没变，但数值从 3.2 mm 改成了 5.2 mm。
+   点右箭头。第 4 条的结论多了一个 not。切到「段落」可以看原页。
+3. 点「导出副本」和「下载引文对照（Markdown）」。清单上标为候选的
+   位置还没有得到确认。清单会引用原文，不附笔记、批注作者或文件名。
+4. 保存 PDF 副本。重新打开时，核对这三条批注是否仍属于原来的段落。
+   如果你手动改过决定，副本会随之变化。
+
+更多示例
+
+点「换文件」返回首页。点「试迁移 360 条」，再点「改动总览」中的
+「数字有变」。这个筛选只覆盖摘录中单处数字替换，不会理解数量的含义。
+
+自己的文件
+
+先选旧版，再选新版。可勾选「自动迁移核对一致的批注」。选区、前后文、
+标题或归属有疑问时，请查看原页再决定。你也可以抽查和撤回自动项。
+只有一份 PDF 时用「单份摘录」。仅存在阅读器数据库里的批注要先嵌入 PDF。
+没有 OCR。版式复杂、文字编码损坏或手写标记可能无法处理。
+软件不会清除文件中的脚本和附件。副本、进度和摘录可能包含隐私信息。
+
+PageFerry Folio · experimental offline reader
+
+Extract the archive and open PageFerry-Folio.html in desktop Chrome or Edge.
+The UI is in Chinese. Click 试读这篇论文 for the fictional paper, or
+试迁移 360 条 for a larger synthetic sample. Keep the originals and verify
+the saved copy. Only use trusted files. Notes, extracts and saved PDFs may
+contain private material. See licenses/ for the distribution notices.

@@ -1,0 +1,17 @@
+// Generated file, DON'T EDIT IT
+package "ElephantLikeCode/page_ferry/bridge/folio"
+
+// Values
+pub fn abstract_record(String, String, String, String, String, String, String, String) -> Bool
+
+pub fn folio_series(Int32, String, String, String, String, String) -> Bool
+
+pub fn paired_passage(String, String, String, String, String, String) -> Bool
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits
