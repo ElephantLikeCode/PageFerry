@@ -9,7 +9,12 @@ import {packRows} from "../_build/js/release/build/study/study.js";
 
 const dir = process.env.PF_LAB;
 assert(dir && path.isAbsolute(dir), "Set PF_LAB to an absolute experiment directory.");
-const method = process.argv[2] ?? "pfreadback";
+const args = process.argv.slice(2);
+const pdf = args.includes("--pdf");
+const names = args.filter(s => s !== "--pdf");
+assert(names.length <= 1);
+const method = names[0] ?? "pfreadback";
+const jobs = [];
 const profiles = new Map([
   ["pfreadback", "reader"], ["pfproofread", "interim"],
   ["pfcitation", "prior"], ["gamma", "gamma"],
@@ -65,6 +70,11 @@ for (const [key, choice] of Object.entries(choices)) {
     assert.equal(sha(output(name)), digest, key);
   }
 
+  if (pdf) {
+    jobs.push({paper: p, profile, source: path.join(dir, "pairs", key),
+      output: path.join(dir, "outputs", method, key)});
+    continue;
+  }
   const score = read("scores", method, key + ".json");
   assert(score.state === "ok" && score.pair === key && score.tool === method, key);
   const tails = profile === "gamma" ? 0 : (p.extraFragments ?? 0);
@@ -84,6 +94,11 @@ for (const [key, choice] of Object.entries(choices)) {
   marks += lock.n;
   runs++;
 }
-assert(runs > 0);
-console.log({method, runs, marks, decisions: 3 * marks, fragments, skipped});
+if (pdf) {
+  const {verifyCopies} = await import("./folio-grids.mjs");
+  console.log({method, ...await verifyCopies(jobs), skipped});
+} else {
+  assert(runs > 0);
+  console.log({method, runs, marks, decisions: 3 * marks, fragments, skipped});
+}
 if (skipped) console.log("Check the pagewise supplement separately.");

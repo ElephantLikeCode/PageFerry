@@ -1,0 +1,40 @@
+// Generated file, DON'T EDIT IT
+package "ElephantLikeCode/page_ferry/glyphs"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn check_glyphs(Array[(Int32, Int32)], Array[(Int32, Int32)]) -> GlyphCheck?
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum Coverage {
+  Identical
+  MissingGlyphs
+  ExtraGlyphs
+  Shifted
+  Reordered
+  Disjoint
+  Empty
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct GlyphCheck {
+  coverage : Coverage
+  common : Int32
+  missing : Int32
+  extra : Int32
+}
+pub fn GlyphCheck::close(Self) -> Bool
+
+type GlyphSheet
+pub fn GlyphSheet::covered(Self, FixedArray[Double], max_visits? : Int32) -> Array[(Int32, Int32)]?
+pub fn GlyphSheet::new(FixedArray[Int32], FixedArray[Double]) -> Self?
+
+// Type aliases
+
+// Traits

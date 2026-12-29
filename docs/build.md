@@ -95,6 +95,8 @@ node tools/folio-recount.mjs fifth
 node tools/folio-recount.mjs --json
 ```
 
+独立检查实际高亮范围时，用 PyMuPDF 1.26.5 读取保留的副本并设置 `PF_LAB`。运行 `node tools/folio-verify.mjs pfreadback --pdf`，由 [MoonBit 字形索引](../glyphs/)从原始坐标重新计分。参考[目录准备与复验](folio/validation.zh.md#直接从高亮框重新计分)。
+
 ## 研究记录
 
 运行 `node tools/results.mjs`、`node tools/brief.mjs`、`node tools/workload.mjs` 可以从仓库内的结果生成三份离线报告。原始出版物、个人文件及第三方程序不随仓库发布。逐项说明见[研究目录](../tests/benchmark/README.md)。

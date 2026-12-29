@@ -73,7 +73,8 @@ moon test --target wasm-gc
 | [定位](locate.mbt) · [证据](evidence.mbt) · [差异](compare.mbt) | 找候选、核对上下文、显示改动 |
 | [几何](geometry.mbt) · [归属](page_ownership.mbt) · [复核](review.mbt) | 生成选区、处理冲突、分配复核任务 |
 | [纯文本](plaintext/) · [引文检查](citation/) · [命令行](cmd/quote/) | 找回原文偏移，区分选区变化和上下文变化，检查印刷页码与出版行，生成引文对照 |
-| [抽样](inspection/sampling.mbt) · [导出核对](inspection/export.mbt) · [匿名复算](study/) | 在写入前抽查选区，写入后检查遗漏和重复。复算器单独用于实验结果核验 |
+| [抽样](inspection/sampling.mbt) · [导出核对](inspection/export.mbt) | 在写入前抽查选区，写入后检查遗漏和重复 |
+| [字形范围](glyphs/) · [复验工具](study/) | 根据保存的高亮框找回有序字形，检查漏字和多选。[独立示例](README.moon.md#verify-a-saved-highlight)不用打开 PDF |
 | [接口](pkg.generated.mbti) · [独立示例](cmd/walkthrough/main.mbt) · [桥接](bridge/api.mbt) | 供 MoonBit 应用和浏览器调用 |
 | [浏览器](web/) · [构建](docs/build.md) | JavaScript 通过 PDF.js 读取、通过 pdf-lib 写入，负责交互和部分版式复核。 |
 | [实验脚本](tests/benchmark/) · [打包检查](tools/check_module.py) | Python 准备评测材料、独立回读结果，并验证核心库的发布包。 |

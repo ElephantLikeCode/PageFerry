@@ -1,5 +1,6 @@
 // Recount anonymous outcomes offline. Never part of the reader or the published library.
 import {
+  "ElephantLikeCode/page_ferry/glyphs",
   "moonbitlang/core/json",
 }
 

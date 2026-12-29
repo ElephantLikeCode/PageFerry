@@ -58,9 +58,11 @@ moon run cmd/quote --target wasm-gc -- --before "North gate: 14 days. South gate
 | 回读副本，检查重复、缺项、内容和坐标 | [导出清单](../inspection/export.mbt) | [故障测试](../tests/folio-export.mjs) |
 | 按篇比较精确、近似、待办和未知 | [复算器](../study/score.mbt) | [匿名数据与读法](folio/validation.zh.md) |
 | 解析 PDF、交互、部分版式规则、写出副本 | [浏览器端](../web/)与 [MoonBit 桥接](../bridge/folio/)，使用 PDF.js 和 pdf-lib | [离线阅读器测试](../tests/folio-paper.mjs) |
+| 对比目标范围和实际高亮框内的有序字形 | [矩形和字形](../glyphs/glyphs.mbt) | [重叠、双栏和错序](../glyphs/glyphs_test.mbt) |
+| 不读取原始分数，复核已导出的 PDF | [MoonBit 回读](../study/readback.mbt)及 [PDF 提取](../tests/benchmark/folio_rectangles.py) | [核验方法](folio/validation.zh.md#用新导出的副本复验) |
 | 构造样例、历史实验、独立回读 | [Python 和 JavaScript 复验程序](../tests/benchmark/) | [复验说明](folio/README.md) |
 
-主分支的抽样、导出核对和扩展引文检查使用 0.11.0 开发版。已发布的 [0.10.0](https://mooncakes.io/docs/ElephantLikeCode/page_ferry@0.10.0) 对应[首次发布时的源码](https://github.com/ElephantLikeCode/PageFerry/tree/1226d3995ef48b626163a61dbf6e0ecb16890f56)。复算器在研究目录独立构建，不随核心包发布。
+主分支的抽样、导出核对、字形范围和扩展引文检查使用 0.11.0 开发版。已发布的 [0.10.0](https://mooncakes.io/docs/ElephantLikeCode/page_ferry@0.10.0) 对应[首次发布时的源码](https://github.com/ElephantLikeCode/PageFerry/tree/1226d3995ef48b626163a61dbf6e0ecb16890f56)。复算器在研究目录独立构建，不随核心包发布。
 
 ## 检查独立模块
 
@@ -72,8 +74,8 @@ moon package --list
 python tools/check_module.py
 ```
 
-最后一条从仓库运行，使用 Python 标准库检查实际打包文件，逐个比对原文件。在临时目录解包后再次测试两个目标，运行命令行，再建立一个独立 MoonBit 模块，编译并运行[库说明](../README.moon.md)里的两段用例。此过程不登录、不上传。
+最后一条从仓库运行，使用 Python 标准库检查实际打包文件，逐个比对原文件。在临时目录解包后再次测试两个目标，运行命令行，再建立一个独立 MoonBit 模块，编译并运行[库说明](../README.moon.md)里的三段用例。此过程不登录、不上传。
 
-[打包清单](../.moonignore)只包含模块描述、三个可导入的包、命令行和演示、MoonBit 测试、生成的接口、说明与许可证。浏览器、评测脚本和实验材料留在仓库里，供应用开发和复验使用。
+[打包清单](../.moonignore)只包含模块描述、根包和四个子包（`citation`、`glyphs`、`inspection`、`plaintext`）、命令行和演示、MoonBit 测试、生成的接口、说明与许可证。浏览器、评测脚本和实验材料留在仓库里，供应用开发和复验使用。
 
 [项目首页](../README.md) · [浏览器校样](folio/README.md) · [移植复验](folio/citation-port.zh.md)

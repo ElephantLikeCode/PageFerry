@@ -68,6 +68,37 @@ fn check_value() -> String? {
   converts the first candidate to a pending entry for `@citation.concordance`.
   No export includes a comment field. The excerpt itself can remain sensitive.
 
+## Verify a saved highlight
+
+Use the `glyphs` subpackage from the 0.11.0 source tree. The 0.10.0
+release predates this interface. Import
+`"ElephantLikeCode/page_ferry/glyphs"` in your `moon.pkg`.
+
+A line contains three glyphs. The writer intended to mark all three,
+but the right edge of the saved rectangle cuts through the third centre.
+This example reports one missing glyph.
+
+```moonbit
+fn missing_on_readback() -> Int32? {
+  let boxes : FixedArray[Double] = [0, 0, 2, 1, 2, 0, 4, 1, 4, 0, 6, 1]
+  guard @glyphs.GlyphSheet::new([3], boxes) is Some(page) else { return None }
+  guard page.covered([0, 0, 5, 1]) is Some(hits) else { return None }
+  let wanted = [(0, 0), (0, 1), (0, 2)]
+  guard @glyphs.check_glyphs(wanted, hits) is Some(result) else { return None }
+  Some(result.missing)
+}
+```
+
+Supply per-line counts and axis-aligned glyph boxes in the extractor's
+reading order. Each box uses left, top, right and bottom in the same
+coordinate system as the saved rectangles. The right and bottom edges
+are exclusive. A glyph covered by several rectangles counts once.
+
+Build one index per page, then call `covered` for each mark. Check the
+page identity separately. Both selections must use the same extractor
+and whitespace policy. A precise location alone cannot establish that
+a revised sentence still supports the reader's original interpretation.
+
 ## Run the alignment walkthrough
 
 From the source tree, run

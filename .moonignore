@@ -18,6 +18,11 @@
 !/citation/moon.pkg
 !/citation/*.mbt
 !/citation/pkg.generated.mbti
+!/glyphs/
+/glyphs/*
+!/glyphs/moon.pkg
+!/glyphs/*.mbt
+!/glyphs/pkg.generated.mbti
 !/inspection/
 /inspection/*
 !/inspection/moon.pkg
