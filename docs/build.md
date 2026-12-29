@@ -16,7 +16,9 @@ python tools/check_module.py
 
 最后一条命令用 Python 3.10 以上版本和 MoonBit 工具链生成本地模块包，检查内容，在空目录解开包，分别用两个后端运行测试和示例。它不登录或上传。示例输出应保留第一页的同句备选，同时把第二页由「需要」改成「无需」的条款交给读者判断。
 
-MoonBit 库从 0.10.0 开始独立版本管理。保留 Desk 0.9.9 的 npm 版本和归档构建记录。模块的 [API 说明](../README.moon.md) 与浏览器入口分开。打包范围由 [发布过滤文件](../.moonignore) 和 [独立检查](../tools/check_module.py) 共同约束。包内有核心库、白盒测试、示例、接口、说明和许可证。仓库另有浏览器桥接测试，所以完整工程和模块包的测试数量不同。
+MoonBit 库从 0.10.0 开始独立版本管理。保留 Desk 0.9.9 的 npm 版本和归档构建记录。模块的 [API 说明](../README.mbt.md) 与浏览器入口分开。打包范围由 [发布过滤文件](../.moonignore) 和 [独立检查](../tools/check_module.py) 共同约束。包内有核心库、白盒测试、示例、接口、说明和许可证。仓库另有浏览器桥接测试，所以完整工程和模块包的测试数量不同。
+
+0.10.0 归档内的 [README.moon.md](https://github.com/ElephantLikeCode/PageFerry/blob/1226d3995ef48b626163a61dbf6e0ecb16890f56/README.moon.md) 可以直接阅读。该文件名在 `moon.mod` 中指定，仍未进入文档生成器的首页字段。开发版改用 `README.mbt.md` 和各子包的 `README.md`。打包后从临时目录运行 `moon doc`，逐一比较生成的 `resource.json` 中的 `readme_content` 和 7 份原文。生成结果为空或不完整会让检查失败。
 
 ## 基础阅读器
 

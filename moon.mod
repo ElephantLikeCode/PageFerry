@@ -2,7 +2,7 @@ name = "ElephantLikeCode/page_ferry"
 
 version = "0.11.0"
 
-readme = "README.moon.md"
+readme = "README.mbt.md"
 
 repository = "https://github.com/ElephantLikeCode/PageFerry"
 

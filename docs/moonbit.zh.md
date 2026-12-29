@@ -74,7 +74,7 @@ moon package --list
 python tools/check_module.py
 ```
 
-最后一条从仓库运行，使用 Python 标准库检查实际打包文件，逐个比对原文件。在临时目录解包后再次测试两个目标，运行命令行，再建立一个独立 MoonBit 模块，编译并运行[库说明](../README.moon.md)里的三段用例。此过程不登录、不上传。
+最后一条从仓库运行，使用 Python 标准库检查实际打包文件，逐个比对原文件。在临时目录解包后用 `moon doc` 生成 API 文档，逐一校验 7 份说明是否进入 `readme_content`，然后再次测试两个目标，运行命令行，再建立一个独立 MoonBit 模块，编译并运行[库说明](../README.mbt.md)里的三段用例。此过程不登录、不上传。
 
 [打包清单](../.moonignore)只包含模块描述、根包和四个子包（`citation`、`glyphs`、`inspection`、`plaintext`）、命令行和演示、MoonBit 测试、生成的接口、说明与许可证。浏览器、评测脚本和实验材料留在仓库里，供应用开发和复验使用。
 

@@ -6,13 +6,13 @@
 
 页渡比对两个版本，把能核实位置的批注批量迁移到新副本。文字改过、上下文对不上、同一句出现在多处时，可以并排查看原文和候选，自己决定保留哪一条。
 
-**[Mooncakes 安装与接口](https://mooncakes.io/docs/ElephantLikeCode/page_ferry)**　用 `moon add ElephantLikeCode/page_ferry@0.10.0` 安装[已发布的版本](https://github.com/ElephantLikeCode/PageFerry/tree/1226d3995ef48b626163a61dbf6e0ecb16890f56)。在你自己的项目里调用引文检查、候选定位与页码核对接口。
+**[Mooncakes 安装与接口](https://mooncakes.io/docs/ElephantLikeCode/page_ferry)**　用 `moon add ElephantLikeCode/page_ferry@0.10.0` 安装[已发布的版本](https://github.com/ElephantLikeCode/PageFerry/tree/1226d3995ef48b626163a61dbf6e0ecb16890f56)。[0.10.0 使用说明和示例](https://github.com/ElephantLikeCode/PageFerry/blob/1226d3995ef48b626163a61dbf6e0ecb16890f56/README.moon.md)介绍如何在自己的项目里检查引文并定位候选。
 
 **[独立运行 MoonBit 核心库](#独立运行-moonbit-核心库)**　在源码目录用 `moon run cmd/quote --target wasm-gc` 看一句引文换页后，旁边的数值如何改变。也能换成自己的文字，无需 PDF、浏览器或 npm。
 
 **[下载当前 Folio 离线版 ZIP](https://pageferry.100elephants.top/PageFerry-Folio.zip)**　[校样演示](docs/folio/README.md)　[新论文实测与局限](docs/folio/validation.zh.md)　[早期 48 篇](docs/folio/study.zh.md)　[引文对照样例](docs/folio/concordance.md)
 
-**[下载 Desk 稳定版 ZIP](https://github.com/ElephantLikeCode/PageFerry/releases/download/desk-0.9.9/PageFerry-Desk.zip)**　[三分钟上手](docs/quickstart.zh.md)　[MoonBit 库](README.moon.md)　[实测与反例](docs/review05.zh.md)　[English](docs/english.md)
+**[下载 Desk 稳定版 ZIP](https://github.com/ElephantLikeCode/PageFerry/releases/download/desk-0.9.9/PageFerry-Desk.zip)**　[三分钟上手](docs/quickstart.zh.md)　[MoonBit 库](README.mbt.md)　[实测与反例](docs/review05.zh.md)　[English](docs/english.md)
 
 论文中划线的词没改，旁边的 3.2 变成了 5.2，下一句又多了一个 *not*。Folio 把这两处留给读者核对。可以筛出数字变化，另存一份不附个人笔记的 Markdown 引文对照。
 
@@ -57,7 +57,7 @@
 
 Mooncakes 已发布 **0.10.0**。主分支和在线阅读器使用 **0.11.0 开发版**，其中的抽查和导出检查接口尚未发布到 Mooncakes。
 
-[ElephantLikeCode/page_ferry](README.moon.md) 包含定位、引文校勘和纯文本接口。在仓库根目录运行下面的命令，第一条会显示两段原文、实际页序和 `3.2 → 5.2`。第二条展示另一种陷阱。新版第一页保留了旧句，业务窗口却不同。第二页把「需要」改成「无需」，前后两行与旧版一致，程序把它列为第一候选。
+[ElephantLikeCode/page_ferry](README.mbt.md) 包含定位、引文校勘和纯文本接口。在仓库根目录运行下面的命令，第一条会显示两段原文、实际页序和 `3.2 → 5.2`。第二条展示另一种陷阱。新版第一页保留了旧句，业务窗口却不同。第二页把「需要」改成「无需」，前后两行与旧版一致，程序把它列为第一候选。
 
 ```sh
 moon run cmd/quote --target wasm-gc
@@ -74,7 +74,7 @@ moon test --target wasm-gc
 | [几何](geometry.mbt) · [归属](page_ownership.mbt) · [复核](review.mbt) | 生成选区、处理冲突、分配复核任务 |
 | [纯文本](plaintext/) · [引文检查](citation/) · [命令行](cmd/quote/) | 找回原文偏移，区分选区变化和上下文变化，检查印刷页码与出版行，生成引文对照 |
 | [抽样](inspection/sampling.mbt) · [导出核对](inspection/export.mbt) | 在写入前抽查选区，写入后检查遗漏和重复 |
-| [字形范围](glyphs/) · [复验工具](study/) | 根据保存的高亮框找回有序字形，检查漏字和多选。[独立示例](README.moon.md#verify-a-saved-highlight)不用打开 PDF |
+| [字形范围](glyphs/) · [复验工具](study/) | 根据保存的高亮框找回有序字形，检查漏字和多选。[独立示例](README.mbt.md#verify-a-saved-highlight)不用打开 PDF |
 | [接口](pkg.generated.mbti) · [独立示例](cmd/walkthrough/main.mbt) · [桥接](bridge/api.mbt) | 供 MoonBit 应用和浏览器调用 |
 | [浏览器](web/) · [构建](docs/build.md) | JavaScript 通过 PDF.js 读取、通过 pdf-lib 写入，负责交互和部分版式复核。 |
 | [实验脚本](tests/benchmark/) · [打包检查](tools/check_module.py) | Python 准备评测材料、独立回读结果，并验证核心库的发布包。 |

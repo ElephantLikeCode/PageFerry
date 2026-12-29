@@ -15,7 +15,7 @@ def moon(cwd, *args):
 
 def check_consumer(work, target, version):
     """Compile the public examples as a dependent module, without the repo."""
-    samples = re.findall(r"^```moonbit\n(.+?)^```", (target / "README.moon.md").read_text("utf-8"),
+    samples = re.findall(r"^```moonbit\n(.+?)^```", (target / "README.mbt.md").read_text("utf-8"),
                          re.MULTILINE | re.DOTALL)
     if len(samples) != 3:
         raise ValueError("Expected all three library examples in the package README")
@@ -52,6 +52,8 @@ test "library usage in the package README" {
 def main():
     manifest = (ROOT / "moon.mod").read_text("utf-8")
     version = re.search(r'^version = "([^"]+)"', manifest, re.MULTILINE).group(1)
+    if 'readme = "README.mbt.md"' not in manifest.splitlines():
+        raise ValueError("Check the Mooncakes README path")
     # The pinned Desk browser distribution has its own release series.
     if not re.fullmatch(r"(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)", version):
         raise ValueError("Expected a release version in moon.mod")
@@ -59,10 +61,12 @@ def main():
         raise ValueError("Check the registry namespace before packaging")
     archive = ROOT / "_build" / "publish" / f"ElephantLikeCode-page_ferry-{version}.zip"
     moon(ROOT, "package")
-    required = {"moon.mod", "README.moon.md", "LICENSE"}
+    required = {"moon.mod", "README.mbt.md", "LICENSE"}
     for package_dir in (".", "citation", "glyphs", "inspection", "plaintext", "cmd/walkthrough", "cmd/quote"):
         base = ROOT / package_dir
         files = [base / "moon.pkg", base / "pkg.generated.mbti", *base.glob("*.mbt")]
+        if package_dir != ".":
+            files.append(base / "README.md")
         required.update(p.relative_to(ROOT).as_posix() for p in files)
     with TemporaryDirectory(prefix="pageferry-module-") as folder, ZipFile(archive) as package:
         work = Path(folder)
@@ -78,6 +82,18 @@ def main():
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(data)
         print(f"{archive.name}: {len(names)} files, {archive.stat().st_size} bytes", flush=True)
+        # The registry renders readme_content. Including a custom-named
+        # Markdown file in the archive alone does not populate this field.
+        moon(target, "doc", "--frozen")
+        doc = target / "_build" / "doc" / "ElephantLikeCode" / "page_ferry"
+        manuals = sorted(name for name in required if name.endswith(".md"))
+        for name in manuals:
+            original = (target / name).read_text("utf-8").strip()
+            index = doc / Path(name).parent / "resource.json"
+            rendered = json.loads(index.read_bytes()).get("readme_content", "")
+            if not original or rendered.strip() != original:
+                raise ValueError(f"Missing or incomplete Mooncakes documentation for {name}")
+        print(f"Verified generated documentation for {len(manuals)} packages", flush=True)
         for backend in ["js", "wasm-gc"]:
             moon(target, "test", "--target", backend)
             # Verify the public CLI, including argument handling in each runtime.
