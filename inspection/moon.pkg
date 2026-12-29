@@ -1,1 +1,1 @@
-// An offline inspection accepts only a population size, random draws and votes.
+// Offline sampling and export readback. No filesystem or PDF parser required.

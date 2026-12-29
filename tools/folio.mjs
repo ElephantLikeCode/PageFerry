@@ -34,6 +34,17 @@ for(const [dir,src,pin] of [
   const proof=reader.slice(reader.indexOf("function verifyWitness("),reader.indexOf("async function matchBooks("));
   assert(proof.endsWith("}\n")&&proof.includes('reason==="index_entry"'));
   one(proof,read("web/folio-witness.js").trimEnd()+"\n");
+  const writer=read("web/writer.js"),ink=read("web/ink.js");
+  // Verify the late Zotero and visibility checks added by the base
+  // reader as well as the original writer. A changed guard must fail
+  // this build until the new readback path also enforces it.
+  const legacy=writer.slice(writer.indexOf("async function verifyCopy(")).trimEnd()
+    .replace("itemOK=n=>n&&n.subtype===item.kind&&",
+      "itemOK=n=>n&&zReadBack(item,n)&&n.pfFlagBits===item.readerFlags&&!n.pfConditional&&n.subtype===item.kind&&(!item.paint||n.hasAppearance&&n.annotationFlags===708)&&");
+  const legacyInk=ink.slice(ink.indexOf("function inkReadback(")).trimEnd();
+  assert(legacy.includes("stored.delete(item.name)")&&legacyInk.includes("Math.fround"));
+  one(legacy,read("web/folio-export.js").trimEnd());
+  one(legacyInk,"");
   const header=reader.slice(reader.indexOf("function retainedSection("),reader.indexOf("// Normalization is used for search only."));
   assert(header.includes("function headingConflict("));
   one(header,read("web/folio-head.js").trimEnd()+"\n");

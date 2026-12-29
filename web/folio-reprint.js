@@ -5,9 +5,9 @@ function pressIndex(book){
   if(!pressIndexes.has(book))pressIndexes.set(book,citation.passageIndex(book.pages.map(p=>p.text)));
   return pressIndexes.get(book);
 }
-function pressEligible(a,row,b,y,header=false){
+function pressEligible(a,row,b,y,header=false,allowRepeated=false){
   const x=row.from;
-  if(!typeEligible(a,row,b,y)||x.page!==y.page||(!header&&a.count!==b.count)||row.choices.length!==1||
+  if(!typeEligible(a,row,b,y)||x.page!==y.page||(!header&&a.count!==b.count)||(!allowRepeated&&row.choices.length!==1)||
      !row.choices[0].exact||row.replies?.length||row.risks.length||row.status!=="same"||
      a.inkStamps.has(x.page)||b.inkStamps.has(y.page))return false;
   const p=a.pages[x.page],q=b.pages[y.page];
@@ -47,21 +47,26 @@ async function numberedEnds(book,header){
   return work;
 }
 async function reprintEvidence(a,row,b,y,pair){
-  if(!pressEligible(a,row,b,y,true))return "";
+  const single=row.choices.length===1;
+  if(!pressEligible(a,row,b,y,true,!single))return "";
   const x=row.from,p=a.pages[x.page],q=b.pages[y.page];
-  const l=await printedBase(a,x.page,true);
-  const r=await printedBase(b,y.page,true);
-  const clue=l&&r&&citation.reprintEvidence(printSpan(p,x),printSpan(q,y),
-    pressIndex(a),pressIndex(b),x.page,a.count,b.count,l,r,pair[0],pair[1]);
-  if(clue)return clue;
+  if(single){
+    const l=await printedBase(a,x.page,true);
+    const r=await printedBase(b,y.page,true);
+    const clue=l&&r&&citation.reprintEvidence(printSpan(p,x),printSpan(q,y),
+      pressIndex(a),pressIndex(b),x.page,a.count,b.count,l,r,pair[0],pair[1]);
+    if(clue)return clue;
+  }
   if(x.page!==0||Math.min(a.count,b.count)<10||pair[0]!==pageLabel(p,0)||pair[1]!==pageLabel(q,0)||
      !pair[0].startsWith("Proceedings of the ")||!pair[1].startsWith("Proceedings of the "))return "";
   const u=await numberedEnds(a,pair[0]);
   if(!u)return "";
   const v=await numberedEnds(b,pair[1]);
   if(!v)return "";
-  return citation.completeImprint(printSpan(p,x),printSpan(q,y),pressIndex(a),pressIndex(b),
-    a.count,b.count,u,u,v,v,await a.grid(0),await b.grid(0))?"full_imprint":"";
+  const args=[printSpan(p,x),printSpan(q,y),pressIndex(a),pressIndex(b),
+    a.count,b.count,u,u,v,v,await a.grid(0),await b.grid(0)];
+  if(single&&citation.completeImprint(...args))return "full_imprint";
+  return citation.boundLeaf(...args)?"full_imprint":"";
 }
 function printTypeFrame(a,row,b,y){
   if(!pressEligible(a,row,b,y)||row.changedHeading||row.folioWitness)return false;

@@ -9,9 +9,24 @@ import {
 // Values
 pub fn detection_probability(Int32, Int32, Int32) -> Double?
 
+pub fn note_matches(String, String, String, String, String, String, Bool) -> Bool
+
+pub fn same_trace(FixedArray[Double], FixedArray[Double], Bool) -> Bool
+
 // Errors
 
 // Types and methods
+type ExportAudit
+pub fn ExportAudit::close_sheet(Self) -> Bool
+pub fn ExportAudit::complete(Self) -> Bool
+pub fn ExportAudit::expect(Self, Int32, String) -> Bool
+pub fn ExportAudit::lookup(Self, String) -> Lookup
+pub fn ExportAudit::new(Int32) -> Self
+pub fn ExportAudit::open_sheet(Self, Int32, Int32) -> Bool
+pub fn ExportAudit::record(Self, Int32, Bool) -> Bool
+pub fn ExportAudit::retain(Self, Int32) -> Bool
+pub fn ExportAudit::seal(Self) -> Bool
+
 #derive(Eq, @debug.Debug)
 pub(all) enum Finding {
   Unseen
@@ -27,6 +42,13 @@ pub fn Inspection::next(Self) -> Int32?
 pub fn Inspection::progress(Self) -> Progress
 pub fn Inspection::record(Self, Int32, Finding) -> Bool
 pub fn Inspection::report(Self) -> @json.Json
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Lookup {
+  Existing
+  Verify(Int32)
+  Rejected
+}
 
 #derive(Eq, @debug.Debug, @json.ToJson)
 pub(all) struct Progress {

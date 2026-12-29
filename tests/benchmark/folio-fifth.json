@@ -1,0 +1,30 @@
+{
+  "study": "PageFerry dual-revision comparison 5",
+  "selection": "9a5c32dbd9d05c8b9fab1d38e26642709fb27ce1",
+  "plan_sha256": "ff513eea404fcba77c02a76f854c978c992868fd5a52f5a94b32f914558db0a7",
+  "reference": {
+    "source": "1226d3995ef48b626163a61dbf6e0ecb16890f56",
+    "qa": "f8c049914c3216b9ed3ce545cf480aad48d41752e744749ec9976dc05f1c024a"
+  },
+  "interim": {
+    "source": "609c8fbe9a03d7a290d56ee0b10a85ea03b54d26",
+    "qa": "36b666a97ca4222ad99b3e7db032252e615f5afd4b4e66dfe660e64fa1f8c092"
+  },
+  "candidate": {
+    "qa": "6d89d6a8ca2da438a6804484d90513d7cb71121adb9a656d49b9b45e048ac19e",
+    "alignment": "d9ac52fe18a6aae6cb3bfec1fe40ff8bc585f275ef1d4dbd7d78fb16793c2379",
+    "reader": "822bcbabbef3a3741eb79df8e181a845de78e90540922e590ceaaff3bdeb90f6"
+  },
+  "controls": {
+    "suite": "leaf_controls.py",
+    "manifest": "e2ffe9836b3eede6be6a86346148934b6140c0f59d7d020f65bb98b6aa1ebfc8",
+    "accept": 5,
+    "hold": 19
+  },
+  "conditions": [
+    "The interim build lost 7 exact placements and gained 4 on the fourth cohort. Only the original, frozen result qualifies as a fresh comparison on that cohort.",
+    "The candidate may confirm a fully unchanged first leaf under a verified meeting and page range. The new receipt also checks every expected exported name. Neither the fourth cohort nor the synthetic controls qualify as new evidence here.",
+    "Apply the recorded plan to all 32 selected pairs. Keep the original grader and all output files local. Compare the complete reader and QA files, not just their shared alignment digest.",
+    "Use Gamma PDF locally. Keep failed runs visible. Report default, unflagged and all available suggestions apart from the automatic PageFerry and first-suggestion runs."
+  ]
+}

@@ -3,6 +3,7 @@ package "ElephantLikeCode/page_ferry/bridge/folio"
 
 import {
   "ElephantLikeCode/page_ferry/citation",
+  "ElephantLikeCode/page_ferry/inspection",
 }
 
 // Values
@@ -12,17 +13,27 @@ pub fn append(@citation.PageSeries, Int32, String, FixedArray[Int32], FixedArray
 
 pub fn append_at_foot(@citation.PageSeries, Int32, Int32, @citation.PrintedPage?, FixedArray[Double], FixedArray[Double], Double) -> Bool
 
+pub fn audit_complete(@inspection.ExportAudit) -> Bool
+
+pub fn bound_leaf(@citation.Passage?, @citation.Passage?, @citation.PassageIndex, @citation.PassageIndex, Int32, Int32, Int32, Int32, Int32, Int32, FixedArray[Double], FixedArray[Double]) -> Bool
+
 pub fn changed(String, String) -> Bool
 
 pub fn close_quad(FixedArray[Double], FixedArray[Double]) -> Bool
+
+pub fn close_sheet(@inspection.ExportAudit) -> Bool
 
 pub fn complete_imprint(@citation.Passage?, @citation.Passage?, @citation.PassageIndex, @citation.PassageIndex, Int32, Int32, Int32, Int32, Int32, Int32, FixedArray[Double], FixedArray[Double]) -> Bool
 
 pub fn cover(String, Int32, Int32) -> FixedArray[Int32]
 
+pub fn create_audit(Int32) -> @inspection.ExportAudit
+
 pub fn cue_change(String, String) -> String
 
 pub fn ending(String, Int32, Int32) -> Bool
+
+pub fn expect_item(@inspection.ExportAudit, Int32, String) -> Bool
 
 pub fn expects(@citation.PageSeries, Int32, String, Int32, FixedArray[Int32]) -> Bool
 
@@ -42,13 +53,19 @@ pub fn line_witness(@citation.Passage?, @citation.Passage?, @citation.SpellingBo
 
 pub fn literal(String) -> String
 
+pub fn lookup_item(@inspection.ExportAudit, String) -> Int32
+
 pub fn make_index(FixedArray[String]) -> @citation.PassageIndex
 
 pub fn moved(String, String) -> Bool
 
+pub fn note_matches(String, String, String, String, String, String, Bool) -> Bool
+
 pub fn number_change(String, String) -> String
 
 pub fn offset(@citation.AbstractSite?) -> Int32
+
+pub fn open_sheet(@inspection.ExportAudit, Int32, Int32) -> Bool
 
 pub fn paired_passage(String, String, String, String, String, String) -> Bool
 
@@ -64,11 +81,19 @@ pub fn proof(@citation.AbstractSite?, @citation.AbstractSite?, String, String, S
 
 pub fn raw_proof(@citation.Passage?, @citation.Passage?, String) -> Int32
 
+pub fn record_item(@inspection.ExportAudit, Int32, Bool) -> Bool
+
 pub fn report(String) -> String
 
 pub fn reprint_evidence(@citation.Passage?, @citation.Passage?, @citation.PassageIndex, @citation.PassageIndex, Int32, Int32, Int32, Int32, Int32, String, String) -> String
 
+pub fn retain(@inspection.ExportAudit, Int32) -> Bool
+
 pub fn same_boundary(FixedArray[Double], Int32, Int32, FixedArray[Double], Int32, Int32, String, String) -> Bool
+
+pub fn same_trace(FixedArray[Double], FixedArray[Double], Bool) -> Bool
+
+pub fn seal(@inspection.ExportAudit) -> Bool
 
 pub fn secondary(@citation.Passage?, @citation.Passage?, Bool) -> Int32
 

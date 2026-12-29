@@ -1,7 +1,7 @@
 ///|
 #export_name("stampStart")
 pub fn stamp_start(line : String, count : Int32) -> Int32 {
-  guard count >= 10 && count <= 850 && @citation.imprint(line) is Some(h) else {
+  guard count >= 10 && count <= 850 && @citation.bound_heading(line) is Some(h) else {
     return 0
   }
   if h.last - h.first + 1 == count {

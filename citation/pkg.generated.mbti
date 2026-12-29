@@ -13,6 +13,8 @@ pub fn abstract_site(String, FixedArray[String], FixedArray[Int32], Int32, Int32
 
 pub fn assess_edges(FixedArray[Double], FixedArray[Double], Int32, Int32, FixedArray[Double], FixedArray[Double], Double) -> EdgeCheck
 
+pub fn bound_heading(String) -> Imprint?
+
 pub fn close_quad(FixedArray[Double], FixedArray[Double]) -> Bool
 
 pub fn concordance(Array[Entry]) -> String
@@ -225,6 +227,7 @@ pub fn PageSeries::new(Int32, LabelOrder) -> Self
 
 type Passage
 pub fn Passage::adjacent_wrap(Self, Self) -> Bool
+pub fn Passage::bound_leaf(Self, Self, PassageIndex, PassageIndex, Int32, Int32, Int32, Int32, Int32, Int32, FixedArray[Double], FixedArray[Double]) -> Bool
 pub fn Passage::complete_imprint(Self, Self, PassageIndex, PassageIndex, Int32, Int32, Int32, Int32, Int32, Int32, FixedArray[Double], FixedArray[Double]) -> Bool
 pub fn Passage::edition_proof(Self, Self, PassageIndex, PassageIndex, Int32, Int32, Int32, Int32, Int32, String, String) -> EditionProof
 pub fn Passage::heading_step(Self, Self, Int32, Bool, Bool) -> HeadingStep
