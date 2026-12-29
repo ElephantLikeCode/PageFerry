@@ -18,6 +18,12 @@ pub(all) enum Evidence {
   Typography
   StatusChange
   DateChange
+  VolumePages
+  VerifiedExtent
+  DateStyle
+  TableStyle
+  BodyLigatures
+  DiscretionaryBreak
 }
 
 ///|
@@ -37,6 +43,12 @@ pub fn evidence(
     "folio_print" if witnessed => Some(Typography)
     "folio_publication" if witnessed => Some(StatusChange)
     "folio_dateline" if witnessed => Some(DateChange)
+    "page_series" if witnessed => Some(VolumePages)
+    "full_imprint" if witnessed => Some(VerifiedExtent)
+    "calendar_style" if witnessed => Some(DateStyle)
+    "caption_style" if witnessed => Some(TableStyle)
+    "reset_type" => Some(BodyLigatures)
+    "split_witness" => Some(DiscretionaryBreak)
     _ => None
   }
 }
@@ -54,6 +66,18 @@ pub fn Evidence::message(self : Evidence) -> String {
       "论文的发表状态有变化。预印本编号、题名开头和所选文字两侧已核对。"
     DateChange =>
       "预印本日期有变化。预印本编号、题名开头和所选文字两侧已核对。"
+    VolumePages =>
+      "论文集页码调整了。两版各有五个连续页脚与起始页吻合，题名、引文和两侧文字一致。"
+    VerifiedExtent =>
+      "两版卷页范围不同。各自的开头和末尾五个页码与总页数相符，已核对日期、题名与引文位置。"
+    DateStyle =>
+      "日期范围的排印变了。起止日期、版权行、题名与选区前后文一致。"
+    TableStyle =>
+      "图表标题的大小写或句末标点有变化。编号相同，标题以下文字已逐段核对。"
+    BodyLigatures =>
+      "引文中有印刷连字。展开连字后两侧原文一致，这一段在两版中均只出现一次。"
+    DiscretionaryBreak =>
+      "选区附近有行末断字。核对了原词拼写、上下文和换行处的字形位置。"
   }
 }
 
@@ -137,6 +161,12 @@ fn render_entry(out : Array[String], entry : Entry, id : Int32) -> Unit {
     if change != "" {
       out.push("数字有变　" + change)
       out.push("")
+    } else {
+      let cue = cue_caption(a, b)
+      if cue != "" {
+        out.push(cue)
+        out.push("")
+      }
     }
   }
   if entry.target is Some(_) {

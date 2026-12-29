@@ -10,7 +10,7 @@ import assert from "node:assert/strict";
 const root=fileURLToPath(new URL("../",import.meta.url));
 const sha=v=>createHash("sha256").update(v).digest("hex");
 const read=f=>fs.readFileSync(path.join(root,f),"utf8").replace(/\r\n/g,"\n");
-const js=read("web/folio.js")+"\n"+read("web/folio-guards.js");
+const js=["folio","folio-guards","folio-edges","folio-reprint","folio-lines"].map(f=>read("web/"+f+".js")).join("\n");
 const bridge=read("_build/js/release/build/bridge/folio/folio.js");
 assert(bridge.includes("pageSeries")&&bridge.includes("concordance")&&!bridge.includes("</script")&&!js.includes("</script"));
 const encoded=gzipSync(bridge,{level:9}).toString("base64");
@@ -27,6 +27,16 @@ for(const [dir,src,pin] of [
     s=s.slice(0,i)+b+s.slice(i+a.length);
   }
   one('"module":"','"folio":"'+encoded+'","module":"');
+  // The pinned Desk reader is independently reproducible. In Folio,
+  // remove its raw-PDF decision function and route all eleven cases
+  // through the portable library, in the reader and test harness alike.
+  const reader=read("web/reader.js");
+  const proof=reader.slice(reader.indexOf("function verifyWitness("),reader.indexOf("async function matchBooks("));
+  assert(proof.endsWith("}\n")&&proof.includes('reason==="index_entry"'));
+  one(proof,read("web/folio-witness.js").trimEnd()+"\n");
+  const header=reader.slice(reader.indexOf("function retainedSection("),reader.indexOf("// Normalization is used for search only."));
+  assert(header.includes("function headingConflict("));
+  one(header,read("web/folio-head.js").trimEnd()+"\n");
   const ready="    return {core,pdf,lib,load,coreURL};";
   one(ready,"    citation=await loadCitations();\n"+ready);
   const at="function reprintNumber(x){";
@@ -36,17 +46,32 @@ for(const [dir,src,pin] of [
     '    if(row.status==="review"&&row.reason==="scope"&&row.risks.length===1&&row.risks[0]==="scope"&&',
     '       fact.exact&&!fact.uncertain&&await academicSupport(a,row,b,target,null)){',
     '      row.reason=fact.reason="folio_sequence";row.status=fact.status="same";row.risks=fact.risks=[];',
+    '    }',
+    '    if(row.status==="same"&&fact.exact&&!fact.uncertain&&adjoiningWrap(a,row,b,target)){',
+    '      row.reason=fact.reason="surrounding";row.status=fact.status="review";row.risks=fact.risks=["surrounding"];',
+    '    }',
+    '    if(!fact.uncertain&&row.status!=="same"&&await checkedLineBreak(a,row,b,target)){',
+    '      top.evidence=row.reason=fact.reason="split_witness";',
+    '      top.exact=fact.exact=true;row.status=fact.status="same";row.risks=fact.risks=[];',
     '    }',match].join("\n"));
+  const equivalent='fact.equivalent=row.reason==="soft_break"';
+  one(equivalent,'fact.equivalent=row.reason==="split_witness"||row.reason==="soft_break"');
   const label='      if(row.changedHeading){\n        row.reason=fact.reason="heading_change";';
   one(label,[
-    '      if(!row.changedHeading)row.changedHeading=editionHazard(a,row,b,target);',
+    '      if(!row.changedHeading)row.changedHeading=editionHazard(a,row,b,target)||structuredChange(a,row,b,target);',
     '      if(row.changedHeading){',
     '        const supported=await stableTypesetting(a,row,b,target,row.changedHeading)||',
-    '           await academicSupport(a,row,b,target,row.changedHeading);',
+    '           await academicSupport(a,row,b,target,row.changedHeading)||',
+    '           await reprintEvidence(a,row,b,target,row.changedHeading);',
     '        if(supported){row.folioWitness=row.changedHeading;row.reason=fact.reason=supported;row.changedHeading=null}',
     '      }',label].join("\n"));
+  const afterType='      if(row.reason!=="letter_heading")row.reason=fact.reason="letter_body";\n    }';
+  one(afterType,[afterType,
+    '    else if(!fact.equivalent&&!fact.uncertain&&fact.exact&&printTypeFrame(a,row,b,target)){',
+    '      fact.equivalent=true;row.reason=fact.reason="reset_type";',
+    '    }'].join("\n"));
   const keep="  await keepMatchedQuads(a,b,rows,signal);";
-  one(keep,keep+"\n  await keepLigatureEdges(a,b,rows,signal);");
+  one(keep,keep+"\n  await keepLigatureEdges(a,b,rows,signal);\n  await keepPrintedEdges(a,b,rows,signal);");
   const begin=s.indexOf("const DATA = {"),end=s.indexOf("  return {a,b,rows,names};",begin);
   assert(begin>0&&end>begin);
   engines.push(sha(s.slice(begin,end)));
@@ -56,7 +81,14 @@ for(const [dir,src,pin] of [
     const right=s.indexOf("</section>",left)+"</section>".length;
     assert(left>0&&right>left);
     const plate=read("web/folio-cover.html");
-    const ui=read("web/folio-numbers.js")+"\n"+read("web/folio-ui.js");
+    const audit=read("_build/js/release/build/bridge/inspection/inspection.js");
+    assert(audit.includes("newInspection")&&!audit.includes("</script"));
+    const inspector=read("web/folio-inspect.js").replace("__INSPECTION_GZIP__",gzipSync(audit,{level:9}).toString("base64"));
+    const ui=[read("web/folio-numbers.js"),read("web/folio-ui.js"),inspector].join("\n");
+    const retract='<button class="textLink" id="retractAuto"';
+    one(retract,'<button class="textLink" id="sampleCheck" hidden>随机抽样</button>'+retract);
+    one('  hide("retractAuto",!auto||!preview);','  sampleButton(preview,rows);\n  hide("retractAuto",!auto||!preview);');
+    one('function setupAutoReview(){','function setupAutoReview(){\n  listen("sampleCheck",openSample);');
     assert(plate.includes('id="paperDemo"')&&!ui.includes("</script"));
     one(s.slice(left,right),plate);
     const proofs=await Promise.all([false,true].map(tidePaper));
@@ -79,24 +111,27 @@ for(const [dir,src,pin] of [
     one("%231a3fa6","%2300635d");
     one('name="theme-color" content="#f7f5ee"','name="theme-color" content="#f9f8f3"');
     const endStyle='</style>\n<script type="module">';
-    one(endStyle,"\n"+read("web/folio.css")+"\n"+endStyle);
+    one(endStyle,"\n"+read("web/folio.css")+"\n"+read("web/folio-inspect.css")+"\n"+endStyle);
     one('从 <i>PDF</i> 摘出<br>批注和笔记<em>。</em>','从 <i>PDF</i> 摘出批注和笔记');
     const instructional='setText("pickIntro",read?"选择或拖入一份 PDF。":"拖入文件，或在下方选择。");';
     one(instructional,instructional.replace("拖入文件，或在下方选择。","先选旧版，再选新版。也可以把文件拖到对应的位置。"));
     one("实验版只保存副本，导出后请核对。","引文校勘实验版　·　导出副本后请核对原页。");
     one("版本变化 · 校对版","版本说明");
+    one("点“抽查”可以复核、撤回整批。","点“抽查”查看已自动迁移的项目。可随机核对最多 12 条单段文字标记，存疑时单条退回，也能撤回整批。抽样进度只在本次阅读中保留。");
     one("<h3>双栏校对版</h3>","<h3>引文校勘实验版</h3><p>对照引文和上下文，导出副本时可另存 Markdown 引文对照。若已勾选自动迁移，会额外核验成组页码与部分论文的出版信息。自动判断仍可能有误，请抽查原页。</p><h3>双栏校对版</h3>");
     one('if(id==="focus")annotateFolio(target)','if(id==="focus"){annotateFolio(target);showFolioEvidence(target)}');
     one('function exportReport(){',ui+'\nfunction exportReport(){');
     const report='<div class="utilities"><button id="report"';
     one(report,'<div class="folioDownload"><button id="concordance" class="textLink">下载引文对照（Markdown）</button><p>按处理状态列出两版页码和原文片段。含候选位置，不附文件名、批注作者或笔记。</p></div>'+report);
     one('listen("report",exportReport);','listen("concordance",exportConcordance);listen("report",exportReport);');
-    one("const group=versionGroup(r);totals[group]++;","const group=versionGroup(r);totals[group]++;\n    const number=variantNumber(r);if(number)totals.number=(totals.number||0)+1;");
-    one("return {r,group};","return {r,group,number};");
-    one('v=>current==="all"||current===v.group','v=>current==="all"||current===v.group||current==="number"&&!!v.number');
-    one('Object.entries({all:"全部",...groups})','Object.entries({all:"全部",number:"数字有变",...groups})');
-    one('仅对照有批注的片段。页码按旧版 → 新版显示。','仅对照有批注的片段。页码按旧版 → 新版显示。「数字有变」只筛出摘录中有一处数字替换的条目。');
+    one("const group=versionGroup(r);totals[group]++;","const group=versionGroup(r);totals[group]++;\n    const clue=excerptChange(r);if(clue)totals[clue.kind]=(totals[clue.kind]||0)+1;");
+    one("return {r,group};","return {r,group,clue};");
+    one('v=>current==="all"||current===v.group','v=>current==="all"||current===v.group||current===v.clue?.kind');
+    one('Object.entries({all:"全部",...groups})','Object.entries({all:"全部",number:"数字有变",cue:"用词与符号",...groups})');
+    one('仅对照有批注的片段。页码按旧版 → 新版显示。','页码顺序为旧版 → 新版。仅提示摘录中单处数字、用词或符号变化。');
     one('    $("modalContent").scrollTop=0;\n  }\n  $("indexFilters")','    numericVariants($("indexRows"));\n    $("modalContent").scrollTop=0;\n  }\n  $("indexFilters")');
+    one('shown.slice(start,start+perPage).map(({r,group})=>','shown.slice(start,start+perPage).map(({r,group,clue})=>');
+    one("'+compareExcerpt(r)+'","'+(clue&&current===clue.kind?'<span class=\"indexCue\">'+esc(clue.text)+'</span>':'')+compareExcerpt(r)+'");
     one('c.evidence==="field"?"前后文有变"','c.evidence==="field"?"有改动"');
   }
   const target=path.join(root,dir,"PageFerry-Folio.html");

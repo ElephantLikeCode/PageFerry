@@ -27,12 +27,16 @@ def check_consumer(work, target, version):
         f'import {{ "ElephantLikeCode/page_ferry@{version}", }}\n', encoding="utf-8")
     (consumer / "moon.pkg").write_text(
         'import { "ElephantLikeCode/page_ferry" @ferry, '
-        '"ElephantLikeCode/page_ferry/plaintext", '
+        '"ElephantLikeCode/page_ferry/plaintext", "ElephantLikeCode/page_ferry/inspection", '
         '"ElephantLikeCode/page_ferry/citation", } for "test"\n', encoding="utf-8")
     probe = """
 test "library usage in the package README" {
   assert_eq(check_value(), Some("3.2 → 5.2"))
   assert_eq(@citation.number_caption("x 1%", "x 2%"), "1% → 2%")
+  assert_eq(@citation.cue_caption("x 3 mm", "x 3 cm"), "单位有变　mm → cm")
+  let batch = @inspection.Inspection::new(2).unwrap()
+  assert_true(batch.draw([1, 0]))
+  assert_eq(batch.next(), Some(1))
   let book : @ferry.Book = { pages: [{ text: "A single line.", lines: [0] }] }
   let mark : @ferry.Span = { page: 0, start: 0, end: 13 }
   guard inspect_revision(book, book, mark) is Some(v) else { fail("no verdict") }
@@ -55,7 +59,7 @@ def main():
     archive = ROOT / "_build" / "publish" / f"ElephantLikeCode-page_ferry-{version}.zip"
     moon(ROOT, "package")
     required = {"moon.mod", "README.moon.md", "LICENSE"}
-    for package_dir in (".", "citation", "plaintext", "cmd/walkthrough", "cmd/quote"):
+    for package_dir in (".", "citation", "inspection", "plaintext", "cmd/walkthrough", "cmd/quote"):
         base = ROOT / package_dir
         files = [base / "moon.pkg", base / "pkg.generated.mbti", *base.glob("*.mbt")]
         required.update(p.relative_to(ROOT).as_posix() for p in files)

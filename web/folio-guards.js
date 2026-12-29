@@ -36,6 +36,8 @@ async function stableTypesetting(a,row,b,y,heading){
     return normalType(api,one,two);
   };
   if(plan.length===2){
+    if(row.choices.length>1&&!citation.uniqueFrame(printSpan(p,x),printSpan(q,y),
+       pressIndex(a),pressIndex(b)))return "";
     if(!compare(p.lines[1],footer(p),q.lines[1],footer(q))||
        plan[0]!==await printedBase(a,0,true)||plan[1]!==await printedBase(b,0,true))return "";
     return "folio_imprint";

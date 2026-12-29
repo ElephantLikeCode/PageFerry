@@ -17,6 +17,8 @@
 
 ### 4 · 旧版第 2 页 → 候选第 3 页
 
+否定词有变　新增 not
+
     旧版　The difference was 〔significant after adjustment〕.
     候选　The difference was not 〔significant after adjustment〕.
 

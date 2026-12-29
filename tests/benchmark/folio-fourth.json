@@ -1,0 +1,34 @@
+{
+  "study": "PageFerry dual-revision comparison 4",
+  "selection": "1b9c7de9364f92b852bfb21a889c04f6ee9f3034",
+  "plan_sha256": "1b6192ef9ffce0dd2c40d2506d892301ae574718ad0f61322292f367098cee99",
+  "reference": {
+    "source": "1226d3995ef48b626163a61dbf6e0ecb16890f56",
+    "qa": "f8c049914c3216b9ed3ce545cf480aad48d41752e744749ec9976dc05f1c024a"
+  },
+  "candidate": {
+    "qa": "36b666a97ca4222ad99b3e7db032252e615f5afd4b4e66dfe660e64fa1f8c092",
+    "alignment": "fa95f424d1a63e0935822e2df4add66398b9da4f85bda36efa48617d8eb63d28"
+  },
+  "scope": {
+    "included": 35,
+    "annotations": 2017,
+    "standard": 32,
+    "pagewise_supplement": [
+      "fc03",
+      "fc14",
+      "fc17"
+    ],
+    "supplement_annotations": 175
+  },
+  "local_comparator": {
+    "name": "Gamma PDF",
+    "note": "First attempt on fc17 ended at HTTP 507. Report separately and use a fresh local guest for the paired comparison. Do not score a missing output as a bad location."
+  },
+  "rules": [
+    "Same input digests, original grader and default automatic outputs for both PageFerry runs. Also report first-candidate and alternative suggestion coverage separately.",
+    "Count exact page and ordered glyphs first. Count near misses, deferrals, other mismatches, output failures and per-document gains and losses independently. Show printed, joined and rewritten text separately.",
+    "Unknown locations are never evidence of a correct or incorrect destination. Synthetic guard probes measure review policy and must stay out of the real-document denominators.",
+    "App interface and packaging may change. The shared alignment code above is locked before inspecting the results. No rule tuned on this cohort belongs to the reported build."
+  ]
+}

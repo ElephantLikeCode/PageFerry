@@ -2,6 +2,7 @@
 package "ElephantLikeCode/page_ferry/citation"
 
 import {
+  "moonbitlang/core/debug",
   "moonbitlang/core/json",
 }
 
@@ -10,9 +11,15 @@ pub fn abstract_record(String, String, String, String, String, String, String, S
 
 pub fn abstract_site(String, FixedArray[String], FixedArray[Int32], Int32, Int32) -> AbstractSite?
 
+pub fn assess_edges(FixedArray[Double], FixedArray[Double], Int32, Int32, FixedArray[Double], FixedArray[Double], Double) -> EdgeCheck
+
 pub fn close_quad(FixedArray[Double], FixedArray[Double]) -> Bool
 
 pub fn concordance(Array[Entry]) -> String
+
+pub fn cue_caption(String, String) -> String
+
+pub fn cue_edit(String, String) -> CueEdit?
 
 pub fn edition_change(String, String) -> EditionChange?
 
@@ -44,6 +51,8 @@ pub fn passage(String, String, String) -> String
 
 pub fn print_plan(String, String, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Bool) -> PrintPlan?
 
+pub fn printed_words(String) -> String
+
 pub fn renumbered_range(Imprint, Imprint, Int32, Int32) -> Bool
 
 pub fn shared_boundary(FixedArray[Double], Int32, Int32, FixedArray[Double], Int32, Int32, String, String) -> Bool
@@ -63,6 +72,28 @@ pub struct AbstractSite {
   heading : String
 }
 
+#derive(Eq, @debug.Debug, @json.ToJson)
+pub(all) enum Cue {
+  Negation
+  Comparator
+  UnitSymbol
+  Requirement
+}
+
+#derive(Eq, @debug.Debug, @json.ToJson)
+pub(all) struct CueEdit {
+  kind : Cue
+  before : CueFragment
+  after : CueFragment
+}
+
+#derive(Eq, @debug.Debug, @json.ToJson)
+pub(all) struct CueFragment {
+  first : Int32
+  last : Int32
+  text : String
+}
+
 #derive(Eq)
 pub(all) enum Decision {
   Pending
@@ -71,10 +102,31 @@ pub(all) enum Decision {
   Skipped
 }
 
+#derive(Eq, @debug.Debug)
+pub(all) enum EdgeCheck {
+  InvalidData
+  NotComparable
+  Drift
+  AmbiguousEdge
+  OtherGlyph
+  EmptyRun
+  NoOverhang
+  KeepOriginal
+}
+
 #derive(Eq)
 pub(all) enum EditionChange {
   Publication
   Dateline
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum EditionProof {
+  Unconfirmed
+  DateTypography
+  ShiftedPagination
+  CaptionStyle
+  ResetLigatures
 }
 
 pub(all) struct Entry {
@@ -93,6 +145,12 @@ pub(all) enum Evidence {
   Typography
   StatusChange
   DateChange
+  VolumePages
+  VerifiedExtent
+  DateStyle
+  TableStyle
+  BodyLigatures
+  DiscretionaryBreak
 }
 pub fn Evidence::message(Self) -> String
 
@@ -101,6 +159,14 @@ pub(all) struct Excerpt {
   first : Int32
   last : Int32
   text : String
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum HeadingStep {
+  NextLine
+  Stop
+  Conflict
+  CompareStamps
 }
 
 #derive(Eq, @json.ToJson)
@@ -152,9 +218,26 @@ pub(all) enum Occurrence {
 
 type PageSeries
 pub fn PageSeries::append(Self, Int32, String, FixedArray[Int32], FixedArray[Double], FixedArray[Double], Double) -> Bool
+pub fn PageSeries::append_at_foot(Self, Int32, Int32, PrintedPage, FixedArray[Double], FixedArray[Double], Double) -> Bool
 pub fn PageSeries::base(Self) -> Int32?
 pub fn PageSeries::expects(Self, Int32, String, Int32, FixedArray[Int32]) -> Bool
 pub fn PageSeries::new(Int32, LabelOrder) -> Self
+
+type Passage
+pub fn Passage::adjacent_wrap(Self, Self) -> Bool
+pub fn Passage::complete_imprint(Self, Self, PassageIndex, PassageIndex, Int32, Int32, Int32, Int32, Int32, Int32, FixedArray[Double], FixedArray[Double]) -> Bool
+pub fn Passage::edition_proof(Self, Self, PassageIndex, PassageIndex, Int32, Int32, Int32, Int32, Int32, String, String) -> EditionProof
+pub fn Passage::heading_step(Self, Self, Int32, Bool, Bool) -> HeadingStep
+pub fn Passage::heading_verdict(Self, Self, Int32) -> HeadingStep
+pub fn Passage::identical_body(Self, Self) -> Bool
+pub fn Passage::line_witness(Self, Self, SpellingBook, SpellingBook, FixedArray[Double], FixedArray[Double]) -> Bool
+pub fn Passage::printed(Self) -> String
+pub fn Passage::reset_type(Self, Self, PassageIndex, PassageIndex) -> Bool
+pub fn Passage::secondary_heading(Self, Self, Bool) -> Int32?
+pub fn Passage::shared_flanks(Self, Self) -> (Int32, Int32)
+pub fn Passage::stable_opening(Self, Self) -> Bool
+pub fn Passage::unique_frame(Self, Self, PassageIndex, PassageIndex) -> Bool
+pub fn Passage::verify(Self, Self, ProofKind) -> RawProof
 
 type PassageIndex
 pub fn PassageIndex::classify(Self, String) -> Occurrence
@@ -165,6 +248,42 @@ pub(all) enum PrintPlan {
   CompareRange(Int32, Int32)
   CompareType
 }
+
+type PrintedPage
+pub fn PrintedPage::edge(Self, Int32) -> Bool
+pub fn PrintedPage::from_layout(String, String, FixedArray[Int32], FixedArray[Int32]) -> Self?
+pub fn PrintedPage::passage(Self, Int32, Int32) -> Passage?
+pub fn PrintedPage::selection(Self, Int32, Int32) -> String?
+
+#derive(Eq, @debug.Debug)
+pub(all) enum ProofKind {
+  SameSheet
+  Bracket
+  TextRun
+  IntactBlock
+  WrapContext
+  Reflow
+  PageNumber
+  PassageContext
+  MatchingWindow
+  NumberedTitle
+  IndexEntry
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum RawProof {
+  Verified
+  DifferentText
+  DifferentFrame
+  SplitGlyph
+  TooLittleText
+  UnsupportedPattern
+  CheckRunningTitle
+}
+
+type SpellingBook
+pub fn SpellingBook::attests(Self, String, String) -> Bool
+pub fn SpellingBook::new(FixedArray[String], budget? : Int32) -> Self?
 
 // Type aliases
 

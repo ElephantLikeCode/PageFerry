@@ -1,0 +1,45 @@
+// Generated file, DON'T EDIT IT
+package "ElephantLikeCode/page_ferry/inspection"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/json",
+}
+
+// Values
+pub fn detection_probability(Int32, Int32, Int32) -> Double?
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum Finding {
+  Unseen
+  Confirmed
+  Returned
+}
+
+type Inspection
+pub fn Inspection::draw(Self, FixedArray[Int32]) -> Bool
+pub fn Inspection::expects(Self, Int32, Bool) -> Bool
+pub fn Inspection::new(Int32, width? : Int32) -> Self?
+pub fn Inspection::next(Self) -> Int32?
+pub fn Inspection::progress(Self) -> Progress
+pub fn Inspection::record(Self, Int32, Finding) -> Bool
+pub fn Inspection::report(Self) -> @json.Json
+
+#derive(Eq, @debug.Debug, @json.ToJson)
+pub(all) struct Progress {
+  population : Int32
+  drawn : Int32
+  reviewed : Int32
+  confirmed : Int32
+  returned : Int32
+  batch_size : Int32
+  batch_done : Int32
+  batch_returned : Int32
+}
+
+// Type aliases
+
+// Traits

@@ -68,13 +68,14 @@ body:not(.working) .topline,.home{max-width:1160px}
 .folioNote bdi{font:16px/1.55 var(--print);color:var(--ink)}
 .folioDownload{border-block:1px solid var(--rule);padding:5px 0 10px;margin:13px 0;line-height:1.65}
 .folioDownload .textLink{min-height:36px}
-.readLabel .changedNumber{font:500 15px/1.6 var(--ui);color:var(--red);margin-left:auto;overflow-wrap:anywhere}
+.readLabel :is(.changedNumber,.changedCue){font:500 15px/1.6 var(--ui);color:var(--red);margin-left:auto;overflow-wrap:anywhere}
 .editionChoices .pickAlt{align-items:baseline}
 .editionChoices .pickAlt i{align-self:center}
 #focus .editionChoices .pickAlt span{font-size:14px}
 #focus .editionChoices .pickAlt bdi{font-size:14px;font-weight:500;margin-top:3px}
-#indexFilters button[data-slice=number]{color:var(--red)}
-@media(max-width:600px){.readLabel .changedNumber{font-size:13px;margin-left:0}.readLabel:has(.changedNumber){gap:3px 10px}.readLabel:has(.changedNumber) h2{font-size:21px}}
+#indexFilters button:is([data-slice=number],[data-slice=cue]){color:var(--red)}
+.indexCue{display:block;color:var(--red);font:500 13px/1.55 var(--ui);overflow-wrap:anywhere}
+@media(max-width:600px){.readLabel :is(.changedNumber,.changedCue){font-size:13px;margin-left:0}.readLabel:has(.changedNumber,.changedCue){gap:3px 10px}.readLabel:has(.changedNumber,.changedCue) h2{font-size:21px}}
 .folioDownload p{font-size:13px;color:var(--muted)}
 @media(min-width:1000px){
   .textOnly .papers:has(.excerpt){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0}

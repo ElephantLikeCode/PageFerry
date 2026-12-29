@@ -1,0 +1,25 @@
+// Generated file, DON'T EDIT IT
+package "ElephantLikeCode/page_ferry/bridge/inspection"
+
+// Values
+pub fn active(@ElephantLikeCode/page_ferry/inspection.Inspection?) -> Int32
+
+pub fn create(Int32) -> @ElephantLikeCode/page_ferry/inspection.Inspection?
+
+pub fn draw(@ElephantLikeCode/page_ferry/inspection.Inspection?, FixedArray[Int32]) -> Bool
+
+pub fn matches(@ElephantLikeCode/page_ferry/inspection.Inspection?, Int32, Bool) -> Bool
+
+pub fn record(@ElephantLikeCode/page_ferry/inspection.Inspection?, Int32, Bool) -> Bool
+
+pub fn report(@ElephantLikeCode/page_ferry/inspection.Inspection?) -> String
+
+pub fn summary(@ElephantLikeCode/page_ferry/inspection.Inspection?) -> String
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

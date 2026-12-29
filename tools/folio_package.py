@@ -4,8 +4,8 @@ import io
 from zipfile import ZipFile, ZipInfo
 from build_offline import ROOT, DIST, NOTICES, digest
 
-# The original pinned build remains available at tag folio-preview-1.
-pins = {"PageFerry-Folio.html": "937a4a5d6f76e79cd1c98c014912d045a71d7205f48352447f0c83fa59c6e5b2"}
+# Prior preview and the Mooncakes 0.10.0 reader remain at their original commits.
+pins = {"PageFerry-Folio.html": "91bcd9b680e262f112fd3cd273dd72422aef7ffc90b81112e1d8fc85d2ebe0a5"}
 
 def pack():
     files = {}

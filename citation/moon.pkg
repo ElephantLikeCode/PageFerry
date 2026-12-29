@@ -1,1 +1,4 @@
 // Portable citation evidence. The library has no PDF or browser dependency.
+import {
+  "ElephantLikeCode/page_ferry" @ferry,
+}

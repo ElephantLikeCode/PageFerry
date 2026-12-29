@@ -32,7 +32,17 @@ try{
   await page.screenshot({path:out+"passage-"+width+".png"});
   await $("next").click();
   assert.match(await page.locator(".new .excerpt").innerText(),/was not significant/);
+  assert.equal(await page.locator(".changedCue").innerText(),"否定词有变　新增 not");
   await page.screenshot({path:out+"negation-"+width+".png"});
+  await $("overview").click();
+  await page.locator("[data-slice=cue]").click();
+  assert.equal(await page.locator("#indexRows [data-jump]").count(),1);
+  assert.equal(await page.locator(".indexCue").innerText(),"否定词有变　新增 not");
+  assert.equal(await page.locator("#indexRows [data-jump]").getAttribute("data-jump"),"3");
+  assert(await page.locator("#indexRows").evaluate(x=>x.scrollWidth<=x.clientWidth+1));
+  await page.screenshot({path:out+"phrases-"+width+".png"});
+  await page.locator("#indexRows [data-jump]").click();
+  await page.locator(".changedCue").waitFor({state:"visible"});
   await $("prev").click();
   await $("passageView").click();
   await page.locator("#canvasnew[data-ready]").waitFor({state:"attached"});
@@ -46,6 +56,7 @@ try{
   assert.equal(text,fs.readFileSync(new URL("../docs/folio/concordance.md",import.meta.url),"utf8").replace(/\r\n/g,"\n"));
   assert.match(text,/数字有变　3\.2 → 5\.2/);
   assert.match(text,/was not 〔significant after adjustment〕/);
+  assert.match(text,/否定词有变　新增 not/);
   assert.match(text,/候选第 3 页/);
   assert(!/引用前核对|澜|观测计划|潮位观测|这句话能支持/.test(text));
   assert.match(text,/median error/);
