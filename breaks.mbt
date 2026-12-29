@@ -159,8 +159,19 @@ pub fn locate(a : Book, b : Book, x : Span) -> Verdict {
   if !a.valid(x) {
     return result
   }
-  let base = revised_field(a, x, b, result)
+  let base = follow_sentence(a, x, b, revised_field(a, x, b, result))
   let spans = across(a, x, b, a.quote(x))
+  if spans.is_empty() && base.choices.is_empty() && base.status == "missing" {
+    let extra = across_insert(a, x, b)
+    if !extra.is_empty() {
+      return {
+        status: "review",
+        reason: "split",
+        choices: extra,
+        risks: ["split", "inset"],
+      }
+    }
+  }
   if spans.is_empty() {
     return base
   }

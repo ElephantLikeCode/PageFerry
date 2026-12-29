@@ -2,11 +2,13 @@
 
 PageFerry is licensed under Apache-2.0. The included PDF.js worker (Apache-2.0)
 has local changes in tools/pack.mjs. Those changes expose glyph transforms,
-annotation identifiers, original quadrilaterals, subjects and opacity.
+annotation identifiers, original quadrilaterals, drawing coordinates, subjects and opacity.
+For an internal page comparison, a separate render intent paints stamps without the ink.
+This option is never used for a user's page previews.
 The offline build embeds license texts for PDF.js, its data files, fonts,
 WebAssembly modules, and pdf-lib. Choose 使用说明 → 第三方许可 to retrieve them.
 
-The fictional field guide and desk workbook embed a subset of Noto Sans SC (SIL OFL
+The fictional field guide, handwriting example and desk workbook embed a subset of Noto Sans SC (SIL OFL
 1.1). It is distributed inside PDF documents. Test generators and independent
 read-back tools are development dependencies, not part of the reader.
 No third-party annotation-transfer code or benchmark PDF is bundled.
@@ -204,3 +206,12 @@ INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM
 LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR
 OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR
 PERFORMANCE OF THIS SOFTWARE.
+
+## Isolated JPEG comparison
+
+This software is based in part on the work of the Independent JPEG Group.
+The optional progressive JPEG and raster checks use the unmodified IJG library 9f,
+built with Zig 0.14.1 and WASI libc. The application contains a locally
+compiled WebAssembly module. Its source wrapper and rebuild script are in
+tools/codec. The original IJG README and runtime notices accompany this
+file and are also readable from the application's licenses window.

@@ -1,11 +1,16 @@
 // A live index of *annotated* passages, not a claim to compare whole files.
 // Group by visible text and position. Review state is independent: a moved
 // quotation may still have been skipped, and a rewrite may be approved.
-const groups={edit:"文字有变",check:"位置待核对",move:"原句换页",same:"同页同文"};
+const groups={edit:"文字有变",check:"位置待核对",move:"原句换页",same:"同页同文",image:"原页保留"};
 function versionGroup(row) {
   const dest=chosen(row);
+  if(row.inkImageProof&&dest)return "image";
+  if(visualMark(row))return dest&&["page_markup","jpeg_markup","rgb_markup","reduced_markup"].includes(row.reason)?"image":"check";
+  if(row.patch&&dest?.patch&&row.status==="same")return dest.page!==row.page?"move":"same";
   if(!dest||!row.from||dest.pin||row.type==="Text"||row.status==="unsupported")return "check";
+  if(!row.manual&&row.reason==="soft_break"&&row.status==="same")return dest.page===row.page?"same":"move";
   if(normalizeSpaces(clipText(project.a,row.from))!==normalizeSpaces(clipText(project.b,dest)))return "edit";
+  if(!row.manual&&row.changedHeading&&row.chosen===0)return "edit";
   if(!row.manual&&row.frame&&row.choices[row.chosen]?.frame&&
     (row.reason==="surrounding"||row.reason==="addition"))return "edit";
   if(!row.manual&&row.status!=="same")return "check";
@@ -23,7 +28,7 @@ function compareExcerpt(r) {
 }
 function openOverview() {
   const rows=project.rows,perPage=20;
-  const totals={all:rows.length,edit:0,check:0,move:0,same:0};
+  const totals={all:rows.length,edit:0,check:0,move:0,same:0,image:0};
   const catalog=rows.map(r=>{
     const group=versionGroup(r);totals[group]++;
     return {r,group};
@@ -103,7 +108,7 @@ function inspectContext(r,signals){
 const entryDelta=new WeakMap();
 function shortRevision(r){
   const s=chosen(r);
-  if(!s||!r.from||s.pin||s.tail||s.end-s.start>200||r.from.end-r.from.start>200)return null;
+  if(!s||!r.from||s.pin||s.tail||s.parts||s.end-s.start>200||r.from.end-r.from.start>200)return null;
   const previous=entryDelta.get(r);
   if(previous?.s===s&&previous.manual===r.manual)return previous.lead;
   let lead=null;
@@ -127,11 +132,31 @@ function listEntry(r){
 }
 
 function readingTitle(r,reason){
+  if(r.viewTurn&&r.pens&&chosen(r))return "页面转了 "+r.viewTurn+"°，图形随页显示";
+  if(r.inkPlacement&&r.pens&&chosen(r))return r.type==="Drawing"?"图形会跟着整页调整":"笔迹会跟着整页调整";
+  if(r.inkImageProof&&r.pens&&chosen(r))return "扫描底图已核对，笔迹位置没变";
+  if(!r.manual&&reason==="form_edit")return "核对同一栏的新说法";
+  if(reason==="reduced_markup"&&!r.manual&&chosen(r))return "分辨率降低，重建后吻合";
+  if(reason==="rgb_markup"&&!r.manual&&chosen(r))return "换了存图格式，像素一致";
+  if(reason==="jpeg_markup"&&!r.manual&&chosen(r))return "压缩后的扫描图吻合";
+  if(reason==="page_markup"&&!r.manual&&chosen(r))return r.page===chosen(r).page?"原页保留，位置不变":"原页换了页码";
+  if(noLetterTarget(r)&&!chosen(r))return "这条标记留在旧版";
+  if(r.strokes&&r.reason==="ink_choose")return chosen(r)?"核对"+sheetLabel(r)+"页码":r.sparse?"底图特征少，请选页":"同样的底图，请选页";
+  if(r.strokes)return r.pens?"这一页的"+sheetLabel(r)+"可以带走":sheetLabel(r)+"留在原件中";
+  if(r.onPaper&&!r.manual)return r.components?"整组修改一起带走":r.type==="Text"?"便签留在原位置":"保留插入位置";
+  if(reason==="disjoint"&&!r.manual)return "保留分开的划线";
+  if(!r.manual&&reason==="printed_title")return "目录和正文指向同一节";
+  if(reason==="soft_break"&&!r.manual)return "换行断词，原句一致";
+  if(!r.manual&&reason==="citation_list")return "引文换号，文献一致";
+  if(!r.manual&&reason==="journal_year")return "期刊页眉换了年份";
+  if(!r.manual&&reason==="page_owner")return "整页和原标记都吻合";
+  if(!r.manual&&reason==="numbered_insert")return "中间加了页，正文位置不变";
+  if(reason==="heading_change")return "正文相同，标题有变";
   if(reason==="addition")return "新版补充了说明";
   if(reason==="surrounding")return "前后文有改动";
   if(reason==="outside"||reason==="removed")return "原句可能已删";
   if(reason==="duplicate")return "这里已有批注";
-  if(reason==="split")return "原句分到两页";
+  if(reason==="split")return r.choices[r.chosen]?.evidence==="inset"?"批注分在两页":"跨页批注";
   if(r.manual)return r.type==="Text"?"核对便签位置":"核对所选位置";
   if(!chosen(r))return r.status==="unsupported"?"仅保留记录":r.choices.length?"请选择位置":"未找到位置";
   if(r.status==="review")return "核对这处标记";
@@ -139,6 +164,36 @@ function readingTitle(r,reason){
   return r.page!==chosen(r).page?"原句换了页":"原句未改";
 }
 function readingHint(r,reason,signals) {
+  if(r.viewTurn&&r.pens&&chosen(r))return "两个版本的底图在同一方向下完全重合。新版的 "+r.strokes.length+" 个图形保留原坐标，由阅读器随页面一起旋转。";
+  if(r.inkPlacement&&r.pens&&chosen(r)){
+    const [s]=r.inkPlacement;
+    const ratio=+(100*s).toFixed(2);
+    const change=ratio===100?"整页位置或留白变了":"整页"+(s<1?"缩小":"放大")+"到原来的 "+ratio+"%";
+    if(r.type==="Drawing")return change+"。核对原图和新版后，这页的 "+r.strokes.length+" 个图形会按比例调整位置、轮廓和线宽，导出后仍可编辑。";
+    return change+"。已经逐字核对位置，也检查过插图和页边。这页的 "+r.strokes.length+" 个标记会按同一比例和位置调整。导出后仍是可编辑的手写批注。";
+  }
+  if(r.inkImageProof&&r.pens&&chosen(r)){
+    const operation=r.inkImageProof==="reduced_markup"?"降低分辨率":r.inkImageProof==="rgb_markup"?"更换存图格式":"重新压缩";
+    return "按新版的方式"+operation+"后，旧图与新图吻合，页面大小和位置也一样。这页的 "+r.strokes.length+" 个手写标记会保留原坐标。";
+  }
+  if(!r.manual&&reason==="form_edit")return issues[reason]+(r.choices.length>1?" 下面还可对照其他位置。":"");
+  if(!r.manual&&["page_markup","jpeg_markup","rgb_markup","reduced_markup","citation_list","journal_year","numbered_insert","page_owner","printed_title"].includes(reason))return issues[reason];
+  if(noLetterTarget(r)&&!chosen(r))return "原页可能有改动、出现多次，或以无法复核的方式压缩。可以对照旧版查看原标记，或在导出选项中保存核对清单。";
+  if(visualMark(r)&&!chosen(r)&&!r.choices.length)return "旧页是图片，可能有改动或有多个副本。只有新版中能选中文字的部分可手动定位。找不到时请保留旧版。";
+  if(chosen(r)?.tail){
+    const c=r.choices[r.chosen];
+    if(c.evidence==="inset")return (c.exact?"原文分在两页，中间有其他内容。":"两页之间夹入了其他内容，文字也有改动。")+"请分别看两页，笔记只附在前一页。";
+    if(c.evidence==="manual")return "两页各保留一处标记。笔记和回复放在前一页，请核对两页的选区。";
+  }
+  if(r.strokes&&reason==="ink_choose")return (r.sparse?"底图太空，单凭它无法确认页码。":"这些页共用同样的底图。")+"请按页码选择，无法确认时可以跳过。";
+  if(r.type==="FreeText"&&r.pens?.some(p=>p.rebuilt)){
+    return r.strokes.length+" 个文本框留在原位。其中 "+r.pens.filter(p=>p.rebuilt).length+
+      " 个缺少默认文字样式，已用框内文字和原字形核对后重建。再次编辑时换行可能变化。";
+  }
+  if(r.type==="FreeText"&&r.pens)return r.strokes.length+" 个文本框按原位写入。保留文字和当前外观，重新编辑时排版可能变化。";
+  if(r.strokes)return !r.pens?issues[r.reason]:r.strokes.length+" 个"+sheetLabel(r)+"标记按原位迁移。点开可查看旧版标记和新版底图。";
+  if(!r.manual&&(r.onPaper||reason==="edit_link"||reason==="edit_hold"))return issues[reason];
+  if(reason==="disjoint"&&!r.manual)return "相同字形和坐标只对应一页。"+r.ranges.length+" 段独立保留，中间空隙不染色。";
   const picked=chosen(r);
   const other=r.choices.find((c,i)=>i!==r.chosen&&c.exact);
   if(r.manual&&(r.reason==="outside"||r.reason==="removed"))return "这里可能属于另一段，请核对适用对象。";
@@ -163,9 +218,10 @@ function readingHint(r,reason,signals) {
   if(reason==="addition")return textOnly?"下划线是原标记，蓝底是新增文字。":"对照两处范围，再决定是否标出补充内容。";
   if(reason==="surrounding")return textOnly?"下划线是标记范围，底色是改动。":"请核对标记旁边的文字。";
   if(reason==="aligned")return "标记和前后文都吻合。";
-  if(reason==="similar"||reason==="slot"){
+  if(reason==="similar"||reason==="slot"||reason==="sentence"){
     if(signals.includes("condition"))return "限制条件可能有变，请核对。";
     if(signals.includes("amount")||signals.includes("time")||signals.includes("unit"))return "请核对数字、时间或单位。";
+    if(reason==="sentence")return issues.sentence;
     return reason==="slot"?"前后文吻合，请核对中间的改写。":"未找到原句，请核对相似的文字。";
   }
   return issues[reason]||"请查看两版对应位置。";

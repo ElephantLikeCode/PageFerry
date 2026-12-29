@@ -1,0 +1,20 @@
+Follow-up on public reading copies, version 0.8.9.
+Lock the code, test HTML, and previous jobs before the follow-up.
+Use every registered pair in native (16) and edition (4).
+Compare against the registered outputs. Preserve each of three cold
+launches, interleaving the four transfer conditions with no substitution
+of better scores. Report the first run as primary and the observed
+variation separately, with all failures. Never triple the count of marks.
+Compare raw.pdf only. The file with top text suggestions, if generated,
+excludes pen strokes and writing boxes and is unsuitable for this comparison.
+Count non-text rows as exported automatically only when they are in raw.pdf.
+Report the actual button-level experience separately, where tested.
+
+The first three reading copies in each collection stay in the inspection
+split. rc400, an inspection file, informed this release. All other native
+files form a follow-up comparison set. Old and competitor runs have already
+started on them. Do not present this follow-up as an untouched blind trial.
+Also keep the older release's failures. The original edition comparison
+continues to include later papers and ambiguous placements. Disaggregate
+geometry, appearance, unknowns, and marks copied onto repeated pages.
+No claims of semantic understanding from copying native annotation objects.

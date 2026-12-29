@@ -89,6 +89,8 @@
     <button class="primary big" id="start">开始核对 <svg class="ic" aria-hidden="true"><use href="#i-go"/></svg></button>
     <div class="sampleIndex">
       <p>试用示例</p>
+      <button id="passageDemo" title="岩岸小志"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg><span>看跨页</span></button>
+      <button id="inkDemo" title="野外观察簿"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg><span>看手写</span></button>
       <button id="deskDemo" title="风铃街服务指南"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg><span id="deskLabel">看改写</span></button>
       <button id="demo" title="潮汐岛观察手册"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg><span id="demoLabel">看笔记</span></button>
     </div>
@@ -97,7 +99,7 @@
  </div>
  <footer class="homefoot"><span>只生成副本，原件不变。</span><nav aria-label="了解页渡">
   <button id="moreInfo" class="textLink">支持哪些批注？</button>
-  <button id="changes" class="textLink">版本变化 · 0.4</button></nav></footer>
+  <button id="changes" class="textLink">版本变化 · @VERSION@</button></nav></footer>
 </main>
 <main id="processing" hidden>
   <div class="voyage"><svg class="ic" aria-hidden="true"><use href="#i-ferry"/></svg><h1 id="stage">正在读取文件</h1>
@@ -105,7 +107,7 @@
 </main>
 <main id="work" hidden>
   <aside id="sidebar" aria-label="批注清单">
-    <div class="sideTop"><div class="rowhead"><h2>批注 <span id="total"></span></h2><button class="mini mdClose" id="closeSide" aria-label="关闭清单"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <div class="sideTop"><div class="rowhead"><h2><span id="totalLabel">批注</span> <span id="total"></span></h2><button class="mini mdClose" id="closeSide" aria-label="关闭清单"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button></div>
     <div id="stats"></div><div class="statusbar"><i id="progress"></i></div>
     <div class="listQuery"><svg class="ic" aria-hidden="true"><use href="#i-lens"/></svg><input id="listSearch" type="search" autocomplete="off" maxlength="180" aria-label="搜索原句、笔记或署名" placeholder="搜索批注和原文" aria-keyshortcuts="/"><button id="clearSearch" class="mini" aria-label="清空搜索" hidden><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button><kbd id="searchKey">/</kbd></div>
     <div id="filters" role="group" aria-label="筛选批注"></div><p id="searchStat" role="status" hidden></p></div>
@@ -128,7 +130,9 @@
     </div><button id="undo" aria-label="撤销" class="quiet" title="撤销上次操作"><svg class="ic" aria-hidden="true"><use href="#i-undo"/></svg><span>撤销</span></button>
     </div>
     <div id="alerts" hidden></div>
-    <div id="autoStatus" hidden><span id="autoCount" role="status"></span><span class="autoActions"><button class="textLink" id="retractAuto" hidden>撤回这批</button><button class="textLink" id="reviewAuto"></button></span></div>
+    <div id="autoStatus" hidden><span id="autoCount" role="status"></span><span class="autoActions" id="autoButtons"><button class="textLink" id="retractAuto" hidden>撤回这批</button><button class="textLink" id="reviewAuto"></button></span></div>
+    <div id="namePrompt" hidden><button id="nameReview" type="button" class="textLink"></button><span id="nameCount"></span></div>
+    <div id="cardPrompt" hidden><button id="cardReview" type="button" class="textLink" hidden></button><span>并排查看待核对的改动</span></div>
     <article id="focus" tabindex="-1"></article>
     <div class="decision" id="decision"></div>
   </div>
@@ -138,5 +142,38 @@
   <div id="modalContent"></div><div id="modalActions"></div>
 </dialog>
 <div id="toast" role="status" hidden></div>
+<dialog id="liftBook" aria-labelledby="liftTitle">
+  <div class="liftHead">
+    <h2 id="liftTitle">纸面笔迹</h2><span class="liftLab">试验功能</span>
+    <button id="liftExit" type="button" class="mini" aria-label="关闭纸面笔迹"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
+  </div>
+  <div id="liftState" role="status" tabindex="-1"></div>
+  <div id="liftStrip" hidden>
+    <div class="liftTools">
+      <div class="liftPages"><button id="liftPrev" type="button" aria-label="上一页">←</button><label for="liftSelect" class="sr-only" hidden>选择待核对页</label><select id="liftSelect" aria-label="选择待核对页"></select><button id="liftNext" type="button" aria-label="下一页">→</button></div>
+      <div class="liftView" aria-label="切换画面" role="group">
+        <button id="liftOld" type="button" aria-pressed="false">旧版</button><button id="liftMarks" type="button" aria-pressed="false">只看笔迹</button><button id="liftClean" type="button" aria-pressed="false">新版</button><button id="liftAfter" type="button" aria-pressed="true">合上笔迹</button>
+      </div>
+    </div>
+    <div id="liftFrame">
+      <figure id="liftLeft"><figcaption id="liftOldCaption"></figcaption><div><canvas id="liftOldPage" aria-label="带有笔迹的原页"></canvas></div></figure>
+      <figure id="liftRight"><figcaption id="liftCaption"></figcaption><div><canvas id="liftCanvas" aria-label="候选笔迹对照"></canvas></div></figure>
+    </div>
+    <div class="liftNote">
+      <span id="liftMessage" aria-live="polite"></span>
+      <button type="button" id="liftZoom" class="textLink" aria-pressed="false">放大查看</button>
+    </div>
+  </div>
+  <div class="liftBottom">
+    <button id="liftPass" type="button" class="quiet">跳过</button>
+    <button id="liftChoose" type="button" class="soft" aria-pressed="false">保留这页</button>
+    <button id="liftSave" type="button" class="primary" disabled>导出副本</button>
+  </div>
+  <div id="liftConfirm" hidden>
+    <span>关闭后，选好的页不会保留。</span>
+    <button type="button" id="liftStay" class="quiet">继续核对</button>
+    <button type="button" id="liftDiscard" class="danger">放弃选择</button>
+  </div>
+</dialog>
 <!--PAGEFERRY-->
 </body></html>

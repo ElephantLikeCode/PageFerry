@@ -69,8 +69,16 @@ await run(async page=>{
  const rect=objs[0].get(N.of("Rect")).asArray().map(f=>f.asNumber());
  assert.ok(Math.abs((rect[0]+rect[2])/2-(24+.34*490))<3,rect.join("/"));
  assert.ok(Math.abs((rect[1]+rect[3])/2-(30+.41*610))<3,rect.join("/"));
- await files("signed-like.pdf");await apply();await tap("savePDF");
+ await files("signed-like.pdf");await apply();
+ assert.equal(await q("savePDF").count(),0);
+ assert.match(await q("alerts").textContent(),/数字签名/);
  await page.waitForFunction(()=>document.querySelector("#modalContent")?.textContent.includes("数字签名"));
  assert.equal(await q("trackN").textContent(),"1");
+ await download("saveXFDF","notes.xfdf");
+ const xml=fs.readFileSync("qa/notes/notes.xfdf","utf8");
+ assert.equal((xml.match(/<text /g)||[]).length,3);
+ assert.equal((xml.match(/ inreplyto=/g)||[]).length,2);
+ assert.ok(xml.includes("明天带泳镜。")&&xml.includes("谢谢！"));
+ assert.equal(await page.locator("#proof").count(),0);
  console.log("Sticky point, nested replies, blank target, rotation, progress restore, unsupported shape and signature guard OK.");
 },{qa:false,width:1120,height:853});

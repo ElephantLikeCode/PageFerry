@@ -1,0 +1,30 @@
+Flat notes are not interactive annotations. This is an additional feasibility
+study after finding no live supported annotations on the original eight
+reading copies. Do not use the remaining copies in the native-annotation
+estimate. Do not represent these as extra independent readers. Use only
+documents openly linked by their authors and the supplied arXiv reference.
+
+The eight pilot copies are design cases. Use their own matching arXiv
+version where a single first-page arXiv declaration agrees with the citation.
+Otherwise use the version or unversioned reference listed by the poster.
+An unavailable version may be supplemented by an available current version.
+Record redirections, version disagreement and availability. Do not count
+an unmatched version as a correct transfer. A page in a published reading
+copy can contain other edits, graphics, watermarks, or layout changes.
+Never use the full-page image difference as a handwriting mask.
+
+Evaluate in separate strata.
+A. An unchanged surface which can be verified with the original article.
+B. A version difference or uncertain background. Do not promise placement.
+C. A derived diagnostic where a known isolated overlay has been removed and
+the carrier page is duplicated, deleted, moved, or changed. Label any such
+controls separately and retain incomplete and unsupported documents.
+
+Use the other twelve entries per source as the next check only after
+recording the candidate and protocol. If one of the readers has no usable
+pilot, retain their numbers and uncertainty or explicitly report the
+omission. No alteration of original files. No full PDFs, notes, authors'
+text, extracted images or content hashes of individual notes in public
+artifacts. Report data structure and aggregate tolerances. A visible patch
+cannot restore a pen trajectory, its author, date, rich text or intent.
+Do not silently accept it as a live note or automatic transfer.

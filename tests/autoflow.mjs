@@ -120,5 +120,25 @@ await run(async page=>{
   await select("guard");await init();
   assert.equal(await count(),0);assert.ok(!await visible("autoStatus"));assert.equal(await inList(),48);
   assert.equal(downloaded.length,1);
+  // A previous release could have automatically accepted the same field
+  // under a different responsibility. Reproduce that progress-file state
+  // and preserve one explicit human decision alongside it.
+  await restart();
+  await select("header-owners");await init();
+  assert.equal(await count(),0);
+  await id("focus").getByText("正文相同，标题有变").first().waitFor();
+  assert.ok(await q("#focus mark").count()>=2);
+  await shot("title-desktop",1440,900);
+  await shot("title-phone",390,844);
+  const oldState=JSON.parse(fs.readFileSync(await getState("headings")));
+  for(const r of oldState.rows){assert.ok(r.to);r.action="keep";r.byRule=true}
+  oldState.rows[0].byRule=false;
+  const prior=path.join(folder,"headings-old.json");
+  fs.writeFileSync(prior,JSON.stringify(oldState));
+  await tap("exportBtn");await id("sessionFile").setInputFiles(prior);
+  await id("restoreOK").waitFor();
+  assert.match(await id("modalContent").innerText(),/7 条旧版自动迁移/);
+  await tap("restoreOK");assert.equal(await count(),1);
+  assert.ok(!await visible("autoStatus"));assert.equal(await active(),"1");
   console.log("Opt-in and zero/all/mixed batches, small screens, spot-check, selective undo, session restore",n,pending);
 },{qa:false,width:1440,height:920});

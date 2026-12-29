@@ -26,9 +26,9 @@ function engine() {
         return from64(bin[filename]);
       }
     }
-    const load=bytes=>pdf.getDocument({
+    const load=(bytes,paths=false)=>pdf.getDocument({
       data:bytes.slice(),isEvalSupported:false,enableXfa:false,useWorkerFetch:false,
-      BinaryDataFactory:LocalData,useSystemFonts:true,stopAtErrors:false,
+      BinaryDataFactory:LocalData,useSystemFonts:!paths,disableFontFace:paths,stopAtErrors:false,
       maxImageSize:67108864,enableHWA:false,verbosity:0
     });
     return {core,pdf,lib,load,coreURL};

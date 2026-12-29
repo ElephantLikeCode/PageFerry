@@ -1,0 +1,35 @@
+"""Obtain public US GPO annual editions only. No user files are touched.
+Read the raw files as downloaded. Refuse to replace an existing copy.
+"""
+from pathlib import Path
+import sys,os,hashlib,json,urllib.request,urllib.parse,time,re
+root=Path(__file__).resolve().parent/'volumes'
+root.mkdir(exist_ok=True)
+assert root.resolve()==root
+def sha(b):return hashlib.sha256(b).hexdigest()
+def get(y,book,ext,via='content'):
+    title,vol=book.split('-')
+    assert title in ('14','36','37','49')and vol in ('1','2','3')and y in (2024,2025)and ext in ('xml','pdf')
+    tag=f'CFR-{y}-title{title}-vol{vol}'
+    file=root/(tag+'.'+ext)
+    url=f'https://www.govinfo.gov/content/pkg/{tag}/{ext}/{file.name}'if via=='content'else f'https://www.govinfo.gov/bulkdata/CFR/{y}/title-{title}/{file.name}'
+    if file.is_file():b=file.read_bytes()
+    else:
+        rq=urllib.request.Request(url,headers={'User-Agent':'PageFerry/1.0 offline PDF interoperability research'})
+        with urllib.request.urlopen(rq,timeout=46)as rr:
+            assert urllib.parse.urlparse(rr.geturl()).hostname in ('www.govinfo.gov','govinfo.gov')
+            b=rr.read(50000001)
+            print(rr.status,rr.headers.get('Content-Type'),len(b),flush=True)
+        if ext=='pdf':assert b.startswith(b'%PDF-')and b'%%EOF'in b[-4096:]
+        else:assert b'<CFR' in b[:6000]and b'<SECTION'in b and b'</CFR'in b[-3000:],str(b[:160])
+        assert 100000<len(b)<50000000
+        with file.open('xb')as out:out.write(b)
+        time.sleep(.6)
+    print(file.name,len(b),sha(b)[:18],flush=True);return sha(b)
+if __name__=='__main__':
+ for name in sys.argv[1:]:
+    for y in [2025,2024]:
+      for e in ['pdf','xml']:
+        for via in (['content','bulk']if e=='xml'else['content']):
+           try:get(y,name,e,via);break
+           except Exception as ex:print(type(ex).__name__,str(ex)[:163],flush=True)

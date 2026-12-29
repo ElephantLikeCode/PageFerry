@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>哪条笔记跟过来了？ · 页渡对照室</title>
+<link rel="icon" href="data:,">
+<style>@STYLE@</style>
+</head>
+<body>
+<header><div class="book top">
+ <a href="PageFerry-Desk.html" class="brand"><svg width="43" height="36" viewBox="0 0 44 36" aria-hidden="true"><circle cx="34" cy="7" r="5" fill="#c24721"/><path fill="currentColor" d="M2 22h40L32 32H13L2 22ZM7 19 22 1v18zm18-15 9 15h-9z"/><path d="m5 25 9 3 9-3 7 3 11-4" fill="none" stroke="white" stroke-width="1.7"/></svg><span>页渡</span><i>PageFerry</i></a>
+ <nav><a id="effort" href="PageFerry-Workload.html">试算复核量</a><a href="PageFerry-results.html">完整实测</a><a href="PageFerry-Practice.html">自测 ↗</a></nav>
+</div></header>
+<main class="book">
+ <aside>
+   <h1>哪条笔记<br>跟过来了<span>？</span></h1>
+   <p>选一件你手头的事，看看不同工具拿到同样的 PDF 后，做到了哪一步。</p>
+   <div id="choices" role="group" aria-label="对比场景"></div>
+   <label id="switcher">对比场景<select id="mobile"></select></label>
+ </aside>
+ <article aria-live="polite" aria-atomic="false">
+   <div class="running"><span id="series"></span><b id="nature"></b></div>
+   <h2 id="title"></h2>
+   <p id="sub"></p>
+   <div id="modes" role="group" aria-label="对比方式"></div>
+   <div id="tags" role="group" aria-label="批注种类或原文状态"></div>
+   <div id="plot"></div>
+   <div class="note"><h3 id="call"></h3><p id="reading"></p><a id="detail">证据和限制 →</a></div>
+ </article>
+</main>
+<footer class="book"><span>页渡项目自测　·　各组分别计数　·　所有数值来自公开材料或自制样例</span><a href="PageFerry-results.pdf">打印版 PDF</a></footer>
+<script type="application/json" id="facts">@DATA@</script>
+<script>@LOGIC@</script>
+</body>
+</html>

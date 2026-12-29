@@ -76,7 +76,7 @@ button.primary:not(:disabled):hover{color:white;background:#112d88}
 .big{width:100%;padding:0 23px;justify-content:space-between;min-height:57px;margin-top:27px;font-size:17px;letter-spacing:.03em}
 .big .ic{width:25px;height:25px;transition:transform .15s}
 .big:hover .ic{transform:translateX(4px)}
-.sampleIndex{display:flex;align-items:center;flex-wrap:wrap;gap:0 clamp(18px,2vw,29px);margin-top:24px;font-size:14px}
+.sampleIndex{display:flex;align-items:center;flex-wrap:wrap;gap:0 clamp(11px,1.25vw,21px);margin-top:24px;font-size:14px}
 .sampleIndex p{color:var(--muted)}
 .sampleIndex button{min-height:44px;gap:7px;text-align:left;color:var(--blue)}
 .sampleIndex button:hover span{text-decoration:underline;text-underline-offset:4px}
@@ -112,7 +112,7 @@ button.primary:not(:disabled):hover{color:white;background:#112d88}
  .selection{max-width:none}.tab{font-size:17px;padding:6px 0 11px}.pickIntro{margin:16px 0 8px}
  .filePick{min-height:86px;padding:15px 0;gap:16px}.roleLabel{font-size:16px}.filename,.filehint{font-size:14px}
  .big{min-height:52px;font-size:16px;margin-top:20px;padding-inline:18px}
- .sampleIndex{margin-top:15px;gap:0 25px}
+ .sampleIndex{margin-top:15px;gap:0 16px}
  .homefoot{align-items:center;flex-wrap:wrap;gap:0 15px;font-size:13px;padding:13px 0 18px}
  .homefoot button{font-size:13px;min-height:34px}.homefoot nav{gap:16px}
 }
@@ -125,10 +125,14 @@ button.primary:not(:disabled):hover{color:white;background:#112d88}
  .ready .filehint{font-size:12px}.ready .filehint .ic{display:none}.clear{margin:0}
  .homefoot{justify-content:space-between}.homefoot span{width:100%}.homefoot nav{width:100%;justify-content:space-between}
 }
+@media(max-width:470px),(min-width:811px) and (max-width:1030px){
+ .sampleIndex p{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ .sampleIndex{justify-content:space-between;gap:0 8px}
+}
 @media(max-width:365px){
  .home,.topline{width:calc(100% - 32px)}.filePick{gap:9px;min-height:73px}.folio{font-size:19px}
  .filehint{gap:3px}.filename{font-size:13px}.cover p{font-size:13px}
- .sampleIndex{gap:0 15px;font-size:13px}.sampleIndex button{gap:5px}
+ .sampleIndex{gap:0 6px;font-size:13px}.sampleIndex p{display:none}.sampleIndex button{gap:5px}
  .opening{padding-block:12px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}

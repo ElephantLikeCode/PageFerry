@@ -136,6 +136,25 @@ fn corroborate(
   y : Span,
   flags : Array[String],
 ) -> String? {
+  if bracketed(a, x, b, y, flags) {
+    return Some("bracket")
+  }
+  // Identical full text needs the page and line-layout checks below.
+  if a.pages[x.page].text != b.pages[y.page].text &&
+    context_run(a, x, b, y, flags) {
+    return Some("run")
+  }
+  // Even a single glyph can be verified on an unchanged, unique page.
+  // Refuse this shortcut when the page contents also occur as a subrange.
+  if x.end - x.start == 1 &&
+    !flags.is_empty() &&
+    flags.iter().all(f => f == "short" || f == "many") &&
+    same_sheet(a, x, b, y) {
+    let page = a.pages[x.page].text
+    if present_once(a, page, x.page, 0) && present_once(b, page, y.page, 0) {
+      return Some("sheet")
+    }
+  }
   if x.end - x.start < 2 ||
     flags.is_empty() ||
     !flags

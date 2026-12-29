@@ -13,13 +13,16 @@ function carryReady(){
   applyRows(arr,r=>{r.action="keep";r.byRule=true},false);
 }
 function autoSummary(rows,done){
-  const auto=rows.filter(r=>r.byRule).length;
+  const carried=rows.filter(r=>r.byRule);
+  const auto=carried.length;
+  const objects=project.b.signed||project.b.outputUnavailable?auto:writtenMarkers(carried);
   if(!auto&&mode==="automatic")mode="all";
-  const preview=mode==="automatic";
+  const preview=mode==="automatic",unit=rows.some(r=>r.strokes)||auto!==objects?" 项":" 条";
+  const label=auto+unit+(auto!==objects?"（"+objects+" 个标记）":"");
   hide("autoStatus",!auto);
   hide("retractAuto",!auto||!preview);
-  setText("autoCount",!auto?"":preview?"自动迁移 "+auto+" 条":
-    "已自动迁移 "+auto+" 条"+(done<rows.length?"，待核对 "+(rows.length-done)+" 条":"，可导出副本"));
+  setText("autoCount",!auto?"":preview?"自动迁移 "+label:
+    "已自动迁移 "+label+(done<rows.length?"，待核对 "+(rows.length-done)+unit:project.b.signed?"，可导出批注":"，可导出副本"));
   setText("reviewAuto",!preview?"抽查":done<rows.length?"回到待办":"查看全部");
   $("reviewAuto").setAttribute("aria-pressed",String(preview));
   return auto;
@@ -37,7 +40,7 @@ function setupAutoReview(){
   listen("retractAuto",()=>{
     const batch=project.rows.filter(r=>r.byRule);
     if(!batch.length)return;
-    modal("把 "+batch.length+" 条退回待办？",
+    modal("把 "+batch.length+(batch.some(r=>r.strokes)?" 项":" 条")+"退回待办？",
       "<p>只撤回自动迁移的批注。你自己确认、修改和跳过的记录都保留。已经下载的副本不会改变。</p>",
       [["取消",closeModal],["撤回这批",()=>{
         closeModal();closeSide();resetSearch();mode="open";active=batch[0].index;

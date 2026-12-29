@@ -143,3 +143,236 @@ pub fn inspect_notes(input : String, as_markdown : Bool) -> String {
     @json.ToJson::to_json(@core.inventory(source)).stringify()
   }
 }
+
+///|
+#export_name("pairSurfaces")
+pub fn pair_surfaces(before : String, after : String) -> String {
+  let left : Array[String] = @json.from_json(@json.parse(before)) catch {
+    _ => return "[]"
+  }
+  let right : Array[String] = @json.from_json(@json.parse(after)) catch {
+    _ => return "[]"
+  }
+  @json.ToJson::to_json(@core.pair_surfaces(left, right)).stringify()
+}
+
+///|
+#export_name("orderedSurfaces")
+pub fn ordered_surfaces(before : String, after : String) -> String {
+  let left : Array[String] = @json.from_json(@json.parse(before)) catch {
+    _ => return "[]"
+  }
+  let right : Array[String] = @json.from_json(@json.parse(after)) catch {
+    _ => return "[]"
+  }
+  @json.ToJson::to_json(@core.ordered_surfaces(left, right)).stringify()
+}
+
+///|
+#export_name("separateRuns")
+pub fn separate_runs(
+  g : FixedArray[Double],
+  areas : FixedArray[Double],
+) -> String {
+  @json.ToJson::to_json(@core.separate_runs(g, areas)).stringify()
+}
+
+///|
+#export_name("coveredRuns")
+pub fn covered_runs(
+  g : FixedArray[Double],
+  areas : FixedArray[Double],
+) -> String {
+  @json.ToJson::to_json(@core.covered_runs(g, areas)).stringify()
+}
+
+///|
+#export_name("lineNumberColumn")
+pub fn line_number_column(
+  grid : FixedArray[Double],
+  box : FixedArray[Double],
+  sequence : String,
+) -> Bool {
+  let rows : Array[Int32] = @json.from_json(@json.parse(sequence)) catch {
+    _ => return false
+  }
+  @core.line_number_column(grid, box, rows)
+}
+
+///|
+#export_name("referenceNeighbors")
+pub fn reference_neighbors(before : String, after : String) -> String {
+  let left : Array[String] = @json.from_json(@json.parse(before)) catch {
+    _ => return "[]"
+  }
+  let right : Array[String] = @json.from_json(@json.parse(after)) catch {
+    _ => return "[]"
+  }
+  @json.ToJson::to_json(@core.reference_neighbors(left, right)).stringify()
+}
+
+///|
+#export_name("isolatedScans")
+pub fn isolated_scans(
+  before : FixedArray[Double],
+  after : FixedArray[Double],
+) -> String {
+  @json.ToJson::to_json(@core.isolated_scans(before, after)).stringify()
+}
+
+///|
+#export_name("editedBox")
+pub fn edited_box(
+  data : String,
+  line : Int32,
+  start : Int32,
+  end : Int32,
+) -> String {
+  let input : @core.FieldPair = @json.from_json(@json.parse(data)) catch {
+    _ => return "[]"
+  }
+  @json.ToJson::to_json(@core.edited_box(input, line, start, end)).stringify()
+}
+
+///|
+#export_name("insertedLeaves")
+pub fn inserted_leaves(before : String, after : String) -> String {
+  let left : Array[String] = @json.from_json(@json.parse(before)) catch {
+    _ => return "[]"
+  }
+  let right : Array[String] = @json.from_json(@json.parse(after)) catch {
+    _ => return "[]"
+  }
+  @json.ToJson::to_json(@core.inserted_leaves(left, right)).stringify()
+}
+
+///|
+#export_name("repeatedEdit")
+pub fn repeated_edit(before : String, after : String) -> String {
+  let left : Array[String] = @json.from_json(@json.parse(before)) catch {
+    _ => return "[]"
+  }
+  let right : Array[String] = @json.from_json(@json.parse(after)) catch {
+    _ => return "[]"
+  }
+  @json.ToJson::to_json(@core.repeated_edit(left, right)).stringify()
+}
+
+///|
+#export_name("pageOwnership")
+pub fn page_ownership(data : String, flags : String) -> String {
+  let claims : Array[@core.Claim] = @json.from_json(@json.parse(data)) catch {
+    _ => return "null"
+  }
+  let physical : Array[Bool] = @json.from_json(@json.parse(flags)) catch {
+    _ => return "null"
+  }
+  @json.ToJson::to_json(@core.page_ownership(claims, physical)).stringify()
+}
+
+///|
+#export_name("printedSections")
+pub fn printed_sections(before : String, after : String) -> String {
+  let left : Array[@core.PrintedSection] = @json.from_json(@json.parse(before)) catch {
+    _ => return "[]"
+  }
+  let right : Array[@core.PrintedSection] = @json.from_json(@json.parse(after)) catch {
+    _ => return "[]"
+  }
+  @json.ToJson::to_json(@core.printed_sections(left, right)).stringify()
+}
+
+///|
+#export_name("layerTranslation")
+pub fn layer_translation(
+  points : FixedArray[Double],
+  width : Double,
+  height : Double,
+) -> String {
+  @json.ToJson::to_json(@core.layer_translation(points, width, height)).stringify()
+}
+
+///|
+#export_name("layerEvidence")
+pub fn layer_evidence(
+  marked : FixedArray[Byte],
+  stripped : FixedArray[Byte],
+  clean : FixedArray[Byte],
+  preview : FixedArray[Byte],
+) -> String {
+  @json.ToJson::to_json(@core.layer_evidence(marked, stripped, clean, preview)).stringify()
+}
+
+///|
+#export_name("mountedSheet")
+pub fn mounted_sheet(
+  size : FixedArray[Double],
+  boxes : FixedArray[Double],
+  before : FixedArray[Double],
+  after : FixedArray[Double],
+) -> String {
+  @json.ToJson::to_json(@core.mounted_sheet(size, boxes, before, after)).stringify()
+}
+
+///|
+#export_name("mountedPoints")
+pub fn mounted_points(
+  params : FixedArray[Double],
+  path : FixedArray[Double],
+) -> String {
+  @json.ToJson::to_json(@core.mounted_points(params, path)).stringify()
+}
+
+///|
+#export_name("selectionOutline")
+pub fn selection_outline(
+  fill : Bool,
+  quad : FixedArray[Double],
+  rect : FixedArray[Double],
+  path : FixedArray[Double],
+) -> Bool {
+  @core.selection_outline(fill, quad, rect, path)
+}
+
+///|
+#export_name("penWindow")
+pub fn pen_window(
+  size : FixedArray[Double],
+  points : FixedArray[Double],
+) -> String {
+  @json.ToJson::to_json(@core.pen_window(size, points)).stringify()
+}
+
+///|
+#export_name("splineTrace")
+pub fn spline_trace(
+  samples : FixedArray[Double],
+  curve : FixedArray[Double],
+  rect : FixedArray[Double],
+) -> Bool {
+  @core.spline_trace(samples, curve, rect)
+}
+
+///|
+#export_name("markerBand")
+pub fn marker_band(
+  mode : Int32,
+  q : FixedArray[Double],
+  rect : FixedArray[Double],
+  data : FixedArray[Double],
+) -> Bool {
+  @core.marker_band(mode, q, rect, data)
+}
+
+///|
+#export_name("printedBreak")
+pub fn printed_break(
+  g : FixedArray[Double],
+  left : Int32,
+  dash : Int32,
+  right : Int32,
+  before : Int32,
+  after : Int32,
+) -> Bool {
+  @core.printed_break(g, left, dash, right, before, after)
+}

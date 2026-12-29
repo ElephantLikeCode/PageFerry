@@ -244,6 +244,50 @@ fn locate_page(a : Book, b : Book, x : Span) -> Verdict {
     }) {
     return { status: "same", reason: "window", choices: winners, risks: [], }
   }
+  // This witness only acts on otherwise unresolved exact matches.
+  if !clear &&
+    !changed &&
+    !deleted &&
+    best is Some(y) &&
+    preserved_block(a, x, b, y, flags) {
+    return {
+      status: "same",
+      reason: "intact_block",
+      choices: winners,
+      risks: [],
+    }
+  }
+  if !clear &&
+    !changed &&
+    !deleted &&
+    best is Some(y) &&
+    paired_neighborhood(a, x, b, y, flags) is Some(check) {
+    return { status: "review", reason: check, choices: winners, risks: flags, }
+  }
+  if !clear &&
+    !changed &&
+    !deleted &&
+    best is Some(y) &&
+    reading_pair(a, x, b, y, flags) {
+    return {
+      status: "review",
+      reason: "reading_pair",
+      choices: winners,
+      risks: flags,
+    }
+  }
+  if clear &&
+    !changed &&
+    !deleted &&
+    best is Some(y) &&
+    island_quote(a, x, b, y) {
+    return {
+      status: "review",
+      reason: "island",
+      choices: winners,
+      risks: ["island"],
+    }
+  }
   let status = if changed {
     "changed"
   } else if winners.is_empty() {

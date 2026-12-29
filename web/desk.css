@@ -7,6 +7,7 @@ body.working{height:100vh;height:100dvh;min-height:0;overflow:hidden;display:gri
 #topName{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #sampleFlag{font-size:13px;color:var(--red);white-space:nowrap}
 #trackN{font:14px var(--mono);padding-left:4px}
+#trackN[data-items]::after{content:" 项";font:12px system-ui,sans-serif}
 #restart,#help{font-weight:500}
 #exportBtn{min-height:38px;padding-inline:17px}
 #work{display:grid;grid-template-columns:var(--panel) minmax(0,1fr);min-height:0;position:relative}
@@ -96,6 +97,16 @@ body.working{height:100vh;height:100dvh;min-height:0;overflow:hidden;display:gri
 .whole .crop canvas{max-height:62vh}
 .noTarget{flex:1;gap:12px;flex-wrap:wrap;padding:16px;font-size:16px;color:var(--muted)}
 .textOnly .papers{display:block}
+.verifiedSpot{margin:0 0 20px;min-width:0}
+.verifiedSpot figcaption{display:flex;align-items:center;gap:14px;color:var(--muted, #596679);margin-bottom:11px}
+.verifiedSpot small{font-size:12px;margin-left:auto}
+.verifiedSpot .crop{border:0;padding:0;min-height:116px}
+.verifiedSpot canvas{max-height:32vh}
+@media(max-width:550px){
+  .verifiedSpot figcaption{gap:7px;flex-wrap:wrap}
+  .verifiedSpot small{font-size:11px}
+  .verifiedSpot .sheetLink{padding-inline:0;gap:4px}
+}
 .textOnly .paper{display:grid;grid-template-columns:138px minmax(0,1fr);gap:22px;align-items:start;padding:clamp(18px,2.7vh,40px) 0}
 .textOnly .paperTop{min-height:40px}
 .textOnly .noTarget{justify-content:start;min-height:42px;outline:0;background:none;padding:0}
@@ -273,4 +284,35 @@ body.working{height:100vh;height:100dvh;min-height:0;overflow:hidden;display:gri
  .deskPage,.textOnly .deskPage{padding-top:15px}
  #sidebar .sideTop{padding-top:7px}.listQuery{margin-top:8px}#filters button{min-height:36px}
  .sideFoot{padding-block:6px}
+}
+.sheetReview .readLabel{margin-bottom:14px}
+.sheetReview .note{margin:14px 0;border:0;padding:0}
+.sheetReview .crop canvas{max-height:min(50vh,560px)}
+.sheetReview .noTarget{flex:1;align-self:stretch;background:transparent;outline:0;align-items:flex-start;justify-content:flex-start;padding:10px 0}
+#views[hidden]+#undo{margin-left:auto}
+@media (max-width:740px){
+  .sheetReview .readLabel{margin-bottom:8px}
+  .sheetReview .note{font-size:14px;margin:6px 0 9px}
+  .sheetReview .crop canvas{max-height:30vh}
+  .sheetReview .noTarget{min-height:0;padding:2px 0 0}
+  .sheetReview .explain{margin-top:8px}
+  .sheetReview .paper+.paper{margin-top:9px}
+}
+/* The review and enlarged views share one removable overlay. */
+#zoomArea{position:relative}
+#zoomArea .ferryMarks,.crop .ferryMarks{position:absolute;inset:0;margin:auto;pointer-events:none;background:transparent}
+#zoomArea .ferryMarks{display:block;width:100%;height:auto}
+#zoomArea .ferryMarks[hidden],.crop .ferryMarks[hidden]{display:none}
+#markView{margin-left:auto;min-height:34px;white-space:nowrap;font-size:14px}
+#markView:disabled,#largeMarkView:disabled{color:var(--muted);text-decoration:none}
+#largeMarkView{font-size:inherit;white-space:nowrap}
+@media(max-width:440px){#markView{font-size:13px}.viewTools:has(#largeMarkView){gap:7px;flex-wrap:wrap}}
+
+/* Put the status on its own line if it cannot fit beside a title. */
+.readLabel{flex-wrap:wrap;row-gap:3px;align-items:baseline}
+.readLabel h2{text-wrap:balance;min-width:0}
+.readLabel span{flex-shrink:0}
+@media(max-width:515px){
+ .readLabel{column-gap:12px}
+ .readLabel span{font-size:13px;max-width:100%}
 }

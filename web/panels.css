@@ -40,6 +40,9 @@ textarea,#needle,#scanQuery,#manualP{display:block;border:1px solid var(--darkru
 .findBar{margin-bottom:8px}
 #manualP{display:inline-block;padding:3px 6px;width:66px;margin:0 4px;text-align:center}
 .manualTools{gap:5px;flex-wrap:wrap}
+.manualTools .textLink{min-height:35px;padding-inline:6px;font-size:14px}
+.manualTools .textLink[aria-pressed="true"]{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+#positionText{overflow-wrap:anywhere}
 #manualHint{font-size:14px;color:var(--muted);margin-left:10px}
 #positionText{margin-top:4px;font-size:14px;font-weight:600;color:var(--blue)}
 #hits{max-height:19vh;overflow:auto;font-size:14px;margin-block:9px;overscroll-behavior:contain}
@@ -88,3 +91,24 @@ textarea,#needle,#scanQuery,#manualP{display:block;border:1px solid var(--darkru
 }
 @media(max-height:545px){.findTools{position:relative}.modalTop,#modalActions{padding-block:6px}.wide{max-height:100dvh}}
 @media(max-width:370px){#modalActions button{padding-inline:9px;font-size:13px}.utilities{gap:2px 12px}.utilities button{font-size:13px}}
+.proofOpen{gap:7px;margin:11px 0 0;min-height:35px}
+.proofTools,.proofTools>div{display:flex;flex-wrap:wrap;align-items:center}
+.proofTools{gap:4px 14px}.proofTools>div{gap:16px}
+.proofTools .proofPager{gap:4px}
+.proofTools select{max-width:min(66vw,26em);font:inherit;color:var(--ink);border:1px solid var(--rule);background:var(--page);border-radius:0;padding:6px}
+.proofTools .quiet{font-size:24px;width:36px;min-height:40px}
+.proofTools .textLink{min-height:35px}
+#proofLabel{color:#374251;font-size:14px;margin-bottom:8px}
+
+.orderLink{margin:0;padding:0;line-height:1.4}
+.orderLink .textLink{display:inline-block;min-height:40px;margin-top:2px;font-weight:600}
+.orderTable{width:100%;border-collapse:collapse;color:var(--ink);font-variant-numeric:tabular-nums;font-size:15px;margin:20px 0}
+.orderTable th,.orderTable td{border-bottom:1px solid var(--rule);padding:10px 0;text-align:left}
+.orderTable th{font-size:13px;font-weight:500;color:#525a64;border-bottom-color:var(--ink)}
+.orderTable tr>*:last-child{text-align:right}
+.orderTable td:nth-child(2){font-weight:650}
+@media(max-width:520px){
+  .orderLink .textLink{min-height:44px}
+  .orderTable{font-size:14px;margin:12px 0}
+  .orderTable th,.orderTable td{padding:8px 0}
+}

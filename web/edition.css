@@ -1,0 +1,32 @@
+/* A short marginal reading, in the same two inks as the text. */
+.folioChange{border-block:1px solid var(--rule);padding:13px 0 15px;margin:2px 0 17px;min-width:0}
+.folioChange h3{font:600 14px/1.5 var(--ui);margin:0 0 7px}
+.folioChange p{display:grid;grid-template-columns:3.1em minmax(0,1fr);gap:6px;font:17px/1.57 var(--print);padding-block:2px}
+.folioChange span{font:14px/1.6 var(--ui);padding-top:2px;color:var(--muted)}
+.folioChange p+p span{color:var(--blue)}
+.folioChange bdi{overflow-wrap:anywhere}
+.folioChange mark{color:var(--red);background:#ffebe0;font-weight:700;padding:1px 0;text-decoration:line-through 1px}
+.folioChange p+p mark{color:var(--blue);background:var(--wash);text-decoration:underline 1px;text-underline-offset:3px}
+.textOnly .deskPage:has(.folioChange){padding-top:clamp(23px,4.3vh,58px)}
+.deskPage:has(.folioChange) .readLabel{margin-bottom:16px}
+@media(max-width:680px){
+  .textOnly .deskPage:has(.folioChange){padding-top:19px}
+  .deskPage:has(.folioChange) .readLabel{margin-bottom:12px}
+  .folioChange{padding:10px 0 11px;margin-bottom:7px}
+  .folioChange h3{font-size:13px;margin-bottom:4px}
+  .folioChange p{font-size:16px;grid-template-columns:2.35em minmax(0,1fr);line-height:1.43}
+  .folioChange span{font-size:13px;padding-top:1px}
+}
+#batchDemo{display:inline-flex;align-items:center;margin-inline-start:auto;gap:.45em;white-space:nowrap;font:500 14px/1.5 var(--ui);color:var(--blue);padding-bottom:6px}
+#batchDemo span{font-size:17px}
+#batchDemo:hover{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:580px){.home .homeTabs{column-gap:20px}#batchDemo{font-size:13px;gap:.2em}}
+@media(max-width:365px){.home .homeTabs{column-gap:14px}#batchDemo{font-size:12px}#batchDemo span{display:none}}
+.refine:has(.editionSource){display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 15px}
+.editionSource{font-size:14px;color:var(--muted);overflow-wrap:anywhere}
+.editionSource bdi{margin-left:.75em;color:var(--ink);font-weight:600}
+.refine .editionChoices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(124px,100%),1fr));width:100%;gap:4px 12px}
+.editionChoices .pickAlt{padding-block:7px;justify-content:start;gap:9px}
+.editionChoices .pickAlt bdi{color:var(--ink);font-size:14px}
+.editionChoices .pickAlt[aria-pressed=true] bdi{color:var(--blue)}
+@media(max-width:560px){.refine .editionChoices{grid-template-columns:1fr 1fr;gap:2px 8px}.refine:has(.editionSource){gap:4px 11px}.editionSource{font-size:13px}.editionChoices .pickAlt{padding-block:5px}}

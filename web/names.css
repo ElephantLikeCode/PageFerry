@@ -1,0 +1,40 @@
+#namePrompt{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px;padding:0 clamp(16px,2.6vw,50px);border-bottom:1px solid var(--rule);color:var(--muted)}
+#nameReview{font-size:inherit;min-height:42px;white-space:nowrap}
+#modal.nameTable{width:min(960px,96vw)}
+.nameTable #modalContent{padding:0 30px 18px;overflow-anchor:none}
+.namesLead{margin:16px 0 18px;color:var(--muted);font-size:15px;line-height:1.7;max-width:44em}
+#nameList{list-style:none;padding:0;margin:0}
+#nameList>li{border-top:1px solid var(--darkrule);padding:10px 0 18px}
+#nameList label{display:grid;grid-template-columns:24px minmax(0,1fr) minmax(125px,auto);align-items:center;gap:10px 12px;cursor:pointer;min-height:42px}
+#nameList input{height:21px;width:21px;accent-color:var(--blue);cursor:pointer;margin:0}
+#nameList label small{font:14px var(--ui);color:var(--muted);text-align:right}
+#nameList .pairTitle{display:grid;grid-template-columns:minmax(0,1fr) 25px minmax(0,1fr);align-items:center;gap:14px;overflow-wrap:anywhere;line-height:1.55;font-size:16px}
+#nameList em{display:none}
+#nameList i{font:21px var(--ui);color:var(--muted)}
+#nameList strong{font-size:1.06em;color:var(--ink);background:#fff0bd}
+#nameList .pairTitle span:last-child strong{color:#163c91;background:#dceaff}
+#nameList input:checked~small{font-weight:650;color:var(--blue)}
+.nameQuotes{margin:4px 0 0 36px;font-size:14px;line-height:1.95;color:var(--muted);overflow-wrap:anywhere}
+.nameQuotes span{display:inline-block;padding-right:1.35em;max-width:100%}
+.nameQuotes ul{list-style:none;padding:0 5px 0 0;margin:5px 0 0}
+.nameQuotes li{padding:4px 0}
+.nameQuotes b{font-weight:560;color:var(--ink)}
+.nameTable #nameNotes{margin-right:auto;color:var(--blue)}
+@media(max-width:720px){
+ #namePrompt{font-size:13px;padding:0 14px}
+ .nameTable #modalContent{padding:0 16px 15px}
+ .namesLead{font-size:14px}
+ #nameList label{grid-template-columns:22px minmax(0,1fr);gap:5px 10px}
+ #nameList .pairTitle{grid-template-columns:1fr;font-size:15px;gap:0}
+ #nameList i{display:none}
+ #nameList em{font:13px var(--ui);color:var(--muted);display:inline-block;width:1.7em}
+ #nameList label small{text-align:left;font-size:13px;grid-column:2}
+ .nameQuotes{margin-left:32px;font-size:13px}
+ .nameQuotes span{padding-right:1.2em}
+ .nameTable #modalActions{gap:3px;padding:8px 9px max(9px,env(safe-area-inset-bottom))}
+ .nameTable #modalActions button{padding-inline:10px;font-size:14px}
+}
+@media(max-width:360px){
+ #namePrompt span{font-size:12px}
+ .nameTable #modalActions button{padding-inline:6px}
+}

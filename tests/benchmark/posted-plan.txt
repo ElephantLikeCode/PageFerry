@@ -1,0 +1,14 @@
+The goal is to find real PDF annotations posted alongside the paper citation.
+Cohorts are public reading collections, each highly clustered by reader.
+Use the two frozen repository versions and only links whose README line
+identified an arXiv ID and a PDF. Use 16 spaced-out positions per collection,
+starting with four across the list before adding the other twelve. Move to
+16 only if the initial four reveal live supported annotation types.
+Unreachable, oversize, private or flat documents are never silently replaced.
+A manuscript with a published reading copy does not imply that the paper was
+changed. A bibliographic citation is not a gold annotation map. Analyze links,
+exact backgrounds and text-defined partial matches separately. Retain source
+papers only in the local ignored research area. Do not include reading
+copies, mark content, paths from personal folders or arXiv copies in releases.
+Identify public sources using references, item numbers and digests.
+Only evaluate with local programs. Announce failure counts and denominators.

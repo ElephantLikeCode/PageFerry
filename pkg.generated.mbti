@@ -10,9 +10,29 @@ pub fn boundary_evidence(Book, Span, Book) -> Array[Span]
 
 pub fn compare_text(String, String) -> Comparison
 
+pub fn covered_runs(FixedArray[Double], FixedArray[Double]) -> Array[Span]
+
+pub fn edited_box(FieldPair, Int32, Int32, Int32) -> Array[Int32]
+
+pub fn inserted_leaves(Array[String], Array[String]) -> Array[Int32]
+
 pub fn inventory(SourceNotes) -> Inventory
 
+pub fn isolated_scans(FixedArray[Double], FixedArray[Double]) -> Array[Int32]
+
+pub fn layer_evidence(FixedArray[Byte], FixedArray[Byte], FixedArray[Byte], FixedArray[Byte]) -> Array[Double]
+
+pub fn layer_translation(FixedArray[Double], Double, Double) -> Array[Double]
+
+pub fn line_number_column(FixedArray[Double], FixedArray[Double], Array[Int32]) -> Bool
+
 pub fn locate(Book, Book, Span) -> Verdict
+
+pub fn marker_band(Int32, FixedArray[Double], FixedArray[Double], FixedArray[Double]) -> Bool
+
+pub fn mounted_points(FixedArray[Double], FixedArray[Double]) -> Array[Double]
+
+pub fn mounted_sheet(FixedArray[Double], FixedArray[Double], FixedArray[Double], FixedArray[Double]) -> Array[Double]
 
 pub fn new_quads(FixedArray[Double], Int32, Int32) -> Array[Double]
 
@@ -20,11 +40,33 @@ pub fn note_bounds(FixedArray[Double], Double, Double) -> Array[Double]
 
 pub fn notes_markdown(SourceNotes) -> String
 
+pub fn ordered_surfaces(Array[String], Array[String]) -> Array[Int32]
+
+pub fn page_ownership(Array[Claim], Array[Bool]) -> Array[Review]
+
+pub fn pair_surfaces(Array[String], Array[String]) -> Array[Int32]
+
+pub fn pen_window(FixedArray[Double], FixedArray[Double]) -> Array[Double]
+
+pub fn printed_break(FixedArray[Double], Int32, Int32, Int32, Int32, Int32) -> Bool
+
+pub fn printed_sections(Array[PrintedSection], Array[PrintedSection]) -> Array[Int32]
+
 pub fn reconcile(Array[Claim]) -> Array[Review]
+
+pub fn reference_neighbors(Array[String], Array[String]) -> Array[Int32]
+
+pub fn repeated_edit(Array[String], Array[String]) -> Array[Int32]
 
 pub fn reversible(FixedArray[Double], Int32, Int32) -> Bool
 
 pub fn select_glyphs(FixedArray[Double], FixedArray[Double]) -> Selection
+
+pub fn selection_outline(Bool, FixedArray[Double], FixedArray[Double], FixedArray[Double]) -> Bool
+
+pub fn separate_runs(FixedArray[Double], FixedArray[Double]) -> Array[Span]
+
+pub fn spline_trace(FixedArray[Double], FixedArray[Double], FixedArray[Double]) -> Bool
 
 // Errors
 
@@ -76,6 +118,13 @@ pub(all) struct Entry {
   replies : Array[Message]
 }
 
+#derive(@json.FromJson)
+pub(all) struct FieldPair {
+  before : Array[String]
+  after : Array[String]
+  witnesses : Array[Int32]
+}
+
 #derive(@json.ToJson)
 pub(all) struct Inventory {
   annotated_pages : Int32
@@ -98,6 +147,17 @@ pub(all) struct Message {
 pub(all) struct Page {
   text : String
   lines : Array[Int32]
+}
+
+#derive(@json.FromJson)
+pub(all) struct PrintedSection {
+  code : String
+  parent : String
+  unit : String
+  title : String
+  chapter : String
+  page : Int32
+  folio : Int32
 }
 
 #derive(@json.ToJson)

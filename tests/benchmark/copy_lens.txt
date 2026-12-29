@@ -1,0 +1,12 @@
+Supplement to collection_plan.md. Designed after seeing three original
+papers with high geometry and no exact matches for Gamma on the original
+full-content criterion. All selected papers, jobs and failures remain
+in scope. Score physical coordinates OR exactly the same glyphs using
+the original truth. Do not require the appearance to match in this
+supplement. Report four separate optimal assignments. 1. Require both
+contents and author fields. 2. Ignore author. 3. Also ignore line-ending
+differences. 4. Ignore both fields. Keep kind, page, and reply structure.
+The last criterion is a location metric, not a successful full transfer.
+Score downloaded results only. No recognition of user intent and no
+credit for manual edits. Include the first pass of the named PageFerry
+follow-up in each case. Do not select the most favourable run.

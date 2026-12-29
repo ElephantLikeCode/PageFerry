@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+@HEAD@
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f6f4ec">
+<link rel="icon" href="data:,">
+<title>一本就能测 · 页渡试印室</title>
+<style>@CSS@</style>
+</head>
+<body>
+<main>
+<header><div class="brand"><svg width="35" height="31" viewBox="0 0 35 31" aria-hidden="true"><path fill="#234db8" d="M1 3H16L24 11H35L24 27H12L7 17H0Z"/><path d="M5 11L12 11L16 19L28 19M16 4L17 11H24" fill="none" stroke="#f6f4ec" stroke-width="2.5"/></svg>页渡 <span>试印室</span></div>
+<span class="quiet">文件只在本机处理</span><button class="text" id="again" hidden>换一本</button></header>
+<section id="entrance">
+ <div class="lead">
+  <div><p class="caps">PAGEFERRY &nbsp; / &nbsp; FIELD TEST</p>
+   <h1>只有旧版？<br><span>一本</span>就能测。</h1>
+   <p class="intro">拿同一本 PDF 插页、调序或删页。看换版后，笔记还跟不跟得上。</p>
+   <div id="drop"><button class="solid" id="pick">选择带批注的 PDF <span>↗</span></button><span>或拖到此处</span></div>
+   <p class="samples">没有文件也能试 <button class="text" id="example">用一份讲义</button> <button class="text" id="penexample">用手写样本</button></p>
+  </div>
+  <figure><svg viewBox="0 0 400 366" role="img" aria-label="旧版第二页换到新版第四页，黄线和手写批注跟到同一行">
+    <path fill="#dce9d5" d="M81 32l275 32 23 235L57 333 25 90Z"/>
+    <g transform="translate(82,58) rotate(-10)"><path d="M0 0H158V210H0Z" stroke="#172c2a" stroke-width="1.5" fill="#fffefb"/>
+     <g fill="#172c2a"><text x="18" y="34" font-size="16">旧版</text><text x="78" y="193" font-size="13">2</text></g>
+     <path id="sweep" d="M20 88l106 -2" stroke="#f8dc4a" stroke-width="14"/>
+     <path id="rules" d="M20 50h91M20 63h120M20 76h108M20 88h112M20 100h76M20 126h106M20 138h119M20 151h93" stroke="#172c2a" stroke-width="2.3"/>
+     <path id="red" d="M50 96q10-7 23-2t35-1m7-22q11-12 20-3t-4 20" fill="none" stroke="#ce4b30" stroke-width="2.7" stroke-linecap="round"/></g>
+    <g transform="translate(224,67) rotate(8)"><path fill="#204bb9" d="M11 12H184V249H11Z"/><path d="M0 0H168V233H0Z" fill="#fffefa" stroke="#172c2a" stroke-width="1.6"/>
+     <text x="18" y="36" font-size="16">新版</text><text x="80" y="214" font-size="13">4</text>
+     <g transform="translate(0,11)"><use href="#sweep"/><use href="#rules"/><use href="#red"/></g></g>
+    <path d="M42 236Q62 340 178 307L161 298M178 307L164 327" fill="none" stroke="#204bb9" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg><figcaption>02 → 04　　 测试副本里的位置可以逐条查。</figcaption></figure>
+ </div>
+ <div class="description">
+  <div><h2>用编号代替评论</h2><p>读取高亮、划线、便签、手写、常见图形和普通文本框。练习稿会重建标记并编号，原文件不变。文本框练习只核对位置，原字体和富文本样式不参与计分。</p></div>
+  <div><h2>同一份题，换个工具试</h2><p>把两份练习稿交给常用工具，再把它导出的 PDF 放回来。用相同的页码和位置标准比较。</p></div>
+ </div>
+</section>
+<section id="room" hidden>
+ <div class="filehead"><div><p class="caps" id="size"></p><h1 id="name"></h1></div><button id="replay" class="text">一次测完五种情况</button></div>
+ <p class="details" id="omitted"></p>
+ <nav id="cases" aria-label="选择模拟的换版方式"></nav>
+ <div class="start"><div><h2 id="scene"></h2><p id="instruction"></p></div><button class="solid" id="begin">开始试迁</button></div>
+ <div id="paperline" aria-label="新版页序预览"></div>
+</section>
+<div id="working" role="status" hidden><span id="task"></span><progress id="bar" max="100"></progress><button id="cancel" class="text">停止</button></div>
+<p id="warning" role="alert" hidden></p>
+<section id="result" aria-label="本次成绩" hidden>
+ <div class="topline"><h2 id="outcome"></h2><button class="text" id="csv">逐条明细 CSV</button></div>
+ <div id="scores"></div><p id="verdict"></p>
+ <div class="controls"><button class="light" id="next">页渡副本 ↓</button><button class="light" id="plain">同页副本 ↓</button><button class="text" id="saveA">练习旧版 ↓</button><button class="text" id="saveB">未批注的新版 ↓</button><button id="other" class="text">导入其他工具的结果 +</button></div>
+ <p class="caution">练习稿以编号代替评论，仍含原页内容和可能的个人信息。请只在可信、获准的环境中使用。</p>
+ <section id="compareView">
+  <div class="keyrow"><h2>抽查实际位置</h2><label>看哪一组 <select id="which"></select></label><label>状态 <select id="filter"></select></label></div>
+  <div id="detail" aria-live="polite"></div>
+  <div class="find"><button class="light" id="prev">← 上一条</button><select id="one" aria-label="选择一条标记"></select><button class="light" id="forward">下一条 →</button></div>
+  <div id="pages"><figure><figcaption id="beforeTitle"></figcaption><canvas id="left"></canvas></figure><figure><figcaption id="afterTitle"></figcaption><canvas id="right"></canvas></figure></div>
+ <p class="caution">蓝框标出实际位置，灰色虚框表示预计位置。笔画与高亮是按保存坐标重画的示意。需要检查实际外观时请用阅读器打开试迁副本。</p></section>
+</section>
+<section id="history" hidden>
+ <div class="topline"><h2>各组结果</h2><button class="text" id="saveRuns">全部汇总 CSV</button></div>
+ <p class="details" id="histHelp"></p>
+ <div id="runs"></div>
+</section>
+<section class="guide">
+ <h2>怎么看结果</h2>
+ <p>每条批注要对上页码、类型和位置。文字划线可按字形中心核对，手写、图形和文本框看坐标，便签看锚点。</p>
+ <p>同页复制保留旧页码。删页和重页没有唯一答案，仍被写入的列在「需查落点」。编号丢失时只认唯一匹配的位置。</p>
+ <p>演练只测换页时的位置。外观、回复和语义不计分。正文有改写或重新排版，请用页渡主程序核对。</p>
+</section>
+<footer><span>页渡试印室 · 引擎 <span id="version">@VERSION@</span></span><span>离线运行　关闭后不留进度</span></footer>
+</main>
+<input id="source" type="file" accept="application/pdf,.pdf" hidden>
+<input id="foreign" type="file" accept="application/pdf,.pdf" hidden>
+<!-- Engine release SHA-256 @SOURCE@ -->
+<script type="module">
+@ENGINE@
+@LOGIC@
+</script>
+</body></html>

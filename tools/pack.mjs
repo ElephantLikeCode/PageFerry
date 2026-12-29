@@ -38,12 +38,17 @@ extend("str: bidiResult.str,","str: bidiResult.str,\n        pf: textChunk.pf,")
 // PDF.js normalizes markup to axis-aligned boxes for display and does not
 // expose /NM. Preserve the actual eight coordinates and persistent annotation
 // name separately. This also avoids assuming the order of annotations.
+const fields=source("tools/fields.js").trim();
 const tag="annotationType: AnnotationType[subtype?.toUpperCase()],";
-extend(tag,tag+"\n      pfName: typeof dict.get('NM')==='string'?stringToPDFString(dict.get('NM')):null,"+
+extend(tag,tag+"\n      pfPaper: "+fields+",\n      pfName: typeof dict.get('NM')==='string'?stringToPDFString(dict.get('NM')):null,"+
   "\n      pfSubject: typeof dict.get('Subj')==='string'?stringToPDFString(dict.get('Subj')):'',"+
   "\n      pfOpacity: typeof dict.get('CA')==='number'?dict.get('CA'):null,"+
+  "\n      pfGeometry: (()=>{ if(!['Line','Square','Circle','Polygon','PolyLine','FreeText'].includes(subtype))return null;const q=dict.getArray(subtype==='Line'?'L':subtype.startsWith('Poly')?'Vertices':'Rect');return Array.isArray(q)&&q.length<=32000&&q.every(Number.isFinite)?q:null })(),"+
   "\n      pfQuad: (()=>{ const q=dict.getArray('QuadPoints'); return Array.isArray(q)&&q.length%8===0&&q.every(Number.isFinite)?q:null })(),");
 worker="// PageFerry: modified to carry glyph advances alongside text items.\n"+worker;
+// Internal stamp-only comparison. No viewer or preview uses this intent.
+const filter="for (const annotation of annotations) {\n      if (intentAny || intentDisplay && annotation.mustBeViewed";
+extend(filter,"for (const annotation of annotations) {\n      if ((intent & RenderingIntentFlag.ANNOTATIONS_FORMS) && annotation.data.subtype !== 'Stamp') continue;\n      if (intentAny || intentDisplay && annotation.mustBeViewed");
 const files={}, licenses=[];
 for(const dir of ["standard_fonts","cmaps","wasm"]) {
   for(const name of fs.readdirSync(path.join(root,pdf,dir)).sort()){
@@ -53,8 +58,11 @@ for(const dir of ["standard_fonts","cmaps","wasm"]) {
   }
 }
 const terms=["PageFerry • "+manifest.version,"PDF.js worker has been modified for glyph positions.",
-  ...["LICENSE","THIRD_PARTY_NOTICES.md",pdf+"LICENSE",lib+"LICENSE.md",...licenses].filter(has).map(p=>p+"\n"+source(p))].join("\n\n");
+  ...["LICENSE","THIRD_PARTY_NOTICES.md","tools/codec/IJG-README.txt","tools/codec/runtime.txt",pdf+"LICENSE",lib+"LICENSE.md",...licenses].filter(has).map(p=>p+"\n"+source(p))].join("\n\n");
+const proof=Buffer.from(source("tools/codec/iy.b64").trim(),"base64");
+if(createHash("sha256").update(proof).digest("hex")!=="838b088cc8cc8bf1f4df859eab37a0eb6ab2655d23f99db749f63a1236e4992d")throw Error("JPEG checker mismatch");
 const assets={
+  scanProof:packed(proof),
   module:packed(source("_build/js/release/build/bridge/bridge.js")),
   reader:packed(source(pdf+"build/pdf.min.mjs")),
   worker:packed(worker),
@@ -67,13 +75,17 @@ if(has("examples/before.pdf") && has("examples/after.pdf")){
   assets.demoB=packed(read("examples/after.pdf"));
   assets.deskA=packed(read("examples/desk-old.pdf"));
   assets.deskB=packed(read("examples/desk-new.pdf"));
+  assets.inkA=packed(read("examples/ink-old.pdf"));
+  assets.inkB=packed(read("examples/ink-new.pdf"));
+  assets.passageA=packed(read("examples/passage-old.pdf"));
+  assets.passageB=packed(read("examples/passage-new.pdf"));
 }
 const testing=process.argv.includes("--qa");
 if(!testing&&!assets.demoA)throw Error("Build the example PDFs first.");
-const modules=["boot","reader","writer","review","automatic","overview","position","session","inventory","app"];
-const code=modules.filter(p=>!testing||has("web/"+p+".js")).map(p=>source("web/"+p+".js")).join("\n");
-const html=has("web/index.html")?source("web/index.html").replace("<!--FRONTIS-->",()=>source("web/frontis.svg")):'<!doctype html><html><meta charset="utf-8"><body><!--PAGEFERRY--></body></html>';
-const css=["style","desk","panels","overview"].map(n=>source("web/"+n+".css")).join("\n");
+const modules=["boot","wrap","reader","ownership","names","leaves","form_edit","owners","printed","manuscript","scholar","resample","photoproof","recode","program","typed","ink","editorial","mount","margins","surface","order","witness","edges","writer","xfdf","preview_pens","review","automatic","cards","overview","position","session","inventory","pencil","split","layer_read","app","layer_ui"];
+const code=modules.filter(p=>!testing||has("web/"+p+".js")).map(p=>source("web/"+p+".js")).join("\n").replace("@RELEASE@",()=>manifest.version);
+const html=has("web/index.html")?source("web/index.html").replace("@VERSION@",()=>manifest.version).replace("<!--FRONTIS-->",()=>source("web/frontis.svg")):'<!doctype html><html><meta charset="utf-8"><body><!--PAGEFERRY--></body></html>';
+const css=["style","desk","panels","overview","cards","names","layer"].map(n=>source("web/"+n+".css")).join("\n");
 const scripts='<style>'+css+'</style>\n<script type="module">\nconst DATA = '+JSON.stringify(assets)+';\n'+
  code+(testing?"\n"+source("tests/api.js"):"")+"\n</script>";
 if(!html.includes("<!--PAGEFERRY-->")||/<\/script/i.test(code)) throw Error("Invalid app template.");

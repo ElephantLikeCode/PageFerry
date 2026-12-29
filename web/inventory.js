@@ -37,7 +37,7 @@ function showInventory(source,info,asMarkdown){
   const status='<p class="fileStatus"><bdi>'+esc(source.title)+'</bdi> · '+source.page_count+' 页</p>';
   const warnings=[];
   if(info.partial)warnings.push("有 "+source.failed+" 页提取文字时遇到问题，建议对照原文件。");
-  if(info.no_text)warnings.push("这份文件没有可识别的文字层。扫描图需要先做文字识别，已有便签仍可单独查看。");
+  if(info.no_text)warnings.push("这份文件没有可识别的文字层。已有批注仍可查看。扫描页保持原样时，可以尝试迁移独立高亮。要提取图片中的文字，需要另做文字识别。");
   else if(source.empty>source.failed)warnings.push("有 "+(source.empty-source.failed)+" 页没读到文字，可能是图片或空白页。");
   if(!info.total){
     warnings.push("请先在阅读器里试着点一条高亮。能选中时，尝试导出包含批注的 PDF。印在纸面上的颜色、已压平的标记和只存在阅读器里的笔记无法从这里提取。");

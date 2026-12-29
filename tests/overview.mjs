@@ -44,7 +44,12 @@ await run(async page=>{
    assert.deepEqual(errors,[]);
  };
  await tap("changes");assert.match(await id("modalContent").textContent(),/0\.1.*0\.2|0\.3.*0\.2.*0\.1/s);
- await tap("versionDemo");await q('[data-row="7"].active').waitFor();
+ await tap("versionDemo");await q('[data-half="1"]').waitFor();
+ assert.match(await q(".new .excerpt").innerText(),/盐度/);
+ assert.match(await q(".old .excerpt").innerText(),/深度/);
+ assert.match(await q(".new .sheetLink").innerText(),/1–2/);
+ await tap("restart");await id("home").waitFor();
+ await tap("deskDemo");await q('[data-row="7"].active').waitFor();
  assert.equal(await q("#focus canvas").count(),0);
  assert.equal(await q("#focus .excerpt").count(),2);
  assert.equal(await q(".old .excerpt mark").innerText(),"需要");

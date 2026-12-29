@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>我只想核对一部分 · 页渡对照室</title>
+<link rel="icon" href="data:,">
+<style>@STYLE@</style>
+</head>
+<body>
+<header><div class="book top">
+ <a href="PageFerry-Desk.html" class="brand"><svg width="43" height="36" viewBox="0 0 44 36" aria-hidden="true"><circle cx="34" cy="7" r="5" fill="#c24721"/><path fill="currentColor" d="M2 22h40L32 32H13L2 22ZM7 19 22 1v18zm18-15 9 15h-9z"/><path d="m5 25 9 3 9-3 7 3 11-4" fill="none" stroke="white" stroke-width="1.7"/></svg><span>页渡</span><i>PageFerry</i></a>
+ <nav><a href="PageFerry-Compare.html">所有对照</a><a href="PageFerry-results.html#equal-work">计算方法 ↗</a></nav>
+</div></header>
+<main class="book">
+ <div class="lineup">
+  <div>
+   <p id="eyebrow">复核量试算　 /　 公开对照</p>
+   <h1>如果只核对一部分</h1>
+   <p id="intro">先看待办，再查自动项。假设查过的位置都能改对，试试你愿意查多少条。</p>
+  </div>
+  <div class="picker">
+   <label for="dataset">看哪批材料</label><select id="dataset"></select>
+   <label for="batch">材料范围</label><select id="batch"></select>
+  </div>
+ </div>
+ <section class="dial" aria-label="控制复核量">
+   <div class="howmany">
+    <label for="number">两边各查</label>
+    <input type="number" min="0" step="1" value="100" id="number" inputmode="numeric">
+    <span>条</span><span id="of"></span>
+   </div>
+   <div class="slide">
+    <input type="range" min="0" step="1" value="100" id="range" aria-label="每种方法检查的条数">
+    <div class="ticks">
+     <button id="zero">不检查</button><button id="few">一成</button><button id="half">一半</button><button id="full">查完</button>
+    </div>
+   </div>
+   <div class="arrange">
+    <label for="order">各组内按</label><select id="order"><option value="front">编号顺序</option><option value="back">编号倒序</option></select>
+   </div>
+ </section>
+ <section id="results" aria-live="polite" aria-atomic="true">
+   <div class="topnote"><h2>核对后有几条放对</h2><p id="scale"></p></div>
+   <div id="bands"></div>
+   <p id="balance"></p>
+   <h2>其中几条要改</h2>
+   <table>
+    <thead><tr><th scope="col">假设查到就能改对</th><th scope="col">页渡 Desk</th><th scope="col">Gamma</th></tr></thead>
+    <tbody id="numbers"></tbody>
+   </table>
+   <p id="outside"></p>
+   <div class="intersection">
+     <h2>对上的是同一批吗</h2>
+     <dl id="overlap">
+       <div><dt>双方都准</dt><dd id="both">0</dd></div>
+       <div><dt>仅页渡准</dt><dd id="deskOnly">0</dd></div>
+       <div><dt>仅 Gamma 准</dt><dd id="gammaOnly">0</dd></div>
+       <div><dt>双方都没对上</dt><dd id="neither">0</dd></div>
+     </dl>
+     <p id="scope"></p>
+   </div>
+ </section>
+ <section class="explain">
+  <h2>分数以外</h2>
+  <div><p id="story"></p><p id="limits">这是位置上限的试算。假设每条看过且有参照的批注，都能被人放到正确位置。未核对的待办不写入。其他未查的自动项保留原样。需重选包括原来没有建议的情况。查一条和改一条花的时间未必相同。</p>
+  <p>页渡使用 Desk 对应的双栏校对版。Gamma 0.5.7 从默认导出中剔除有警示的项目再参加试算。自动项不一致时，试算不会暗中纠正。编号只决定试算顺序，不代表两款软件原有的界面排序。<a id="detail" href="PageFerry-results.html">回到该组原始结果 →</a></p></div>
+ </section>
+</main>
+<footer class="book"><span>对应的原文是否仍适用，要看你的笔记。</span><a href="PageFerry-Desk.html">打开页渡 ↗</a></footer>
+<script type="application/json" id="facts">@DATA@</script>
+<script>@LOGIC@</script></body></html>

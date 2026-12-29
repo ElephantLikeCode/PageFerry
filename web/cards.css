@@ -1,0 +1,59 @@
+/* Side-by-side proofreading uses the same two inks as the main desk. */
+#cardPrompt{padding:0 clamp(16px,2.6vw,50px);border-bottom:1px solid var(--rule);background:var(--base);display:flex;align-items:center;justify-content:space-between;gap:1em;color:var(--muted);font-size:14px}
+#cardReview{font-size:14px;min-height:40px;white-space:nowrap}
+#modal.proofTable{width:min(1072px,96vw)}
+.proofTable #modalContent{padding:0 28px 8px;line-height:1.52}
+#cardIntro{font-size:14px;padding:16px 0;color:var(--muted)}
+.cardPair{padding:5px 0 17px;border-top:1px solid var(--darkrule)}
+.cardLine,.cardLine label{display:flex;align-items:center;gap:12px}
+.cardLine{font-size:14px;line-height:1.45;margin-bottom:5px}
+.cardLine label{font-weight:660;cursor:pointer;gap:8px;min-height:40px;flex:none}
+.cardLine input{margin:0;width:20px;height:20px;accent-color:var(--blue);cursor:pointer}
+.cardLine .textLink{font-size:14px;min-height:40px;margin-left:auto;flex:none}
+.cardLine>span{color:var(--red);font-weight:560}
+.cardLine button:disabled{color:var(--muted)}
+.cardPair.taking .cardLine label{color:var(--blue)}
+.cardText{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:flex-start}
+.cardCopy{min-width:0;color:var(--ink)}
+.cardQuote,.cardTitle{display:block;word-break:normal;overflow-wrap:anywhere}
+.cardTitle{font-size:14px;font-weight:580;margin-top:4px}
+.cardQuote{font:17px/1.71 var(--print);margin-top:5px}
+.cardFolio{font:500 13px/1.5 var(--ui);color:var(--muted)}
+.afterText .cardFolio{color:var(--blue)}
+.cardQuote u{color:var(--ink);font-weight:400;text-decoration:none}
+.cardQuote .cardHalo{color:var(--muted);font-size:.93em}
+.cardQuote mark{font-weight:570}
+.cardQuote:has(u) mark{font-weight:600}
+.cardPair.taking .cardLine label{text-decoration:underline;text-underline-offset:4px}
+.cardText .beforeText mark{text-decoration-thickness:1px}
+.cardText .afterText mark{text-decoration-thickness:1px}
+.cardNote{font-size:14px;line-height:1.5;margin-top:10px;color:var(--ink);white-space:pre-wrap}
+.cardNote span{color:var(--muted);margin-right:7px}
+.proofTable #cardsAll{margin-left:auto}
+.proofTable #modalActions{justify-content:flex-start;gap:9px}
+.proofTable #modalActions .quiet{min-width:64px;padding-inline:6px}
+.proofTable #cardsKeep{min-width:108px}
+@media(max-width:680px){
+  #modal.proofTable{width:100vw;max-height:100dvh}
+  .proofTable .modalTop{padding:7px 14px}
+  .proofTable .modalTop h2{font-size:19px}
+  .proofTable #modalContent{padding-inline:15px}
+  #cardIntro{font-size:13px;padding:11px 0}
+  .cardText{display:block}
+  .cardCopy+.cardCopy{margin-top:9px}
+  .cardQuote{font-size:16px;line-height:1.59;margin-top:3px}
+  .cardLine,.cardLine .textLink{font-size:13px;gap:10px}
+  .cardLine label{gap:6px}
+  .proofTable #modalActions{padding:9px 11px max(9px,env(safe-area-inset-bottom));gap:4px}
+  .proofTable #modalActions button,.proofTable #modalActions .quiet{font-size:14px;padding-inline:7px;min-width:0}
+  .proofTable #cardsKeep{min-width:82px}
+  #cardPrompt{font-size:13px;padding-inline:15px}
+  #autoStatus:has(#cardReview:not([hidden])){gap:6px}
+  #autoStatus:has(#cardReview:not([hidden])) .autoActions{gap:6px}
+  #autoStatus:has(#cardReview:not([hidden])) button{padding-inline:1px}
+}
+@media(max-width:365px){
+  .proofTable #modalActions button,.proofTable #modalActions .quiet{font-size:13px;padding-inline:5px}
+  .proofTable #cardsKeep{min-width:68px}
+  #cardPrompt span{display:none}
+}

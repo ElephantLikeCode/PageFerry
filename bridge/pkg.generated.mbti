@@ -10,17 +10,53 @@ pub fn boundaries(@page_ferry.Book?, @page_ferry.Book?, Int32, Int32, Int32) -> 
 
 pub fn comparison(String, String) -> String
 
+pub fn covered_runs(FixedArray[Double], FixedArray[Double]) -> String
+
+pub fn edited_box(String, Int32, Int32, Int32) -> String
+
 pub fn frame(@page_ferry.Book?, Int32, Int32, Int32) -> String
+
+pub fn inserted_leaves(String, String) -> String
 
 pub fn inspect_notes(String, Bool) -> String
 
+pub fn isolated_scans(FixedArray[Double], FixedArray[Double]) -> String
+
+pub fn layer_evidence(FixedArray[Byte], FixedArray[Byte], FixedArray[Byte], FixedArray[Byte]) -> String
+
+pub fn layer_translation(FixedArray[Double], Double, Double) -> String
+
+pub fn line_number_column(FixedArray[Double], FixedArray[Double], String) -> Bool
+
+pub fn marker_band(Int32, FixedArray[Double], FixedArray[Double], FixedArray[Double]) -> Bool
+
+pub fn mounted_points(FixedArray[Double], FixedArray[Double]) -> String
+
+pub fn mounted_sheet(FixedArray[Double], FixedArray[Double], FixedArray[Double], FixedArray[Double]) -> String
+
 pub fn note_bounds(FixedArray[Double], Double, Double) -> String
 
+pub fn ordered_surfaces(String, String) -> String
+
+pub fn page_ownership(String, String) -> String
+
+pub fn pair_surfaces(String, String) -> String
+
+pub fn pen_window(FixedArray[Double], FixedArray[Double]) -> String
+
 pub fn prepare(String) -> @page_ferry.Book?
+
+pub fn printed_break(FixedArray[Double], Int32, Int32, Int32, Int32, Int32) -> Bool
+
+pub fn printed_sections(String, String) -> String
 
 pub fn quad_points(FixedArray[Double], Int32, Int32) -> String
 
 pub fn reconcile(String) -> String
+
+pub fn reference_neighbors(String, String) -> String
+
+pub fn repeated_edit(String, String) -> String
 
 pub fn resolve(@page_ferry.Book?, @page_ferry.Book?, Int32, Int32, Int32) -> String
 
@@ -29,6 +65,12 @@ pub fn reversible(FixedArray[Double], Int32, Int32) -> Bool
 pub fn section(@page_ferry.Book?, Int32, Int32, Int32) -> String
 
 pub fn select_glyphs(FixedArray[Double], FixedArray[Double]) -> String
+
+pub fn selection_outline(Bool, FixedArray[Double], FixedArray[Double], FixedArray[Double]) -> Bool
+
+pub fn separate_runs(FixedArray[Double], FixedArray[Double]) -> String
+
+pub fn spline_trace(FixedArray[Double], FixedArray[Double], FixedArray[Double]) -> Bool
 
 pub fn valid(@page_ferry.Book?) -> Bool
 

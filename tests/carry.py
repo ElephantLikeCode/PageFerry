@@ -143,7 +143,71 @@ def guard():
             key[label]={"class":typ,"policy":"review","source":p,"before":src,"page":p,"after":None}
     finish("guard",a,b,key)
 
+def vertical():
+    cases=[
+        ("side", "Research report 8824v1 17 Nov 2024", "Research report 8824v2 30 Jan 2025", "auto"),
+        ("scope", "Regional Department 4.6", "Regional Department 4.7", "review"),
+        ("topic", "Protocol 8721 rev. 5 [East]", "Protocol 8721 rev. 6 [West]", "review"),
+        ("number", "Protocol 8721 rev. 5", "Protocol 8722 rev. 6", "review"),
+        ("main", "Protocol 8721 rev. 5", "Protocol 8721 rev. 6", "review"),
+    ]
+    a,b=fitz.open(),fitz.open()
+    key={}
+    for i,(kind,one,two,decision)in enumerate(cases):
+        quote="sample log "+str(i+61)
+        body=["Instructions for staff",
+              "Consult your regional liaison prior to starting the assigned shift.",
+              "Item "+str(i+11)+" is listed in the documents belonging to your workstation.",
+              "The employee shall keep the "+quote+" for the entire review period.",
+              "A separate copy was filed with the registrar on "+str(3+i)+" September.",
+              "Use only the approved materials for mechanical assembly and testing."]
+        for book,caption in ((a,one),(b,two)):
+            pg=book.new_page(width=610,height=830)
+            pg.insert_text((28 if kind!="main"else 310,548),caption,fontsize=10,rotate=90)
+            for j,t in enumerate(body):pg.insert_text((80,74+j*19),t,fontsize=10.5)
+        k=f"case-{i+1:04d}"
+        rect,src=positions(a,i,quote)
+        mark(a,i,rect,k)
+        key[k]=dict(source=i,before=src,page=i,after=positions(b,i,quote)[1],policy=decision)
+        key[k]["class"]=kind
+    finish("header-orientation",a,b,key)
+
+def siblings():
+    # A genuine scope change, a change of edition, and a swap in which
+    # the marked quote remains in the same position but changes its owner.
+    # All three have identical bodies except for the status or owner.
+    for kind in ["ordinal","regional","swap","rare"]:
+        a,b,key=fitz.open(),fitz.open(),{}
+        for i in range(8):
+            location="desk "+str(7131+i)
+            name="Laboratory field manual "+str(531+i)
+            q="issue "+str(2736+i)
+            def text(new):
+                if kind=="ordinal":status="Fourth edition" if new else "Third edition"
+                if kind=="regional":status="Northern edition" if new else "Western edition"
+                if kind=="swap":status="Site assistants" if new else "Maintenance technicians"
+                if kind=="rare":status=("Revised edition" if new else "First edition") if not i else "Safety training"
+                rows=[name,status,"Evening procedures",
+                    "The rules below apply to the staff assigned to the service area.",
+                    "Before opening the service window check the outstanding orders at "+location+".",
+                    "Before logging out keep a record of "+q+" in the blue file at reception.",
+                    "The team leader will double check the forms using code "+str(79055+i)+".",
+                    "Place the report at the back of the manual on leaving the office."]
+                if kind=='swap':
+                    rows+=["Maintenance technicians" if new else "Site assistants",
+                           "Different arrangements are in effect for field measurements at night."]
+                return rows
+            page(a,text(False));page(b,text(True))
+            if kind=="rare" and i:continue
+            namekey=f"case-{len(key)+1:04d}"
+            box,src=positions(a,i,q);mark(a,i,box,namekey)
+            key[namekey]=dict(source=i,page=i,before=src,after=positions(b,i,q)[1],
+                            policy="auto" if kind=="ordinal" else "review",**{"class":kind})
+        finish("header-"+kind,a,b,key)
+
 def publishers():
+    vertical()
+    siblings()
     # The same two-letter field occurs in independent passages. Only two
     # document-level Release titles with a stable name may be discounted.
     for typ in ["edition","local","owners","single","inside","mixedcase"]:
@@ -241,6 +305,10 @@ def validate(mode):
         assert summary["inbox"]["result"]["correct"]>=300
         assert summary["guard"]["result"]["blocked"]==48
         assert summary["header-edition"]["result"]["correct"]==8
+        assert summary["header-ordinal"]["result"]["correct"]==8
+        for t,n in [("regional",8),("swap",8),("rare",1)]:
+            assert summary["header-"+t]["result"]==Counter(blocked=n)
+        assert summary["header-orientation"]["result"]==Counter(correct=1,blocked=4)
 
 if __name__=="__main__":
     cli=argparse.ArgumentParser()
