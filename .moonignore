@@ -44,3 +44,9 @@
 !/cmd/quote/README.md
 !/cmd/quote/*.mbt
 !/cmd/quote/pkg.generated.mbti
+!/proofread/
+/proofread/*
+!/proofread/moon.pkg
+!/proofread/README.md
+!/proofread/*.mbt
+!/proofread/pkg.generated.mbti

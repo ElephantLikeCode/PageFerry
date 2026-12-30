@@ -17,8 +17,13 @@ def check_consumer(work, target, version):
     """Compile the public examples as a dependent module, without the repo."""
     samples = re.findall(r"^```moonbit\n(.+?)^```", (target / "README.mbt.md").read_text("utf-8"),
                          re.MULTILINE | re.DOTALL)
-    if len(samples) != 3:
-        raise ValueError("Expected all three library examples in the package README")
+    if len(samples) != 4:
+        raise ValueError("Expected all four library examples in the package README")
+    readme = (target / "proofread" / "README.md").read_text("utf-8")
+    demos = re.findall(r"^```moonbit\n(.+?)^```", readme, re.MULTILINE | re.DOTALL)
+    if len(demos) != 1:
+        raise ValueError("Expected the proofread package example")
+    samples.extend(demos)
     consumer = work / "consumer"
     consumer.mkdir()
     (work / "moon.work").write_text('members = ["library", "consumer"]\n', encoding="utf-8")
@@ -28,10 +33,14 @@ def check_consumer(work, target, version):
     (consumer / "moon.pkg").write_text(
         'import { "ElephantLikeCode/page_ferry" @ferry, '
         '"ElephantLikeCode/page_ferry/plaintext", "ElephantLikeCode/page_ferry/inspection", '
-        '"ElephantLikeCode/page_ferry/glyphs", "ElephantLikeCode/page_ferry/citation", } for "test"\n', encoding="utf-8")
+        '"ElephantLikeCode/page_ferry/glyphs", "ElephantLikeCode/page_ferry/citation", '
+        '"ElephantLikeCode/page_ferry/proofread", } for "test"\n', encoding="utf-8")
     probe = """
 test "library usage in the package README" {
   assert_eq(check_value(), Some("3.2 → 5.2"))
+  assert_eq(inspect_cut("Local calibra-\\ntion changed."), Some("calibra-\\ntion"))
+  assert_eq(inspect_cut("Calibration and calibration."), None)
+  assert_eq(inspect_cut("calibra-\\ntion calibration"), None)
   assert_eq(missing_on_readback(), Some(1))
   assert_eq(@citation.number_caption("x 1%", "x 2%"), "1% → 2%")
   assert_eq(@citation.cue_caption("x 3 mm", "x 3 cm"), "单位有变　mm → cm")
@@ -62,7 +71,7 @@ def main():
     archive = ROOT / "_build" / "publish" / f"ElephantLikeCode-page_ferry-{version}.zip"
     moon(ROOT, "package")
     required = {"moon.mod", "README.mbt.md", "LICENSE"}
-    for package_dir in (".", "citation", "glyphs", "inspection", "plaintext", "cmd/walkthrough", "cmd/quote"):
+    for package_dir in (".", "citation", "glyphs", "inspection", "plaintext", "proofread", "cmd/walkthrough", "cmd/quote"):
         base = ROOT / package_dir
         files = [base / "moon.pkg", base / "pkg.generated.mbti", *base.glob("*.mbt")]
         if package_dir != ".":

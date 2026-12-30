@@ -68,6 +68,31 @@ fn check_value() -> String? {
   converts the first candidate to a pending entry for `@citation.concordance`.
   No export includes a comment field. The excerpt itself can remain sensitive.
 
+## Find a word split across two lines
+
+Import `"ElephantLikeCode/page_ferry/proofread"` in your `moon.pkg`. Pass one
+physical page with its original line endings. Each candidate points back to
+the input, including the dash, line break and indentation. For example,
+the following function returns `Some("calibra-\ntion")` (with a real line
+break) when called on `"Local calibra-\ntion changed."`.
+
+```moonbit
+fn inspect_cut(page : String) -> String? {
+  guard @proofread.find_on_page(page, "calibration") is Ok(found) else {
+    return None
+  }
+  guard !found.truncated && found.hits.length() == 1 else { return None }
+  let hit = found.hits[0]
+  guard hit.joined && !hit.unknown_letter else { return None }
+  Some(page[hit.start:hit.end].to_owned())
+}
+```
+
+The result is a hint for inspection. A hyphen can be part of a word.
+A repeated passage can have different meanings in the two editions.
+[Search limits and the raw-layout API](https://github.com/ElephantLikeCode/PageFerry/blob/main/proofread/README.md)
+describe the flags and offset convention.
+
 ## Verify a saved highlight
 
 The `glyphs` subpackage requires version 0.11.0 or later. Import

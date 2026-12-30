@@ -10,6 +10,8 @@ pub fn compare(Neighbourhood, Neighbourhood) -> SideBySide
 
 pub fn compare_places(FixedArray[String]) -> FixedArray[Int32]
 
+pub fn find_on_page(String, String, limit? : Int32) -> Result[PageHits, SearchError]
+
 pub fn locate_printed(String, FixedArray[Int32], String, String, String) -> FixedArray[Int32]
 
 pub fn printed_line(FixedArray[Double], FixedArray[Double]) -> FixedArray[Int32]
@@ -24,6 +26,20 @@ pub(all) struct Neighbourhood {
 }
 
 #derive(Eq, @debug.Debug)
+pub struct PageHits {
+  hits : Array[PrintedHit]
+  truncated : Bool
+}
+
+#derive(Eq, @debug.Debug)
+pub struct PrintedHit {
+  start : Int32
+  end : Int32
+  joined : Bool
+  unknown_letter : Bool
+}
+
+#derive(Eq, @debug.Debug)
 pub(all) enum Reading {
   Matching
   Earlier
@@ -32,6 +48,15 @@ pub(all) enum Reading {
   Selection
   Incomplete
   Uncertain
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum SearchError {
+  PageTooLong
+  TooManyBreaks
+  BadQuoteLength
+  BadLimit
+  UnsafeText
 }
 
 pub(all) struct SideBySide {
