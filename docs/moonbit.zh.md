@@ -45,6 +45,25 @@ moon run cmd/quote --target wasm-gc -- --before "North gate: 14 days. South gate
 - `Inspection::entry(index=0)` 只把一个候选放入待核对清单。没有候选时调用 `entry()` 可保留原文并注明未定位。文字接口没有图形和权限信息，不会改写 PDF。
 - 每版最多 1,700 页、400 万个 UTF-16 单元，引文和各侧锚点各不超过 1,600 个单元。数字提示只标记一处独立替换，不会换算单位，年份和编号也可能命中。
 
+## 找回断在两行的词
+
+开发版增加了 [proofread](../proofread/README.md)。在 `moon.pkg` 中导入 `"ElephantLikeCode/page_ferry/proofread"`，把带真实换行的单页原文传给 `@proofread.find_on_page`。这个接口不需要预先生成 PDF 字形坐标。
+
+```moonbit
+test "保留原文坐标" {
+  let page = "🌊 calibra-\r\n  tion results"
+  guard @proofread.find_on_page(page, "calibration") is Ok(found) else {
+    fail("请检查输入")
+  }
+  assert_eq(found.hits.length(), 1)
+  let first = found.hits[0]
+  assert_true(first.joined)
+  assert_eq(page[first.start:first.end].to_owned(), "calibra-\r\n  tion")
+}
+```
+
+用 UTF-16 单元从 0 计，右端不含在范围内。实际换行、缩进和连字符仍能从原文取回。`joined` 表示合并过疑似断词，`unknown_letter` 提醒有一个不可读字母，`truncated` 表示还有其他候选。默认保留前 20 处，可通过 `limit` 设置到 80。英语连字符是否有意义需对照原页。网页使用同一底层定位器，另外核对版面和字形。
+
 ## 从原文到 PDF 副本
 
 | 工作 | 实现 | 可复验的入口 |
@@ -64,6 +83,16 @@ moon run cmd/quote --target wasm-gc -- --before "North gate: 14 days. South gate
 
 主分支的抽样、导出核对、字形范围和扩展引文检查使用 0.11.0 开发版。已发布的 [0.10.0](https://mooncakes.io/docs/ElephantLikeCode/page_ferry@0.10.0) 对应[首次发布时的源码](https://github.com/ElephantLikeCode/PageFerry/tree/1226d3995ef48b626163a61dbf6e0ecb16890f56)。复算器在研究目录独立构建，不随核心包发布。
 
+## 看两幅图共用的句子
+
+[重复段落接口](../proofread/README.md)直接处理原引文与 2 至 12 个不同位置。给 `@proofread.repeated_passages` 传入旧选区、候选及各自的前后文，返回结果保留候选顺序、两端的连续相同字数和可见的括号标记。只找到一处时返回 `None`，不能据此断言全文唯一。调用方仍需核对原页。
+
+[网页样例](https://pageferry.100elephants.top/#panels)里两个位置都能读到 *tide line*。旧笔记写的是东栈桥。匹配的长度和邻近的 (A)、(B) 帮助人对照章节，读者决定哪一处属于原来的图。
+
+## 核对公式原框
+
+[原框预览](../proofread/frame.mbt)的 `@proofread.preview_frame` 接受新旧选中文字、字形网格、旧框坐标和两个灰度图块。由 MoonBit 检查两版字形的相对位置，确认两边的笔画都能在另一张图中找到对应。网页负责渲染图块，在两版完整页面上反查框内字形，向读者显示[对照示例](https://pageferry.100elephants.top/#formula)。这项检查只决定能否提供预览。
+
 ## 检查独立模块
 
 ```sh
@@ -74,8 +103,8 @@ moon package --list
 python tools/check_module.py
 ```
 
-最后一条从仓库运行，使用 Python 标准库检查实际打包文件，逐个比对原文件。在临时目录解包后用 `moon doc` 生成 API 文档，逐一校验 7 份说明是否进入 `readme_content`，然后再次测试两个目标，运行命令行，再建立一个独立 MoonBit 模块，编译并运行[库说明](../README.mbt.md)里的三段用例。此过程不登录、不上传。
+最后一条从仓库运行，使用 Python 标准库检查实际打包文件，逐个比对原文件。在临时目录解包后用 `moon doc` 生成 API 文档，逐一校验 8 份说明是否进入 `readme_content`，然后再次测试两个目标，运行命令行，再建立一个独立 MoonBit 模块，编译并运行[库说明](../README.mbt.md)里的四段用例以及断词检索、重复段落的两段示例。此过程不登录、不上传。
 
-[打包清单](../.moonignore)只包含模块描述、根包和四个子包（`citation`、`glyphs`、`inspection`、`plaintext`）、命令行和演示、MoonBit 测试、生成的接口、说明与许可证。浏览器、评测脚本和实验材料留在仓库里，供应用开发和复验使用。
+[打包清单](../.moonignore)只包含模块描述、根包和五个子包（`citation`、`glyphs`、`inspection`、`plaintext`、`proofread`）、命令行和演示、MoonBit 测试、生成的接口、说明与许可证。浏览器、评测脚本和实验材料留在仓库里，供应用开发和复验使用。
 
 [项目首页](../README.md) · [浏览器校样](folio/README.md) · [移植复验](folio/citation-port.zh.md)

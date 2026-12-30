@@ -21,6 +21,12 @@
 - 拼写验证实验使用 [CMUdict](https://github.com/cmusphinx/cmudict/tree/74790861f652b15e4ac49015a90074ad62a27690) 的英文词形，已移除发音数据。[许可](../assets/word-lookup/cmu-en-license.txt)随派生词表提供。
 - [Playwright](https://github.com/microsoft/playwright) 在开发阶段驱动浏览器测试。[PyMuPDF](https://github.com/pymupdf/PyMuPDF) 和 [pypdf](https://github.com/py-pdf/pypdf) 用于本地生成或读回测试文件，均不随阅读器分发。
 
+## 论文修订资料与定位思路
+
+- [ACL Anthology 修订说明](https://aclanthology.org/info/corrections/)与[公开卷目](https://github.com/acl-org/acl-anthology/tree/e338cafdb85b80593a280a03b1a7ad5ba6a8764d/data/xml)提供版本与校验信息。论文按各自来源许可使用。
+- [eLife 公开评审稿数据](https://github.com/elifesciences/enhanced-preprints-data)提供另一批实际修订稿，并有不同的审稿意见和作者回复版式。[arXivEdits](https://arxiv.org/abs/2210.15067)用于选取跨版本预印本。网页不在线读取这些出版物。
+- [W3C Web Annotation](https://www.w3.org/TR/annotation-model/#text-quote-selector)定义了用原句及两侧文本描述目标的办法。页渡结合逐页的文字与几何核对，研究程序另生成模拟标记。参见[计分和限制](folio/reader.zh.md)。
+
 ## 外部对照
 
 下列工具分别运行，用于比较迁移建议、写出文件或读回字段。它们的应用代码不随阅读器或 MoonBit 模块分发。没有把它们移植成页渡。不同工具参加的实验和输入条件见[逐组对照](review05.zh.md)。实验适配层、版本和数据获取步骤见[复现说明](../tests/benchmark/README.md)。

@@ -88,6 +88,20 @@ Invalid inputs, unsafe controls and fewer than two qualifying copies
 return `None`. That value gives no assurance that a location is unique.
 The caller must check the actual PDF before moving a mark.
 
+## Preview a single original rectangle
+
+Use `preview_frame` for short selections on the same page. Supply the
+selected BMP text on each page, the corresponding eight-value grids,
+the old PDF quadrilateral in Z order and two aligned grayscale crops.
+Pass the pixel width and height followed by one array per crop in row-major
+order, with black at 0 and white at 255. See [the checks and bounds](https://github.com/ElephantLikeCode/PageFerry/blob/main/proofread/frame.mbt).
+
+A true result lets a host offer a visual comparison. First read the
+rectangle back against the full glyph arrays on both pages. Display the
+surrounding text and the original note. The same pixels can represent
+a different measurement after an edit. Require the reader to approve
+each placement. Recheck the original documents when resuming a session.
+
 ## When the host already knows the glyph layout
 
 - `locate_printed` is the underlying bounded substring search. Supply

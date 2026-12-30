@@ -4,13 +4,48 @@
 
 PageFerry brings embedded PDF highlights, comments and replies into a new edition. The interface is in Chinese. An offline version is also available.
 
+For the current ZIP and site, install the locked dependencies and run
+`python tools/build_folio.py --test` on the [recorded Windows toolchain](build.md).
+The PDF pairs behind the example buttons are synthetic. For a real
+document, select both files and check the order before starting.
+
 For text alone, run `moon run cmd/quote --target wasm-gc` from the repository root. The [MoonBit API](../README.mbt.md) returns offsets into your original strings, alternative locations and nearby changes. No browser or PDF engine is required.
 
 **[Download Desk and Practice](https://github.com/ElephantLikeCode/PageFerry/releases/download/desk-0.9.9/PageFerry-Desk.zip)** · [MoonBit library](../README.mbt.md) · [Source and tests](../README.md)
 
-## Current local package
+## Review a revision with Folio
 
-Open **PageFerry-Desk.html** to use the latest local extension. The ordinary PDF
+[Compare two occurrences of the same quote](https://pageferry.100elephants.top/#reply)
+or [review three line breaks](https://pageferry.100elephants.top/#slips). Both use fictional papers.
+The [offline Folio ZIP](https://pageferry.100elephants.top/PageFerry-Folio.zip) includes
+the reader and an independent results browser. Open PageFerry-Folio.html after extracting it.
+[Reopened PDFs](folio/reader.zh.md) separate exact placements, partial or shifted highlights,
+deferred notes and assisted recovery. Measurements use generated annotations in real papers.
+
+In a downstream MoonBit application, the new [proofread package](../proofread/README.md)
+can map a line-broken quotation back to the original UTF-16 range. Use the development tree
+for this interface. The published 0.10.0 package predates it.
+
+[Compare two figure captions](https://pageferry.100elephants.top/#panels).
+Choose 改动总览 → 段落重复, open the result and click 对读 2 处.
+Both captions say *tide line*. The original note belongs to the east pier
+(A). The MoonBit function `repeated_passages` shows how much text matches
+on each side and preserves the order of the alternatives. Viewing an
+automatic transfer leaves it in place. Click 退回这条 to review it again.
+The [new results](folio/revisions.zh.md) and [explorer](https://pageferry.100elephants.top/evidence.html#current)
+include disagreements between independent location rules. A confirmed
+location still needs a reader to verify the meaning of the annotation.
+
+[Check a short formula on the original page](https://pageferry.100elephants.top/#formula).
+Both crops show N² + t. Check the pier mentioned in the note against
+the station in the new paper. For eligible short selections, choose
+另找位置 → 对照旧框 to compare the two crops. Previewing a rectangle
+and choosing a new position still leave the mark pending. Confirm it
+only if the notation, page and meaning agree.
+
+## Desk 0.9.9 and earlier experiments
+
+Open **PageFerry-Desk.html** to use this stable reader. The ordinary PDF
 name is retained. At export, the unchecked **让 Zotero 也能读到署名和标签** option
 allows a separate Zotero author and tag list in the PDF. These fields can reveal
 additional names and categories when you share the file. Reopen the copy before
@@ -24,7 +59,7 @@ Use **PageFerry-Workload.html** to compare equal numbers of decisions across
 nine cohorts. Each simulated reader knows the correct answer to the reviewed
 items with a reference. The exercise does not measure time or human accuracy.
 The Series, Annual and Pages builds are experiments. The small gains on some
-annual publications did not hold across volumes. Keep Desk as the entry point.
+annual publications did not hold across volumes. Desk was the stable reader for those comparisons.
 
 Use **PageFerry-Compare.html** for a task-based view and **PageFerry-results.html**
 for full records. PageFerry-Practice.html uses a single PDF to generate controlled
@@ -113,6 +148,6 @@ python tests/inbox_check.py qa/desk-ui-sample/inbox1360.pdf qa/desk-ui-sample/in
 node tests/brief.mjs
 ```
 
-The current reader is `dist/PageFerry-Desk.html`. The current offline comparison runs locally in `dist/PageFerry-results.html`. Use the menu to change documents and the matching criterion. `dist/PageFerry-review.html` is an earlier study. Browser tests use a locally installed Chrome, or set `PAGEFERRY_BROWSER=msedge`. Rendering checks must run after UI tests. The separate development corpus is not bundled. See the [test procedure](review04.zh.md), [MoonBit package example](../cmd/walkthrough/main.mbt) and [component licenses](../THIRD_PARTY_NOTICES.md).
+The stable 0.9.9 reader is `dist/PageFerry-Desk.html`. Its offline comparison runs locally in `dist/PageFerry-results.html`. Use the menu to change documents and the matching criterion. `dist/PageFerry-review.html` is an earlier study. Browser tests use a locally installed Chrome, or set `PAGEFERRY_BROWSER=msedge`. Rendering checks must run after UI tests. The separate development corpus is not bundled. See the [test procedure](review04.zh.md), [MoonBit package example](../cmd/walkthrough/main.mbt) and [component licenses](../THIRD_PARTY_NOTICES.md).
 
 The MoonBit library implements lexical alignment, competing-source checks, positional witnesses, geometry, review routing, explanatory diffs and the note inventory. PDF.js and pdf-lib handle PDF decoding, display and serialization. AI coding assistance was used in design, implementation, examples, testing and documentation. The shipped reader does not use a model service.

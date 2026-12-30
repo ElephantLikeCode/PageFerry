@@ -1,41 +1,48 @@
 # 页渡 · PageFerry
 
-**[在线体验页渡](https://pageferry.100elephants.top/)**　打开后点「试读这篇论文」，无需登录或安装。PDF 只在你的浏览器中处理。
-
-[看九处断词怎样处理](https://pageferry.100elephants.top/evidence.html#breaks)　[查看 95 对预印本的复验](https://pageferry.100elephants.top/evidence.html#independent)　[查看 334 对新论文的对照](https://pageferry.100elephants.top/evidence.html#expanded)
-
 **换了新版 PDF，旧版上划过的那句话还成立吗？**
 
-页渡比对两个版本，把能核实位置的批注批量迁移到新副本。文字改过、上下文对不上、同一句出现在多处时，可以并排查看原文和候选，自己决定保留哪一条。
+页渡在浏览器里把旧版的高亮、笔记和回复带到新版副本。可以批量迁移、抽查和撤回。遇到重排、断词或重复段落时，先把两版并排放在一起，看看批注还属于哪里。
+
+**[在线试读](https://pageferry.100elephants.top/)**　[离线 ZIP](https://pageferry.100elephants.top/PageFerry-Folio.zip)　[图解](docs/folio/README.md)　[九处断词](https://pageferry.100elephants.top/evidence.html#breaks)　[论文实测](https://pageferry.100elephants.top/evidence.html#current)　[English](docs/english.md)
+
+不用登录或上传文档。没有 PDF 也能试。[对照两幅图](https://pageferry.100elephants.top/#panels)，点「对读 2 处」。两幅图的文字一样，笔记却只提到东栈桥。该把它放回哪幅图？
 
 **[Mooncakes 安装与接口](https://mooncakes.io/docs/ElephantLikeCode/page_ferry)**　用 `moon add ElephantLikeCode/page_ferry@0.10.0` 安装[已发布的版本](https://github.com/ElephantLikeCode/PageFerry/tree/1226d3995ef48b626163a61dbf6e0ecb16890f56)。[0.10.0 使用说明和示例](https://github.com/ElephantLikeCode/PageFerry/blob/1226d3995ef48b626163a61dbf6e0ecb16890f56/README.moon.md)介绍如何在自己的项目里检查引文并定位候选。
 
 **[独立运行 MoonBit 核心库](#独立运行-moonbit-核心库)**　在源码目录用 `moon run cmd/quote --target wasm-gc` 看一句引文换页后，旁边的数值如何改变。也能换成自己的文字，无需 PDF、浏览器或 npm。
 
-**[下载当前 Folio 离线版 ZIP](https://pageferry.100elephants.top/PageFerry-Folio.zip)**　[校样演示](docs/folio/README.md)　[新论文实测与局限](docs/folio/reflow.zh.md)　[早期 48 篇](docs/folio/study.zh.md)　[引文对照样例](docs/folio/concordance.md)
-
-**[下载 Desk 稳定版 ZIP](https://github.com/ElephantLikeCode/PageFerry/releases/download/desk-0.9.9/PageFerry-Desk.zip)**　[三分钟上手](docs/quickstart.zh.md)　[MoonBit 库](README.mbt.md)　[实测与反例](docs/review05.zh.md)　[English](docs/english.md)
-
-论文中划线的词没改，旁边的 3.2 变成了 5.2，下一句又多了一个 *not*。Folio 把这两处留给读者核对。可以筛出数字变化，另存一份不附个人笔记的 Markdown 引文对照。
+**[下载 Desk 稳定版 ZIP](https://github.com/ElephantLikeCode/PageFerry/releases/download/desk-0.9.9/PageFerry-Desk.zip)**　[三分钟上手](docs/quickstart.zh.md)　[MoonBit 库](README.mbt.md)　[实测与反例](docs/review05.zh.md)
 
 [Try PageFerry online](https://pageferry.100elephants.top/) or use the offline reader. Both use the same MoonBit library to move highlights, comments and ink between PDF editions. The interface is in Chinese.
 
 ## 在 Folio 中校读论文
 
-在线版和解压后打开的 **PageFerry-Folio.html** 都有两份虚构样例，无需准备文件。
+打开[网页版](https://pageferry.100elephants.top/)或解压后的 **PageFerry-Folio.html**，点「试读这篇论文」。注意第 3 条的 *median error*。划线的字没变，测量结果却从 3.2 mm 变成 5.2 mm。再看第 4 条，新版多了一个 *not*。点「导出副本」，还能单独下载一份不附笔记的 [Markdown 引文对照](docs/folio/concordance.md)。
 
-- 点「试读这篇论文」，在「改动总览」中选「用词与符号」，找出新版多出的 *not*。
-- 点「试迁移 360 条」，进入「抽查」后选「随机抽样」。从能自动写入的单条文字标记中抽取最多 12 条，试着撤回一条，再恢复它。
+![新版插入了一页，测量值也变了，页渡并排列出原句、修订句与原页位置](docs/folio/comparison.png)
 
-![同一处观测值在两版中从 3.2 mm 变为 5.2 mm，页渡并排列出前后文](docs/folio/comparison.png)
+| 想检查什么 | 用内置的虚构样例试一遍 |
+| --- | --- |
+| 连字符是不是换行造成的 | [断词校对](https://pageferry.100elephants.top/#slips)把印刷原样、拼合后的字和笔记放在一起。勾选看过的两条，留下前文有改动的第三条。 |
+| 段落相同，图号却不同 | 首页点「重复图注」，看 (A)、(B) 及原笔记。自己的文件也能在「改动总览」里找「段落重复」。 |
+| 公式里的符号读不全 | [短公式](https://pageferry.100elephants.top/#formula)按旧框比较两版笔画。看看上下标和原页，再判断旧笔记是否适用。必须手动确认。 |
+| 几百条批注从哪看起 | 首页点「试迁移 360 条」，在「抽查」里选「随机抽样」。可以退回一条已自动迁移的文字，保留其他决定。 |
 
-一行末尾的 *calibra-* 和下一行开头的 *tion*，怎样确认它们原来属于同一个词？看示例里第 2 条的两种印法。上一版在 32 对论文上留下的 9 条断词中，6 条现在可以自动写准，3 条仍需核对附近文字。全部 1,485 条已知目标中，自动写准数从 1,455 增至 1,461。
+## 实测时看到了什么
 
-另外取 334 对公开论文，模拟了 16,323 条批注。10,514 条有明确目标，页渡自动写准数从 9,380 增至 9,418，另有 1,095 条留待核对，1 条公式少选了末尾符号。Gamma PDF 默认能写准更多，达到 10,004 条。它的 509 条偏差中，450 条只少了一个行末连字符。[阅读对照结果和限制](docs/folio/geometry.zh.md)。
+早先 32 对论文的 1,485 个明确目标里，自动写准从 1,455 条升到 1,461 条。原先需要核对的 [9 条断词](https://pageferry.100elephants.top/evidence.html#breaks)解决了 6 条。另 3 条附近的文字也改了，保留给人判断。
 
-尤其需要看原页的是[换行断词](https://pageferry.100elephants.top/evidence.html#joined/base)。这批论文中，276 条要拼合断词才能核定目标，页渡自动写准 38 条，模拟接受全部首选能写准 273 条。核对候选时还要判断引文在新版中是否仍然支持原来的结论。
+另取 116 对没有参与自动定位开发的论文，生成 6,247 条模拟批注。实际导出并重新打开 PDF 后，逐一核对页码与边界。以下只列能确定原文位置的 4,794 条。
 
-当同一句话有多个可能位置，页渡会比较原文和两端的文字，再把较匹配的一处排在前面。[查看候选变化](https://pageferry.100elephants.top/evidence.html#complete/order)。这一步没有批准任何待办。
+| 处理方式 | 逐字写准 | 写入有偏差 | 没写入 |
+| --- | ---: | ---: | ---: |
+| 页渡勾选自动迁移 | 4,630 | 1 | 163 |
+| Gamma PDF 0.5.7 默认 | 4,434 | 360 | 0 |
+
+**怎样划定“写准”会影响比较。** 97 对论文集修订上，Gamma 的 352 条偏差有 346 条仅少一个行末连字符。只求找回原段落时，Gamma 覆盖更多。另 19 对 eLife 第一稿至第四稿上，它的逐字写准数也更多。页渡在反复改写的材料上仍需人做大量判断。
+
+[两款工具均接受首选时的表现、未确定位置的条目和两处有争议的参照](docs/folio/revisions.zh.md) · [1,130 对论文的累计记录](https://pageferry.100elephants.top/evidence.html#current) · [四类标记](docs/folio/markup.zh.md) · [早期排版复查](docs/folio/geometry.zh.md)
 
 ## 在 Desk 稳定版试迁移 360 条
 
@@ -63,7 +70,7 @@
 
 ## 独立运行 MoonBit 核心库
 
-Mooncakes 已发布 **0.10.0**。主分支和在线阅读器使用 **0.11.0 开发版**，其中的抽查和导出检查接口尚未发布到 Mooncakes。
+Mooncakes 已发布 **0.10.0**。主分支和在线阅读器使用 **0.11.0 开发版**，其中的断词检索、图注对读、原框预览、抽查和导出检查接口尚未发布到 Mooncakes。
 
 [ElephantLikeCode/page_ferry](README.mbt.md) 包含定位、引文校勘和纯文本接口。在仓库根目录运行下面的命令，第一条会显示两段原文、实际页序和 `3.2 → 5.2`。第二条展示另一种陷阱。新版第一页保留了旧句，业务窗口却不同。第二页把「需要」改成「无需」，前后两行与旧版一致，程序把它列为第一候选。
 
@@ -81,6 +88,7 @@ moon test --target wasm-gc
 | [定位](locate.mbt) · [证据](evidence.mbt) · [差异](compare.mbt) | 找候选、核对上下文、显示改动 |
 | [几何](geometry.mbt) · [归属](page_ownership.mbt) · [复核](review.mbt) | 生成选区、处理冲突、分配复核任务 |
 | [纯文本](plaintext/) · [引文检查](citation/) · [命令行](cmd/quote/) | 找回原文偏移，区分选区变化和上下文变化，检查印刷页码与出版行，生成引文对照 |
+| [校读](proofread/) · [使用示例](proofread/README.md) | 映射跨行引文的原始偏移，对照多个近似段落，检查短公式的原框和笔画 |
 | [抽样](inspection/sampling.mbt) · [导出核对](inspection/export.mbt) | 在写入前抽查选区，写入后检查遗漏和重复 |
 | [字形范围](glyphs/) · [复验工具](study/) | 根据保存的高亮框找回有序字形，检查漏字和多选。[独立示例](README.mbt.md#verify-a-saved-highlight)不用打开 PDF |
 | [接口](pkg.generated.mbti) · [独立示例](cmd/walkthrough/main.mbt) · [桥接](bridge/api.mbt) | 供 MoonBit 应用和浏览器调用 |
@@ -89,7 +97,7 @@ moon test --target wasm-gc
 
 阅读器通过 [MoonBit 桥接层](bridge/api.mbt) 调用同一个 `locate` 函数。要复验库能否独立运行，可执行 `python tools/check_module.py`。它运行 `moon package`，在临时目录只解开核心库、示例及配套文件，分别测试 JavaScript 和 Wasm GC 两个编译目标，再用两种目标实测命令行输出。仓库另含浏览器、研究脚本和历史复验资料，这些均不随 MoonBit 模块发布。
 
-[算法说明](docs/architecture.md) · [构建与验证](docs/build.md) · [持续集成](https://github.com/ElephantLikeCode/PageFerry/actions/workflows/verify.yml) · [贡献指南](CONTRIBUTING.md)
+[算法说明](docs/architecture.md) · [一次构建网页和离线包](docs/build.md#一次构建当前网页和离线包) · [构建与验证](docs/build.md) · [持续集成](https://github.com/ElephantLikeCode/PageFerry/actions/workflows/verify.yml) · [贡献指南](CONTRIBUTING.md)
 
 ## 使用边界
 

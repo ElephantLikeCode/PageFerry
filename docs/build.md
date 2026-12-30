@@ -18,7 +18,18 @@ python tools/check_module.py
 
 MoonBit 库从 0.10.0 开始独立版本管理。保留 Desk 0.9.9 的 npm 版本和归档构建记录。模块的 [API 说明](../README.mbt.md) 与浏览器入口分开。打包范围由 [发布过滤文件](../.moonignore) 和 [独立检查](../tools/check_module.py) 共同约束。包内有核心库、白盒测试、示例、接口、说明和许可证。仓库另有浏览器桥接测试，所以完整工程和模块包的测试数量不同。
 
-0.10.0 归档内的 [README.moon.md](https://github.com/ElephantLikeCode/PageFerry/blob/1226d3995ef48b626163a61dbf6e0ecb16890f56/README.moon.md) 可以直接阅读。该文件名在 `moon.mod` 中指定，仍未进入文档生成器的首页字段。开发版改用 `README.mbt.md` 和各子包的 `README.md`。打包后从临时目录运行 `moon doc`，逐一比较生成的 `resource.json` 中的 `readme_content` 和 7 份原文。生成结果为空或不完整会让检查失败。
+0.10.0 归档内的 [README.moon.md](https://github.com/ElephantLikeCode/PageFerry/blob/1226d3995ef48b626163a61dbf6e0ecb16890f56/README.moon.md) 可以直接阅读。该文件名在 `moon.mod` 中指定，仍未进入文档生成器的首页字段。开发版改用 `README.mbt.md` 和各子包的 `README.md`。打包后从临时目录运行 `moon doc`，逐一比较生成的 `resource.json` 中的 `readme_content` 和 8 份原文。生成结果为空或不完整会让检查失败。
+
+## 一次构建当前网页和离线包
+
+使用下文的 Windows 工具链，在仓库根目录执行。安装依赖之后不需要联网。加上 `--test` 可在本机 Chrome 上离线检查开始页、短公式和论文实测页。
+
+```sh
+npm ci --ignore-scripts --omit=optional --no-audit --no-fund
+python tools/build_folio.py --test
+```
+
+[构建脚本](../tools/build_folio.py)按顺序重建基础版、校样、读回统计和分发包。公开网页是 `dist/index.html` 和 `dist/evidence.html`。离线包是 `dist/PageFerry-Folio.zip`。包里的 `PageFerry-Folio.html` 与 `dist/index.html` 相同。已经生成的网页在其他平台上无需重新编译。
 
 ## 基础阅读器
 
@@ -31,7 +42,7 @@ node tests/desk.mjs
 
 最后一项用本机 Chrome 离线读取两版虚构的社区服务指南，检查 12 条复用原句的改写、候选切换、导出记录和带批注副本。可设置 `PAGEFERRY_BROWSER=msedge`。PowerShell 若不允许调用 npm 脚本，可用 `npm.cmd`。
 
-`dist/PageFerry.html` 是 0.9.9 基础阅读器。双栏版在此基础上加入若干经独立核查的扩展。只有 `dist/PageFerry-Desk.html` 对应首页展示的 360 条内置交接记录。`qa/` 下的文件带测试接口，请勿分发。
+`dist/PageFerry.html` 是 0.9.9 基础阅读器。双栏版在此基础上加入若干经独立核查的扩展。`dist/PageFerry-Desk.html` 和后续的 Folio 都提供 360 条内置交接记录。`qa/` 下的文件带测试接口，请勿分发。
 
 ## 重现离线双栏版
 
@@ -80,19 +91,41 @@ python tests/trybook.py --proof --check
 
 ```sh
 moon build --target js --release
-node tools/folio.mjs
+node tools/folio-reader.mjs
+node tools/folio-reader.mjs --check
+node tools/folio-passages.mjs
+node tools/folio-passages.mjs --check
+node tools/folio-window.mjs
+node tools/folio-window.mjs --check
+node tools/folio-panel-counts.mjs
+node tools/folio-latest.mjs --bundles repair distance workshops annual later current currentWords insideWords contextWords
+node tools/folio-markup.mjs
+node tools/folio-evidence.mjs
+node tests/folio-places.mjs
+node tests/folio-panels.mjs
+node tests/folio-window.mjs
+node tests/folio-locate.mjs
+node tests/folio-recovery.mjs
+node tests/folio-slips.mjs
+node tests/folio-together.mjs
+node tests/folio-evidence.mjs
 node tests/folio-export.mjs
 node tests/folio-paper.mjs
 node tests/folio-inspection.mjs
 node tests/proof.mjs --folio --sample
 python tests/inbox_check.py qa/folio-ui-sample/inbox1360.pdf qa/folio-ui-sample/inbox375.pdf
 python tools/folio_package.py
+node tests/folio-start.mjs
 ```
 
-仅复算匿名逐条记录时，无需 PDF、Python、浏览器或第三方 npm 包。下列命令会在本机使用 MoonBit 和 Node.js 打印结果。完整资料和局限见[复验报告](folio/validation.zh.md)。
+公式原框测试的入口为 `dist/reader/PageFerry-Folio.html`。从它加上[首页示例目录](../web/folio-examples.html)，核对定位段和整页摘要后生成 `dist/index.html`。保留计分基准 `dist/PageFerry-Folio.html` 和图注对读版 `dist/current/PageFerry-Folio.html`。[图注构建](../tools/folio-passages.mjs)和[公式预览构建](../tools/folio-window.mjs)分别还原上一份文件，并检查自动定位代码相同。打包文件 `dist/PageFerry-Folio.zip` 还包含 `evidence.html`、使用说明与第三方许可。单独运行 `tools/folio.mjs` 只能生成历史起点。请使用 [folio-reader.mjs](../tools/folio-reader.mjs) 顺序构建，它在临时目录用固定来源重现旧接口，再添加新的候选对读和选区查找。独立运行的测试见[阅读器复验](folio/README.md#复验)。
+
+仅复算匿名逐条记录时，无需 PDF、Python、浏览器或第三方 npm 包。下列命令会在本机使用 MoonBit 和 Node.js 打印结果。最新数据及局限见[跨稿复查](folio/revisions.zh.md)，原方法见[复验报告](folio/validation.zh.md)。
 
 ```sh
 moon build study --target js --release
+node tools/folio-latest.mjs repair distance current currentWords insideWords contextWords
+node tools/folio-markup.mjs
 node tools/folio-recount.mjs fifth
 node tools/folio-recount.mjs --json
 ```

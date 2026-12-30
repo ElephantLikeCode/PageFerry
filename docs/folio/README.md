@@ -1,6 +1,10 @@
 # 页渡 · 引文校勘实验版
 
-[当前离线版](https://pageferry.100elephants.top/PageFerry-Folio.zip)　[试用说明](START-HERE.txt)　[断词与 165 对新论文](reflow.zh.md)　[早期反例](validation.zh.md)　[早期 48 篇](study.zh.md)　[MoonBit 移植复验](citation-port.zh.md)　[构建基础阅读器](../build.md)　[回到项目](../../README.md)
+[当前离线版](https://pageferry.100elephants.top/PageFerry-Folio.zip)　[试用说明](START-HERE.txt)　[重复图注与最新结果](revisions.zh.md)　[第一稿到第三稿](reader.zh.md)　[断词与早期 165 对论文](reflow.zh.md)　[早期反例](validation.zh.md)　[早期 48 篇](study.zh.md)　[MoonBit 移植复验](citation-port.zh.md)　[构建基础阅读器](../build.md)　[回到项目](../../README.md)
+
+[在线打开](https://pageferry.100elephants.top/)后可直接在文件选择区下方点「断词校对」「重复图注」「短公式」或「找原话」。已有文件时会隐藏这些入口。回到「换文件」并移除所选文件，再试其他示例。
+
+![读者可选自己的 PDF 或在开始页试读校样](start.png)
 
 ## 先看一处可能改变结论的改动
 
@@ -14,6 +18,44 @@
 4. 回到首页，点「试迁移 360 条」。在「改动总览」点「数字有变」会筛出 5 条。这个筛选要求摘录中只有一处数字替换，也可能命中编号或年份。它不判断单位、统计含义或全文改动。
 
 [起始页](home.png)　[手机上找到新增的 not](wording.png)　[原页对照](narrow.png)　[按数字变化筛选](numbers.png)
+
+## 两幅图用了一样的图注
+
+[打开东、西两座栈桥的样例](https://pageferry.100elephants.top/#panels)。新版的两处 *tide line* 前后几乎一样，旧笔记却明确指向东栈桥 (A)。在「改动总览」点「段落重复」，打开这一条，点「对读 2 处」。检查图号和前后文，再回到纸面确认位置。
+
+![手机上对照两幅图的相同文字，旧笔记写明了东栈桥](panels.png)
+
+- 两边连续相同的字数分别计算，忽略常见空白，保留标点、大小写与连字符。数字只反映本页读到的一段文字，较长的一边也可能是作者复制的段落。
+- 已经自动迁移的单段文字也能对读。打开对读窗口不会改写选择。想重选时点「退回这条」，它会先从副本清单移走。用「撤销」可以恢复。
+- 「段落重复」只收录给出了至少两个不同候选、选区相同且两侧都有较长相同文字的情况。其他条目还可看「多处匹配」。未出现提示也请核对关键引文。
+
+## 看清公式里的每一个符号
+
+[打开短公式样例](https://pageferry.100elephants.top/#formula)。两边都是 N² + t，原笔记却提到了东栈桥。往下读新版页面，看看位置和观测站是否还对得上。
+
+![手机上的两个原框和东栈桥笔记，下方是新版原页](formula.png)
+
+用自己的文件时，在「另找位置」里找「对照旧框」。这项功能只在部分尚未决定的短选区出现。程序在同一页用旧框反查字形，核对字形位置和实际笔画。通过后可点「在新版预览原框」，看过页面再决定是否「使用选中位置」。这两步都不写入批注。还要明确确认这一条，才进入副本清单。
+
+换页、改动符号或同页已有标记时，可能无法预览。可以另找段落或手动框选。恢复进度时，页渡会在两份 PDF 上重新核对原框。若无法核实，请回到待办再看一次。
+
+## 同一句话出现两次
+
+[试一条重复引文](https://pageferry.100elephants.top/#reply)。有一条原笔记要求保留后一句里的 *still*。默认候选里，这个词已经消失。
+
+1. 点「对读 2 处」。加粗的是原来划过的部分，下划线标出能区分两个位置的邻近词。向下看第二处。
+2. 到第 2 页去核对。此时右上角的「导出副本」仍是 0。确认这一条后才变成 1。
+3. 如果两处都不合适，点「另找位置」→「用旧版选区查找」。命中缺字或拼接过的断词时请看原页。公式附近的选区还可试「按旧框核对同页」。只有局部画面及基线能对应时才显示预览。
+
+![相同的旧引文有两个候选，后一句的 still 只在第二处保留](compare.png)
+
+## 只确认看过的几条
+
+[核对三处断词](https://pageferry.100elephants.top/#slips)。打开「改动总览」，选断词，再打开断词校对。前两条在拼合单词后，左右各有 72 个字符一致。看过笔记后可勾选并一起确认。第三条前文删掉了表示举例的文字，仍需单独核对。三条都来自虚构的样例。
+
+在首页点「更多示例」→「同页多选」，也可[直接试取同页第 1、3 条](https://pageferry.100elephants.top/#together)。同一页上有三条可以一起看的批注，默认都没打勾。先全选，再取消第 2 条。确认后只有两条进入副本。撤销可以把这次操作一起退回。
+
+[四种标记对照](markup.zh.md) · [手机端断词校对截图](break-review.png) · [查看真实修订稿上的修复和失误](reader.zh.md)
 
 ## 看一次跨行高亮
 
@@ -53,7 +95,15 @@
 ```sh
 python tools/build_offline.py
 moon build --target js --release
-node tools/folio.mjs
+node tools/folio-reader.mjs
+node tools/folio-reader.mjs --check
+node tools/folio-passages.mjs
+node tools/folio-passages.mjs --check
+node tools/folio-window.mjs
+node tools/folio-window.mjs --check
+node tools/folio-panel-counts.mjs
+node tools/folio-latest.mjs --bundles repair distance workshops annual later current currentWords insideWords contextWords
+node tools/folio-markup.mjs
 node tools/folio-reflow.mjs --bundles new replication checks
 node tools/folio-followup.mjs --bundles independent complete older
 node tools/folio-transfer.mjs --bundles transfer expanded joined retained
@@ -61,6 +111,15 @@ node tools/folio-evidence.mjs
 node tests/folio-strata.mjs
 node tests/folio-evidence.mjs
 node tests/folio-targets.mjs
+node tests/folio-reply.mjs
+node tests/folio-places.mjs
+node tests/folio-panels.mjs
+node tests/folio-window.mjs
+node tests/folio-locate.mjs
+node tests/folio-recovery.mjs
+node tests/folio-together.mjs
+node tests/folio-slips.mjs
+node tests/folio-shortcuts.mjs
 node tests/folio-order.mjs
 node tests/folio-export.mjs
 node tests/folio-paper.mjs
@@ -70,7 +129,10 @@ node tests/proof.mjs --folio --sample
 node tests/proof.mjs --folio
 python tests/inbox_check.py qa/folio-ui-sample/inbox1360.pdf qa/folio-ui-sample/inbox375.pdf
 python tools/folio_package.py
+node tests/folio-start.mjs
 ```
+
+分发版 `dist/index.html` 将试用入口放在一起。`dist/reader/PageFerry-Folio.html` 保留原框实验的入口。`dist/PageFerry-Folio.html` 用于重复计分，`dist/current/PageFerry-Folio.html` 用于复现图注对读的独立测试。四份的自动定位代码摘要须一致。`folio-start.mjs` 在分发版里测试四种窗口下的文件选择和示例。`folio-window.mjs` 专门测试原框预览、明确确认、撤销、进度恢复和导出。
 
 测试在离线、临时 Chromium 上下文运行。举例用的两版论文由 [folio-paper.mjs](../../tools/folio-paper.mjs) 生成。独立的 [MoonBit 引文库](../../citation/)对不同的编译目标使用同一批测试。PDF 解析和写入分别用 PDF.js 和 pdf-lib。
 
@@ -85,6 +147,9 @@ python tools/folio_package.py
 | 独立复验 | `folio_confirm.py --fetch --prepare` 从剩余文章中抽取另外 24 篇，分层数量受剩余样本限制。 |
 | 第四批 | `folio_remaining.py --fetch --prepare` 纳入同一目录剩余的 35 对论文。参见[构建与计分约定](../../tests/benchmark/folio-fourth.json)。 |
 | 第五批 | `folio_volumes.py --fetch --prepare` 从另外八个论文集各抽四篇。参见[构建与计分约定](../../tests/benchmark/folio-fifth.json)。 |
+| 多轮修订 | [第一稿与第三稿](../../tests/benchmark/folio_distance.py)传入 eLife 固定目录树。首次选择不需获取 PDF，使用 `--fetch` 和 `--prepare` 时分步核对文件。 |
+| 修订版和第四稿 | [论文集取样](../../tests/benchmark/folio_parallel.py)及[第一稿到第四稿](../../tests/benchmark/folio_later.py)在两个新目录运行。详见[新论文与断词复查](revisions.zh.md)。 |
+| 四类批注 | 按[四种标记对照](markup.zh.md)分别处理六篇论文、扩大样本和合成反例。计分时不要把轮换样本相加。 |
 | 专项反例 | 分别在不同的空目录运行 `press_controls.py`、`press_counters.py`、`press_counters.py --supplement`、`leaf_controls.py`。样例和实测分开计数。 |
 | 补测 | 若遇到文本含空字符的索引失败，另建 `PF_LAB`，执行 `folio_supplement.py <原目录>`。分页查找取代空字符分隔。输入 PDF 保持不变，保留最初失败的记录。 |
 
