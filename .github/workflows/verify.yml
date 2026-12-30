@@ -48,4 +48,7 @@ jobs:
           test -s qa/desk-approved.pdf
           test -s qa/desk-report.html
       - name: Check the recorded study inputs
-        run: python3 tests/benchmark/edition.py 0.5.8
+        run: |
+          python3 tests/benchmark/edition.py 0.5.8
+          python3 tests/benchmark/folio_termresults.py
+          python3 tests/benchmark/folio_counterresults.py
