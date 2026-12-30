@@ -135,6 +135,32 @@ Invalid inputs, unsafe controls and fewer than two qualifying copies
 return `None`. That value gives no assurance that a location is unique.
 The caller must check the actual PDF before moving a mark.
 
+## Distinguish a review from the same text in a reply
+
+If several places repeat the selected words, pass the complete lines
+*before* each occurrence on its own page. Use extraction order. Skip
+the current line. Supply the old page first, then two to twelve
+destinations. Cap each prefix at 48 lines and 4,800 UTF-16 units.
+
+```moonbit
+test "a reviewer is quoted in the author's reply" {
+  let review = "Reviewer #1\nSummary:"
+  let reply = "Author response:\nReviewer #1\nSummary:"
+  let labels = @proofread.heading_cues([review, reply, review])
+  assert_eq(labels.length(), 3)
+  assert_eq(labels[0], "Reviewer #1")
+  assert_eq(labels[1], "Author response:")
+  assert_eq(labels[2], "Reviewer #1")
+  assert_eq(@proofread.heading_cues([review, review, review]).length(), 0)
+}
+```
+
+Render nonempty entries as **plain text**. They are literal nearby
+headings. An empty array means no distinguishing evidence. A heading
+does not prove authorship or visual reading order, particularly on a
+multi-column page. The comparison never assigns scores, selects a
+location or changes the annotation.
+
 ## Preview a single original rectangle
 
 Use `preview_frame` for short selections on the same page. Supply the

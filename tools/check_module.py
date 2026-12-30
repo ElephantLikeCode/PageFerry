@@ -21,8 +21,8 @@ def check_consumer(work, target, version):
         raise ValueError("Expected all four library examples in the package README")
     readme = (target / "proofread" / "README.md").read_text("utf-8")
     demos = re.findall(r"^```moonbit\n(.+?)^```", readme, re.MULTILINE | re.DOTALL)
-    if len(demos) != 3:
-        raise ValueError("Expected all three proofread examples")
+    if len(demos) != 4:
+        raise ValueError("Expected all four proofread examples")
     samples.extend(demos)
     consumer = work / "consumer"
     consumer.mkdir()

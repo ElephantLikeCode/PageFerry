@@ -16,6 +16,8 @@ pub fn find_on_page(String, String, limit? : Int32) -> Result[PageHits, SearchEr
 
 pub fn find_with_compounds(String, String, limit? : Int32) -> Result[PageHits, SearchError]
 
+pub fn heading_cues(FixedArray[String]) -> FixedArray[String]
+
 pub fn locate_mixed(String, FixedArray[Int32], String, FixedArray[Int32], String, String) -> FixedArray[Int32]
 
 pub fn locate_printed(String, FixedArray[Int32], String, String, String) -> FixedArray[Int32]
