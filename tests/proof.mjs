@@ -9,18 +9,32 @@ import fs from "node:fs";
 import assert from "node:assert/strict";
 const sha=f=>createHash("sha256").update(fs.readFileSync(f)).digest("hex");
 const folio=process.argv.includes("--folio");
+const publicPage=process.argv.includes("--site");
+assert(!publicPage||folio,"Use --site with --folio");
 const desk=folio||process.argv.includes("--desk");
 const book=process.argv.slice(2).find(x=>!x.startsWith("--"));
 const builtIn=process.argv.includes("--sample");
 assert(!builtIn||desk&&!book);
 const saved=path.resolve("dist/PageFerry-Proof.html");
-const dist=folio?path.resolve("dist/PageFerry-Folio.html"):desk?path.resolve("dist/PageFerry-Desk.html"):saved;
-const out=path.resolve("qa/"+(folio?"folio":desk?"desk":"proof")+"-ui"+(book?"":builtIn?"-sample":"-inbox"));
+const dist=publicPage?path.resolve("dist/index.html"):folio?path.resolve("dist/PageFerry-Folio.html"):desk?path.resolve("dist/PageFerry-Desk.html"):saved;
+const out=path.resolve("qa/"+(publicPage?"site":folio?"folio":desk?"desk":"proof")+"-ui"+(book?"":builtIn?"-sample":"-inbox"));
 assert.equal(sha(saved),"19902ef5514ac29625e080aa474df152d08d10271e561e008a0d9be6c4f2375e");
 assert(!fs.readFileSync(dist,"utf8").includes("window.testing"));
 if(folio){
   const engine=f=>fs.readFileSync(f,"utf8").split("const DATA = {")[1].split("  return {a,b,rows,names};")[0];
-  assert(engine(dist).length>1000000&&engine(dist)===engine("qa/PageFerry-Folio.html"));
+  const record="tests/benchmark/folio-reader-lock.json";
+  assert.equal(sha(record),"1381030c410dea32347df2d75d29ac828f5d6e915d899c6d0181697a19e5c050");
+  const frozen=JSON.parse(fs.readFileSync(record,"utf8"));
+  const current=publicPage||sha(dist)===frozen.dist;
+  const ref=current?"qa/PageFerry-Marks.html":"qa/PageFerry-Folio.html";
+  if(current){
+    assert.equal(sha(ref),frozen.qa);
+    const text=fs.readFileSync(dist,"utf8");
+    const a=text.indexOf("const DATA = {"),b=text.indexOf("  return {a,b,rows,names};",a);
+    assert(a>0&&b>a);
+    assert.equal(createHash("sha256").update(text.slice(a,b)).digest("hex"),frozen.alignment);
+  }
+  assert(engine(dist).length>1000000&&engine(dist)===engine(ref));
 }else if(desk){
   const engine=f=>fs.readFileSync(f,"utf8").split("const DATA = {")[1].split("// The review state lives only for this tab.")[0];
   assert(engine(saved).length>1000000&&engine(saved)===engine(dist));

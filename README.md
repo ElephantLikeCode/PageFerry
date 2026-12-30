@@ -42,6 +42,8 @@
 
 **怎样划定“写准”会影响比较。** 97 对论文集修订上，Gamma 的 352 条偏差有 346 条仅少一个行末连字符。只求找回原段落时，Gamma 覆盖更多。另 19 对 eLife 第一稿至第四稿上，它的逐字写准数也更多。页渡在反复改写的材料上仍需人做大量判断。
 
+把[申报网页和当前网页分别跑一遍](docs/folio/revisions.zh.md#再用两个公开网页跑一遍)，同一批 116 对论文的自动写准数从 4,627 条到 4,630 条。新增的三条都来自同一篇。两版已经写入的共同条目中，页码和字形范围没有变化。
+
 [两款工具均接受首选时的表现、未确定位置的条目和两处有争议的参照](docs/folio/revisions.zh.md) · [1,130 对论文的累计记录](https://pageferry.100elephants.top/evidence.html#current) · [四类标记](docs/folio/markup.zh.md) · [早期排版复查](docs/folio/geometry.zh.md)
 
 ## 在 Desk 稳定版试迁移 360 条

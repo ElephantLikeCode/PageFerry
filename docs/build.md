@@ -116,6 +116,9 @@ node tests/proof.mjs --folio --sample
 python tests/inbox_check.py qa/folio-ui-sample/inbox1360.pdf qa/folio-ui-sample/inbox375.pdf
 python tools/folio_package.py
 node tests/folio-start.mjs
+node tests/proof.mjs --folio --site --sample
+python tests/inbox_check.py qa/site-ui-sample/inbox1360.pdf qa/site-ui-sample/inbox375.pdf
+python tests/benchmark/folio_paired.py
 ```
 
 公式原框测试的入口为 `dist/reader/PageFerry-Folio.html`。从它加上[首页示例目录](../web/folio-examples.html)，核对定位段和整页摘要后生成 `dist/index.html`。保留计分基准 `dist/PageFerry-Folio.html` 和图注对读版 `dist/current/PageFerry-Folio.html`。[图注构建](../tools/folio-passages.mjs)和[公式预览构建](../tools/folio-window.mjs)分别还原上一份文件，并检查自动定位代码相同。打包文件 `dist/PageFerry-Folio.zip` 还包含 `evidence.html`、使用说明与第三方许可。单独运行 `tools/folio.mjs` 只能生成历史起点。请使用 [folio-reader.mjs](../tools/folio-reader.mjs) 顺序构建，它在临时目录用固定来源重现旧接口，再添加新的候选对读和选区查找。独立运行的测试见[阅读器复验](folio/README.md#复验)。

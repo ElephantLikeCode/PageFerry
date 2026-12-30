@@ -130,6 +130,9 @@ node tests/proof.mjs --folio
 python tests/inbox_check.py qa/folio-ui-sample/inbox1360.pdf qa/folio-ui-sample/inbox375.pdf
 python tools/folio_package.py
 node tests/folio-start.mjs
+node tests/proof.mjs --folio --site --sample
+python tests/inbox_check.py qa/site-ui-sample/inbox1360.pdf qa/site-ui-sample/inbox375.pdf
+python tests/benchmark/folio_paired.py
 ```
 
 分发版 `dist/index.html` 将试用入口放在一起。`dist/reader/PageFerry-Folio.html` 保留原框实验的入口。`dist/PageFerry-Folio.html` 用于重复计分，`dist/current/PageFerry-Folio.html` 用于复现图注对读的独立测试。四份的自动定位代码摘要须一致。`folio-start.mjs` 在分发版里测试四种窗口下的文件选择和示例。`folio-window.mjs` 专门测试原框预览、明确确认、撤销、进度恢复和导出。
