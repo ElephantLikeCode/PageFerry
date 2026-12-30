@@ -211,6 +211,10 @@ def pack():
     reader = with_headings(reader)
     if digest(reader) != "8ddfdb4aac0dd9b84fe4f9238bad6289658081cc9a00e7d5e615de7829868463":
         raise ValueError("Check the heading comparison and reading exercise")
+    import folio_counters
+    reader = folio_counters.guarded(reader)
+    if digest(reader) != "59ce835b4a90c9916837dbc7b6d53ca5e3bbf57861fcfde33b7653d597f4ed9e":
+        raise ValueError("Check the reflow reader and displayed page-counter evidence")
     print(digest(reader), " index.html")
     files["PageFerry-Folio.html"] = reader
     for name, source in NOTICES.items():
