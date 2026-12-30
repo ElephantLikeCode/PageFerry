@@ -188,6 +188,20 @@ label.slipId,.slipSelect{cursor:pointer}
   #studyFoot nav>button{min-height:44px}
   #studyFoot>span{flex-wrap:wrap}
 }
+
+#hits:has([data-compound]){max-height:min(285px,34dvh);scrollbar-width:thin}
+#hits:has([data-compound]) [data-quote-hit]{padding-block:8px;grid-template-columns:155px minmax(0,1fr);gap:10px}
+#hits:has([data-compound]) b{font-size:13px}
+#hits:has([data-compound]) bdi{font:16px/1.44 Georgia,"Times New Roman",serif;color:var(--ink)}
+#hits .breakReading{display:block;color:var(--blue);font:600 13px/1.55 var(--sans,sans-serif);margin-top:4px}
+@media(max-width:620px){
+  #hits:has([data-compound]){max-height:min(310px,39dvh);margin-block:5px}
+  #hits:has([data-compound]) [data-quote-hit]{grid-template-columns:minmax(0,1fr);gap:1px;padding-block:5px}
+  #hits:has([data-compound]) bdi{font-size:15px;line-height:1.36}
+  #hits .breakReading{margin-top:2px;font-size:12px;font-weight:500}
+  .findTools:has(#hits:not([hidden]) [data-compound]) #manualHint{display:none}
+}
+
 </style></head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -17508,6 +17522,1075 @@ function quotedSpans(book,row,q){
     Math.abs(q.page-a.s.page)-Math.abs(q.page-b.s.page)||a.s.page-b.s.page||a.s.start-b.s.start);
   return {list:list.slice(0,40),limited:limited||list.length>40};
 }
+const mixedEngine=(()=>{
+function _M0TPC16string10StringView(param0, param1, param2) {
+  this.str = param0;
+  this.start = param1;
+  this.end = param2;
+}
+function $oob() {
+  throw new Error("Index out of bounds");
+}
+class $PanicError extends Error {}
+function $panic(message) {
+  throw new $PanicError(message);
+}
+function _M0TPB13StringBuilder(param0) {
+  this.val = param0;
+}
+var _M0FPB19int__to__string__js = (x, radix) => {
+  return x.toString(radix);
+};
+function $make_array_len_and_init(a, b) {
+  const arr = new Array(a);
+  arr.fill(b);
+  return arr;
+}
+var _M0FPB13js__index__of = (s, start, end, p) => {
+  if (end - start < p.length) return -1;
+  if (end === s.length) return s.indexOf(p, start);
+  const i = s.substring(start, end).indexOf(p);
+  return i < 0 ? i : start + i;
+};
+var _M0FPB13js__substring = (s, start, end) => start === 0 && end === s.length ? s : s.substring(start, end);
+var _M0FPB22js__code__unit__string = (c) => String.fromCharCode(c);
+function _M0TPB5ArrayGiE(param0, param1) {
+  this.buf = param0;
+  this.len = param1;
+}
+function _M0TP316ElephantLikeCode11page__ferry9proofread9LineIndex(param0, param1, param2, param3) {
+  this.position = param0;
+  this.gap = param1;
+  this.required = param2;
+  this.locations = param3;
+}
+var _M0FP092moonbitlang_2fcore_2fbuiltin_2fStringBuilder_24as_24_40moonbitlang_2fcore_2fbuiltin_2eLogger = { method_0: _M0IPB13StringBuilderPB6Logger13write__string, method_1: _M0IP016_24default__implPB6Logger16write__substringGRPB13StringBuilderE, method_2: _M0IPB13StringBuilderPB6Logger11write__view, method_3: _M0IPB13StringBuilderPB6Logger11write__char, method_4: _M0IP016_24default__implPB6Logger28write__string__interpolationGRPB13StringBuilderE, method_5: _M0IP016_24default__implPB6Logger5writeGRPB13StringBuilderE };
+var _M0MPC16string10StringView4findN6constrS195 = 0;
+var _M0FP316ElephantLikeCode11page__ferry9proofread13locate__mixedN6recordS270 = new _M0TPC16string10StringView("-", 0, 1);
+var _M0FP316ElephantLikeCode11page__ferry9proofread13locate__mixedN6recordS271 = new _M0TPC16string10StringView("‐", 0, 1);
+var _M0FP316ElephantLikeCode11page__ferry9proofread13locate__mixedN6recordS272 = new _M0TPC16string10StringView("-", 0, 1);
+var _M0FP316ElephantLikeCode11page__ferry9proofread13locate__mixedN6recordS273 = new _M0TPC16string10StringView("‐", 0, 1);
+function _M0MPC15array10FixedArray12unsafe__blitGRPB17UnsafeMaybeUninitGiEE(dst, dst_offset, src, src_offset, len) {
+  if (dst === src && dst_offset < src_offset) {
+    let _tmp = 0;
+    while (true) {
+      const i = _tmp;
+      if (i < len) {
+        const _tmp$2 = dst_offset + i | 0;
+        const _tmp$3 = src_offset + i | 0;
+        if (_tmp$2 >>> 0 < dst.length) {
+          dst[_tmp$2] = _tmp$3 >>> 0 < src.length ? src[_tmp$3] : $oob();
+        } else {
+          $oob();
+        }
+        _tmp = i + 1 | 0;
+        continue;
+      } else {
+        return;
+      }
+    }
+  } else {
+    let _tmp = len - 1 | 0;
+    let _tmp$2 = len > 0;
+    while (true) {
+      const i = _tmp;
+      const _more = _tmp$2;
+      if (_more) {
+        const _tmp$3 = dst_offset + i | 0;
+        const _tmp$4 = src_offset + i | 0;
+        if (_tmp$3 >>> 0 < dst.length) {
+          dst[_tmp$3] = _tmp$4 >>> 0 < src.length ? src[_tmp$4] : $oob();
+        } else {
+          $oob();
+        }
+        _tmp = i - 1 | 0;
+        _tmp$2 = i > 0;
+        continue;
+      } else {
+        return;
+      }
+    }
+  }
+}
+function _M0MPB18UninitializedArray12unsafe__blitGiE(dst, dst_offset, src, src_offset, len) {
+  _M0MPC15array10FixedArray12unsafe__blitGRPB17UnsafeMaybeUninitGiEE(dst, dst_offset, src, src_offset, len);
+}
+function _M0MPB18UninitializedArray23unsafe__make__and__blitGiE(src, allocate_len, src_offset, dst_offset, blit_len) {
+  const dst = new Array(allocate_len);
+  _M0MPB18UninitializedArray12unsafe__blitGiE(dst, dst_offset, src, src_offset, blit_len);
+  return dst;
+}
+function _M0MPB13StringBuilder13write__objectGiE(self, obj) {
+  _M0IP016_24default__implPB4Show6outputGiE(obj, { self: self, method_table: _M0FP092moonbitlang_2fcore_2fbuiltin_2fStringBuilder_24as_24_40moonbitlang_2fcore_2fbuiltin_2eLogger });
+}
+function _M0MPB18UninitializedArray23make__and__blit_2einnerGiE(src, allocate_len, len, src_offset, dst_offset) {
+  let _tmp;
+  if (allocate_len >= 0) {
+    let _tmp$2;
+    if (len >= 0) {
+      let _tmp$3;
+      const _p = src.length;
+      if (src_offset >= 0 && src_offset <= (_p - len | 0)) {
+        _tmp$3 = dst_offset >= 0 && dst_offset <= (allocate_len - len | 0);
+      } else {
+        _tmp$3 = false;
+      }
+      _tmp$2 = _tmp$3;
+    } else {
+      _tmp$2 = false;
+    }
+    _tmp = _tmp$2;
+  } else {
+    _tmp = false;
+  }
+  if (_tmp) {
+    return _M0MPB18UninitializedArray23unsafe__make__and__blitGiE(src, allocate_len, src_offset, dst_offset, len);
+  } else {
+    const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+    const _p = "bounds check failed: allocate_len = ";
+    _string_builder.val = `${_string_builder.val}${_p}`;
+    _M0MPB13StringBuilder13write__objectGiE(_string_builder, allocate_len);
+    const _p$2 = ", src_offset = ";
+    _string_builder.val = `${_string_builder.val}${_p$2}`;
+    _M0MPB13StringBuilder13write__objectGiE(_string_builder, src_offset);
+    const _p$3 = ", dst_offset = ";
+    _string_builder.val = `${_string_builder.val}${_p$3}`;
+    _M0MPB13StringBuilder13write__objectGiE(_string_builder, dst_offset);
+    const _p$4 = ", len = ";
+    _string_builder.val = `${_string_builder.val}${_p$4}`;
+    _M0MPB13StringBuilder13write__objectGiE(_string_builder, len);
+    const _p$5 = ", src.length = ";
+    _string_builder.val = `${_string_builder.val}${_p$5}`;
+    _M0MPB13StringBuilder13write__objectGiE(_string_builder, src.length);
+    return $panic(_string_builder.val);
+  }
+}
+function _M0MPB13StringBuilder21StringBuilder_2einner(capacity) {
+  return capacity >= 0 ? new _M0TPB13StringBuilder("") : $panic("capacity must be non-negative");
+}
+function _M0IPB13StringBuilderPB6Logger11write__char(self, ch) {
+  self.val = `${self.val}${String.fromCodePoint(ch)}`;
+}
+function _M0IPB13StringBuilderPB6Logger13write__string(self, str) {
+  self.val = `${self.val}${str}`;
+}
+function _M0MPC16string6String26unsafe__clamp__end__offset(self, base, lo, end_bound, end) {
+  const rel_lo = lo - base | 0;
+  const len = end_bound - base | 0;
+  if (end <= rel_lo) {
+    return lo;
+  } else {
+    if (end >= len) {
+      return end_bound;
+    } else {
+      const pos = base + end | 0;
+      let _tmp;
+      const _p = self.charCodeAt(pos);
+      if (_p >= 56320 && _p <= 57343) {
+        const _p$2 = self.charCodeAt(pos - 1 | 0);
+        _tmp = _p$2 >= 55296 && _p$2 <= 56319;
+      } else {
+        _tmp = false;
+      }
+      if (_tmp) {
+        return pos - 1 | 0;
+      } else {
+        return pos;
+      }
+    }
+  }
+}
+function _M0MPC16string6String28unsafe__clamp__start__offset(self, base, end_bound, start) {
+  const len = end_bound - base | 0;
+  if (start <= 0) {
+    return base;
+  } else {
+    if (start >= len) {
+      return end_bound;
+    } else {
+      const pos = base + start | 0;
+      let _tmp;
+      const _p = self.charCodeAt(pos);
+      if (_p >= 56320 && _p <= 57343) {
+        const _p$2 = self.charCodeAt(pos - 1 | 0);
+        _tmp = _p$2 >= 55296 && _p$2 <= 56319;
+      } else {
+        _tmp = false;
+      }
+      if (_tmp) {
+        return pos + 1 | 0;
+      } else {
+        return pos;
+      }
+    }
+  }
+}
+function _M0IP016_24default__implPB6Logger28write__string__interpolationGRPB13StringBuilderE(self, show) {
+  show.method_table.method_0(show.self, { self: self, method_table: _M0FP092moonbitlang_2fcore_2fbuiltin_2fStringBuilder_24as_24_40moonbitlang_2fcore_2fbuiltin_2eLogger });
+}
+function _M0IP016_24default__implPB6Logger5writeGRPB13StringBuilderE(self, show) {
+  show.method_table.method_0(show.self, { self: self, method_table: _M0FP092moonbitlang_2fcore_2fbuiltin_2fStringBuilder_24as_24_40moonbitlang_2fcore_2fbuiltin_2eLogger });
+}
+function _M0IP016_24default__implPB6Logger16write__substringGRPB13StringBuilderE(self, value, start, len) {
+  const _bind = start + len | 0;
+  const _bind$2 = value.length;
+  const _bind$3 = _M0MPC16string6String28unsafe__clamp__start__offset(value, 0, _bind$2, start);
+  const _bind$4 = _M0MPC16string6String26unsafe__clamp__end__offset(value, 0, _bind$3, _bind$2, _bind);
+  _M0IPB13StringBuilderPB6Logger11write__view(self, new _M0TPC16string10StringView(value, _bind$3, _bind$4));
+}
+function _M0IP016_24default__implPB4Show6outputGiE(self, logger) {
+  logger.method_table.method_0(logger.self, _M0IPC13int3IntPB4Show10to__string(self));
+}
+function _M0MPC13int3Int18to__string_2einner(self, radix) {
+  return _M0FPB19int__to__string__js(self, radix);
+}
+function _M0MPC15array10FixedArray5makeiGiE(length, value) {
+  if (length <= 0) {
+    return [];
+  } else {
+    const array = $make_array_len_and_init(length, value(0));
+    let _tmp = 1;
+    while (true) {
+      const i = _tmp;
+      if (i < length) {
+        if (i >>> 0 < array.length) {
+          array[i] = value(i);
+        } else {
+          $oob();
+        }
+        _tmp = i + 1 | 0;
+        continue;
+      } else {
+        break;
+      }
+    }
+    return array;
+  }
+}
+function _M0MPC16string10StringView9to__owned(self) {
+  return self.str.substring(self.start, self.end);
+}
+function _M0IPB13StringBuilderPB6Logger11write__view(self, str) {
+  self.val = `${self.val}${_M0MPC16string10StringView9to__owned(str)}`;
+}
+function _M0FPB19kmp__failure__table(pattern) {
+  const m = pattern.end - pattern.start | 0;
+  const table = $make_array_len_and_init(m, 0);
+  let k = 0;
+  let _tmp = 1;
+  while (true) {
+    const i = _tmp;
+    if (i < m) {
+      const c = pattern.str.charCodeAt(pattern.start + i | 0);
+      while (true) {
+        if (k > 0 && c !== pattern.str.charCodeAt(pattern.start + k | 0)) {
+          const _tmp$2 = k - 1 | 0;
+          k = _tmp$2 >>> 0 < table.length ? table[_tmp$2] : $oob();
+          continue;
+        } else {
+          break;
+        }
+      }
+      if (c === pattern.str.charCodeAt(pattern.start + k | 0)) {
+        k = k + 1 | 0;
+      }
+      if (i >>> 0 < table.length) {
+        table[i] = k;
+      } else {
+        $oob();
+      }
+      _tmp = i + 1 | 0;
+      continue;
+    } else {
+      break;
+    }
+  }
+  return table;
+}
+function _M0FPB24find__pattern__kmp__from(target, pattern, start) {
+  const n = target.end - target.start | 0;
+  const m = pattern.end - pattern.start | 0;
+  const table = _M0FPB19kmp__failure__table(pattern);
+  let k = 0;
+  let _tmp = start;
+  while (true) {
+    const i = _tmp;
+    if (i < n) {
+      const c = target.str.charCodeAt(target.start + i | 0);
+      while (true) {
+        if (k > 0 && c !== pattern.str.charCodeAt(pattern.start + k | 0)) {
+          const _tmp$2 = k - 1 | 0;
+          k = _tmp$2 >>> 0 < table.length ? table[_tmp$2] : $oob();
+          continue;
+        } else {
+          break;
+        }
+      }
+      if (c === pattern.str.charCodeAt(pattern.start + k | 0)) {
+        k = k + 1 | 0;
+      }
+      if (k === m) {
+        return (i - m | 0) + 1 | 0;
+      }
+      _tmp = i + 1 | 0;
+      continue;
+    } else {
+      break;
+    }
+  }
+  return undefined;
+}
+function _M0FPB36find__two__anchor__candidate__scalar(data, start, candidate_end, first, last_offset, last) {
+  let _tmp = start;
+  while (true) {
+    const pos = _tmp;
+    if (pos < candidate_end) {
+      if (data.charCodeAt(pos) === first && data.charCodeAt(pos + last_offset | 0) === last) {
+        return pos;
+      }
+      _tmp = pos + 1 | 0;
+      continue;
+    } else {
+      return -1;
+    }
+  }
+}
+function _M0FPB42find__two__anchor__candidate__from__string(data, start, candidate_end, first, last_offset, last) {
+  return _M0FPB36find__two__anchor__candidate__scalar(data, start, candidate_end, first, last_offset, last);
+}
+function _M0FPB21string__ranges__equal(left, left_start, right, right_start, length) {
+  let _tmp = 0;
+  while (true) {
+    const i = _tmp;
+    if (i < length) {
+      if (left.charCodeAt(left_start + i | 0) !== right.charCodeAt(right_start + i | 0)) {
+        return false;
+      }
+      _tmp = i + 1 | 0;
+      continue;
+    } else {
+      break;
+    }
+  }
+  return true;
+}
+function _M0FPB22find__by__two__anchors(target, pattern) {
+  const target_len = target.end - target.start | 0;
+  const pattern_len = pattern.end - pattern.start | 0;
+  const target_start = target.start;
+  const pattern_start = pattern.start;
+  const last_offset = pattern_len - 1 | 0;
+  const candidate_end = ((target_start + target_len | 0) - pattern_len | 0) + 1 | 0;
+  const first = pattern.str.charCodeAt(pattern.start);
+  const last = pattern.str.charCodeAt(pattern.start + last_offset | 0);
+  const middle_len = last_offset - 1 | 0;
+  let _tmp = target_start;
+  let _tmp$2 = 0;
+  while (true) {
+    const pos = _tmp;
+    const failures = _tmp$2;
+    if (pos < candidate_end) {
+      const found = _M0FPB42find__two__anchor__candidate__from__string(target.str, pos, candidate_end, first, last_offset, last);
+      if (found < 0) {
+        return undefined;
+      }
+      if (_M0FPB21string__ranges__equal(target.str, found + 1 | 0, pattern.str, pattern_start + 1 | 0, middle_len)) {
+        return found - target_start | 0;
+      }
+      const failures$2 = failures + 1 | 0;
+      const scanned = found - target_start | 0;
+      if (failures$2 > 64 || failures$2 > (4 + (scanned / 8 | 0) | 0)) {
+        return _M0FPB24find__pattern__kmp__from(target, pattern, scanned + 1 | 0);
+      }
+      _tmp = found + 1 | 0;
+      _tmp$2 = failures$2;
+      continue;
+    } else {
+      return undefined;
+    }
+  }
+}
+function _M0FPB13find__pattern(target, pattern) {
+  if ((pattern.end - pattern.start | 0) <= 250) {
+    const target_start = target.start;
+    const pattern_start = pattern.start;
+    const found = _M0FPB13js__index__of(target.str, target_start, target_start + (target.end - target.start | 0) | 0, _M0FPB13js__substring(pattern.str, pattern_start, pattern_start + (pattern.end - pattern.start | 0) | 0));
+    return found < 0 ? undefined : found - target_start | 0;
+  } else {
+    return _M0FPB22find__by__two__anchors(target, pattern);
+  }
+}
+function _M0FPB24find__code__unit__scalar(data, start, end, code) {
+  let _tmp = start;
+  while (true) {
+    const pos = _tmp;
+    if (pos < end) {
+      if (data.charCodeAt(pos) === code) {
+        return pos;
+      }
+      _tmp = pos + 1 | 0;
+      continue;
+    } else {
+      return -1;
+    }
+  }
+}
+function _M0FPB30find__code__unit__from__string(data, start, end, code) {
+  return (end - start | 0) <= 8 ? _M0FPB24find__code__unit__scalar(data, start, end, code) : _M0FPB13js__index__of(data, start, end, _M0FPB22js__code__unit__string(code));
+}
+function _M0FPB28find__code__unit__from__view(target, start, end, code) {
+  const target_start = target.start;
+  const found = _M0FPB30find__code__unit__from__string(target.str, target_start + start | 0, target_start + end | 0, code);
+  return found < 0 ? -1 : found - target_start | 0;
+}
+function _M0MPC16string10StringView16find__code__unit(self, code) {
+  const found = _M0FPB28find__code__unit__from__view(self, 0, self.end - self.start | 0, code);
+  return found < 0 ? undefined : found;
+}
+function _M0MPC16string10StringView4find(self, str) {
+  const pattern_len = str.end - str.start | 0;
+  switch (pattern_len) {
+    case 0: {
+      return _M0MPC16string10StringView4findN6constrS195;
+    }
+    case 1: {
+      return _M0MPC16string10StringView16find__code__unit(self, str.str.charCodeAt(str.start));
+    }
+    default: {
+      return pattern_len > (self.end - self.start | 0) ? undefined : _M0FPB13find__pattern(self, str);
+    }
+  }
+}
+function _M0MPC16string6String4find(self, str) {
+  return _M0MPC16string10StringView4find(new _M0TPC16string10StringView(self, 0, self.length), str);
+}
+function _M0FPB23array__growth__capacity(current, len, required) {
+  if (required < len) {
+    $panic("Array capacity overflow");
+  }
+  const start = current === 0 ? 8 : current;
+  let _tmp = start;
+  while (true) {
+    const space = _tmp;
+    if (space < required) {
+      const next = Math.imul(space, 2) | 0;
+      if (next <= space) {
+        return required;
+      }
+      _tmp = next;
+      continue;
+    } else {
+      return space;
+    }
+  }
+}
+function _M0MPC15array5Array8capacityGiE(self) {
+  return self.buf.length;
+}
+function _M0MPC15array5Array14resize__bufferGiE(self, new_capacity) {
+  const old_buf = self.buf;
+  self.buf = [];
+  const len = self.len;
+  const copy_len = len < new_capacity ? len : new_capacity;
+  const new_buf = _M0MPB18UninitializedArray23make__and__blit_2einnerGiE(old_buf, new_capacity, copy_len, 0, 0);
+  self.buf = new_buf;
+}
+function _M0MPC15array5Array7reallocGiE(self, required) {
+  const old_cap = _M0MPC15array5Array8capacityGiE(self);
+  const new_cap = _M0FPB23array__growth__capacity(old_cap, self.len, required);
+  _M0MPC15array5Array14resize__bufferGiE(self, new_cap);
+}
+function _M0MPC15array5Array4pushGiE(self, value) {
+  if (self.len === self.buf.length) {
+    _M0MPC15array5Array7reallocGiE(self, self.len + 1 | 0);
+  }
+  const length = self.len;
+  self.buf[length] = value;
+  self.len = length + 1 | 0;
+}
+function _M0IPC13int3IntPB4Show10to__string(self) {
+  return _M0MPC13int3Int18to__string_2einner(self, 10);
+}
+function _M0FP316ElephantLikeCode11page__ferry9proofread9lowercase(s, at) {
+  if (at >= 0) {
+    let _tmp;
+    if (at < s.length) {
+      const _bind = at >>> 0 < s.length ? s.charCodeAt(at) : $oob();
+      _tmp = _bind >= 97 && _bind <= 122;
+    } else {
+      _tmp = false;
+    }
+    return _tmp;
+  } else {
+    return false;
+  }
+}
+function _M0FP316ElephantLikeCode11page__ferry9proofread11line__index(s, cuts) {
+  const position = new _M0TPB5ArrayGiE([], 0);
+  const gap = new _M0TPB5ArrayGiE([], 0);
+  const required = new _M0TPB5ArrayGiE([], 0);
+  const locations = new _M0TPB5ArrayGiE([], 0);
+  let cursor = 0;
+  let fixed = 0;
+  let pending = 0;
+  const _bind = s.length;
+  let _tmp = 0;
+  while (true) {
+    const i = _tmp;
+    if (i < _bind) {
+      const code = i >>> 0 < s.length ? s.charCodeAt(i) : $oob();
+      let optional;
+      if (cursor < cuts.length) {
+        const _tmp$2 = cursor;
+        optional = (_tmp$2 >>> 0 < cuts.length ? cuts[_tmp$2] : $oob()) === i;
+      } else {
+        optional = false;
+      }
+      if (optional) {
+        let _tmp$2;
+        let _tmp$3;
+        switch (code) {
+          case 45: {
+            _tmp$3 = true;
+            break;
+          }
+          case 8208: {
+            _tmp$3 = true;
+            break;
+          }
+          default: {
+            _tmp$3 = false;
+          }
+        }
+        if (!_tmp$3) {
+          _tmp$2 = true;
+        } else {
+          _tmp$2 = !_M0FP316ElephantLikeCode11page__ferry9proofread9lowercase(s, i - 2 | 0) || (!_M0FP316ElephantLikeCode11page__ferry9proofread9lowercase(s, i - 1 | 0) || (!_M0FP316ElephantLikeCode11page__ferry9proofread9lowercase(s, i + 1 | 0) || !_M0FP316ElephantLikeCode11page__ferry9proofread9lowercase(s, i + 2 | 0)));
+        }
+        if (_tmp$2) {
+          return undefined;
+        }
+        cursor = cursor + 1 | 0;
+      }
+      _L: {
+        _L$2: {
+          _L$3: {
+            switch (code) {
+              case 45: {
+                break _L$3;
+              }
+              case 8208: {
+                break _L$3;
+              }
+              default: {
+                break _L$2;
+              }
+            }
+          }
+          if (_M0FP316ElephantLikeCode11page__ferry9proofread9lowercase(s, i - 1 | 0)) {
+            if (_M0FP316ElephantLikeCode11page__ferry9proofread9lowercase(s, i + 1 | 0)) {
+              if (optional) {
+                pending = -code | 0;
+              } else {
+                pending = code;
+                fixed = fixed + 1 | 0;
+              }
+              _M0MPC15array5Array4pushGiE(locations, position.len);
+            } else {
+              break _L$2;
+            }
+          } else {
+            break _L$2;
+          }
+          break _L;
+        }
+        _M0MPC15array5Array4pushGiE(gap, pending);
+        _M0MPC15array5Array4pushGiE(required, fixed);
+        _M0MPC15array5Array4pushGiE(position, i);
+        pending = 0;
+      }
+      _tmp = i + 1 | 0;
+      continue;
+    } else {
+      break;
+    }
+  }
+  if (cursor !== cuts.length) {
+    return undefined;
+  }
+  return new _M0TP316ElephantLikeCode11page__ferry9proofread9LineIndex(position, gap, required, locations);
+}
+function _M0MP316ElephantLikeCode11page__ferry9proofread9LineIndex9mixed__at(page, start, query) {
+  const width = query.position.len;
+  const last = (start + width | 0) - 1 | 0;
+  const _bind = page.required;
+  if (last < 0 || last >= _bind.len) {
+    $panic();
+  }
+  const _tmp = _bind.buf[last];
+  const _bind$2 = page.required;
+  if (start < 0 || start >= _bind$2.len) {
+    $panic();
+  }
+  const need = _tmp - _bind$2.buf[start] | 0;
+  if (need > query.locations.len) {
+    return false;
+  }
+  let together = 0;
+  let kept = false;
+  let seen = 0;
+  const _bind$3 = query.locations;
+  const _bind$4 = _bind$3.len;
+  const _bind$5 = _bind$3.buf;
+  let _tmp$2 = 0;
+  while (true) {
+    const _ = _tmp$2;
+    if (_ < _bind$4) {
+      const j = _bind$5[_];
+      const _bind$6 = query.gap;
+      if (j < 0 || j >= _bind$6.len) {
+        $panic();
+      }
+      const a = _bind$6.buf[j];
+      const _bind$7 = page.gap;
+      const _bind$8 = start + j | 0;
+      if (_bind$8 < 0 || _bind$8 >= _bind$7.len) {
+        $panic();
+      }
+      const b = _bind$7.buf[_bind$8];
+      if (b === 0) {
+        if (a > 0) {
+          return false;
+        }
+      } else {
+        if ((a < 0 ? -a | 0 : a) === (b < 0 ? -b | 0 : b)) {
+          if (b > 0) {
+            seen = seen + 1 | 0;
+          }
+          const _p = a < 0;
+          const _p$2 = b < 0;
+          if (!(_p === _p$2)) {
+            kept = true;
+          }
+          together = together + 1 | 0;
+        } else {
+          if (a > 0 || b > 0) {
+            return false;
+          }
+        }
+      }
+      _tmp$2 = _ + 1 | 0;
+      continue;
+    } else {
+      break;
+    }
+  }
+  const _bind$6 = page.position;
+  if (last < 0 || last >= _bind$6.len) {
+    $panic();
+  }
+  const _tmp$3 = _bind$6.buf[last];
+  const _bind$7 = page.position;
+  if (start < 0 || start >= _bind$7.len) {
+    $panic();
+  }
+  const extra = ((_tmp$3 - _bind$7.buf[start] | 0) + 1 | 0) - width | 0;
+  return seen === need && (kept && (together < query.locations.len || together < extra));
+}
+function _M0FP316ElephantLikeCode11page__ferry9proofread13locate__mixed(page, page_cuts, query, query_cuts, before, after) {
+  _L: {
+    _L$2: {
+      if (query.length < 8) {
+        break _L$2;
+      } else {
+        if (query.length > 440) {
+          break _L$2;
+        } else {
+          if (page.length > 240000) {
+            break _L$2;
+          } else {
+            if (page.length < 8) {
+              break _L$2;
+            } else {
+              if (page_cuts.length > 8192) {
+                break _L$2;
+              } else {
+                if (query_cuts.length > 440) {
+                  break _L$2;
+                } else {
+                  if ((page_cuts.length + query_cuts.length | 0) < 2) {
+                    break _L$2;
+                  } else {
+                    if (before.length > 96) {
+                      break _L$2;
+                    } else {
+                      if (after.length > 96) {
+                        break _L$2;
+                      } else {
+                        const _bind = 0 >>> 0 < query.length ? query.charCodeAt(0) : $oob();
+                        if (_bind >= 56320 && _bind <= 57343) {
+                          break _L$2;
+                        } else {
+                          const _tmp = query.length - 1 | 0;
+                          const _bind$2 = _tmp >>> 0 < query.length ? query.charCodeAt(_tmp) : $oob();
+                          if (_bind$2 >= 55296 && _bind$2 <= 56319) {
+                            break _L$2;
+                          } else {
+                            _L$3: {
+                              const _bind$3 = _M0MPC16string6String4find(query, _M0FP316ElephantLikeCode11page__ferry9proofread13locate__mixedN6recordS272);
+                              if (_bind$3 === undefined) {
+                                const _bind$4 = _M0MPC16string6String4find(query, _M0FP316ElephantLikeCode11page__ferry9proofread13locate__mixedN6recordS273);
+                                if (_bind$4 === undefined) {
+                                  break _L$2;
+                                } else {
+                                  break _L$3;
+                                }
+                              } else {
+                                break _L$3;
+                              }
+                            }
+                            const _bind$3 = _M0MPC16string6String4find(page, _M0FP316ElephantLikeCode11page__ferry9proofread13locate__mixedN6recordS270);
+                            if (_bind$3 === undefined) {
+                              const _bind$4 = _M0MPC16string6String4find(page, _M0FP316ElephantLikeCode11page__ferry9proofread13locate__mixedN6recordS271);
+                              if (_bind$4 === undefined) {
+                                break _L$2;
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+      break _L;
+    }
+    return [];
+  }
+  const _bind = query.length;
+  let _tmp = 0;
+  while (true) {
+    const _string_index = _tmp;
+    if (_string_index < _bind) {
+      let _decoded_next_string_index;
+      let _decoded_char;
+      _L$2: {
+        const _bind$2 = query.charCodeAt(_string_index);
+        if (_bind$2 >= 55296 && _bind$2 <= 56319 && (_string_index + 1 | 0) < _bind) {
+          const _bind$3 = query.charCodeAt(_string_index + 1 | 0);
+          if (_bind$3 >= 56320 && _bind$3 <= 57343) {
+            const _tmp$2 = _string_index + 2 | 0;
+            const _p = (((Math.imul(_bind$2 - 55296 | 0, 1024) | 0) + _bind$3 | 0) - 56320 | 0) + 65536 | 0;
+            _decoded_next_string_index = _tmp$2;
+            _decoded_char = _p;
+            break _L$2;
+          } else {
+            const _tmp$2 = _string_index + 1 | 0;
+            const _p = _bind$2;
+            _decoded_next_string_index = _tmp$2;
+            _decoded_char = _p;
+            break _L$2;
+          }
+        } else {
+          const _tmp$2 = _string_index + 1 | 0;
+          const _p = _bind$2;
+          _decoded_next_string_index = _tmp$2;
+          _decoded_char = _p;
+          break _L$2;
+        }
+      }
+      const u = _decoded_char;
+      _L$3: {
+        _L$4: {
+          if (u < 32 || (u === 65533 || u === 127)) {
+            break _L$4;
+          } else {
+            _L$5: {
+              _L$6: {
+                if (u >= 8234 && u <= 8238) {
+                  break _L$6;
+                } else {
+                  if (u >= 8294 && u <= 8297) {
+                    break _L$6;
+                  }
+                }
+                break _L$5;
+              }
+              break _L$4;
+            }
+          }
+          break _L$3;
+        }
+        return [];
+      }
+      _tmp = _decoded_next_string_index;
+      continue;
+    } else {
+      break;
+    }
+  }
+  const _bind$2 = _M0FP316ElephantLikeCode11page__ferry9proofread11line__index(query, query_cuts);
+  if (_bind$2 === undefined) {
+    return [];
+  } else {
+    const _Some = _bind$2;
+    const _q = _Some;
+    const m = _q.position.len;
+    let _tmp$2;
+    if (m < 7) {
+      _tmp$2 = true;
+    } else {
+      const _p = _q.locations;
+      _tmp$2 = _p.len === 0;
+    }
+    if (_tmp$2) {
+      return [];
+    }
+    const _bind$3 = _M0FP316ElephantLikeCode11page__ferry9proofread11line__index(page, page_cuts);
+    if (_bind$3 === undefined) {
+      return [];
+    } else {
+      const _Some$2 = _bind$3;
+      const _p = _Some$2;
+      let _tmp$3;
+      if (_p.position.len < m) {
+        _tmp$3 = true;
+      } else {
+        const _p$2 = _p.locations;
+        _tmp$3 = _p$2.len === 0;
+      }
+      if (_tmp$3) {
+        return [];
+      }
+      const links = $make_array_len_and_init(m, 0);
+      let run = 0;
+      let _tmp$4 = 1;
+      while (true) {
+        const i = _tmp$4;
+        if (i < m) {
+          const _bind$4 = _q.position;
+          if (i < 0 || i >= _bind$4.len) {
+            $panic();
+          }
+          const _tmp$5 = _bind$4.buf[i];
+          const c = _tmp$5 >>> 0 < query.length ? query.charCodeAt(_tmp$5) : $oob();
+          while (true) {
+            let _tmp$6;
+            if (run > 0) {
+              const _bind$5 = _q.position;
+              const _bind$6 = run;
+              if (_bind$6 < 0 || _bind$6 >= _bind$5.len) {
+                $panic();
+              }
+              const _tmp$7 = _bind$5.buf[_bind$6];
+              _tmp$6 = (_tmp$7 >>> 0 < query.length ? query.charCodeAt(_tmp$7) : $oob()) !== c;
+            } else {
+              _tmp$6 = false;
+            }
+            if (_tmp$6) {
+              const _tmp$7 = run - 1 | 0;
+              run = _tmp$7 >>> 0 < links.length ? links[_tmp$7] : $oob();
+              continue;
+            } else {
+              break;
+            }
+          }
+          const _bind$5 = _q.position;
+          const _bind$6 = run;
+          if (_bind$6 < 0 || _bind$6 >= _bind$5.len) {
+            $panic();
+          }
+          const _tmp$6 = _bind$5.buf[_bind$6];
+          if ((_tmp$6 >>> 0 < query.length ? query.charCodeAt(_tmp$6) : $oob()) === c) {
+            run = run + 1 | 0;
+          }
+          if (i >>> 0 < links.length) {
+            links[i] = run;
+          } else {
+            $oob();
+          }
+          _tmp$4 = i + 1 | 0;
+          continue;
+        } else {
+          break;
+        }
+      }
+      const out = new _M0TPB5ArrayGiE([], 0);
+      run = 0;
+      const _bind$4 = _p.position;
+      const _bind$5 = _bind$4.len;
+      const _bind$6 = _bind$4.buf;
+      let _tmp$5 = 0;
+      while (true) {
+        const i = _tmp$5;
+        if (i < _bind$5) {
+          const unit = _bind$6[i];
+          _L$2: {
+            const c = unit >>> 0 < page.length ? page.charCodeAt(unit) : $oob();
+            while (true) {
+              let _tmp$6;
+              if (run > 0) {
+                const _bind$7 = _q.position;
+                const _bind$8 = run;
+                if (_bind$8 < 0 || _bind$8 >= _bind$7.len) {
+                  $panic();
+                }
+                const _tmp$7 = _bind$7.buf[_bind$8];
+                _tmp$6 = (_tmp$7 >>> 0 < query.length ? query.charCodeAt(_tmp$7) : $oob()) !== c;
+              } else {
+                _tmp$6 = false;
+              }
+              if (_tmp$6) {
+                const _tmp$7 = run - 1 | 0;
+                run = _tmp$7 >>> 0 < links.length ? links[_tmp$7] : $oob();
+                continue;
+              } else {
+                break;
+              }
+            }
+            const _bind$7 = _q.position;
+            const _bind$8 = run;
+            if (_bind$8 < 0 || _bind$8 >= _bind$7.len) {
+              $panic();
+            }
+            const _tmp$6 = _bind$7.buf[_bind$8];
+            if ((_tmp$6 >>> 0 < query.length ? query.charCodeAt(_tmp$6) : $oob()) === c) {
+              run = run + 1 | 0;
+            }
+            if (run < m) {
+              break _L$2;
+            }
+            const _tmp$7 = run - 1 | 0;
+            run = _tmp$7 >>> 0 < links.length ? links[_tmp$7] : $oob();
+            const first = (i + 1 | 0) - m | 0;
+            if (!_M0MP316ElephantLikeCode11page__ferry9proofread9LineIndex9mixed__at(_p, first, _q)) {
+              break _L$2;
+            }
+            const _bind$9 = _p.position;
+            if (first < 0 || first >= _bind$9.len) {
+              $panic();
+            }
+            const start = _bind$9.buf[first];
+            const end = unit + 1 | 0;
+            let left = 0;
+            let right = 0;
+            while (true) {
+              let _tmp$8;
+              if (left < start) {
+                let _tmp$9;
+                if (left < before.length) {
+                  const _tmp$10 = (start - 1 | 0) - left | 0;
+                  const _tmp$11 = _tmp$10 >>> 0 < page.length ? page.charCodeAt(_tmp$10) : $oob();
+                  const _tmp$12 = (before.length - 1 | 0) - left | 0;
+                  _tmp$9 = _tmp$11 === (_tmp$12 >>> 0 < before.length ? before.charCodeAt(_tmp$12) : $oob());
+                } else {
+                  _tmp$9 = false;
+                }
+                _tmp$8 = _tmp$9;
+              } else {
+                _tmp$8 = false;
+              }
+              if (_tmp$8) {
+                left = left + 1 | 0;
+                continue;
+              } else {
+                break;
+              }
+            }
+            while (true) {
+              let _tmp$8;
+              if ((end + right | 0) < page.length) {
+                let _tmp$9;
+                if (right < after.length) {
+                  const _tmp$10 = end + right | 0;
+                  const _tmp$11 = _tmp$10 >>> 0 < page.length ? page.charCodeAt(_tmp$10) : $oob();
+                  const _tmp$12 = right;
+                  _tmp$9 = _tmp$11 === (_tmp$12 >>> 0 < after.length ? after.charCodeAt(_tmp$12) : $oob());
+                } else {
+                  _tmp$9 = false;
+                }
+                _tmp$8 = _tmp$9;
+              } else {
+                _tmp$8 = false;
+              }
+              if (_tmp$8) {
+                right = right + 1 | 0;
+                continue;
+              } else {
+                break;
+              }
+            }
+            _M0MPC15array5Array4pushGiE(out, start);
+            _M0MPC15array5Array4pushGiE(out, end);
+            _M0MPC15array5Array4pushGiE(out, left);
+            _M0MPC15array5Array4pushGiE(out, right);
+            _M0MPC15array5Array4pushGiE(out, 1);
+            if (out.len >= 405) {
+              break;
+            }
+            break _L$2;
+          }
+          _tmp$5 = i + 1 | 0;
+          continue;
+        } else {
+          break;
+        }
+      }
+      return _M0MPC15array10FixedArray5makeiGiE(out.len, (i) => {
+        if (i < 0 || i >= out.len) {
+          $panic();
+        }
+        return out.buf[i];
+      });
+    }
+  }
+}
+function _M0FP416ElephantLikeCode11page__ferry6bridge5mixed13locate__mixed(page, cuts, query, removed, before, after) {
+  return _M0FP316ElephantLikeCode11page__ferry9proofread13locate__mixed(page, cuts, query, removed, before, after);
+}
+
+return _M0FP416ElephantLikeCode11page__ferry6bridge5mixed13locate__mixed;
+})();
+// Optional, manual search. Keep every earlier result in its original
+// position. A new variant can only append a preview, never a decision.
+function withCompounds(book,row,q,base){
+  if(q.damaged||base.limited||!q.raw.match(/[-‐]/u))return base;
+  const x=row.from,src=project.a.pages[x.page];
+  const omitted=Int32Array.from(physicalDashes(src).filter(i=>i>=x.start+2&&i+2<x.end),i=>i-x.start);
+  const prior=new Set(base.list.map(hit=>spanKey(hit.s)));
+  const extra=[];
+  let limited=false,seen=0,units=0;
+  for(const [page,p]of book.pages.entries()){
+    units+=p.text.length;
+    if(units>5000000){limited=true;break}
+    if(!p.offsets||!p.raw||p.text.length>240000){limited=true;continue}
+    const cuts=physicalDashes(p);
+    if(cuts.length+omitted.length<2)continue;
+    if(cuts.length>8192){limited=true;continue}
+    const more=mixedEngine(p.text,cuts,q.raw,omitted,q.left,q.right);
+    if(more.length>=405)limited=true;
+    for(let i=0;i<more.length;i+=5){
+      if(++seen>500)break;
+      const s={page,start:more[i],end:more[i+1]};
+      if(!quoteBoundary(p,s.start)||!quoteBoundary(p,s.end)||!validTarget(book,row,s))continue;
+      const key=spanKey(s);
+      if(prior.has(key))continue;
+      prior.add(key);
+      extra.push({s,left:more[i+2],right:more[i+3],flags:5});
+    }
+    if(seen>500){limited=true;break}
+  }
+  extra.sort((a,b)=>Math.min(b.left,b.right)-Math.min(a.left,a.right)||
+    (b.left+b.right)-(a.left+a.right)||Math.abs(q.page-a.s.page)-Math.abs(q.page-b.s.page)||
+    a.s.page-b.s.page||a.s.start-b.s.start);
+  const list=base.list.concat(extra);
+  return {list:list.slice(0,40),limited:limited||list.length>40};
+}
+
 function bindPrintedSearch(row,book,busy,open,clear){
   const q=makeQuote(row);
   if(!q?.src)return;
@@ -17523,16 +18606,16 @@ function bindPrintedSearch(row,book,busy,open,clear){
       return;
     }
     clear();
-    const {list,limited}=quotedSpans(book,row,q);
+    const {list,limited}=withCompounds(book,row,q,quotedSpans(book,row,q));
     const message=(list.length?"找到 "+list.length+" 处，请点一处预览。":"没有找到完整选区。试试上方的关键词查找，或点选起止位置。")+
       (limited?"仅检查或显示了部分结果。":"")+
       (q.damaged?"旧版有一个字无法读取（□），请对照原页。":"")+
-      (list.some(v=>v.flags&1)?"拼合行末断词后，仍需核实连字符。":"");
+      (list.some(v=>v.flags&4)?"有的词按换行拼合，有的仍带横线。请对照原页。":list.some(v=>v.flags&1)?"拼合行末断词后，仍需核实连字符。":"");
     hide("hits",false);
     setText("positionText",message);
     put("hits",list.map(({s,flags},i)=>{
       const p=book.pages[s.page];
-      const label=(flags&1?" · 断词":"")+(flags&2?" · 缺字":"");
+      const label=(flags&4?" · 断词和连字符":flags&1?" · 断词":"")+(flags&2?" · 缺字":"");
       return '<button data-quote-hit="'+i+'"><b>第 '+(s.page+1)+' 页'+label+'</b><bdi dir="auto">'+
         esc(quoteClean(describe(p,s.start-32,s.start)))+' <mark>'+esc(quoteClean(clipText(book,s)))+'</mark> '+
         esc(quoteClean(describe(p,s.end,s.end+32)))+'</bdi></button>';
@@ -17540,6 +18623,7 @@ function bindPrintedSearch(row,book,busy,open,clear){
     const hits=$("hits");
     hits.scrollTop=0;
     if(!list.length)hide("hits");
+    describeBreaks(book,row,list,hits);
     hits.onclick=e=>{
       const hit=e.target.closest("[data-quote-hit]");
       if(!hit||busy()||!element.isConnected||row!==rowAt())return;
@@ -20508,7 +21592,8 @@ listen("moreSamples",()=>{
     ["passageDemo","跨页段落","看看一条批注在换页后怎样接起来。"],
     ["inkDemo","手写标记","对照两版野外观察簿，检查笔迹的位置。"],
     ["deskDemo","条款改写","一句话在别处照旧，原条款却改了。"],
-    ["demo","笔记和回复","看看回复是否还跟着原来的笔记。"]
+    ["demo","笔记和回复","看看回复是否还跟着原来的笔记。"],
+    ["pierExample","两座栈桥","同一句话断成三行，哪一处说的是东栈桥？"]
   ];
   modal("更多示例",'<div id="otherSamples"></div>',[],"sampleContents");
   for(const [id,name,hint] of examples){
@@ -20520,11 +21605,1659 @@ listen("moreSamples",()=>{
     link.onclick=()=>{
       if(inUse())return;
       closeModal();
-      $(id).click();
+      if(id==="pierExample")void pierExample(true);
+      else $(id).click();
     };
     $("otherSamples").append(link);
   }
   $("otherSamples").firstElementChild.focus();
 });
+
+const explainBreaks=(()=>{
+function _M0TPC16string10StringView(param0, param1, param2) {
+  this.str = param0;
+  this.start = param1;
+  this.end = param2;
+}
+function $oob() {
+  throw new Error("Index out of bounds");
+}
+class $PanicError extends Error {}
+function $panic(message) {
+  throw new $PanicError(message);
+}
+function _M0TPB13StringBuilder(param0) {
+  this.val = param0;
+}
+var _M0FPB19int__to__string__js = (x, radix) => {
+  return x.toString(radix);
+};
+function $make_array_len_and_init(a, b) {
+  const arr = new Array(a);
+  arr.fill(b);
+  return arr;
+}
+var _M0FPB13js__index__of = (s, start, end, p) => {
+  if (end - start < p.length) return -1;
+  if (end === s.length) return s.indexOf(p, start);
+  const i = s.substring(start, end).indexOf(p);
+  return i < 0 ? i : start + i;
+};
+var _M0FPB13js__substring = (s, start, end) => start === 0 && end === s.length ? s : s.substring(start, end);
+var _M0FPB22js__code__unit__string = (c) => String.fromCharCode(c);
+function _M0TPB5ArrayGiE(param0, param1) {
+  this.buf = param0;
+  this.len = param1;
+}
+function _M0TP316ElephantLikeCode11page__ferry9proofread14PageProjection(param0, param1, param2) {
+  this.text = param0;
+  this.origin = param1;
+  this.dashes = param2;
+}
+function _M0TP316ElephantLikeCode11page__ferry9proofread9LineIndex(param0, param1, param2, param3) {
+  this.position = param0;
+  this.gap = param1;
+  this.required = param2;
+  this.locations = param3;
+}
+function _M0TP316ElephantLikeCode11page__ferry9proofread9BreakHint(param0, param1, param2, param3, param4) {
+  this.in_earlier = param0;
+  this.offset = param1;
+  this.retain = param2;
+  this.left = param3;
+  this.right = param4;
+}
+function _M0TPB5ArrayGRP316ElephantLikeCode11page__ferry9proofread9BreakHintE(param0, param1) {
+  this.buf = param0;
+  this.len = param1;
+}
+var _M0FP092moonbitlang_2fcore_2fbuiltin_2fStringBuilder_24as_24_40moonbitlang_2fcore_2fbuiltin_2eLogger = { method_0: _M0IPB13StringBuilderPB6Logger13write__string, method_1: _M0IP016_24default__implPB6Logger16write__substringGRPB13StringBuilderE, method_2: _M0IPB13StringBuilderPB6Logger11write__view, method_3: _M0IPB13StringBuilderPB6Logger11write__char, method_4: _M0IP016_24default__implPB6Logger28write__string__interpolationGRPB13StringBuilderE, method_5: _M0IP016_24default__implPB6Logger5writeGRPB13StringBuilderE };
+var _M0MPC16string10StringView4findN6constrS224 = 0;
+var _M0FP316ElephantLikeCode11page__ferry9proofread13locate__mixedN6recordS349 = new _M0TPC16string10StringView("-", 0, 1);
+var _M0FP316ElephantLikeCode11page__ferry9proofread13locate__mixedN6recordS350 = new _M0TPC16string10StringView("‐", 0, 1);
+var _M0FP316ElephantLikeCode11page__ferry9proofread13locate__mixedN6recordS351 = new _M0TPC16string10StringView("-", 0, 1);
+var _M0FP316ElephantLikeCode11page__ferry9proofread13locate__mixedN6recordS352 = new _M0TPC16string10StringView("‐", 0, 1);
+function _M0MPC15array10FixedArray12unsafe__blitGRPB17UnsafeMaybeUninitGiEE(dst, dst_offset, src, src_offset, len) {
+  if (dst === src && dst_offset < src_offset) {
+    let _tmp = 0;
+    while (true) {
+      const i = _tmp;
+      if (i < len) {
+        const _tmp$2 = dst_offset + i | 0;
+        const _tmp$3 = src_offset + i | 0;
+        if (_tmp$2 >>> 0 < dst.length) {
+          dst[_tmp$2] = _tmp$3 >>> 0 < src.length ? src[_tmp$3] : $oob();
+        } else {
+          $oob();
+        }
+        _tmp = i + 1 | 0;
+        continue;
+      } else {
+        return;
+      }
+    }
+  } else {
+    let _tmp = len - 1 | 0;
+    let _tmp$2 = len > 0;
+    while (true) {
+      const i = _tmp;
+      const _more = _tmp$2;
+      if (_more) {
+        const _tmp$3 = dst_offset + i | 0;
+        const _tmp$4 = src_offset + i | 0;
+        if (_tmp$3 >>> 0 < dst.length) {
+          dst[_tmp$3] = _tmp$4 >>> 0 < src.length ? src[_tmp$4] : $oob();
+        } else {
+          $oob();
+        }
+        _tmp = i - 1 | 0;
+        _tmp$2 = i > 0;
+        continue;
+      } else {
+        return;
+      }
+    }
+  }
+}
+function _M0MPC15array10FixedArray12unsafe__blitGRPB17UnsafeMaybeUninitGRP316ElephantLikeCode11page__ferry9proofread9BreakHintEE(dst, dst_offset, src, src_offset, len) {
+  if (dst === src && dst_offset < src_offset) {
+    let _tmp = 0;
+    while (true) {
+      const i = _tmp;
+      if (i < len) {
+        const _tmp$2 = dst_offset + i | 0;
+        const _tmp$3 = src_offset + i | 0;
+        if (_tmp$2 >>> 0 < dst.length) {
+          dst[_tmp$2] = _tmp$3 >>> 0 < src.length ? src[_tmp$3] : $oob();
+        } else {
+          $oob();
+        }
+        _tmp = i + 1 | 0;
+        continue;
+      } else {
+        return;
+      }
+    }
+  } else {
+    let _tmp = len - 1 | 0;
+    let _tmp$2 = len > 0;
+    while (true) {
+      const i = _tmp;
+      const _more = _tmp$2;
+      if (_more) {
+        const _tmp$3 = dst_offset + i | 0;
+        const _tmp$4 = src_offset + i | 0;
+        if (_tmp$3 >>> 0 < dst.length) {
+          dst[_tmp$3] = _tmp$4 >>> 0 < src.length ? src[_tmp$4] : $oob();
+        } else {
+          $oob();
+        }
+        _tmp = i - 1 | 0;
+        _tmp$2 = i > 0;
+        continue;
+      } else {
+        return;
+      }
+    }
+  }
+}
+function _M0MPB18UninitializedArray12unsafe__blitGiE(dst, dst_offset, src, src_offset, len) {
+  _M0MPC15array10FixedArray12unsafe__blitGRPB17UnsafeMaybeUninitGiEE(dst, dst_offset, src, src_offset, len);
+}
+function _M0MPB18UninitializedArray12unsafe__blitGRP316ElephantLikeCode11page__ferry9proofread9BreakHintE(dst, dst_offset, src, src_offset, len) {
+  _M0MPC15array10FixedArray12unsafe__blitGRPB17UnsafeMaybeUninitGRP316ElephantLikeCode11page__ferry9proofread9BreakHintEE(dst, dst_offset, src, src_offset, len);
+}
+function _M0MPB18UninitializedArray23unsafe__make__and__blitGiE(src, allocate_len, src_offset, dst_offset, blit_len) {
+  const dst = new Array(allocate_len);
+  _M0MPB18UninitializedArray12unsafe__blitGiE(dst, dst_offset, src, src_offset, blit_len);
+  return dst;
+}
+function _M0MPB18UninitializedArray23unsafe__make__and__blitGRP316ElephantLikeCode11page__ferry9proofread9BreakHintE(src, allocate_len, src_offset, dst_offset, blit_len) {
+  const dst = new Array(allocate_len);
+  _M0MPB18UninitializedArray12unsafe__blitGRP316ElephantLikeCode11page__ferry9proofread9BreakHintE(dst, dst_offset, src, src_offset, blit_len);
+  return dst;
+}
+function _M0MPB13StringBuilder13write__objectGiE(self, obj) {
+  _M0IP016_24default__implPB4Show6outputGiE(obj, { self: self, method_table: _M0FP092moonbitlang_2fcore_2fbuiltin_2fStringBuilder_24as_24_40moonbitlang_2fcore_2fbuiltin_2eLogger });
+}
+function _M0MPB18UninitializedArray23make__and__blit_2einnerGiE(src, allocate_len, len, src_offset, dst_offset) {
+  let _tmp;
+  if (allocate_len >= 0) {
+    let _tmp$2;
+    if (len >= 0) {
+      let _tmp$3;
+      const _p = src.length;
+      if (src_offset >= 0 && src_offset <= (_p - len | 0)) {
+        _tmp$3 = dst_offset >= 0 && dst_offset <= (allocate_len - len | 0);
+      } else {
+        _tmp$3 = false;
+      }
+      _tmp$2 = _tmp$3;
+    } else {
+      _tmp$2 = false;
+    }
+    _tmp = _tmp$2;
+  } else {
+    _tmp = false;
+  }
+  if (_tmp) {
+    return _M0MPB18UninitializedArray23unsafe__make__and__blitGiE(src, allocate_len, src_offset, dst_offset, len);
+  } else {
+    const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+    const _p = "bounds check failed: allocate_len = ";
+    _string_builder.val = `${_string_builder.val}${_p}`;
+    _M0MPB13StringBuilder13write__objectGiE(_string_builder, allocate_len);
+    const _p$2 = ", src_offset = ";
+    _string_builder.val = `${_string_builder.val}${_p$2}`;
+    _M0MPB13StringBuilder13write__objectGiE(_string_builder, src_offset);
+    const _p$3 = ", dst_offset = ";
+    _string_builder.val = `${_string_builder.val}${_p$3}`;
+    _M0MPB13StringBuilder13write__objectGiE(_string_builder, dst_offset);
+    const _p$4 = ", len = ";
+    _string_builder.val = `${_string_builder.val}${_p$4}`;
+    _M0MPB13StringBuilder13write__objectGiE(_string_builder, len);
+    const _p$5 = ", src.length = ";
+    _string_builder.val = `${_string_builder.val}${_p$5}`;
+    _M0MPB13StringBuilder13write__objectGiE(_string_builder, src.length);
+    return $panic(_string_builder.val);
+  }
+}
+function _M0MPB18UninitializedArray23make__and__blit_2einnerGRP316ElephantLikeCode11page__ferry9proofread9BreakHintE(src, allocate_len, len, src_offset, dst_offset) {
+  let _tmp;
+  if (allocate_len >= 0) {
+    let _tmp$2;
+    if (len >= 0) {
+      let _tmp$3;
+      const _p = src.length;
+      if (src_offset >= 0 && src_offset <= (_p - len | 0)) {
+        _tmp$3 = dst_offset >= 0 && dst_offset <= (allocate_len - len | 0);
+      } else {
+        _tmp$3 = false;
+      }
+      _tmp$2 = _tmp$3;
+    } else {
+      _tmp$2 = false;
+    }
+    _tmp = _tmp$2;
+  } else {
+    _tmp = false;
+  }
+  if (_tmp) {
+    return _M0MPB18UninitializedArray23unsafe__make__and__blitGRP316ElephantLikeCode11page__ferry9proofread9BreakHintE(src, allocate_len, src_offset, dst_offset, len);
+  } else {
+    const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+    const _p = "bounds check failed: allocate_len = ";
+    _string_builder.val = `${_string_builder.val}${_p}`;
+    _M0MPB13StringBuilder13write__objectGiE(_string_builder, allocate_len);
+    const _p$2 = ", src_offset = ";
+    _string_builder.val = `${_string_builder.val}${_p$2}`;
+    _M0MPB13StringBuilder13write__objectGiE(_string_builder, src_offset);
+    const _p$3 = ", dst_offset = ";
+    _string_builder.val = `${_string_builder.val}${_p$3}`;
+    _M0MPB13StringBuilder13write__objectGiE(_string_builder, dst_offset);
+    const _p$4 = ", len = ";
+    _string_builder.val = `${_string_builder.val}${_p$4}`;
+    _M0MPB13StringBuilder13write__objectGiE(_string_builder, len);
+    const _p$5 = ", src.length = ";
+    _string_builder.val = `${_string_builder.val}${_p$5}`;
+    _M0MPB13StringBuilder13write__objectGiE(_string_builder, src.length);
+    return $panic(_string_builder.val);
+  }
+}
+function _M0MPB13StringBuilder21StringBuilder_2einner(capacity) {
+  return capacity >= 0 ? new _M0TPB13StringBuilder("") : $panic("capacity must be non-negative");
+}
+function _M0IPB13StringBuilderPB6Logger11write__char(self, ch) {
+  self.val = `${self.val}${String.fromCodePoint(ch)}`;
+}
+function _M0IPB13StringBuilderPB6Logger13write__string(self, str) {
+  self.val = `${self.val}${str}`;
+}
+function _M0MPC16string6String26unsafe__clamp__end__offset(self, base, lo, end_bound, end) {
+  const rel_lo = lo - base | 0;
+  const len = end_bound - base | 0;
+  if (end <= rel_lo) {
+    return lo;
+  } else {
+    if (end >= len) {
+      return end_bound;
+    } else {
+      const pos = base + end | 0;
+      let _tmp;
+      const _p = self.charCodeAt(pos);
+      if (_p >= 56320 && _p <= 57343) {
+        const _p$2 = self.charCodeAt(pos - 1 | 0);
+        _tmp = _p$2 >= 55296 && _p$2 <= 56319;
+      } else {
+        _tmp = false;
+      }
+      if (_tmp) {
+        return pos - 1 | 0;
+      } else {
+        return pos;
+      }
+    }
+  }
+}
+function _M0MPC16string6String28unsafe__clamp__start__offset(self, base, end_bound, start) {
+  const len = end_bound - base | 0;
+  if (start <= 0) {
+    return base;
+  } else {
+    if (start >= len) {
+      return end_bound;
+    } else {
+      const pos = base + start | 0;
+      let _tmp;
+      const _p = self.charCodeAt(pos);
+      if (_p >= 56320 && _p <= 57343) {
+        const _p$2 = self.charCodeAt(pos - 1 | 0);
+        _tmp = _p$2 >= 55296 && _p$2 <= 56319;
+      } else {
+        _tmp = false;
+      }
+      if (_tmp) {
+        return pos + 1 | 0;
+      } else {
+        return pos;
+      }
+    }
+  }
+}
+function _M0IP016_24default__implPB6Logger28write__string__interpolationGRPB13StringBuilderE(self, show) {
+  show.method_table.method_0(show.self, { self: self, method_table: _M0FP092moonbitlang_2fcore_2fbuiltin_2fStringBuilder_24as_24_40moonbitlang_2fcore_2fbuiltin_2eLogger });
+}
+function _M0IP016_24default__implPB6Logger5writeGRPB13StringBuilderE(self, show) {
+  show.method_table.method_0(show.self, { self: self, method_table: _M0FP092moonbitlang_2fcore_2fbuiltin_2fStringBuilder_24as_24_40moonbitlang_2fcore_2fbuiltin_2eLogger });
+}
+function _M0IP016_24default__implPB6Logger16write__substringGRPB13StringBuilderE(self, value, start, len) {
+  const _bind = start + len | 0;
+  const _bind$2 = value.length;
+  const _bind$3 = _M0MPC16string6String28unsafe__clamp__start__offset(value, 0, _bind$2, start);
+  const _bind$4 = _M0MPC16string6String26unsafe__clamp__end__offset(value, 0, _bind$3, _bind$2, _bind);
+  _M0IPB13StringBuilderPB6Logger11write__view(self, new _M0TPC16string10StringView(value, _bind$3, _bind$4));
+}
+function _M0IP016_24default__implPB4Show6outputGiE(self, logger) {
+  logger.method_table.method_0(logger.self, _M0IPC13int3IntPB4Show10to__string(self));
+}
+function _M0MPC13int3Int18to__string_2einner(self, radix) {
+  return _M0FPB19int__to__string__js(self, radix);
+}
+function _M0MPC15array10FixedArray5makeiGiE(length, value) {
+  if (length <= 0) {
+    return [];
+  } else {
+    const array = $make_array_len_and_init(length, value(0));
+    let _tmp = 1;
+    while (true) {
+      const i = _tmp;
+      if (i < length) {
+        if (i >>> 0 < array.length) {
+          array[i] = value(i);
+        } else {
+          $oob();
+        }
+        _tmp = i + 1 | 0;
+        continue;
+      } else {
+        break;
+      }
+    }
+    return array;
+  }
+}
+function _M0MPC16string10StringView9to__owned(self) {
+  return self.str.substring(self.start, self.end);
+}
+function _M0IPB13StringBuilderPB6Logger11write__view(self, str) {
+  self.val = `${self.val}${_M0MPC16string10StringView9to__owned(str)}`;
+}
+function _M0FPB19kmp__failure__table(pattern) {
+  const m = pattern.end - pattern.start | 0;
+  const table = $make_array_len_and_init(m, 0);
+  let k = 0;
+  let _tmp = 1;
+  while (true) {
+    const i = _tmp;
+    if (i < m) {
+      const c = pattern.str.charCodeAt(pattern.start + i | 0);
+      while (true) {
+        if (k > 0 && c !== pattern.str.charCodeAt(pattern.start + k | 0)) {
+          const _tmp$2 = k - 1 | 0;
+          k = _tmp$2 >>> 0 < table.length ? table[_tmp$2] : $oob();
+          continue;
+        } else {
+          break;
+        }
+      }
+      if (c === pattern.str.charCodeAt(pattern.start + k | 0)) {
+        k = k + 1 | 0;
+      }
+      if (i >>> 0 < table.length) {
+        table[i] = k;
+      } else {
+        $oob();
+      }
+      _tmp = i + 1 | 0;
+      continue;
+    } else {
+      break;
+    }
+  }
+  return table;
+}
+function _M0FPB24find__pattern__kmp__from(target, pattern, start) {
+  const n = target.end - target.start | 0;
+  const m = pattern.end - pattern.start | 0;
+  const table = _M0FPB19kmp__failure__table(pattern);
+  let k = 0;
+  let _tmp = start;
+  while (true) {
+    const i = _tmp;
+    if (i < n) {
+      const c = target.str.charCodeAt(target.start + i | 0);
+      while (true) {
+        if (k > 0 && c !== pattern.str.charCodeAt(pattern.start + k | 0)) {
+          const _tmp$2 = k - 1 | 0;
+          k = _tmp$2 >>> 0 < table.length ? table[_tmp$2] : $oob();
+          continue;
+        } else {
+          break;
+        }
+      }
+      if (c === pattern.str.charCodeAt(pattern.start + k | 0)) {
+        k = k + 1 | 0;
+      }
+      if (k === m) {
+        return (i - m | 0) + 1 | 0;
+      }
+      _tmp = i + 1 | 0;
+      continue;
+    } else {
+      break;
+    }
+  }
+  return undefined;
+}
+function _M0FPB36find__two__anchor__candidate__scalar(data, start, candidate_end, first, last_offset, last) {
+  let _tmp = start;
+  while (true) {
+    const pos = _tmp;
+    if (pos < candidate_end) {
+      if (data.charCodeAt(pos) === first && data.charCodeAt(pos + last_offset | 0) === last) {
+        return pos;
+      }
+      _tmp = pos + 1 | 0;
+      continue;
+    } else {
+      return -1;
+    }
+  }
+}
+function _M0FPB42find__two__anchor__candidate__from__string(data, start, candidate_end, first, last_offset, last) {
+  return _M0FPB36find__two__anchor__candidate__scalar(data, start, candidate_end, first, last_offset, last);
+}
+function _M0FPB21string__ranges__equal(left, left_start, right, right_start, length) {
+  let _tmp = 0;
+  while (true) {
+    const i = _tmp;
+    if (i < length) {
+      if (left.charCodeAt(left_start + i | 0) !== right.charCodeAt(right_start + i | 0)) {
+        return false;
+      }
+      _tmp = i + 1 | 0;
+      continue;
+    } else {
+      break;
+    }
+  }
+  return true;
+}
+function _M0FPB22find__by__two__anchors(target, pattern) {
+  const target_len = target.end - target.start | 0;
+  const pattern_len = pattern.end - pattern.start | 0;
+  const target_start = target.start;
+  const pattern_start = pattern.start;
+  const last_offset = pattern_len - 1 | 0;
+  const candidate_end = ((target_start + target_len | 0) - pattern_len | 0) + 1 | 0;
+  const first = pattern.str.charCodeAt(pattern.start);
+  const last = pattern.str.charCodeAt(pattern.start + last_offset | 0);
+  const middle_len = last_offset - 1 | 0;
+  let _tmp = target_start;
+  let _tmp$2 = 0;
+  while (true) {
+    const pos = _tmp;
+    const failures = _tmp$2;
+    if (pos < candidate_end) {
+      const found = _M0FPB42find__two__anchor__candidate__from__string(target.str, pos, candidate_end, first, last_offset, last);
+      if (found < 0) {
+        return undefined;
+      }
+      if (_M0FPB21string__ranges__equal(target.str, found + 1 | 0, pattern.str, pattern_start + 1 | 0, middle_len)) {
+        return found - target_start | 0;
+      }
+      const failures$2 = failures + 1 | 0;
+      const scanned = found - target_start | 0;
+      if (failures$2 > 64 || failures$2 > (4 + (scanned / 8 | 0) | 0)) {
+        return _M0FPB24find__pattern__kmp__from(target, pattern, scanned + 1 | 0);
+      }
+      _tmp = found + 1 | 0;
+      _tmp$2 = failures$2;
+      continue;
+    } else {
+      return undefined;
+    }
+  }
+}
+function _M0FPB13find__pattern(target, pattern) {
+  if ((pattern.end - pattern.start | 0) <= 250) {
+    const target_start = target.start;
+    const pattern_start = pattern.start;
+    const found = _M0FPB13js__index__of(target.str, target_start, target_start + (target.end - target.start | 0) | 0, _M0FPB13js__substring(pattern.str, pattern_start, pattern_start + (pattern.end - pattern.start | 0) | 0));
+    return found < 0 ? undefined : found - target_start | 0;
+  } else {
+    return _M0FPB22find__by__two__anchors(target, pattern);
+  }
+}
+function _M0FPB24find__code__unit__scalar(data, start, end, code) {
+  let _tmp = start;
+  while (true) {
+    const pos = _tmp;
+    if (pos < end) {
+      if (data.charCodeAt(pos) === code) {
+        return pos;
+      }
+      _tmp = pos + 1 | 0;
+      continue;
+    } else {
+      return -1;
+    }
+  }
+}
+function _M0FPB30find__code__unit__from__string(data, start, end, code) {
+  return (end - start | 0) <= 8 ? _M0FPB24find__code__unit__scalar(data, start, end, code) : _M0FPB13js__index__of(data, start, end, _M0FPB22js__code__unit__string(code));
+}
+function _M0FPB28find__code__unit__from__view(target, start, end, code) {
+  const target_start = target.start;
+  const found = _M0FPB30find__code__unit__from__string(target.str, target_start + start | 0, target_start + end | 0, code);
+  return found < 0 ? -1 : found - target_start | 0;
+}
+function _M0MPC16string10StringView16find__code__unit(self, code) {
+  const found = _M0FPB28find__code__unit__from__view(self, 0, self.end - self.start | 0, code);
+  return found < 0 ? undefined : found;
+}
+function _M0MPC16string10StringView4find(self, str) {
+  const pattern_len = str.end - str.start | 0;
+  switch (pattern_len) {
+    case 0: {
+      return _M0MPC16string10StringView4findN6constrS224;
+    }
+    case 1: {
+      return _M0MPC16string10StringView16find__code__unit(self, str.str.charCodeAt(str.start));
+    }
+    default: {
+      return pattern_len > (self.end - self.start | 0) ? undefined : _M0FPB13find__pattern(self, str);
+    }
+  }
+}
+function _M0MPC16string6String4find(self, str) {
+  return _M0MPC16string10StringView4find(new _M0TPC16string10StringView(self, 0, self.length), str);
+}
+function _M0FPB23array__growth__capacity(current, len, required) {
+  if (required < len) {
+    $panic("Array capacity overflow");
+  }
+  const start = current === 0 ? 8 : current;
+  let _tmp = start;
+  while (true) {
+    const space = _tmp;
+    if (space < required) {
+      const next = Math.imul(space, 2) | 0;
+      if (next <= space) {
+        return required;
+      }
+      _tmp = next;
+      continue;
+    } else {
+      return space;
+    }
+  }
+}
+function _M0MPC15array5Array8capacityGiE(self) {
+  return self.buf.length;
+}
+function _M0MPC15array5Array8capacityGRP316ElephantLikeCode11page__ferry9proofread9BreakHintE(self) {
+  return self.buf.length;
+}
+function _M0MPC15array5Array14resize__bufferGiE(self, new_capacity) {
+  const old_buf = self.buf;
+  self.buf = [];
+  const len = self.len;
+  const copy_len = len < new_capacity ? len : new_capacity;
+  const new_buf = _M0MPB18UninitializedArray23make__and__blit_2einnerGiE(old_buf, new_capacity, copy_len, 0, 0);
+  self.buf = new_buf;
+}
+function _M0MPC15array5Array14resize__bufferGRP316ElephantLikeCode11page__ferry9proofread9BreakHintE(self, new_capacity) {
+  const old_buf = self.buf;
+  self.buf = [];
+  const len = self.len;
+  const copy_len = len < new_capacity ? len : new_capacity;
+  const new_buf = _M0MPB18UninitializedArray23make__and__blit_2einnerGRP316ElephantLikeCode11page__ferry9proofread9BreakHintE(old_buf, new_capacity, copy_len, 0, 0);
+  self.buf = new_buf;
+}
+function _M0MPC15array5Array7reallocGiE(self, required) {
+  const old_cap = _M0MPC15array5Array8capacityGiE(self);
+  const new_cap = _M0FPB23array__growth__capacity(old_cap, self.len, required);
+  _M0MPC15array5Array14resize__bufferGiE(self, new_cap);
+}
+function _M0MPC15array5Array7reallocGRP316ElephantLikeCode11page__ferry9proofread9BreakHintE(self, required) {
+  const old_cap = _M0MPC15array5Array8capacityGRP316ElephantLikeCode11page__ferry9proofread9BreakHintE(self);
+  const new_cap = _M0FPB23array__growth__capacity(old_cap, self.len, required);
+  _M0MPC15array5Array14resize__bufferGRP316ElephantLikeCode11page__ferry9proofread9BreakHintE(self, new_cap);
+}
+function _M0MPC15array5Array4pushGiE(self, value) {
+  if (self.len === self.buf.length) {
+    _M0MPC15array5Array7reallocGiE(self, self.len + 1 | 0);
+  }
+  const length = self.len;
+  self.buf[length] = value;
+  self.len = length + 1 | 0;
+}
+function _M0MPC15array5Array4pushGRP316ElephantLikeCode11page__ferry9proofread9BreakHintE(self, value) {
+  if (self.len === self.buf.length) {
+    _M0MPC15array5Array7reallocGRP316ElephantLikeCode11page__ferry9proofread9BreakHintE(self, self.len + 1 | 0);
+  }
+  const length = self.len;
+  self.buf[length] = value;
+  self.len = length + 1 | 0;
+}
+function _M0IPC13int3IntPB4Show10to__string(self) {
+  return _M0MPC13int3Int18to__string_2einner(self, 10);
+}
+function _M0FP316ElephantLikeCode11page__ferry9proofread9lowercase(s, at) {
+  if (at >= 0) {
+    let _tmp;
+    if (at < s.length) {
+      const _bind = at >>> 0 < s.length ? s.charCodeAt(at) : $oob();
+      _tmp = _bind >= 97 && _bind <= 122;
+    } else {
+      _tmp = false;
+    }
+    return _tmp;
+  } else {
+    return false;
+  }
+}
+function _M0FP316ElephantLikeCode11page__ferry9proofread14project__lines(s) {
+  const origin = new _M0TPB5ArrayGiE([], 0);
+  const dashes = new _M0TPB5ArrayGiE([], 0);
+  const text = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+  let gap = -1;
+  let lines = 0;
+  let pos = 0;
+  const _bind = s.length;
+  let _tmp = 0;
+  while (true) {
+    const _string_index = _tmp;
+    if (_string_index < _bind) {
+      let _decoded_next_string_index;
+      let _decoded_char;
+      _L: {
+        const _bind$2 = s.charCodeAt(_string_index);
+        if (_bind$2 >= 55296 && _bind$2 <= 56319 && (_string_index + 1 | 0) < _bind) {
+          const _bind$3 = s.charCodeAt(_string_index + 1 | 0);
+          if (_bind$3 >= 56320 && _bind$3 <= 57343) {
+            const _tmp$2 = _string_index + 2 | 0;
+            const _p = (((Math.imul(_bind$2 - 55296 | 0, 1024) | 0) + _bind$3 | 0) - 56320 | 0) + 65536 | 0;
+            _decoded_next_string_index = _tmp$2;
+            _decoded_char = _p;
+            break _L;
+          } else {
+            const _tmp$2 = _string_index + 1 | 0;
+            const _p = _bind$2;
+            _decoded_next_string_index = _tmp$2;
+            _decoded_char = _p;
+            break _L;
+          }
+        } else {
+          const _tmp$2 = _string_index + 1 | 0;
+          const _p = _bind$2;
+          _decoded_next_string_index = _tmp$2;
+          _decoded_char = _p;
+          break _L;
+        }
+      }
+      _L$2: {
+        const i = pos;
+        const c = _decoded_char;
+        const width = c > 65535 ? 2 : 1;
+        pos = pos + width | 0;
+        _L$3: {
+          _L$4: {
+            switch (c) {
+              case 9: {
+                break _L$4;
+              }
+              case 10: {
+                break _L$4;
+              }
+              case 13: {
+                break _L$4;
+              }
+              case 32: {
+                break _L$4;
+              }
+              case 160: {
+                break _L$4;
+              }
+              case 8201: {
+                break _L$4;
+              }
+              case 8239: {
+                break _L$4;
+              }
+            }
+            break _L$3;
+          }
+          if (gap < 0) {
+            gap = i;
+          }
+          let _tmp$2;
+          if (c === 13) {
+            _tmp$2 = true;
+          } else {
+            let _tmp$3;
+            if (c === 10) {
+              let _tmp$4;
+              if (i === 0) {
+                _tmp$4 = true;
+              } else {
+                const _tmp$5 = i - 1 | 0;
+                _tmp$4 = (_tmp$5 >>> 0 < s.length ? s.charCodeAt(_tmp$5) : $oob()) !== 13;
+              }
+              _tmp$3 = _tmp$4;
+            } else {
+              _tmp$3 = false;
+            }
+            _tmp$2 = _tmp$3;
+          }
+          if (_tmp$2) {
+            lines = lines + 1 | 0;
+          }
+          break _L$2;
+        }
+        if (gap >= 0 && !(origin.len === 0)) {
+          _L$4: {
+            _L$5: {
+              if (lines === 1) {
+                if (gap >= 3) {
+                  _L$6: {
+                    const _tmp$2 = gap - 1 | 0;
+                    const _bind$2 = _tmp$2 >>> 0 < s.length ? s.charCodeAt(_tmp$2) : $oob();
+                    switch (_bind$2) {
+                      case 45: {
+                        break _L$6;
+                      }
+                      case 8208: {
+                        break _L$6;
+                      }
+                      default: {
+                        break _L$5;
+                      }
+                    }
+                  }
+                  if (_M0FP316ElephantLikeCode11page__ferry9proofread9lowercase(s, gap - 3 | 0)) {
+                    if (_M0FP316ElephantLikeCode11page__ferry9proofread9lowercase(s, gap - 2 | 0)) {
+                      if (_M0FP316ElephantLikeCode11page__ferry9proofread9lowercase(s, i)) {
+                        if (_M0FP316ElephantLikeCode11page__ferry9proofread9lowercase(s, i + 1 | 0)) {
+                          _M0MPC15array5Array4pushGiE(dashes, origin.len - 1 | 0);
+                        } else {
+                          break _L$5;
+                        }
+                      } else {
+                        break _L$5;
+                      }
+                    } else {
+                      break _L$5;
+                    }
+                  } else {
+                    break _L$5;
+                  }
+                } else {
+                  break _L$5;
+                }
+              } else {
+                break _L$5;
+              }
+              break _L$4;
+            }
+            _M0IPB13StringBuilderPB6Logger11write__char(text, 32);
+            _M0MPC15array5Array4pushGiE(origin, gap);
+          }
+        }
+        gap = -1;
+        lines = 0;
+        _M0IPB13StringBuilderPB6Logger11write__char(text, _decoded_char);
+        let _tmp$2 = 0;
+        while (true) {
+          const u = _tmp$2;
+          if (u < width) {
+            _M0MPC15array5Array4pushGiE(origin, i + u | 0);
+            _tmp$2 = u + 1 | 0;
+            continue;
+          } else {
+            break;
+          }
+        }
+        break _L$2;
+      }
+      _tmp = _decoded_next_string_index;
+      continue;
+    } else {
+      break;
+    }
+  }
+  return new _M0TP316ElephantLikeCode11page__ferry9proofread14PageProjection(text.val, origin, dashes);
+}
+function _M0FP316ElephantLikeCode11page__ferry9proofread9can__read(s, query) {
+  let damaged = false;
+  const _bind = s.length;
+  let _tmp = 0;
+  while (true) {
+    const i = _tmp;
+    if (i < _bind) {
+      const c = i >>> 0 < s.length ? s.charCodeAt(i) : $oob();
+      _L: {
+        _L$2: {
+          _L$3: {
+            _L$4: {
+              if (c >= 8234 && c <= 8238) {
+                break _L$4;
+              } else {
+                if (c >= 8294 && c <= 8297) {
+                  break _L$4;
+                } else {
+                  _L$5: {
+                    if (c < 32) {
+                      let _tmp$2;
+                      switch (c) {
+                        case 9: {
+                          _tmp$2 = true;
+                          break;
+                        }
+                        case 10: {
+                          _tmp$2 = true;
+                          break;
+                        }
+                        case 13: {
+                          _tmp$2 = true;
+                          break;
+                        }
+                        default: {
+                          _tmp$2 = false;
+                        }
+                      }
+                      if (!_tmp$2) {
+                        break _L$2;
+                      } else {
+                        break _L$5;
+                      }
+                    } else {
+                      break _L$5;
+                    }
+                  }
+                  if (c === 127) {
+                    break _L$2;
+                  }
+                }
+              }
+              break _L$3;
+            }
+            break _L$2;
+          }
+          break _L;
+        }
+        return false;
+      }
+      if (c === 65533 && query) {
+        if (damaged || (s.length < 32 || (i < 8 || (i + 9 | 0) > s.length))) {
+          return false;
+        }
+        damaged = true;
+      }
+      _tmp = i + 1 | 0;
+      continue;
+    } else {
+      break;
+    }
+  }
+  return true;
+}
+function _M0FP316ElephantLikeCode11page__ferry9proofread11line__index(s, cuts) {
+  const position = new _M0TPB5ArrayGiE([], 0);
+  const gap = new _M0TPB5ArrayGiE([], 0);
+  const required = new _M0TPB5ArrayGiE([], 0);
+  const locations = new _M0TPB5ArrayGiE([], 0);
+  let cursor = 0;
+  let fixed = 0;
+  let pending = 0;
+  const _bind = s.length;
+  let _tmp = 0;
+  while (true) {
+    const i = _tmp;
+    if (i < _bind) {
+      const code = i >>> 0 < s.length ? s.charCodeAt(i) : $oob();
+      let optional;
+      if (cursor < cuts.length) {
+        const _tmp$2 = cursor;
+        optional = (_tmp$2 >>> 0 < cuts.length ? cuts[_tmp$2] : $oob()) === i;
+      } else {
+        optional = false;
+      }
+      if (optional) {
+        let _tmp$2;
+        let _tmp$3;
+        switch (code) {
+          case 45: {
+            _tmp$3 = true;
+            break;
+          }
+          case 8208: {
+            _tmp$3 = true;
+            break;
+          }
+          default: {
+            _tmp$3 = false;
+          }
+        }
+        if (!_tmp$3) {
+          _tmp$2 = true;
+        } else {
+          _tmp$2 = !_M0FP316ElephantLikeCode11page__ferry9proofread9lowercase(s, i - 2 | 0) || (!_M0FP316ElephantLikeCode11page__ferry9proofread9lowercase(s, i - 1 | 0) || (!_M0FP316ElephantLikeCode11page__ferry9proofread9lowercase(s, i + 1 | 0) || !_M0FP316ElephantLikeCode11page__ferry9proofread9lowercase(s, i + 2 | 0)));
+        }
+        if (_tmp$2) {
+          return undefined;
+        }
+        cursor = cursor + 1 | 0;
+      }
+      _L: {
+        _L$2: {
+          _L$3: {
+            switch (code) {
+              case 45: {
+                break _L$3;
+              }
+              case 8208: {
+                break _L$3;
+              }
+              default: {
+                break _L$2;
+              }
+            }
+          }
+          if (_M0FP316ElephantLikeCode11page__ferry9proofread9lowercase(s, i - 1 | 0)) {
+            if (_M0FP316ElephantLikeCode11page__ferry9proofread9lowercase(s, i + 1 | 0)) {
+              if (optional) {
+                pending = -code | 0;
+              } else {
+                pending = code;
+                fixed = fixed + 1 | 0;
+              }
+              _M0MPC15array5Array4pushGiE(locations, position.len);
+            } else {
+              break _L$2;
+            }
+          } else {
+            break _L$2;
+          }
+          break _L;
+        }
+        _M0MPC15array5Array4pushGiE(gap, pending);
+        _M0MPC15array5Array4pushGiE(required, fixed);
+        _M0MPC15array5Array4pushGiE(position, i);
+        pending = 0;
+      }
+      _tmp = i + 1 | 0;
+      continue;
+    } else {
+      break;
+    }
+  }
+  if (cursor !== cuts.length) {
+    return undefined;
+  }
+  return new _M0TP316ElephantLikeCode11page__ferry9proofread9LineIndex(position, gap, required, locations);
+}
+function _M0MP316ElephantLikeCode11page__ferry9proofread9LineIndex9mixed__at(page, start, query) {
+  const width = query.position.len;
+  const last = (start + width | 0) - 1 | 0;
+  const _bind = page.required;
+  if (last < 0 || last >= _bind.len) {
+    $panic();
+  }
+  const _tmp = _bind.buf[last];
+  const _bind$2 = page.required;
+  if (start < 0 || start >= _bind$2.len) {
+    $panic();
+  }
+  const need = _tmp - _bind$2.buf[start] | 0;
+  if (need > query.locations.len) {
+    return false;
+  }
+  let together = 0;
+  let kept = false;
+  let seen = 0;
+  const _bind$3 = query.locations;
+  const _bind$4 = _bind$3.len;
+  const _bind$5 = _bind$3.buf;
+  let _tmp$2 = 0;
+  while (true) {
+    const _ = _tmp$2;
+    if (_ < _bind$4) {
+      const j = _bind$5[_];
+      const _bind$6 = query.gap;
+      if (j < 0 || j >= _bind$6.len) {
+        $panic();
+      }
+      const a = _bind$6.buf[j];
+      const _bind$7 = page.gap;
+      const _bind$8 = start + j | 0;
+      if (_bind$8 < 0 || _bind$8 >= _bind$7.len) {
+        $panic();
+      }
+      const b = _bind$7.buf[_bind$8];
+      if (b === 0) {
+        if (a > 0) {
+          return false;
+        }
+      } else {
+        if ((a < 0 ? -a | 0 : a) === (b < 0 ? -b | 0 : b)) {
+          if (b > 0) {
+            seen = seen + 1 | 0;
+          }
+          const _p = a < 0;
+          const _p$2 = b < 0;
+          if (!(_p === _p$2)) {
+            kept = true;
+          }
+          together = together + 1 | 0;
+        } else {
+          if (a > 0 || b > 0) {
+            return false;
+          }
+        }
+      }
+      _tmp$2 = _ + 1 | 0;
+      continue;
+    } else {
+      break;
+    }
+  }
+  const _bind$6 = page.position;
+  if (last < 0 || last >= _bind$6.len) {
+    $panic();
+  }
+  const _tmp$3 = _bind$6.buf[last];
+  const _bind$7 = page.position;
+  if (start < 0 || start >= _bind$7.len) {
+    $panic();
+  }
+  const extra = ((_tmp$3 - _bind$7.buf[start] | 0) + 1 | 0) - width | 0;
+  return seen === need && (kept && (together < query.locations.len || together < extra));
+}
+function _M0FP316ElephantLikeCode11page__ferry9proofread13locate__mixed(page, page_cuts, query, query_cuts, before, after) {
+  _L: {
+    _L$2: {
+      if (query.length < 8) {
+        break _L$2;
+      } else {
+        if (query.length > 440) {
+          break _L$2;
+        } else {
+          if (page.length > 240000) {
+            break _L$2;
+          } else {
+            if (page.length < 8) {
+              break _L$2;
+            } else {
+              if (page_cuts.length > 8192) {
+                break _L$2;
+              } else {
+                if (query_cuts.length > 440) {
+                  break _L$2;
+                } else {
+                  if ((page_cuts.length + query_cuts.length | 0) < 2) {
+                    break _L$2;
+                  } else {
+                    if (before.length > 96) {
+                      break _L$2;
+                    } else {
+                      if (after.length > 96) {
+                        break _L$2;
+                      } else {
+                        const _bind = 0 >>> 0 < query.length ? query.charCodeAt(0) : $oob();
+                        if (_bind >= 56320 && _bind <= 57343) {
+                          break _L$2;
+                        } else {
+                          const _tmp = query.length - 1 | 0;
+                          const _bind$2 = _tmp >>> 0 < query.length ? query.charCodeAt(_tmp) : $oob();
+                          if (_bind$2 >= 55296 && _bind$2 <= 56319) {
+                            break _L$2;
+                          } else {
+                            _L$3: {
+                              const _bind$3 = _M0MPC16string6String4find(query, _M0FP316ElephantLikeCode11page__ferry9proofread13locate__mixedN6recordS351);
+                              if (_bind$3 === undefined) {
+                                const _bind$4 = _M0MPC16string6String4find(query, _M0FP316ElephantLikeCode11page__ferry9proofread13locate__mixedN6recordS352);
+                                if (_bind$4 === undefined) {
+                                  break _L$2;
+                                } else {
+                                  break _L$3;
+                                }
+                              } else {
+                                break _L$3;
+                              }
+                            }
+                            const _bind$3 = _M0MPC16string6String4find(page, _M0FP316ElephantLikeCode11page__ferry9proofread13locate__mixedN6recordS349);
+                            if (_bind$3 === undefined) {
+                              const _bind$4 = _M0MPC16string6String4find(page, _M0FP316ElephantLikeCode11page__ferry9proofread13locate__mixedN6recordS350);
+                              if (_bind$4 === undefined) {
+                                break _L$2;
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+      break _L;
+    }
+    return [];
+  }
+  const _bind = query.length;
+  let _tmp = 0;
+  while (true) {
+    const _string_index = _tmp;
+    if (_string_index < _bind) {
+      let _decoded_next_string_index;
+      let _decoded_char;
+      _L$2: {
+        const _bind$2 = query.charCodeAt(_string_index);
+        if (_bind$2 >= 55296 && _bind$2 <= 56319 && (_string_index + 1 | 0) < _bind) {
+          const _bind$3 = query.charCodeAt(_string_index + 1 | 0);
+          if (_bind$3 >= 56320 && _bind$3 <= 57343) {
+            const _tmp$2 = _string_index + 2 | 0;
+            const _p = (((Math.imul(_bind$2 - 55296 | 0, 1024) | 0) + _bind$3 | 0) - 56320 | 0) + 65536 | 0;
+            _decoded_next_string_index = _tmp$2;
+            _decoded_char = _p;
+            break _L$2;
+          } else {
+            const _tmp$2 = _string_index + 1 | 0;
+            const _p = _bind$2;
+            _decoded_next_string_index = _tmp$2;
+            _decoded_char = _p;
+            break _L$2;
+          }
+        } else {
+          const _tmp$2 = _string_index + 1 | 0;
+          const _p = _bind$2;
+          _decoded_next_string_index = _tmp$2;
+          _decoded_char = _p;
+          break _L$2;
+        }
+      }
+      const u = _decoded_char;
+      _L$3: {
+        _L$4: {
+          if (u < 32 || (u === 65533 || u === 127)) {
+            break _L$4;
+          } else {
+            _L$5: {
+              _L$6: {
+                if (u >= 8234 && u <= 8238) {
+                  break _L$6;
+                } else {
+                  if (u >= 8294 && u <= 8297) {
+                    break _L$6;
+                  }
+                }
+                break _L$5;
+              }
+              break _L$4;
+            }
+          }
+          break _L$3;
+        }
+        return [];
+      }
+      _tmp = _decoded_next_string_index;
+      continue;
+    } else {
+      break;
+    }
+  }
+  const _bind$2 = _M0FP316ElephantLikeCode11page__ferry9proofread11line__index(query, query_cuts);
+  if (_bind$2 === undefined) {
+    return [];
+  } else {
+    const _Some = _bind$2;
+    const _q = _Some;
+    const m = _q.position.len;
+    let _tmp$2;
+    if (m < 7) {
+      _tmp$2 = true;
+    } else {
+      const _p = _q.locations;
+      _tmp$2 = _p.len === 0;
+    }
+    if (_tmp$2) {
+      return [];
+    }
+    const _bind$3 = _M0FP316ElephantLikeCode11page__ferry9proofread11line__index(page, page_cuts);
+    if (_bind$3 === undefined) {
+      return [];
+    } else {
+      const _Some$2 = _bind$3;
+      const _p = _Some$2;
+      let _tmp$3;
+      if (_p.position.len < m) {
+        _tmp$3 = true;
+      } else {
+        const _p$2 = _p.locations;
+        _tmp$3 = _p$2.len === 0;
+      }
+      if (_tmp$3) {
+        return [];
+      }
+      const links = $make_array_len_and_init(m, 0);
+      let run = 0;
+      let _tmp$4 = 1;
+      while (true) {
+        const i = _tmp$4;
+        if (i < m) {
+          const _bind$4 = _q.position;
+          if (i < 0 || i >= _bind$4.len) {
+            $panic();
+          }
+          const _tmp$5 = _bind$4.buf[i];
+          const c = _tmp$5 >>> 0 < query.length ? query.charCodeAt(_tmp$5) : $oob();
+          while (true) {
+            let _tmp$6;
+            if (run > 0) {
+              const _bind$5 = _q.position;
+              const _bind$6 = run;
+              if (_bind$6 < 0 || _bind$6 >= _bind$5.len) {
+                $panic();
+              }
+              const _tmp$7 = _bind$5.buf[_bind$6];
+              _tmp$6 = (_tmp$7 >>> 0 < query.length ? query.charCodeAt(_tmp$7) : $oob()) !== c;
+            } else {
+              _tmp$6 = false;
+            }
+            if (_tmp$6) {
+              const _tmp$7 = run - 1 | 0;
+              run = _tmp$7 >>> 0 < links.length ? links[_tmp$7] : $oob();
+              continue;
+            } else {
+              break;
+            }
+          }
+          const _bind$5 = _q.position;
+          const _bind$6 = run;
+          if (_bind$6 < 0 || _bind$6 >= _bind$5.len) {
+            $panic();
+          }
+          const _tmp$6 = _bind$5.buf[_bind$6];
+          if ((_tmp$6 >>> 0 < query.length ? query.charCodeAt(_tmp$6) : $oob()) === c) {
+            run = run + 1 | 0;
+          }
+          if (i >>> 0 < links.length) {
+            links[i] = run;
+          } else {
+            $oob();
+          }
+          _tmp$4 = i + 1 | 0;
+          continue;
+        } else {
+          break;
+        }
+      }
+      const out = new _M0TPB5ArrayGiE([], 0);
+      run = 0;
+      const _bind$4 = _p.position;
+      const _bind$5 = _bind$4.len;
+      const _bind$6 = _bind$4.buf;
+      let _tmp$5 = 0;
+      while (true) {
+        const i = _tmp$5;
+        if (i < _bind$5) {
+          const unit = _bind$6[i];
+          _L$2: {
+            const c = unit >>> 0 < page.length ? page.charCodeAt(unit) : $oob();
+            while (true) {
+              let _tmp$6;
+              if (run > 0) {
+                const _bind$7 = _q.position;
+                const _bind$8 = run;
+                if (_bind$8 < 0 || _bind$8 >= _bind$7.len) {
+                  $panic();
+                }
+                const _tmp$7 = _bind$7.buf[_bind$8];
+                _tmp$6 = (_tmp$7 >>> 0 < query.length ? query.charCodeAt(_tmp$7) : $oob()) !== c;
+              } else {
+                _tmp$6 = false;
+              }
+              if (_tmp$6) {
+                const _tmp$7 = run - 1 | 0;
+                run = _tmp$7 >>> 0 < links.length ? links[_tmp$7] : $oob();
+                continue;
+              } else {
+                break;
+              }
+            }
+            const _bind$7 = _q.position;
+            const _bind$8 = run;
+            if (_bind$8 < 0 || _bind$8 >= _bind$7.len) {
+              $panic();
+            }
+            const _tmp$6 = _bind$7.buf[_bind$8];
+            if ((_tmp$6 >>> 0 < query.length ? query.charCodeAt(_tmp$6) : $oob()) === c) {
+              run = run + 1 | 0;
+            }
+            if (run < m) {
+              break _L$2;
+            }
+            const _tmp$7 = run - 1 | 0;
+            run = _tmp$7 >>> 0 < links.length ? links[_tmp$7] : $oob();
+            const first = (i + 1 | 0) - m | 0;
+            if (!_M0MP316ElephantLikeCode11page__ferry9proofread9LineIndex9mixed__at(_p, first, _q)) {
+              break _L$2;
+            }
+            const _bind$9 = _p.position;
+            if (first < 0 || first >= _bind$9.len) {
+              $panic();
+            }
+            const start = _bind$9.buf[first];
+            const end = unit + 1 | 0;
+            let left = 0;
+            let right = 0;
+            while (true) {
+              let _tmp$8;
+              if (left < start) {
+                let _tmp$9;
+                if (left < before.length) {
+                  const _tmp$10 = (start - 1 | 0) - left | 0;
+                  const _tmp$11 = _tmp$10 >>> 0 < page.length ? page.charCodeAt(_tmp$10) : $oob();
+                  const _tmp$12 = (before.length - 1 | 0) - left | 0;
+                  _tmp$9 = _tmp$11 === (_tmp$12 >>> 0 < before.length ? before.charCodeAt(_tmp$12) : $oob());
+                } else {
+                  _tmp$9 = false;
+                }
+                _tmp$8 = _tmp$9;
+              } else {
+                _tmp$8 = false;
+              }
+              if (_tmp$8) {
+                left = left + 1 | 0;
+                continue;
+              } else {
+                break;
+              }
+            }
+            while (true) {
+              let _tmp$8;
+              if ((end + right | 0) < page.length) {
+                let _tmp$9;
+                if (right < after.length) {
+                  const _tmp$10 = end + right | 0;
+                  const _tmp$11 = _tmp$10 >>> 0 < page.length ? page.charCodeAt(_tmp$10) : $oob();
+                  const _tmp$12 = right;
+                  _tmp$9 = _tmp$11 === (_tmp$12 >>> 0 < after.length ? after.charCodeAt(_tmp$12) : $oob());
+                } else {
+                  _tmp$9 = false;
+                }
+                _tmp$8 = _tmp$9;
+              } else {
+                _tmp$8 = false;
+              }
+              if (_tmp$8) {
+                right = right + 1 | 0;
+                continue;
+              } else {
+                break;
+              }
+            }
+            _M0MPC15array5Array4pushGiE(out, start);
+            _M0MPC15array5Array4pushGiE(out, end);
+            _M0MPC15array5Array4pushGiE(out, left);
+            _M0MPC15array5Array4pushGiE(out, right);
+            _M0MPC15array5Array4pushGiE(out, 1);
+            if (out.len >= 405) {
+              break;
+            }
+            break _L$2;
+          }
+          _tmp$5 = i + 1 | 0;
+          continue;
+        } else {
+          break;
+        }
+      }
+      return _M0MPC15array10FixedArray5makeiGiE(out.len, (i) => {
+        if (i < 0 || i >= out.len) {
+          $panic();
+        }
+        return out.buf[i];
+      });
+    }
+  }
+}
+function _M0MP316ElephantLikeCode11page__ferry9proofread14PageProjection11break__hint(self, at, in_earlier, retain) {
+  let left = at;
+  let right = at + 1 | 0;
+  while (true) {
+    if (_M0FP316ElephantLikeCode11page__ferry9proofread9lowercase(self.text, left - 1 | 0)) {
+      left = left - 1 | 0;
+      continue;
+    } else {
+      break;
+    }
+  }
+  while (true) {
+    if (_M0FP316ElephantLikeCode11page__ferry9proofread9lowercase(self.text, right)) {
+      right = right + 1 | 0;
+      continue;
+    } else {
+      break;
+    }
+  }
+  const _bind = self.origin;
+  if (at < 0 || at >= _bind.len) {
+    $panic();
+  }
+  const _tmp = _bind.buf[at];
+  const _bind$2 = self.text;
+  const _bind$3 = left;
+  const _bind$4 = _bind$2.length;
+  const _bind$5 = _M0MPC16string6String28unsafe__clamp__start__offset(_bind$2, 0, _bind$4, _bind$3);
+  const _bind$6 = _M0MPC16string6String26unsafe__clamp__end__offset(_bind$2, 0, _bind$5, _bind$4, at);
+  const _tmp$2 = _M0MPC16string10StringView9to__owned(new _M0TPC16string10StringView(_bind$2, _bind$5, _bind$6));
+  const _bind$7 = self.text;
+  const _bind$8 = at + 1 | 0;
+  const _bind$9 = right;
+  const _bind$10 = _bind$7.length;
+  const _bind$11 = _M0MPC16string6String28unsafe__clamp__start__offset(_bind$7, 0, _bind$10, _bind$8);
+  const _bind$12 = _M0MPC16string6String26unsafe__clamp__end__offset(_bind$7, 0, _bind$11, _bind$10, _bind$9);
+  return new _M0TP316ElephantLikeCode11page__ferry9proofread9BreakHint(in_earlier, _tmp, retain, _tmp$2, _M0MPC16string10StringView9to__owned(new _M0TPC16string10StringView(_bind$7, _bind$11, _bind$12)));
+}
+function _M0FP316ElephantLikeCode11page__ferry9proofread18explain__compounds(earlier, revised) {
+  if (earlier.length > 4096 || (revised.length > 4096 || (!_M0FP316ElephantLikeCode11page__ferry9proofread9can__read(earlier, false) || !_M0FP316ElephantLikeCode11page__ferry9proofread9can__read(revised, false)))) {
+    return new _M0TPB5ArrayGRP316ElephantLikeCode11page__ferry9proofread9BreakHintE([], 0);
+  }
+  const a = _M0FP316ElephantLikeCode11page__ferry9proofread14project__lines(earlier);
+  const b = _M0FP316ElephantLikeCode11page__ferry9proofread14project__lines(revised);
+  const ca = _M0MPC15array10FixedArray5makeiGiE(a.dashes.len, (i) => {
+    const _bind = a.dashes;
+    if (i < 0 || i >= _bind.len) {
+      $panic();
+    }
+    return _bind.buf[i];
+  });
+  const cb = _M0MPC15array10FixedArray5makeiGiE(b.dashes.len, (i) => {
+    const _bind = b.dashes;
+    if (i < 0 || i >= _bind.len) {
+      $panic();
+    }
+    return _bind.buf[i];
+  });
+  const hits = _M0FP316ElephantLikeCode11page__ferry9proofread13locate__mixed(b.text, cb, a.text, ca, "", "");
+  if (hits.length !== 5 || ((0 >>> 0 < hits.length ? hits[0] : $oob()) !== 0 || (1 >>> 0 < hits.length ? hits[1] : $oob()) !== b.text.length)) {
+    return new _M0TPB5ArrayGRP316ElephantLikeCode11page__ferry9proofread9BreakHintE([], 0);
+  }
+  const _bind = _M0FP316ElephantLikeCode11page__ferry9proofread11line__index(a.text, ca);
+  if (_bind === undefined) {
+    return new _M0TPB5ArrayGRP316ElephantLikeCode11page__ferry9proofread9BreakHintE([], 0);
+  } else {
+    const _Some = _bind;
+    const _x = _Some;
+    const _bind$2 = _M0FP316ElephantLikeCode11page__ferry9proofread11line__index(b.text, cb);
+    if (_bind$2 === undefined) {
+      return new _M0TPB5ArrayGRP316ElephantLikeCode11page__ferry9proofread9BreakHintE([], 0);
+    } else {
+      const _Some$2 = _bind$2;
+      const _y = _Some$2;
+      if (_x.gap.len !== _y.gap.len) {
+        return new _M0TPB5ArrayGRP316ElephantLikeCode11page__ferry9proofread9BreakHintE([], 0);
+      }
+      const out = new _M0TPB5ArrayGRP316ElephantLikeCode11page__ferry9proofread9BreakHintE([], 0);
+      const _bind$3 = _x.gap;
+      const _bind$4 = _bind$3.len;
+      const _bind$5 = _bind$3.buf;
+      let _tmp = 0;
+      while (true) {
+        const i = _tmp;
+        if (i < _bind$4) {
+          const first = _bind$5[i];
+          const _bind$6 = _y.gap;
+          if (i < 0 || i >= _bind$6.len) {
+            $panic();
+          }
+          const second = _bind$6.buf[i];
+          if (first < 0 && second >= 0) {
+            const _bind$7 = _x.position;
+            if (i < 0 || i >= _bind$7.len) {
+              $panic();
+            }
+            _M0MPC15array5Array4pushGRP316ElephantLikeCode11page__ferry9proofread9BreakHintE(out, _M0MP316ElephantLikeCode11page__ferry9proofread14PageProjection11break__hint(a, _bind$7.buf[i] - 1 | 0, true, second > 0));
+          } else {
+            if (second < 0 && first >= 0) {
+              const _bind$7 = _y.position;
+              if (i < 0 || i >= _bind$7.len) {
+                $panic();
+              }
+              _M0MPC15array5Array4pushGRP316ElephantLikeCode11page__ferry9proofread9BreakHintE(out, _M0MP316ElephantLikeCode11page__ferry9proofread14PageProjection11break__hint(b, _bind$7.buf[i] - 1 | 0, false, first > 0));
+            }
+          }
+          _tmp = i + 1 | 0;
+          continue;
+        } else {
+          break;
+        }
+      }
+      return out;
+    }
+  }
+}
+function _M0FP416ElephantLikeCode11page__ferry6bridge7explain14explain__mixed(old, revised) {
+  let kept = "";
+  let joined = "";
+  const _bind = _M0FP316ElephantLikeCode11page__ferry9proofread18explain__compounds(old, revised);
+  const _bind$2 = _bind.len;
+  const _bind$3 = _bind.buf;
+  let _tmp = 0;
+  while (true) {
+    const _ = _tmp;
+    if (_ < _bind$2) {
+      const h = _bind$3[_];
+      _L: {
+        if ((h.left.length + h.right.length | 0) > 25) {
+          break _L;
+        }
+        let _tmp$2;
+        if (h.retain) {
+          const _p = kept;
+          _tmp$2 = _p === "";
+        } else {
+          _tmp$2 = false;
+        }
+        if (_tmp$2) {
+          const raw = h.in_earlier ? old : revised;
+          const _tmp$3 = h.left;
+          const _bind$4 = h.offset;
+          const _bind$5 = h.offset + 1 | 0;
+          const _bind$6 = raw.length;
+          const _bind$7 = _M0MPC16string6String28unsafe__clamp__start__offset(raw, 0, _bind$6, _bind$4);
+          const _bind$8 = _M0MPC16string6String26unsafe__clamp__end__offset(raw, 0, _bind$7, _bind$6, _bind$5);
+          kept = `${_tmp$3}${_M0MPC16string10StringView9to__owned(new _M0TPC16string10StringView(raw, _bind$7, _bind$8))}${h.right}`;
+        } else {
+          let _tmp$3;
+          if (!h.retain) {
+            const _p = joined;
+            _tmp$3 = _p === "";
+          } else {
+            _tmp$3 = false;
+          }
+          if (_tmp$3) {
+            joined = `${h.left}${h.right}`;
+          }
+        }
+        break _L;
+      }
+      _tmp = _ + 1 | 0;
+      continue;
+    } else {
+      break;
+    }
+  }
+  let _tmp$2;
+  const _p = kept;
+  if (_p === "") {
+    _tmp$2 = true;
+  } else {
+    const _p$2 = joined;
+    _tmp$2 = _p$2 === "";
+  }
+  if (_tmp$2) {
+    return [];
+  } else {
+    return [kept, joined];
+  }
+}
+
+return _M0FP416ElephantLikeCode11page__ferry6bridge7explain14explain__mixed;
+})();
+// Show the reading supported by both printings. Do not infer a decision
+// when the physical paragraph and the extracted text disagree.
+function describeBreaks(book,row,list,hits){
+  if(!list.some(hit=>hit.flags&4))return;
+  const previous=clipText(project.a,row.from);
+  const choices=hits.querySelectorAll("[data-quote-hit]");
+  for(const [i,{s,flags}]of list.entries()){
+    const button=choices[i],text=button?.querySelector("bdi");
+    if(!text)continue;
+    const p=book.pages[s.page],current=clipText(book,s);
+    const first=Math.max(0,s.start-32),end=Math.min(p.text.length,s.end+32);
+    let left=describe(p,first,s.start);
+    let right=describe(p,s.end,end);
+    // Avoid stray letters from a cropped word or a following heading.
+    if(first>0&&/^[A-Za-z]/.test(left)){
+      const shorter=left.replace(/^[A-Za-z]{1,10}\s+/u,"");
+      const raw=p.offsets[first];
+      if(/[a-z]/i.test(p.raw[raw-1]||""))left=shorter;
+    }
+    right=right.split(/(?<=[.!?。！？])\s+/u)[0];
+    if(end<p.text.length)right=right.replace(/\s+[a-zA-Z]+$/u,"");
+    const marked=document.createElement("mark");
+    marked.textContent=quoteClean(current.replace(/([-‐])[ \t]*\r?\n[ \t]*(?=[a-z])/gu,"$1↵"));
+    left=quoteClean(left);
+    right=quoteClean(right);
+    text.replaceChildren(left?left+" ":"",marked,right&&!/^[,.!?:;，。！]/u.test(right)?" "+right:right);
+    if(!(flags&4))continue;
+    button.dataset.compound="1";
+    const words=explainBreaks(previous,current);
+    if(words.length!==2)continue;
+    const detail=document.createElement("span");
+    detail.className="breakReading";
+    detail.textContent="保留 "+words[0]+"　拼回 "+words[1];
+    text.append(detail);
+  }
+}
+
+// Shareable fictional example. Never choose, accept or download a hit.
+async function pierExample(fromIndex=false){
+  if((fromIndex!==true&&location.hash!=="#piers")||readingOnly||project||abort||
+     files.A||files.B||$("demo").disabled)return;
+  $("demo").disabled=$("replyDemo").disabled=true;
+  try{
+    const [a,b]=["JVBERi0xLjcKJYGBgYEKCjEgMCBvYmoKPDwKL1R5cGUgL1BhZ2VzCi9LaWRzIFsgNyAwIFIgXQovQ291bnQgMQo+PgplbmRvYmoKCjIgMCBvYmoKPDwKL1R5cGUgL0NhdGFsb2cKL1BhZ2VzIDEgMCBSCj4+CmVuZG9iagoKMyAwIG9iago8PAovQ3JlYXRpb25EYXRlIChEOjIwMjYwMTAxMDAwMDAwWikKL01vZERhdGUgKEQ6MjAyNjAxMDEwMDAwMDBaKQovVGl0bGUgPEZFRkYwMDUzMDA3NDAwNjEwMDc0MDA2OTAwNkYwMDZFMDAyMDAwNkUwMDZGMDA3NDAwNjUwMDczMDAyMDAwMkYwMDIwMDA0MTAwMjAwMDY2MDA2OTAwNjMwMDc0MDA2OTAwNkYwMDZFMDA2MTAwNkMwMDIwMDA2NjAwNjkwMDY1MDA2QzAwNjQwMDIwMDA2NTAwNzgwMDY1MDA3MjAwNjMwMDY5MDA3MzAwNjU+Ci9BdXRob3IgPEZFRkYwMDUwMDA2MTAwNjcwMDY1MDA0NjAwNjUwMDcyMDA3MjAwNzkwMDIwMDA2NTAwNzgwMDYxMDA2RDAwNzAwMDZDMDA2NTAwNzM+Ci9DcmVhdG9yIDxGRUZGMDA1MDAwNjEwMDY3MDA2NTAwNDYwMDY1MDA3MjAwNzIwMDc5PgovUHJvZHVjZXIgPEZFRkYwMDUwMDA2MTAwNjcwMDY1MDA0NjAwNjUwMDcyMDA3MjAwNzk+Cj4+CmVuZG9iagoKNCAwIG9iago8PAovVHlwZSAvRm9udAovU3VidHlwZSAvVHlwZTEKL0Jhc2VGb250IC9UaW1lcy1Sb21hbgovRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZwo+PgplbmRvYmoKCjUgMCBvYmoKPDwKL1R5cGUgL0ZvbnQKL1N1YnR5cGUgL1R5cGUxCi9CYXNlRm9udCAvVGltZXMtQm9sZAovRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZwo+PgplbmRvYmoKCjYgMCBvYmoKPDwKL1R5cGUgL0ZvbnQKL1N1YnR5cGUgL1R5cGUxCi9CYXNlRm9udCAvSGVsdmV0aWNhCi9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nCj4+CmVuZG9iagoKNyAwIG9iago8PAovVHlwZSAvUGFnZQovUGFyZW50IDEgMCBSCi9SZXNvdXJjZXMgPDwKL0ZvbnQgPDwKL0hlbHZldGljYS03MDk4NDgwNzg5IDYgMCBSCi9IZWx2ZXRpY2EtOTc0MjY4MjU2OCA2IDAgUgovVGltZXMtQm9sZC0yMDAwODA1OTg2IDUgMCBSCi9UaW1lcy1Sb21hbi05NzUwNDY5MjA3IDQgMCBSCi9UaW1lcy1Cb2xkLTc1NzI1MzM2ODYgNSAwIFIKL1RpbWVzLVJvbWFuLTg0NTAxODAxMDcgNCAwIFIKL1RpbWVzLVJvbWFuLTg2NTk4NzE4NzggNCAwIFIKL1RpbWVzLUJvbGQtNTgyNDY2MjMzOCA1IDAgUgovVGltZXMtUm9tYW4tMTg0ODUyNDE3NSA0IDAgUgovVGltZXMtUm9tYW4tNzg4ODkxMTA2MyA0IDAgUgovVGltZXMtUm9tYW4tOTc5MzQ0OTI5IDQgMCBSCi9IZWx2ZXRpY2EtMjcwODE5OTk1NiA2IDAgUgovSGVsdmV0aWNhLTY3MDM2ODI2NjQgNiAwIFIKPj4KL1hPYmplY3QgPDwKPj4KL0V4dEdTdGF0ZSA8PAo+Pgo+PgovTWVkaWFCb3ggWyAwIDAgNDUyIDUwOCBdCi9Bbm5vdHMgWyA5IDAgUiBdCi9Db250ZW50cyBbIDggMCBSIF0KPj4KZW5kb2JqCgo4IDAgb2JqCjw8Ci9GaWx0ZXIgL0ZsYXRlRGVjb2RlCi9MZW5ndGggNzA1Cj4+CnN0cmVhbQp4nKWVTW/UMBCG7/kVPiO1+GM+bAkh0W0CBy6U3BCHihZU1KUqIPj7vGNnd8vWu6KiUbOO42Seed/x5H44mwd/6qPzpynZKbjvX4bnb65vf13/vPl0eaK+ZMpec3HFzZ+HSG5+OwTncQSXsiMRN6+HF0xUiIij50hMiSb8Eqfot8e0G5NgNdOKCOMRa7GU00s3fx3mZ8M4D++G+8aWyLDUTmWPrShFyZEld9mUtnBUOOFgw0s+hb1AewpcvMaMuN/Dh49409VgWXJw692AAtXR7fB+R4rAp4HtlCvofLO+/nFydnd7dRK999lzyeIi92UMoZGSRikiSM1LsLOSqkA6RUI2g7uTjPpvYjWGi7v15TfIxdC94E0upC5EyouXNZTgD4ujMMYWdhTVZEC4PsPsuEHEncmg4gryhhTrmqmOEY6C+prUqof8qPYeyKaskVMSYAXpEyNZIzZTN7XFKmxiYeQRFe/oxe271ZTKxD5kH0wp6scNfql6wHEvJlRZQROFFgqV0mIgVJDVztr2NM4BCkWZtD05mfZYm3B3fDK9oNA0ZM2H6GNZ6NWim8MalFsG8LWWHv4TeLzCQbBMlQszcq6+0hZN1fMu3zFXOUfsy5gAcsDVmPzG1bjtGGwq/o+rAY0MPQmZHtTFp7YJg7kFJWqGpodKzbcsrk077x5zLTqN5iB0Om+KtvVPZdaccwkBbzzEHHJjrtWGHRrPzUOLC46HzaTYft1Q10qkWntWnSy1EmzPt6eXfZ8ws8LKiKtt63l6RRYtCZ+HWA4mITvhkQSrNgMq+NRvQ2ZITZErek2PXuFq7GyavdbY6fCoivX21/o7Bn+19yMfoqg+h1IKy4GPJFPbb6YwlEb5Q2Mc5fG3keq+32ht+tf9h8qCEyYHa67+plqR3Yo6girq0U+jCDlrYfus5Lewe1/JPyRtwCgKZW5kc3RyZWFtCmVuZG9iagoKOSAwIG9iago8PAovVHlwZSAvQW5ub3QKL1N1YnR5cGUgL0hpZ2hsaWdodAovUCA3IDAgUgovUmVjdCBbIDM4IDE4MCAzMjAuNTkwMDAwMDAwMDAwMDMgMTk0IF0KL1F1YWRQb2ludHMgWyAzOCAxOTQgMzIwLjU5MDAwMDAwMDAwMDAzIDE5NCAzOCAxODAgMzIwLjU5MDAwMDAwMDAwMDAzIDE4MCBdCi9DIFsgMSAwLjggMC4yIF0KL0YgNAovQ29udGVudHMgPEZFRkY1M0VBNjgzODVCRjk0RTFDNjgwODY4NjVGRjA4MDA0NTAwNjEwMDczMDA3NDAwMjAwMDUwMDA2OTAwNjUwMDcyRkYwOTc2ODQ2QzM0NEY0RDhCQTEzMDAyPgo+PgplbmRvYmoKCnhyZWYKMCAxMAowMDAwMDAwMDAwIDY1NTM1IGYgCjAwMDAwMDAwMTYgMDAwMDAgbiAKMDAwMDAwMDA3NiAwMDAwMCBuIAowMDAwMDAwMTI2IDAwMDAwIG4gCjAwMDAwMDA1ODUgMDAwMDAgbiAKMDAwMDAwMDY4NSAwMDAwMCBuIAowMDAwMDAwNzg0IDAwMDAwIG4gCjAwMDAwMDA4ODIgMDAwMDAgbiAKMDAwMDAwMTQzMyAwMDAwMCBuIAowMDAwMDAyMjExIDAwMDAwIG4gCgp0cmFpbGVyCjw8Ci9TaXplIDEwCi9Sb290IDIgMCBSCi9JbmZvIDMgMCBSCj4+CgpzdGFydHhyZWYKMjUxOAolJUVPRg==","JVBERi0xLjcKJYGBgYEKCjEgMCBvYmoKPDwKL1R5cGUgL1BhZ2VzCi9LaWRzIFsgNyAwIFIgXQovQ291bnQgMQo+PgplbmRvYmoKCjIgMCBvYmoKPDwKL1R5cGUgL0NhdGFsb2cKL1BhZ2VzIDEgMCBSCj4+CmVuZG9iagoKMyAwIG9iago8PAovQ3JlYXRpb25EYXRlIChEOjIwMjYwMTAxMDAwMDAwWikKL01vZERhdGUgKEQ6MjAyNjAxMDEwMDAwMDBaKQovVGl0bGUgPEZFRkYwMDUzMDA3NDAwNjEwMDc0MDA2OTAwNkYwMDZFMDAyMDAwNkUwMDZGMDA3NDAwNjUwMDczMDAyMDAwMkYwMDIwMDA0MTAwMjAwMDY2MDA2OTAwNjMwMDc0MDA2OTAwNkYwMDZFMDA2MTAwNkMwMDIwMDA2NjAwNjkwMDY1MDA2QzAwNjQwMDIwMDA2NTAwNzgwMDY1MDA3MjAwNjMwMDY5MDA3MzAwNjU+Ci9BdXRob3IgPEZFRkYwMDUwMDA2MTAwNjcwMDY1MDA0NjAwNjUwMDcyMDA3MjAwNzkwMDIwMDA2NTAwNzgwMDYxMDA2RDAwNzAwMDZDMDA2NTAwNzM+Ci9DcmVhdG9yIDxGRUZGMDA1MDAwNjEwMDY3MDA2NTAwNDYwMDY1MDA3MjAwNzIwMDc5PgovUHJvZHVjZXIgPEZFRkYwMDUwMDA2MTAwNjcwMDY1MDA0NjAwNjUwMDcyMDA3MjAwNzk+Cj4+CmVuZG9iagoKNCAwIG9iago8PAovVHlwZSAvRm9udAovU3VidHlwZSAvVHlwZTEKL0Jhc2VGb250IC9UaW1lcy1Sb21hbgovRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZwo+PgplbmRvYmoKCjUgMCBvYmoKPDwKL1R5cGUgL0ZvbnQKL1N1YnR5cGUgL1R5cGUxCi9CYXNlRm9udCAvVGltZXMtQm9sZAovRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZwo+PgplbmRvYmoKCjYgMCBvYmoKPDwKL1R5cGUgL0ZvbnQKL1N1YnR5cGUgL1R5cGUxCi9CYXNlRm9udCAvSGVsdmV0aWNhCi9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nCj4+CmVuZG9iagoKNyAwIG9iago8PAovVHlwZSAvUGFnZQovUGFyZW50IDEgMCBSCi9SZXNvdXJjZXMgPDwKL0ZvbnQgPDwKL0hlbHZldGljYS03MDk4NDgwNzg5IDYgMCBSCi9IZWx2ZXRpY2EtOTc0MjY4MjU2OCA2IDAgUgovVGltZXMtQm9sZC0yMDAwODA1OTg2IDUgMCBSCi9UaW1lcy1Sb21hbi05NzUwNDY5MjA3IDQgMCBSCi9UaW1lcy1Cb2xkLTc1NzI1MzM2ODYgNSAwIFIKL1RpbWVzLVJvbWFuLTg0NTAxODAxMDcgNCAwIFIKL1RpbWVzLVJvbWFuLTg2NTk4NzE4NzggNCAwIFIKL1RpbWVzLUJvbGQtNTgyNDY2MjMzOCA1IDAgUgovVGltZXMtUm9tYW4tMTg0ODUyNDE3NSA0IDAgUgovVGltZXMtUm9tYW4tNzg4ODkxMTA2MyA0IDAgUgovVGltZXMtUm9tYW4tOTc5MzQ0OTI5IDQgMCBSCi9IZWx2ZXRpY2EtMjcwODE5OTk1NiA2IDAgUgovSGVsdmV0aWNhLTY3MDM2ODI2NjQgNiAwIFIKPj4KL1hPYmplY3QgPDwKPj4KL0V4dEdTdGF0ZSA8PAo+Pgo+PgovTWVkaWFCb3ggWyAwIDAgNDUyIDUwOCBdCi9Bbm5vdHMgWyBdCi9Db250ZW50cyBbIDggMCBSIF0KPj4KZW5kb2JqCgo4IDAgb2JqCjw8Ci9GaWx0ZXIgL0ZsYXRlRGVjb2RlCi9MZW5ndGggNjc3Cj4+CnN0cmVhbQp4nLVVTW8TMRC976/wGanFHs+HLSEkmmbhwIWyt4pDRQsqaqgKCP4+b7zJpk02iAiRlZyJM+t5897M+KE7G7p4GinE05x9SeHb5+75m5u7nzc/bj9enVishUu0UkMNw6eOOAxvuxQinhRyCawahlX3QpgrMwtFIRbO3OObJVOcnn5rs8JbeMEMewlfuEp+GYYv3fCsWw7du+5hxJbZYZkvdQdbNSYtJFpmsRlP4LhKxiMOL8dMO4F2GLh4jR0Nv7rLDzjpuvMsJYXV1uDEzbrr3m+RIvBpEl9KAzrcrm6+n5zd312fUIyxRKlFA8k8jSmNSNlIqypSi5p8NTZTUGdIyHfwb69L+zuyRgwX96urr6BLwHvFSSHlWRC5rLVsoRQfOJMKbA+7VLPsgPD7DLvLDUT80zsoWoDelKn59M1GOE4WW1KLOch7tfeINhMjyVkBK+k8YiTriCFq2tSWmIqTBSsiKs6Yizuv1shUYYmpxORM8XzcFNdVD3AyFxOsLMCJuXDw6a1x50xhhTu82DnU7O/DU49GqSgoS8XKIZRUR5QNCdSjc+gCbHqOiI8LrbqWts6llRg3VAZ9BavbyX3HzFpNZOws4En4NZUlLY/VWAqhSykD7gGNKceNxjTND9Tkv2mcMNYwoZDfQfZiHlsyNQ09Y2fRWxLqYaeO7dmac83dPi4wN77n74B5nMNb/60yx+K3UkpNCacfwp/KiP9/aX485mo145qgehCyTpDX5eTjo7WN2NhK0sD386PJZWlpSoPfUuRX5m0me6W5My5npj5qYzV9+8yH8WTk/+FyIosl1VpFD1ycwuMEcZbBNpoAPOOp+/cl+7TIG1JcAyTnewI1uM2T0jTOrS7lyHtULWJEkSoHH2u7WDlOYHN6cvRvdpHEnAplbmRzdHJlYW0KZW5kb2JqCgp4cmVmCjAgOQowMDAwMDAwMDAwIDY1NTM1IGYgCjAwMDAwMDAwMTYgMDAwMDAgbiAKMDAwMDAwMDA3NiAwMDAwMCBuIAowMDAwMDAwMTI2IDAwMDAwIG4gCjAwMDAwMDA1ODUgMDAwMDAgbiAKMDAwMDAwMDY4NSAwMDAwMCBuIAowMDAwMDAwNzg0IDAwMDAwIG4gCjAwMDAwMDA4ODIgMDAwMDAgbiAKMDAwMDAwMTQyNyAwMDAwMCBuIAoKdHJhaWxlcgo8PAovU2l6ZSA5Ci9Sb290IDIgMCBSCi9JbmZvIDMgMCBSCj4+CgpzdGFydHhyZWYKMjE3NwolJUVPRg=="].map((s,i)=>new File([from64(s)],
+      i?"两座栈桥 · 校样.pdf":"两座栈桥 · 初稿.pdf",{type:"application/pdf"}));
+    await begin(a,b,true);
+    if(project?.isDemo&&project.rows.length===1&&rowAt()&&!rowAt().action){
+      await findTarget();
+      $("findSource")?.click();
+      if($("findSource")&&$("hits")?.querySelectorAll("[data-quote-hit]").length===2){
+        setText("positionText","旧笔记写的是东栈桥（East Pier）。两处都能读通，点一处对照原页。");
+      }
+    }
+  }catch(e){formError(reportError(e))}
+  finally{$("demo").disabled=$("replyDemo").disabled=false}
+}
+if(location.hash==="#piers")window.addEventListener("load",pierExample,{once:true});
+window.addEventListener("hashchange",pierExample);
 </script>
 </body></html>
