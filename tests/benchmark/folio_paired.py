@@ -11,6 +11,7 @@ import argparse
 import hashlib
 import json
 import re
+import sys
 
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / "docs/folio/revisions.json"
@@ -70,6 +71,8 @@ def grade_copy(grade, output, item, truth, document, cache):
 
 def verify(data, acl, elife, folder):
     import fitz
+    # The geometry helper is shared with the page permutation suite.
+    sys.path.insert(0, str(ROOT / "tests"))
     import grade
 
     assert fitz.VersionBind == "1.26.5"
