@@ -91,6 +91,8 @@ node tests/folio-evidence.mjs
 
 [匿名包](reflow.json)中的 522 对输入含历史回归和合成用例，共 17,071 条。不要把它们合并成一个正确率。按同一条的序号比较 `base`、`reader`、`final` 和 `gamma`。其中 `reader` 只存在于运行过中期方案的组。后缀 `Top` 指程序给出的候选，`All` 指全收后回读副本。复算程序核对[中期锁](../../tests/benchmark/folio-reflow-lock.json)、[复验锁](../../tests/benchmark/folio-replication-lock.json)及文件摘要。网页不提供论文全文、私人 PDF 或笔记。复算可以检查统计，无法仅凭匿名字符重建原 PDF 的真值。
 
+原实验环境中，第二份锁文件的换行全部为 CRLF，评分器 `grade.py` 和本地运行器 `match.mjs` 只有最后一个换行为 CRLF。Git 检出会将它们改成 LF。复算程序只对这三个文件恢复当时的换行后核对原始摘要，不改磁盘文件、实验记录或结果。重新登记时若要求生成完全相同的输入摘要，请在独立副本中恢复上述换行。
+
 ### 重做论文实验
 
 每组提供一个全新的仓库外绝对目录作为 `PF_LAB`。脚本位于 [tests/benchmark](../../tests/benchmark/)，需要 PyMuPDF 1.26.5。数据源可能更改、限流或不可用。只在允许的情况下使用公开文件，核对输入摘要，不以其他论文顶替失败项。
