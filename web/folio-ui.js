@@ -1,6 +1,10 @@
 // A new candidate cannot inherit evidence about an old one.
 const originalCandidate=r=>!r.manual&&r.chosen===0&&!!chosen(r);
 function folioEvidence(r){
+  if(r&&originalCandidate(r)){
+    if(r.localCaption)return "另有一页出现相同短句。原页候选的两侧原文更完整，字形排列也一致。";
+    if(r.paintGap)return "文字层未收录左侧笔画。两版该处的画面一致，保留原高亮框。";
+  }
   if(r?.invalidTargets&&!chosen(r))return r.choices.length?
     "有候选位置无法生成有效的高亮框。请检查其他位置，或在新版另找位置。":
     "候选文字无法生成有效的高亮框。笔记已保留，请在新版另找位置或跳过这条。";

@@ -115,7 +115,7 @@ assert.equal(sha(hyphenPacket),"73867ea00ce4e8cc0add6f8ee14a9e4cd9283f6fe85b7840
 assert.equal(spelling.format,"pageferry-printed-hyphens-1");
 // The archived record predates the fm cohort. Its only code difference
 // is the allow-list of permissible, anonymised paper numbers.
-const historicSource=bytes("tests/benchmark/folio_hyphens.py").toString("utf8").replace("f[efhijklmnopqrs]","f[efhijkl]");
+const historicSource=bytes("tests/benchmark/folio_hyphens.py").toString("utf8").replace("f[efhijklmnopqrstu]","f[efhijkl]");
 assert.equal(spelling.source,sha(historicSource));
 assert.equal(groups.expanded.length,Object.keys(spelling.papers).length);
 for(const p of groups.expanded){

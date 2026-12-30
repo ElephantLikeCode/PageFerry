@@ -12,7 +12,7 @@ import assert from "node:assert/strict";
 const root=fileURLToPath(new URL("../",import.meta.url));
 const sha=v=>createHash("sha256").update(v).digest("hex");
 const read=f=>fs.readFileSync(path.join(root,f),"utf8").replace(/\r\n/g,"\n");
-const js=["folio","folio-guards","folio-edges","folio-closer","folio-paragraph","folio-reprint","folio-lines","folio-reflow","folio-targets","folio-running","folio-copies","folio-group","folio-lineage","folio-brackets"].map(f=>read("web/"+f+".js")).join("\n");
+const js=["folio","folio-guards","folio-edges","folio-closer","folio-column","folio-continuous","folio-paired","folio-paragraph","folio-reprint","folio-lines","folio-reflow","folio-targets","folio-running","folio-copies","folio-group","folio-lineage","folio-brackets"].map(f=>read("web/"+f+".js")).join("\n");
 const bridge=read("_build/js/release/build/bridge/folio/folio.js");
 assert(bridge.includes("pageSeries")&&bridge.includes("concordance")&&!bridge.includes("</script")&&!js.includes("</script"));
 const encoded=gzipSync(bridge,{level:9}).toString("base64");
@@ -69,7 +69,7 @@ for(const [dir,src,pin] of [
     '    if(row.status==="same"&&fact.exact&&!fact.uncertain&&await adjoiningWrap(a,row,b,target)){',
     '      row.reason=fact.reason="surrounding";row.status=fact.status="review";row.risks=fact.risks=["surrounding"];',
     '    }',
-    '    if(!fact.uncertain&&row.status!=="same"&&(await checkedLineBreak(a,row,b,target)||await pairedWrap(a,row,b,target))){',
+    '    if(!fact.uncertain&&row.status!=="same"&&(await checkedLineBreak(a,row,b,target)||await pairedWrap(a,row,b,target)||await verifyLongMargins(a,row,b,target))){',
     '      top.evidence=row.reason=fact.reason=row.relatedSpelling?"family_witness":"split_witness";',
     '      top.exact=fact.exact=true;row.status=fact.status="same";row.risks=fact.risks=[];',
     '    }',
@@ -97,11 +97,11 @@ for(const [dir,src,pin] of [
     '      fact.equivalent=true;top.evidence=row.reason=fact.reason="retained_hyphen";',
     '    }'].join("\n"));
   const keep="  await keepMatchedQuads(a,b,rows,signal);";
-  one(keep,keep+"\n  await keepLigatureEdges(a,b,rows,signal);\n  await keepPrintedEdges(a,b,rows,signal);\n  await keepTranslatedEdges(a,b,rows,signal);\n  await keepFinalOperators(a,b,rows,signal);\n  await keepMeasuredMarks(a,b,rows,signal);\n  await removeStrayClosers(a,b,rows,signal);\n  await checkFinalSymbol(a,rows,signal);\n  separateQuotations(a,b,rows);");
+  one(keep,keep+"\n  await keepLigatureEdges(a,b,rows,signal);\n  await keepPrintedEdges(a,b,rows,signal);\n  await keepTranslatedEdges(a,b,rows,signal);\n  await keepFinalOperators(a,b,rows,signal);\n  await keepMeasuredMarks(a,b,rows,signal);\n  await removeStrayClosers(a,b,rows,signal);\n  await preferLocalRun(a,b,rows,signal);\n  await keepUnlistedSign(a,b,rows,signal);\n  await checkFinalSymbol(a,rows,signal);\n  separateQuotations(a,b,rows);");
   const invalid='Error("这段文字的坐标无效，请改选清楚的文字。")';
   one(invalid,'Object.assign('+invalid+',{code:"folio_invalid_quad"})');
   const fields="  await findEditedFields(a,b,rows,signal);";
-  one(fields,fields+"\n  await checkPrintableTargets(b,rows,signal);\n  await orderForReading(a,rows,b,signal);\n  await oldLineEndings(a,b,rows,signal);\n  await reconsiderEdges(a,b,rows,signal);\n  await commonReviews(a,b,rows,signal);");
+  one(fields,fields+"\n  await checkPrintableTargets(b,rows,signal);\n  await orderForReading(a,rows,b,signal);\n  await oldLineEndings(a,b,rows,signal);\n  await reconsiderEdges(a,b,rows,signal);\n  await recheckLongPassages(a,b,rows,signal);\n  await commonReviews(a,b,rows,signal);");
   const begin=s.indexOf("const DATA = {"),end=s.indexOf("  return {a,b,rows,names};",begin);
   assert(begin>0&&end>begin);
   engines.push(sha(s.slice(begin,end)));

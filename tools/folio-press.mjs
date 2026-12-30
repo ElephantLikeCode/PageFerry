@@ -21,8 +21,8 @@ assert.equal(build.alignment,patch.alignment);
 assert.deepEqual(build.plans,patch.plans);
 for(const [file,seal] of [["hyphens",patch.letters],["omissions",patch.omissions]]){
   const src=raw("tests/benchmark/folio_"+file+".py").toString("utf8");
-  assert(src.includes("hijklmnopqrs]"));
-  assert.equal(sha(src.replace("hijklmnopqrs]","hijklmnop]")),seal);
+  assert(src.includes("hijklmnopqrstu]"));
+  assert.equal(sha(src.replace("hijklmnopqrstu]","hijklmnop]")),seal);
 }
 assert.deepEqual(patch.readers,{...prior.readers,peer:build.qa});
 assert.deepEqual(patch.checked,[prior.papers.length,prior.papers.reduce((n,p)=>n+p.kinds.length,0)]);
@@ -150,7 +150,9 @@ export function audit(){
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
   const args=process.argv.slice(2);
   if(args.includes("--bundles")){
-    const checked=verifyBuild();
+    const active=verifyBuild();
+    // verifyBuild validates every intervening lock and its parent hash.
+    const checked=active.margin?JSON.parse(raw("tests/benchmark/folio-margin-lock.json")):active;
     if(checked.qa===build.qa)assert.equal(checked.alignment,build.alignment);
     else{
       assert.equal(checked.peer,build.qa);

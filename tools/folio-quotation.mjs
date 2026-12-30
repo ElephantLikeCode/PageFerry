@@ -99,7 +99,9 @@ export function audit(){
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
   const args=process.argv.slice(2);
   if(args.includes("--bundles")){
-    const checked=verifyBuild();
+    const active=verifyBuild();
+    // verifyBuild validates every intervening lock and its parent hash.
+    const checked=active.margin?JSON.parse(raw("tests/benchmark/folio-margin-lock.json")):active;
     if(checked.qa===build.qa)assert.equal(checked.alignment,build.alignment);
     else{
       assert.equal(checked.pages,build.qa);

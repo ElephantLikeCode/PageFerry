@@ -41,6 +41,10 @@ pub fn competing_copy(@citation.Passage?, @citation.Passage?, @citation.Passage?
 
 pub fn complete_imprint(@citation.Passage?, @citation.Passage?, @citation.PassageIndex, @citation.PassageIndex, Int32, Int32, Int32, Int32, Int32, Int32, FixedArray[Double], FixedArray[Double]) -> Bool
 
+pub fn constant_set(FixedArray[Double], FixedArray[Double], Int32, Int32, Int32, Double, Bool) -> Bool
+
+pub fn continuous_quote(@citation.ReflowPage?, Int32, Int32, @citation.ReflowPage?) -> FixedArray[Int32]
+
 pub fn cover(String, Int32, Int32) -> FixedArray[Int32]
 
 pub fn create_audit(Int32) -> @inspection.ExportAudit
@@ -109,6 +113,8 @@ pub fn offset_wrap(@citation.ReflowPage?, Int32, Int32, @citation.ReflowPage?, I
 
 pub fn open_sheet(@inspection.ExportAudit, Int32, Int32) -> Bool
 
+pub fn paired_margins(@citation.ReflowPage?, Int32, Int32, @citation.ReflowPage?, Int32, Int32, FixedArray[Double], FixedArray[Double]) -> Bool
+
 pub fn paired_passage(String, String, String, String, String, String) -> Bool
 
 pub fn passage(String, String, String) -> String
@@ -171,6 +177,8 @@ pub fn stable_opening(@citation.Passage?, @citation.Passage?) -> Bool
 
 pub fn stamp_start(String, Int32) -> Int32
 
+pub fn stronger_run(String, Int32, Int32, String, Int32, String, Int32) -> Bool
+
 pub fn suggest_wrap(@citation.ReflowPage?, Int32, Int32, @citation.ReflowPage?) -> FixedArray[Int32]
 
 pub fn suggest_wrap_page(@citation.ReflowPage?, Int32, Int32, @citation.SpellingBook?) -> Int32
@@ -188,6 +196,8 @@ pub fn unchanged_interval(@citation.ReflowPage?, Int32, Int32, @citation.ReflowP
 pub fn unique(@citation.PassageIndex, String) -> Bool
 
 pub fn unique_frame(@citation.Passage?, @citation.Passage?, @citation.PassageIndex, @citation.PassageIndex) -> Bool
+
+pub fn unlisted_sign(FixedArray[Int32], FixedArray[Int32], Int32, Int32, Int32) -> Bool
 
 pub fn wrap_example(@citation.ReflowPage?, Int32, Int32, @citation.ReflowPage?, Int32, Int32) -> FixedArray[String]
 

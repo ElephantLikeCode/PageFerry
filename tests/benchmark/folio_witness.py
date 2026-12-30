@@ -22,7 +22,7 @@ from acl_stage import fitz, read, sha
 def inspect(folder, seal):
     assert fitz.VersionBind == "1.26.5"
     key = folder.name
-    assert re.fullmatch(r"f[efhijklmnopqrs]\d\d|pm\d{3}", key)
+    assert re.fullmatch(r"f[efhijklmnopqrstu]\d\d|pm\d{3}", key)
     assert sha(folder/"lock.json") == seal
     lock = read(folder/"lock.json")
     assert lock["personal"] is False and lock["group"] == "edition"

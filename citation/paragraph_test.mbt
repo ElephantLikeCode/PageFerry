@@ -45,17 +45,33 @@ test "paired flanks can explain an external wrap, never a rewritten word" {
   }
   let a = draft("conservation", "")
   let b = draft("conserv-\nation", "")
-  assert_true(check(a, b))
-  assert_true(check(b, a))
+  // A ragged short line leaves room for the suffix.
+  assert_false(check(a, b))
+  assert_false(check(b, a))
+  // The same break is defensible in a full column, with neighbours
+  // reaching the same gutter and no other use of that compound.
+  let full = fn(s : String) {
+    s.replace_all(
+      old="Five experts in the practice of ",
+      new="Five experts and other museum staff now working in the local field practice of ",
+    )
+  }
+  assert_true(check(full(a), full(b)))
+  assert_true(check(full(b), full(a)))
   // A compound anywhere, two independent words or a contrary spelling.
   for
     tail in [
       " An entry for conserv-ation.", " A conserv row and an ation entry.", " Some conserv ation.",
     ] {
-    assert_false(check(a, draft("conserv-\nation", tail)))
+    assert_false(check(full(a), full(draft("conserv-\nation", tail))))
     assert_false(check(draft("conservation", tail), b))
   }
   assert_false(check(a, b.replace_all(old="accepted", new="rejected")))
+  assert_false(check(full(a), full(b).replace_all(old="agreed", new="refused")))
+  // In the wider fixture this edit falls outside the 120-character flank.
+  assert_true(
+    check(full(a), full(b.replace_all(old="accepted", new="rejected"))),
+  )
   assert_false(
     check(
       a,

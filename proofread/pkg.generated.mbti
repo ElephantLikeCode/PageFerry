@@ -1,0 +1,41 @@
+// Generated file, DON'T EDIT IT
+package "ElephantLikeCode/page_ferry/proofread"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn compare(Neighbourhood, Neighbourhood) -> SideBySide
+
+// Errors
+
+// Types and methods
+pub(all) struct Neighbourhood {
+  before : String
+  selected : String
+  after : String
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Reading {
+  Matching
+  Earlier
+  Later
+  Both
+  Selection
+  Incomplete
+  Uncertain
+}
+
+pub(all) struct SideBySide {
+  reading : Reading
+  before : Int32
+  after : Int32
+  left : (String, String)?
+  right : (String, String)?
+}
+
+// Type aliases
+
+// Traits

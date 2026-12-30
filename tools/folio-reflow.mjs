@@ -115,8 +115,8 @@ function registeredScript(name,prior="hijklmnop]"){
   const path="tests/benchmark/"+name;
   if(name!=="folio_rectangles.py"&&name!=="folio_witness.py")return sha(path);
   const source=raw(path).toString("utf8");
-  assert.equal(source.split("hijklmnopqrs]").length,2);
-  return createHash("sha256").update(source.replace("hijklmnopqrs]",prior)).digest("hex");
+  assert.equal(source.split("hijklmnopqrstu]").length,2);
+  return createHash("sha256").update(source.replace("hijklmnopqrstu]",prior)).digest("hex");
 }
 
 export function verifyBuild(){
@@ -200,13 +200,33 @@ export function verifyBuild(){
   for(const name of Object.keys(pages.sources))assert(Object.hasOwn(margin.sources,name));
   for(const [name,hash] of Object.entries(margin.benchmark)){
     assert.match(name,/^[a-z_]+\.(?:mjs|py)$/);
+    assert.equal(registeredScript(name,"hijklmnopqrs]"),hash,name);
+  }
+  const columnPath="tests/benchmark/folio-column-lock.json";
+  assert.equal(sha(columnPath),"0c217eb8d9bf0563b1b658a67d88f4c8b50ea46b300796e6706fd9572961d72f");
+  const column=json(columnPath);
+  assert.equal(column.previous,sha(marginPath));
+  assert.equal(column.margin,margin.qa);
+  for(const k of ["grade","runner","public","anchor","peer","proof","pages"])assert.equal(column[k],margin[k]);
+  for(const name of Object.keys(margin.sources))assert(Object.hasOwn(column.sources,name));
+  for(const [name,hash] of Object.entries(column.benchmark)){
+    assert.match(name,/^[a-z_]+\.(?:mjs|py)$/);
     assert.equal(sha("tests/benchmark/"+name),hash,name);
   }
-  const active=qa===margin.qa?margin:qa===pages.qa?pages:qa===proof.qa?proof:dist===sample.dist?{...press,dist,sources:{...press.sources,...sample.sources}}:
+  const deskPath="tests/benchmark/folio-slips-lock.json";
+  assert.equal(sha(deskPath),"8e4f5d079a6e839b17b1469860346824544c7c4ec952803d88ba177522a7fddc");
+  const desk=json(deskPath);
+  assert.equal(desk.format,"pageferry-slips-1");
+  assert.equal(desk.parent,sha(columnPath));
+  assert.equal(desk.qa,column.qa);
+  assert.equal(desk.base,column.dist);
+  assert.equal(desk.alignment,column.alignment);
+  const active=dist===desk.dist?{...column,dist,sources:{...column.sources,...desk.sources}}:
+    qa===column.qa?column:qa===margin.qa?margin:qa===pages.qa?pages:qa===proof.qa?proof:dist===sample.dist?{...press,dist,sources:{...press.sources,...sample.sources}}:
     qa===press.qa?press:qa===ink.qa?ink:qa===draft.qa?draft:qa===last.qa?last:qa===newer.qa?newer:dist===view.dist?
     {...transfer,dist,sources:{...transfer.sources,...view.sources}}:transfer;
   for (const [name, hash] of Object.entries(active.sources)) {
-    assert.match(name,/^(?:bridge\/folio|citation|tools|web)\/[a-z0-9_-]+\.(?:mjs|js|mbt|css)$/);
+    assert.match(name,/^(?:bridge\/(?:folio|proofread)|citation|proofread|tools|web)\/[a-z0-9_-]+\.(?:mjs|js|mbt|css)$/);
     assert.equal(sha(name),hash,name);
   }
   assert.equal(sha("qa/PageFerry-Folio.html"),active.qa);

@@ -14,8 +14,8 @@ const base=file("tests/benchmark/folio-press-lock.json");
 assert.equal(sha(fs.readFileSync(base)),"2e46afa1faf0adbb9333cd1ff8f98f80e56349d5523823fcb2f9e485739abba4");
 const previous=JSON.parse(fs.readFileSync(base,"utf8"));
 const current={
-  dist:"b96f130bb40e6f7e356fa631021ffeaf2354f2edc6925bc4dd996a922d8b4bdc",
-  alignment:"831e461ec43a722490aeff521e29791e6bcad6dc8f09f22abb581772b5e59ba7"
+  dist:"3979071ce4418860bb9eb36521e30e0a067606debe3f860ee932fa8f26a73ce8",
+  alignment:"f962f721fe3d1c26b578483884c51b291f2b62ad65eb714345e0f1a0685d01e1"
 };
 const reader=file("dist/PageFerry-Folio.html");
 const source=fs.readFileSync(reader,"utf8");

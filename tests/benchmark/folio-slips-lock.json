@@ -1,0 +1,21 @@
+{
+  "alignment": "f962f721fe3d1c26b578483884c51b291f2b62ad65eb714345e0f1a0685d01e1",
+  "base": "e8911123f9a9bdc3e04fbdff5891a89b3418f92dafee349fb59106f74c9b14c5",
+  "dist": "c8199c4b97239c27eb4257418c98760dc7e15309de1f4eea84b7c9e506d1eafa",
+  "examples": [
+    "a483ca124bbfa0ef3fe5a145ae60072ceacb39a7fa42a8fd2d943137aa6c60f1",
+    "e06a02d72bdb4624911a90eab596713e172654bb6208d609c8355351d66e3363"
+  ],
+  "format": "pageferry-slips-1",
+  "logic": "0928aa67a28c790b08db00a8dacdf007186804422ada7fcbc65c6e9c13eb0744",
+  "parent": "0c217eb8d9bf0563b1b658a67d88f4c8b50ea46b300796e6706fd9572961d72f",
+  "qa": "e8db5913aa584ce556684541b1b517b046c9c7fd2d6f63bbb312b6865edb9de3",
+  "sources": {
+    "bridge/proofread/compare.mbt": "42cf8026c589044860e2816ba479363661f80f0473b0a7095c78edcf1f270210",
+    "proofread/read.mbt": "ac093969eea573ba0708100455d113d406390098d9f36c61069a7278e4f0c30b",
+    "tools/folio-field-notes.mjs": "0c2770ee4cf3f15b92128a0e2e6703cea7e40cd22ec6966516ad6baa8ff81aca",
+    "tools/folio-slips.mjs": "1ccad198ec15c525ebaa035037365cd6a29c3ca58200b1ea1adebe93c8a20524",
+    "web/folio-slips.css": "798e2fcbf246bbec494fc58455d8b37ad4940be574ed112143bdec888461a84f",
+    "web/folio-slips.js": "fb62ea1d50414c7a40b461fc826bfaa48239c26ad6ea277296d4b0df916513f6"
+  }
+}

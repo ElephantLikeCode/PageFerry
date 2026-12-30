@@ -24,8 +24,8 @@ assert.equal(release.prototype,block.prototype);
 // Reconstruct the exact earlier files, including their original patterns.
 for(const [name,hash] of [["hyphens",block.letters],["omissions",block.omissions]]){
   const src=file("tests/benchmark/folio_"+name+".py").toString("utf8");
-  assert(src.includes("hijklmnopqrs]"));
-  assert.equal(sha(src.replace("hijklmnopqrs]","hijklm]")),hash);
+  assert(src.includes("hijklmnopqrstu]"));
+  assert.equal(sha(src.replace("hijklmnopqrstu]","hijklm]")),hash);
 }
 for(const k of ["grade","runner","selection","stress","public"]){
   assert.equal(release[k],draft[k],k);

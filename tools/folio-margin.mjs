@@ -23,8 +23,11 @@ assert.deepEqual(patch.plans,build.plans);
 assert.equal(build.previous,"0e2825a9adb2eee32faeaa90e81dd44e62b5826a0ce0babf8272fe272fdd0fa0");
 assert.equal(build.plans.proceedings,"d877b484ee76fff986b3c65788ae92245084bf98ac34d7a4edaddf1acda885b0");
 assert.equal(sha(raw("tests/benchmark/folio_proceedings.py")),"217ddb476566a591cfeff39b5799884c08bff5721ec4ccf8efd9e3f578818316");
-assert.equal(patch.letters,sha(raw("tests/benchmark/folio_hyphens.py")));
-assert.equal(patch.omissions,sha(raw("tests/benchmark/folio_omissions.py")));
+for(const [file,pin]of [["folio_hyphens.py",patch.letters],["folio_omissions.py",patch.omissions]]){
+  const text=raw("tests/benchmark/"+file).toString("utf8");
+  assert.equal(text.split("hijklmnopqrstu]").length,2);
+  assert.equal(sha(text.replace("hijklmnopqrstu]","hijklmnopqrs]")),pin);
+}
 assert.deepEqual(patch.readers,{...prior.readers,margin:build.qa});
 assert.deepEqual(patch.checked,[prior.papers.length,prior.papers.reduce((n,p)=>n+p.kinds.length,0)]);
 const changes=new Map(patch.edits.map(([key,seal,edits])=>[key,{seal,edits}]));
@@ -186,8 +189,11 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
   const args=process.argv.slice(2);
   if(args.includes("--bundles")){
     const checked=verifyBuild();
-    assert.equal(checked.qa,build.qa);
-    assert.equal(checked.alignment,build.alignment);
+    if(checked.qa===build.qa)assert.equal(checked.alignment,build.alignment);
+    else{
+      assert.equal(checked.margin,build.qa);
+      assert.equal(checked.previous,sha(lock));
+    }
   }
   const all=audit();
   const sets=args.filter(s=>!["--bundles","--json"].includes(s));

@@ -50,6 +50,72 @@ fn SpellingBook::side_screen(
 }
 
 ///|
+/// When one edition lacks a second spelling of the word, a short
+/// line in the middle of a wide paragraph is not layout evidence.
+/// Estimate the column edge from other lines with matching type,
+/// baselines, and left margins. Reject a line if the suffix could fit.
+fn PrintedPage::filled_column(
+  p : PrintedPage,
+  raw : Int32,
+  grid : FixedArray[Double],
+  suffix : Int32,
+) -> Bool {
+  guard p.glyph_at(raw) is Some(h) else { return false }
+  let mut row = -1
+  for i in 1..<p.lines.length() {
+    if p.lines[i] == h + 1 {
+      row = i - 1
+      break
+    }
+  }
+  if row < 0 || suffix < 2 || h + suffix >= p.text.length() {
+    return false
+  }
+  let em = grid[h * 8 + 5]
+  let x = grid[p.lines[row] * 8]
+  let y = grid[h * 8 + 1]
+  let right = grid[h * 8 + 2]
+  let step = y - grid[(h + 1) * 8 + 1]
+  let need = grid[(h + suffix) * 8 + 2] -
+    grid[(h + 1) * 8] -
+    grid[h * 8 + 2] +
+    grid[h * 8]
+  if !(em >= 4.0 &&
+    em <= 32.0 &&
+    right - x >= 12.0 * em &&
+    need >= 0.5 * em &&
+    step >= 0.78 * em &&
+    step <= 1.82 * em) {
+    return false
+  }
+  let mut near = 0
+  for off in [-3, -2, -1, 1, 2, 3] {
+    let i = row + off
+    if i < 0 || i >= p.lines.length() {
+      continue
+    }
+    let first = p.lines[i]
+    let last = p.limit(i) - 1
+    if last - first < 10 ||
+      !((grid[first * 8] - x).abs() <= 1.5 * em &&
+      (grid[first * 8 + 1] - y + off.to_double() * step).abs() <= 0.25 * em &&
+      (grid[first * 8 + 1] - grid[last * 8 + 1]).abs() <= 0.1 * em &&
+      (grid[first * 8 + 5] - em).abs() <= 0.10 * em &&
+      (grid[last * 8 + 5] - em).abs() <= 0.10 * em) {
+      continue
+    }
+    let gap = grid[last * 8 + 2] - right
+    if gap > need + 0.25 * em || gap > 2.2 * em {
+      return false
+    }
+    if gap.abs() <= 1.8 * em {
+      near += 1
+    }
+  }
+  near >= 2
+}
+
+///|
 /// Compare punctuation and letters separately from where a word was
 /// wrapped. Equal line ends can be compared literally. A moved one
 /// needs either the usual two witnesses, or one physically confirmed
@@ -99,6 +165,7 @@ fn ReflowPage::side_cuts(
       word != l + r ||
       offset - l.length() < lo - 120 ||
       offset + r.length() > hi + 120 ||
+      !self.page.filled_column(raw, grid, r.length()) ||
       !self.book.side_screen(l, r) ||
       !peer.book.side_screen(l, r) {
       return None
