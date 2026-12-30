@@ -23,7 +23,9 @@
 
 页渡会核对选区两侧的字、段落位置、完整拼写和实际行距。只要有标题或语义变化的线索，仍需看原页。即使高亮在正确的位置，旧的笔记也可能不再适用。[原来没能自动写入的九处断词](https://pageferry.100elephants.top/evidence.html#breaks)可以逐条查看。
 
-离线包中的 **evidence.html** 可直接查看测试记录和下载 CSV，无需导入论文。它只包含公开实验的匿名结果，无法访问你在阅读器中打开的文件。
+离线包中的 **evidence.html** 可直接查看测试记录和下载 CSV，无需导入论文。它只包含公开实验的匿名结果，无法访问你在阅读器中打开的文件。[270 对论文的对照](followup.zh.md)包括自动写入、首选位置的变化和已知失败。
+
+看到「两侧相符」时，可比较保留原文的段落与另一处改写。本次调整只改变待核对候选的排列。恢复旧进度时，先前明确选过的位置仍按页码和选区查找。
 
 个别文件的字形框没有面积。无法按原样写出的候选会从可选位置中移除，其他有效批注可以照常导出。打开以前的进度时，也会重新核对这些位置。请留意待核对条数和副本清单。
 
@@ -51,9 +53,11 @@ python tools/build_offline.py
 moon build --target js --release
 node tools/folio.mjs
 node tools/folio-reflow.mjs --bundles new replication checks
+node tools/folio-followup.mjs --bundles independent complete older
 node tools/folio-evidence.mjs
 node tests/folio-evidence.mjs
 node tests/folio-targets.mjs
+node tests/folio-order.mjs
 node tests/folio-export.mjs
 node tests/folio-paper.mjs
 node tests/folio-inspection.mjs

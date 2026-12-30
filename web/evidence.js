@@ -3,9 +3,13 @@
 const $ = id => document.getElementById(id);
 const packet=JSON.parse($("records").textContent);
 const sets={
-  replication:["独立复验 · 47 对预印本","先锁定这次更新，再处理 48 对预选论文。1 对下载失败，没有替换。其余 47 对中有 21 对需要逐页重建文字索引。"],
+  independent:["断词复验 · 95 对预印本","锁定自动迁移规则后，分两次选取各 48 对论文，1 对下载失败。这里检验断词更新。后续调整首选位置时已经见过这批结果。"],
   breaks:["原来待核对的九处断词","从原来的 32 对论文中挑出上一版没自动写入的九条。另两条断词当时已写准。本组用于查错，不能用它估计一般论文的表现。"],
-  new:["全部新论文 · 165 对","包含 46 对 ACL 论文和三批各 32、40、47 对预印本。部分论文用于改进算法，只有最后 47 对独立检验了本次更新。"],
+  complete:["全部新论文 · 270 对","共 167 对预印本和 103 对学术会议论文。包含开发用例，未计入申报时的样本、重复取样和人工反例。"],
+  older:["较早论文 · 57 对","锁定首选排序后，另取 2020 至 2023 年的 5 对 CCL 及 52 对 ACL、EMNLP 论文。包含中英文，会议名称不能用来判定论文语言。"],
+  further:["第二次复验 · 48 对","继续按预设顺序选取 48 对预印本，逐页建立索引。曾尝试用更长的段落放宽自动迁移条件，在本组没有增加写准的条数。"],
+  replication:["第一次复验 · 47 对","锁定断词更新后再处理 48 对预选论文。1 对下载失败，没有替换。其余 47 对中有 21 对需要逐页重建文字索引。"],
+  new:["首批新论文 · 165 对","包含 46 对 ACL 论文和三批各 32、40、47 对预印本。前 118 对已用于开发，最后 47 对独立检验了断词更新。"],
   acl:["ACL 论文 · 46 对","本轮首次加入的修订论文。含 7 对逐页重建索引和 1 对放宽文件大小限制后取得的论文。"],
   preprint:["预印本 · 32 对","按预设顺序选取 arXivEdits 中的论文，比较第 1 和第 2 版。含 15 对逐页重建索引的论文。"],
   held:["中期复验 · 40 对预印本","断词初版在这组上没有多写准。看过结果后，才增加页码和坐标检查，因此这组仅对断词初版独立。"],
@@ -16,11 +20,12 @@ const sets={
   priorChecks:["早期检查 · 87 例","包括一条有争议的旧样例和修正版。两者保留原编号和各自的预期，不能视作完全独立。"]
 };
 const modes={
-  gamma:["final","gamma"],base:["final","base"],forced:["finalAll","gammaAll"],
-  within:["final","finalAll"],plain:["final","gammaPlain"],earlier:["reader","base"],priorAll:["finalAll","baseAll"]
+  gamma:["rank","gamma"],base:["rank","base"],forced:["rankAll","gammaAll"],
+  within:["rank","rankAll"],plain:["rank","gammaPlain"],earlier:["reader","base"],priorAll:["rankAll","baseAll"],
+  order:["rankAll","finalAll"]
 };
-const names={base:"页渡 · 上一版",final:"页渡 · 自动",gamma:"Gamma · 默认",finalAll:"页渡 · 全收",
-  baseAll:"上一版 · 全收",gammaAll:"Gamma · 全收",gammaPlain:"Gamma · 无提醒",reader:"页渡 · 断词初版"};
+const names={base:"页渡 · 申报时",rank:"页渡 · 自动",gamma:"Gamma · 默认",finalAll:"调整前 · 全收",
+  rankAll:"页渡 · 全收",baseAll:"申报时 · 全收",gammaAll:"Gamma · 全收",gammaPlain:"Gamma · 无提醒",reader:"页渡 · 断词初版"};
 const marks={P:"原样文字",J:"换行断词",E:"文字改写",U:"目标未知",V:"应暂停"};
 const label={"=":"逐字对齐",".":"未写入","#":"导出失败","?":"已写，未定","!":"越过保护",
   P:"少覆盖¹",E:"多覆盖¹",S:"位置偏移¹",p:"少覆盖",e:"多覆盖",s:"位置偏移",d:"位置分离",
@@ -57,12 +62,14 @@ function subset(set){
       return [item];
     });
   }
-  return packet.papers.filter(p=>set==="new" ? ["acl","preprint","held","replication"].includes(p.set)
-    :set==="checks" ? ["breakChecks","topChecks"].includes(p.set) :p.set===set);
+  const groups={new:["acl","preprint","held","replication"],checks:["breakChecks","topChecks"],
+    independent:["replication","further"],complete:["acl","preprint","held","replication","further","older"]};
+  return packet.papers.filter(p=>(groups[set]??[set]).includes(p.set));
 }
 function rowsOf(p){
   return Array.from(p.kinds,(k,i)=>({
-    number:serial(p.index?.[i]??i),kind:k,a:p[methods[0]][i],b:p[methods[1]][i]
+    number:serial(p.index?.[i]??i),kind:k,a:p[methods[0]][i],b:p[methods[1]][i],
+    endDash:!!p.endDash?.includes(i+1),moved:p.moved?.find(([n])=>n===i+1)?.[1]
   }));
 }
 function summary(rows,a,b){
@@ -130,7 +137,7 @@ function showWords(){
         if(text===a)pair.append("　→　");
       }
       pair.lang="en";
-      const ok=p.final[i]==="=";
+      const ok=p.rank[i]==="=";
       line.append(make("code",ref),pair,make("b",ok?"自动写准":"仍待核对",ok?"":"warn"));
       if(cue)line.append(make("small",cue));
       wrap.append(line);
@@ -144,12 +151,14 @@ function showNotes(){
   $("paper").disabled=!paper;
   $("papersNote").textContent=(paperList.length+" 个编号可选。¹ 表示同页字符重合 F1 达到 0.90，仍有偏差。下载包含整组记录。");
   if(!paper)return;
-  for(const {number,kind,a,b} of rowsOf(paper)){
+  for(const {number,kind,a,b,endDash,moved} of rowsOf(paper)){
     if($("diff").checked&&a===b)continue;
     const tr=make("tr");tr.append(make("td",number),make("td",marks[kind]));
-    for(const x of [a,b]){
+    for(const [i,x] of [a,b].entries()){
       const good=x==="="&&kind!=="E",problem=!"=.?".includes(x);
-      tr.append(make("td",label[x],good?"okay":problem?"flag":""));
+      const text=methods[i]==="gamma"&&endDash?label[x]+"（仅行末连字符）":
+        methods[i]==="rankAll"&&moved?label[x]+"（原第 "+moved+" 处）":label[x];
+      tr.append(make("td",text,good?"okay":problem?"flag":""));
     }
     tbody.append(tr);
   }
@@ -162,8 +171,9 @@ function refreshPapers(){
   showNotes();
 }
 function download(){
-  const lines=[["编号","批注","类型",...methods.map(modeText)]];
-  for(const p of visible)for(const x of rowsOf(p))lines.push([p.key,x.number,marks[x.kind],label[x.a],label[x.b]]);
+  const lines=[["编号","批注","类型",...methods.map(modeText),"Gamma 默认仅少行末连字符","页渡新首选的原序号"]];
+  for(const p of visible)for(const x of rowsOf(p))lines.push([p.key,x.number,marks[x.kind],label[x.a],label[x.b],
+    x.endDash?"是":"",x.moved??""]);
   const csv=lines.map(r=>r.join(",")).join("\r\n");
   const file=URL.createObjectURL(new Blob(["\ufeff",csv],{type:"text/csv;charset=utf-8"}));
   const link=make("a");link.href=file;link.download="PageFerry-"+$("set").value+"-"+$("mode").value+".csv";
@@ -171,7 +181,7 @@ function download(){
 }
 function render(){
   const [requested,method]=location.hash.slice(1).split("/");
-  const set=Object.hasOwn(sets,requested)?requested:"replication";
+  const set=Object.hasOwn(sets,requested)?requested:"independent";
   $("set").value=set;visible=subset(set);assert(visible.length>0);
   for(const link of document.querySelectorAll("nav a")){
     if(link.hash==="#"+set)link.setAttribute("aria-current","page");else link.removeAttribute("aria-current");
@@ -181,7 +191,7 @@ function render(){
   }
   const permitted=Array.from($("mode").options).filter(o=>!o.disabled).map(o=>o.value);
   const natural=["breaks","fifth","checks","history","priorChecks"].includes(set)?"base":
-    set==="held"?"earlier":"gamma";
+    set==="held"?"earlier":set==="independent"?"base":"gamma";
   const mode=permitted.includes(method)?method:natural;
   $("mode").value=mode;methods=modes[mode];const [a,b]=methods;
   $("about").textContent=sets[set][1];
@@ -198,6 +208,12 @@ function render(){
   $("failureKey").hidden=!failed;
   $("detail").textContent="逐字对齐要求页码和覆盖字符的顺序、范围完全一致。"+
     (r.primary.near_only+l.primary.near_only?"两边偏差中分别有 "+r.primary.near_only+" 和 "+l.primary.near_only+" 条达到同页 F1 0.90。":"");
+  const omitted=visible.reduce((n,p)=>n+(p.endDash?.length??0),0);
+  const changes=visible.reduce((n,p)=>n+(p.moved?.length??0),0);
+  $("boundary").hidden=(mode!=="gamma"||!omitted)&&mode!=="order";
+  $("boundary").textContent=mode==="order"?
+    "本组有 "+changes+" 条待核对的高亮换了首选位置，含无法判定的条目。原候选仍然保留，自动写入没有变化。":
+    "Gamma 的 "+fmt(l.primary.near_only+l.primary.other)+" 条范围偏差中，"+fmt(omitted)+" 条只少了一个行末连字符。定位原段落时，这类结果通常仍有用。";
   $("paired").textContent="逐条比较，仅"+modeText(a)+"对齐的有 "+fmt(d.gained)+" 条，仅"+
     modeText(b)+"对齐的有 "+fmt(d.lost)+" 条。";
   const warnings=[];
@@ -209,7 +225,7 @@ function render(){
   $("breakSection").hidden=set!=="breaks";
   if(set==="breaks")showWords();
   $("toolA").textContent=names[a];$("toolB").textContent=names[b];
-  $("diff").checked=false;refreshPapers();
+  $("diff").checked=mode==="order"&&visible.some(p=>p[a]!==p[b]);refreshPapers();
   $("results").hidden=false;
 }
 function checked(fn){

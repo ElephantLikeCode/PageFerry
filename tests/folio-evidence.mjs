@@ -2,7 +2,8 @@ import fs from "node:fs";
 import assert from "node:assert/strict";
 import {chromium} from "playwright";
 import {fileURLToPath} from "node:url";
-import {audit} from "../tools/folio-reflow.mjs";
+import {audit,digest} from "../tools/folio-followup.mjs";
+import {createHash} from "node:crypto";
 
 const report=audit();
 const file=new URL("../dist/evidence.html",import.meta.url).href;
@@ -23,6 +24,10 @@ try{
       if(errors.length)throw Error(errors.join("\n").slice(0,330));
       await $("results").waitFor();
       assert(await $("error").isHidden());
+      assert(await page.locator("nav a").evaluateAll(items=>items.every(link=>
+        link.clientHeight-parseFloat(getComputedStyle(link).paddingTop)-
+        parseFloat(getComputedStyle(link).paddingBottom)<1.4*parseFloat(getComputedStyle(link).lineHeight)
+      )),"navigation wraps at "+width);
       const wide=await page.evaluate(()=>[document.documentElement.scrollWidth-innerWidth,
         ...[...document.querySelectorAll("td,th,.word,button,.bar,select")].map(e=>e.scrollWidth-e.clientWidth)]);
       assert(Math.max(...wide)<=1,"overflow at "+width+" "+page.url().split("#").at(-1)+" "+Math.max(...wide));
@@ -30,10 +35,33 @@ try{
     await page.goto(file);
     await rendered();
     const initial=await $("numbers").innerText();
-    assert(initial.includes("947 / 1,188"));
-    assert(initial.includes("1,142 / 1,188"));
-    assert(initial.includes("45范围有偏差")||initial.includes("45 范围有偏差"),initial);
+    assert.equal(createHash("sha256").update(await $("records").textContent()).digest("hex"),digest);
+    assert(initial.includes("1,977 / 2,385"));
+    assert(initial.includes("1,961 / 2,385"));
+    assert.equal(await $("set").inputValue(),"independent");
     await page.screenshot({path:dir+width+".png"});
+    await page.locator("nav a[href='#complete']").click();
+    await page.waitForFunction(()=>document.getElementById("scope").innerText.includes("9,084"));
+    await rendered();
+    assert((await $("boundary").innerText()).includes(report.complete.notes.dashes+" 条只少了"));
+    await $("mode").selectOption("order");
+    await page.waitForFunction(()=>document.getElementById("boundary").textContent.includes("换了首选位置"));
+    assert(await $("diff").isChecked());
+    await $("paper").selectOption("fi08");
+    assert.match(await $("notes").innerText(),/原第 2 处/);
+    assert.match(await $("notes").innerText(),/逐字对齐/);
+    await rendered();
+    const full=page.waitForEvent("download");await $("save").click();
+    const all=await full,save=dir+"order-"+width+".csv";await all.saveAs(save);
+    const data=fs.readFileSync(save,"utf8").trim().split(/\r?\n/);
+    assert.equal(data.length,13586);
+    assert.equal(data.filter(x=>x.split(",")[5]==="是").length,report.complete.notes.dashes);
+    assert.equal(data.slice(1).filter(x=>x.split(",")[6]).length,report.complete.notes.moves.length);
+    assert(data.some(x=>x.startsWith("fi08,0002,")&&x.endsWith(",2")));
+    await page.locator("nav a[href='#older']").click();
+    await page.waitForFunction(()=>document.getElementById("scope").innerText.includes("2,553"));
+    assert.equal(await $("mode").inputValue(),"gamma");
+    await rendered();
     await page.locator("nav a[href='#breaks']").click();
     await page.waitForFunction(()=>document.querySelectorAll(".word").length===9);
     await rendered();
@@ -57,7 +85,7 @@ try{
     await $("set").selectOption("new");
     await page.waitForFunction(()=>document.querySelector("#scope").innerText.includes("5,334"));
     await $("mode").selectOption("forced");
-    await page.waitForFunction(()=>document.querySelector("#numbers").innerText.includes("5,316"));
+    await page.waitForFunction(()=>document.querySelector("#numbers").innerText.includes("5,322"));
     await rendered();
     assert.match(await $("warning").innerText(),/全收/);
     await $("set").selectOption("checks");

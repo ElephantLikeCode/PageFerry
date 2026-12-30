@@ -2,7 +2,7 @@
 
 **[在线体验页渡](https://pageferry.100elephants.top/)**　打开后点「试读这篇论文」，无需登录或安装。PDF 只在你的浏览器中处理。
 
-[看九处断词怎样处理](https://pageferry.100elephants.top/evidence.html#breaks)　[按论文查看复验结果](https://pageferry.100elephants.top/evidence.html#replication)　[查看 165 对论文的完整对比](https://pageferry.100elephants.top/evidence.html#new)
+[看九处断词怎样处理](https://pageferry.100elephants.top/evidence.html#breaks)　[查看 95 对预印本的复验](https://pageferry.100elephants.top/evidence.html#independent)　[查看 270 对论文的完整对比](https://pageferry.100elephants.top/evidence.html#complete)
 
 **换了新版 PDF，旧版上划过的那句话还成立吗？**
 
@@ -31,7 +31,9 @@
 
 一行末尾的 *calibra-* 和下一行开头的 *tion*，怎样确认它们原来属于同一个词？看示例里第 2 条的两种印法。上一版在 32 对论文上留下的 9 条断词中，6 条现在可以自动写准，3 条仍需核对附近文字。全部 1,485 条已知目标中，自动写准数从 1,455 增至 1,461。
 
-另取 165 对公开论文，模拟 8,244 条批注。其中 5,334 条有可逐字形核对的目标。勾选自动迁移后，页渡写准 4,758 条，留下 576 条供复核，已写入的目标中未发现错位。Gamma PDF 默认模式写准 5,086 条，另有 247 条与目标字形不完全一致，1 条未写。两款工具的覆盖率有差距。改写和目标未知的条目单列，不能据此推断所有批注都正确。[复验报告](docs/folio/reflow.zh.md)包括最后 47 对独立检验、已知失败和离线复算方法。
+在 270 对公开论文上模拟了 13,585 条批注。9,084 条有可以逐字形核对的目标，断词更新使自动写准数从 8,216 增至 8,244，另有 839 条待核对，1 条公式范围不完整。Gamma PDF 默认写准 8,637 条，另有 446 条偏差、1 条未写。399 条偏差仅缺一个行末连字符。[追加实验](docs/folio/followup.zh.md)同时报告改写、未知目标和失败记录。
+
+当同一句话有多个可能位置，页渡会比较原文和两端的文字，再把较匹配的一处排在前面。[查看候选变化](https://pageferry.100elephants.top/evidence.html#complete/order)。这一步没有批准任何待办。
 
 ## 在 Desk 稳定版试迁移 360 条
 
