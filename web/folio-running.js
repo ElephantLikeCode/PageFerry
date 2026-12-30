@@ -26,7 +26,7 @@ async function upperSequence(book,number){
 async function confirmedNumberAboveText(a,row,b,y,pair){
   const x=row.from,c=row.choices[0];
   const scope=row.status==="review"&&row.reason==="scope"&&row.risks.length===1&&row.risks[0]==="scope";
-  if(!x||!y||!pair||x.page===y.page||Math.abs(x.page-y.page)>6||
+  if(!x||!y||!pair||x.page===y.page||
      row.type!=="Highlight"||row.choices.length!==1||!c?.exact||
      c.evidence!=="quote"||!(c.context_score>=95)||row.replies?.length||
      (!scope&&(row.risks.length||row.status!=="same"))||!typeEligible(a,row,b,y)||
@@ -36,8 +36,9 @@ async function confirmedNumberAboveText(a,row,b,y,pair){
   // The full caption, number, marked passage and the complete two
   // flanks are checked. A distant formula on a neighbouring leaf
   // need not invalidate the printed number in its separate margin.
-  const clean=(page,t)=>t.start>=128&&t.end+128<=page.text.length&&
-    !uncertainAt(page,{start:t.start-128,end:t.end+128});
+  const flank=Math.abs(x.page-y.page)>6||x.end-x.start<18?144:128;
+  const clean=(page,t)=>t.start>=flank&&t.end+flank<=page.text.length&&
+    !uncertainAt(page,{start:t.start-flank,end:t.end+flank});
   if(!clean(p,x)||!clean(q,y)||!equalView(p,q)||pageLabel(p,0)!==pair[0]||pageLabel(q,0)!==pair[1]||
      !sharedOwner(a,x,b,y,true)||headingConflict(a,x,b,y)||structuredChange(a,row,b,y))return "";
   const one=await upperSequence(a,x.page);

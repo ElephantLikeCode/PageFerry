@@ -221,8 +221,7 @@ pub fn Passage::running_header(
     to < 1 ||
     from > 1699 ||
     to > 1699 ||
-    (from - to).abs() > 6 ||
-    a.last - a.first < 18 ||
+    a.last - a.first < 4 ||
     a.last - a.first > 300 ||
     a.printed() != b.printed() {
     return false
@@ -246,7 +245,13 @@ pub fn Passage::running_header(
     return false
   }
   let n = if u.title == "" { 1 } else { 2 }
-  let flank = 128
+  // Short labels and large moves are admissible only within a longer,
+  // unique span. Never trade a shorter side for a longer opposite side.
+  let flank = if (from - to).abs() > 6 || a.last - a.first < 18 {
+    144
+  } else {
+    128
+  }
   a.first >= a.page.lines[n] + flank &&
   b.first >= b.page.lines[n] + flank &&
   a.frame_ok(b, flank, old, next) &&

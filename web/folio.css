@@ -66,7 +66,11 @@ body:not(.working) .topline,.home{max-width:1160px}
 .textOnly .deskPage .refine{margin-top:12px}
 .folioNote{margin:0 0 14px;font:14px/1.7 var(--ui);overflow-wrap:anywhere;color:var(--muted)}
 .folioNote bdi{font:16px/1.55 var(--print);color:var(--ink)}
-.breakReading{display:block;margin-top:.25em;font-size:13px;text-wrap:pretty}
+.folioNote .otherCitation{font:inherit;color:var(--ink);background:none;padding:.35em .3em;border:0;border-radius:0;text-decoration:underline;text-underline-offset:.2em;white-space:nowrap}
+.folioNote .otherCitation:hover{text-decoration-thickness:2px}
+.folioNote .otherCitation:focus-visible{outline:2px solid currentColor;outline-offset:1px}
+.breakReading{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .88em;margin-top:.25em;font-size:13px}
+.breakReading>span{min-width:0;max-width:100%}
 .breakReading bdi{font-variant-ligatures:none;overflow-wrap:anywhere}
 .indexBreak{display:block;color:var(--ink);font:italic 16px/1.5 var(--print);overflow-wrap:anywhere}
 .indexBreak+.oneLine{color:var(--muted);font-size:14px}

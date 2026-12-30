@@ -362,17 +362,30 @@ pub fn ReflowPage::break_example(
   start : Int32,
   end : Int32,
 ) -> (String, String)? {
+  self.nearest_printed_break(first, last, target, start, end, 72)
+}
+
+///|
+fn ReflowPage::nearest_printed_break(
+  self : ReflowPage,
+  first : Int32,
+  last : Int32,
+  target : ReflowPage,
+  start : Int32,
+  end : Int32,
+  reach : Int32,
+) -> (String, String)? {
   guard self.interval(first, last) is Some((lo, hi)) else { return None }
   guard target.interval(start, end) is Some((a, b)) else { return None }
   if hi - lo != b - a || self.text[lo:hi] != target.text[a:b] {
     return None
   }
-  let mut distance = 73
+  let mut distance = reach + 1
   let mut best = None
   for (page, origin) in [(self, lo), (target, a)] {
     for (offset, _) in page.breaks {
       let delta = offset - origin
-      if delta >= hi - lo + 72 {
+      if delta >= hi - lo + reach {
         break
       }
       let gap = if delta < 0 {

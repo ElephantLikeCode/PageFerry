@@ -1,3 +1,149 @@
+async function measuredCell(book,page,x0,x1,base,em,signal){
+  signal?.throwIfAborted();
+  const {pdf}=await engine(),pg=await book.doc.getPage(page+1),v=pg.getViewport({scale:1});
+  const [x,y]=v.convertToViewportPoint(x0,base);
+  const [right,bottom]=v.convertToViewportPoint(x1,base-em);
+  const sx=64/(right-x),sy=64/(bottom-y);
+  if(!(sx>0&&sx<=36&&sy>0&&sy<=16&&x>=0&&right<=v.width&&y-32/sy>=0&&bottom+64/sy<=v.height))return null;
+  const canvas=document.createElement("canvas");
+  canvas.width=64;canvas.height=160;
+  const ctx=canvas.getContext("2d",{alpha:false,willReadFrequently:true});
+  try{
+    await pg.render({canvas,canvasContext:ctx,viewport:v,transform:[sx,0,0,sy,-x*sx,32-y*sy],
+      annotationMode:pdf.AnnotationMode.DISABLE,background:"rgb(255,255,255)"}).promise;
+    signal?.throwIfAborted();
+    const raw=ctx.getImageData(0,0,64,160).data,mask=new Int32Array(64*160);
+    for(let z=0;z<mask.length;z++){
+      const i=z*4;
+      mask[z]=raw[i]+2*raw[i+1]+raw[i+2]<720?1:0;
+    }
+    return mask;
+  }finally{canvas.width=canvas.height=0}
+}
+
+// A PDF can paint an operator below the reported baseline. Very tall
+// brackets and inline sums have different heights. Find one isolated
+// silhouette on both pages instead of assuming a fixed box. The same
+// test may disprove an accidental hit from the line immediately above.
+async function keepMeasuredMarks(a,b,rows,signal){
+  const large=t=>!!t&&"∑∏∐⋂⋃⋀⋁⨀⨁⊕⊗⨂⨄⨆∫∬∭∮()[]{}⟨⟩".includes(t);
+  const hits=(book,g,s,shape)=>{
+    const z=JSON.parse(book.core.selectGlyphs(g,new Float64Array(shape)));
+    return !z.holes&&!z.missed&&z.used>0&&z.start===s.start&&z.end===s.end;
+  };
+  let allowance=28,work=2300000;
+  for(const row of rows){
+    if(allowance<=0||work<=0)break;
+    const x=row.from,y=chosen(row);
+    if(!x||!y||!row.batch||!row.preselect||row.chosen!==0||row.choices.length!==1||
+       row.type!=="Highlight"||row.status!=="same"||row.manual||row.sameQuadKey||
+       row.transformedQuad||!row.anchored||row.issue||row.strokes||row.patch||row.components||
+       row.replyTo||row.replies?.length||row.brokenEdit||row.paper?.blocked||row.paper?.role||
+       x.tail||x.parts||x.pin||y.tail||y.parts||y.pin||!safeQuad(row.quad)||
+       row.quad.length>48||x.end-x.start<4||x.end-x.start>440||
+       a.failed.length||b.failed.length||b.signed||b.outputUnavailable||
+       a.inkStamps.has(x.page)||b.inkStamps.has(y.page)||a.count+b.count>1200)continue;
+    const p=a.pages[x.page],q=b.pages[y.page];
+    if(!p.offsets||!q.offsets||!equalView(p,q)||p.unit!==q.unit||p.rotation||q.rotation||
+       p.dynamic||q.dynamic||b.existing.some(t=>t.page===y.page)||
+       p.text.length-x.end<6||q.text.length-y.end<6||
+       uncertainAt(p,{...x,end:x.end+6})||uncertainAt(q,{...y,end:y.end+6}))continue;
+    const body=p.text.slice(x.start,x.end),ending=p.text[x.end-1];
+    const after=p.text[x.end],n=row.quad.length-8;
+    if(!large(after)&&!/[∑∏⋃⋂⊕⊗∫√]/u.test(body)&&
+       !(n>0&&/[a-z]/u.test(ending)&&p.lines.includes(x.end)))continue;
+    const cost=p.text.length+q.text.length;
+    if(cost>work||cost>180000)continue;
+    work-=cost;
+    signal?.throwIfAborted();
+    const g=await a.grid(x.page),h=await b.grid(y.page);
+    if(!hits(a,g,x,row.quad))continue;
+    const end=g[(x.end-1)*8+2],right=row.quad[n+2],exact=row.choices[0].exact;
+    const ok=t=>Math.abs(t)*p.unit<=0.04;
+    const elevated=(layout,i)=>layout[8*i+1]-layout[8*i-7]>0.40*layout[8*i+5];
+    let i=x.end,j=y.end,mode=0;
+    if(large(after)&&ok(g[8*i+2]-right)&&elevated(g,i))mode=1;
+    else if(n>0&&ending==="√"&&ok(g[8*x.end-14]-right)&&elevated(g,x.end-1)){
+      mode=3;i--;j--;
+    }else if(n>0&&p.lines.includes(x.end)&&right>end&&
+             right-end>=0.40*g[(x.end-1)*8+5]&&right-end<=0.88*g[(x.end-1)*8+5]&&
+             row.reason==="split_witness"&&ending===q.text[y.end-1]&&/[a-z]/u.test(ending)){
+      mode=4;i--;j--;
+    }else{
+      const raised=[];
+      for(let t=x.start+1;t<x.end-1;t++){
+        if(/[∑∏⋃⋂⊕⊗∫]/u.test(p.text[t])&&elevated(g,t))raised.push(t);
+      }
+      if(raised.length!==1)continue;
+      i=raised[0];j=y.start+i-x.start;mode=2;
+    }
+    if(p.text.slice(i-4,i+6)!==q.text.slice(j-4,j+6)||!validTarget(b,row,y))continue;
+    if(mode!==4&&(!exact||!typeEligible(a,row,b,y)||!elevated(h,j)))continue;
+    const delta=mode===1?1:mode===3?-1:0;
+    const u=delta?{...x,end:x.end+delta}:x,v=delta?{...y,end:y.end+delta}:y;
+    if(delta&&(!validTarget(b,row,v)||!typeEligible(a,{...row,from:u},b,v)||
+       rows.some(r=>r!==row&&r.choices.some(c=>c.to&&spanKey(c.to)===spanKey(v)))))continue;
+    const width=right-end;
+    if(mode===4&&(x.end-x.start<10||y.end-y.start<10||
+       p.text.slice(x.end-9,x.end+6)!==q.text.slice(y.end-9,y.end+6)||
+       p.text[x.end]!==q.text[y.end]||h[8*y.end]<h[j*8+2]+width+0.08*h[j*8+5]))continue;
+    if(mode===1&&(x.end-x.start>200||!p.lines.includes(i)||!q.lines.includes(j)))continue;
+    const initial=quadFrom(b,y,h);
+    if(!initial.length||initial.length>320||!hits(b,h,y,initial))continue;
+    let piece=-1;
+    if(mode===2||mode===3){
+      for(let offset=0;offset<initial.length;offset+=8){
+        if(ok(initial[offset]-h[j*8])&&ok(initial[offset+2]-h[j*8+2])){
+          if(piece!==-1){piece=-1;break}
+          piece=offset;
+        }
+      }
+      if(piece<0)continue;
+    }
+    const measure=(book,page,grid,k)=>{
+      const left=grid[k*8],edge=grid[k*8+2],base=grid[k*8+1],em=grid[k*8+5];
+      return measuredCell(book,page,mode===4?edge:left,mode===4?edge+width:edge,base,em,signal);
+    };
+    allowance--;
+    let oldInk,newInk;
+    try{
+      oldInk=await measure(a,x.page,g,i);
+      newInk=await measure(b,y.page,h,j);
+    }catch{signal?.throwIfAborted();continue}
+    if(!oldInk||!newInk)continue;
+    const patch=citation.measuredStrip(g,h,i,j,new Float64Array(row.quad),p.unit,oldInk,newInk,mode);
+    if(patch.length!==8)continue;
+    const output=[...initial];
+    if(mode===2)output.splice(piece,8,...patch);
+    else if(mode===3)output.splice(piece,8);
+    else if(mode===4){
+      // A separate quad containing only ink is unreadable in a text
+      // layer. Join it only to a single, independently isolated cell.
+      const last=output.length-8,edge=h[j*8+2];
+      if(!ok(output[last]-h[j*8])||!ok(output[last+2]-edge)||
+         !ok(output[last+4]-h[j*8])||!ok(output[last+6]-edge)||
+         !ok(output[last+1]-output[last+3])||!ok(output[last+5]-output[last+7])||
+         patch[1]>output[last+1]||patch[5]<output[last+5]-0.2*h[j*8+5])continue;
+      output[last+2]=output[last+6]=patch[2];
+      output[last+5]=output[last+7]=Math.min(output[last+5],patch[5]);
+    }
+    else output.push(...patch);
+    if(!safeQuad(output)||!checkQuads(b,v,output)||!inBounds(q,output))continue;
+    if(!hits(b,h,v,output)){
+      if(mode===3||mode===4)continue;
+      const calibrated=h.slice();
+      calibrated[8*j+6]=0;calibrated[8*j+7]=-1;
+      if(!hits(b,calibrated,v,output))continue;
+    }
+    if(delta){
+      row.from=u;
+      row.choices[0]={...row.choices[0],to:v};
+    }
+    row.measuredEdge=mode;
+    row.transformedQuad={key:spanKey(v),q:output};
+  }
+}
+
 // Preserve an old painted edge when reconstruction would shorten its
 // line. The decision to export has already been made by the review gate.
 async function keepPrintedEdges(a,b,rows,signal){

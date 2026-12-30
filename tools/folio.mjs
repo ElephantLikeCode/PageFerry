@@ -11,7 +11,7 @@ import assert from "node:assert/strict";
 const root=fileURLToPath(new URL("../",import.meta.url));
 const sha=v=>createHash("sha256").update(v).digest("hex");
 const read=f=>fs.readFileSync(path.join(root,f),"utf8").replace(/\r\n/g,"\n");
-const js=["folio","folio-guards","folio-edges","folio-reprint","folio-lines","folio-reflow","folio-targets","folio-running"].map(f=>read("web/"+f+".js")).join("\n");
+const js=["folio","folio-guards","folio-edges","folio-reprint","folio-lines","folio-reflow","folio-targets","folio-running","folio-copies"].map(f=>read("web/"+f+".js")).join("\n");
 const bridge=read("_build/js/release/build/bridge/folio/folio.js");
 assert(bridge.includes("pageSeries")&&bridge.includes("concordance")&&!bridge.includes("</script")&&!js.includes("</script"));
 const encoded=gzipSync(bridge,{level:9}).toString("base64");
@@ -93,7 +93,7 @@ for(const [dir,src,pin] of [
     '      fact.equivalent=true;top.evidence=row.reason=fact.reason="retained_hyphen";',
     '    }'].join("\n"));
   const keep="  await keepMatchedQuads(a,b,rows,signal);";
-  one(keep,keep+"\n  await keepLigatureEdges(a,b,rows,signal);\n  await keepPrintedEdges(a,b,rows,signal);\n  await keepTranslatedEdges(a,b,rows,signal);\n  await keepFinalOperators(a,b,rows,signal);\n  await checkFinalSymbol(a,rows,signal);");
+  one(keep,keep+"\n  await keepLigatureEdges(a,b,rows,signal);\n  await keepPrintedEdges(a,b,rows,signal);\n  await keepTranslatedEdges(a,b,rows,signal);\n  await keepFinalOperators(a,b,rows,signal);\n  await keepMeasuredMarks(a,b,rows,signal);\n  await checkFinalSymbol(a,rows,signal);\n  separateQuotations(a,b,rows);");
   const invalid='Error("这段文字的坐标无效，请改选清楚的文字。")';
   one(invalid,'Object.assign('+invalid+',{code:"folio_invalid_quad"})');
   const fields="  await findEditedFields(a,b,rows,signal);";
@@ -164,7 +164,7 @@ for(const [dir,src,pin] of [
       'function readingTitle(r,reason){',
       '  if(pageNumberClue(r))return "核对原段落";',
       '  if(originalCandidate(r)&&reason==="retained_hyphen")return "保留了连字符";',
-      '  if(originalCandidate(r)&&reason==="symbol_boundary")return "核对公式末尾";',
+      '  if(originalCandidate(r)&&reason==="parallel_quote")return "有两段文字相同";\n  if(originalCandidate(r)&&reason==="symbol_boundary")return "核对公式末尾";',
       '  if(!r.manual&&!r.action&&r.choices?.[0]?.readingChoice&&r.chosen<=0)return r.choices[0].readingChoice==="edge"?"核对高亮的边界":"同一句话，先核对前后文";',
       '  if(contextualRow(r)!==r)return "断词附近有改动";',
       '  if(originalCandidate(r)&&r.status==="same"&&["split_witness","family_witness"].includes(reason))return "断行位置不同";',
@@ -174,13 +174,13 @@ for(const [dir,src,pin] of [
       'function readingHint(r,reason,signals) {',
       '  if(pageNumberClue(r))return "打开整页，确认这条笔记仍属于同一段。";',
       '  if(originalCandidate(r)&&reason==="retained_hyphen")return "点“整页”查看换行前后的高亮。";',
-      '  if(originalCandidate(r)&&reason==="symbol_boundary")return "先看整页。若有遗漏，请在新版重选，或先跳过。";',
+      '  if(originalCandidate(r)&&reason==="parallel_quote")return "请核对两处的标题与段落，选择笔记所指的位置。";\n  if(originalCandidate(r)&&reason==="symbol_boundary")return "先看整页。若有遗漏，请在新版重选，或先跳过。";',
       '  if(!r.manual&&!r.action&&r.choices?.[0]?.readingChoice&&r.chosen<=0)return "请看原页。确认前不会写入。";',
       '  if(contextualRow(r)!==r)return "下划线内是选区，旁边的文字仅供核对。";',
       '  if(originalCandidate(r)&&r.status==="same"&&["split_witness","family_witness"].includes(reason))return "在“整页”里查看高亮是否覆盖原词。";'
     ].join("\n"));
     one('const type=c.evidence==="edited_box"', 'const type=c.readingChoice==="edge"?"原范围":c.readingChoice==="flanks"?"两侧相符":c.evidence==="edited_box"');
-    one('function annotatedDiff(r){','function annotatedDiff(r,reading=false){\n  const sourceRow=r;r=contextualRow(r);');
+    one('function annotatedDiff(r){','function annotatedDiff(r,reading=false){\n  const sourceRow=r;r=reading?quotationReading(r):contextualRow(r);');
     one('const [was,now,signals]=annotatedDiff(row);\n  const explanation=',
         'const [was,now,signals]=annotatedDiff(row,true);\n  const explanation=');
     one('    const line=i=>head[i]+"<br>… <u>"+body[i]+"</u>";',[

@@ -27,6 +27,7 @@ pub(all) enum Evidence {
   WordFamily
   RetainedHyphen
   SymbolBoundary
+  ParallelQuote
 }
 
 ///|
@@ -54,6 +55,7 @@ pub fn evidence(
     "split_witness" => Some(DiscretionaryBreak)
     "family_witness" => Some(WordFamily)
     "retained_hyphen" => Some(RetainedHyphen)
+    "parallel_quote" => Some(ParallelQuote)
     "symbol_boundary" => Some(SymbolBoundary)
     _ => None
   }
@@ -86,6 +88,8 @@ pub fn Evidence::message(self : Evidence) -> String {
       "选区附近有行末断字。核对了原词拼写、上下文和换行处的字形位置。"
     RetainedHyphen =>
       "两版都有带连字符的完整拼写。换行的位置变了，连字符保留。"
+    ParallelQuote =>
+      "另一页也有这段文字，前后文更接近旧版。可能是原文与引文并存，请核对两处各自的来源。"
     SymbolBoundary =>
       "旧版的划线伸到了下一个符号，候选位置可能少选了它。请对照两页的公式。"
     WordFamily =>

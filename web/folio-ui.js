@@ -47,6 +47,18 @@ function numericVariants(container){
   }
   for(const mark of container.querySelectorAll(".excerpt mark,.indexPassage mark"))expand(mark);
 }
+const pendingBooks=new WeakMap();
+function pendingWord(r){
+  const x=r.from,y=chosen(r);
+  if(!["scope","surrounding","slot","heading_change"].includes(r.reason)||
+     !["review","changed"].includes(r.status)||!x||!y||r.issue||r.strokes||
+     !r.anchored||r.type!=="Highlight"||r.patch||x.parts||y.parts||x.tail||
+     y.tail||x.pin||y.pin||project.a.count+project.b.count>1200)return [];
+  const {a,b}=project,p=a.pages[x.page],q=b.pages[y.page];
+  if(!p?.offsets||!q?.offsets||!nearbyDash(p,x)&&!nearbyDash(q,y))return [];
+  return citation.pendingBreak(wrapPage(a,x.page,pendingBooks),x.start,x.end,
+    wrapPage(b,y.page,pendingBooks),y.start,y.end);
+}
 function shownBreak(r){
   if(!r||!originalCandidate(r))return [];
   if(r.choices[0].evidence==="retained_hyphen"){
@@ -60,11 +72,37 @@ function shownBreak(r){
     return left?[printed,straight]:[straight,printed];
   }
   if(!["family_witness","split_witness","wrap_location"].includes(r.choices[0].evidence)&&
-     contextualRow(r)===r)return [];
+     contextualRow(r)===r)return pendingWord(r);
   const {a,b}=project,x=r.from,y=chosen(r);
   if(!x||!y||x.pin||y.pin||x.tail||y.tail||x.parts||y.parts)return [];
   return citation.wrapExample(wrapPage(a,x.page),x.start,x.end,
     wrapPage(b,y.page),y.start,y.end);
+}
+// Select a candidate for viewing only. The reader still has to confirm.
+// Key both locations to spans, not list indices which a manual edit may
+// have invalidated. Never change a previous decision by clicking this.
+function pairedCitation(r){
+  if(r?.reason!=="parallel_quote"||r.action||r.quotedSpans?.length!==2||
+     !chosen(r)||r.choices[r.chosen]?.evidence==="manual")return -1;
+  const i=r.quotedSpans.indexOf(spanKey(chosen(r)));
+  if(i<0)return -1;
+  return r.choices.findIndex(c=>c.to&&c.exact&&c.evidence!=="manual"&&
+    spanKey(c.to)===r.quotedSpans[1-i]);
+}
+// Add a comparable window in the text view only. Do not persist it
+// as an edit to the note or as evidence for an automatic decision.
+function quotationReading(r){
+  const i=pairedCitation(r);
+  if(i<0)return contextualRow(r);
+  const a=r.from,keys=r.quotedSpans;
+  const spans=keys.map(k=>r.choices.find(c=>c.to&&spanKey(c.to)===k)?.to);
+  if(!a||!spans[0]||!spans[1])return r;
+  const passage=t=>printSpan(project.b.pages[t.page],t);
+  const w=citation.quotationWindows(printSpan(project.a.pages[a.page],a),passage(spans[0]),passage(spans[1]));
+  if(w.length!==6)return r;
+  const k=spanKey(chosen(r))===keys[0]?2:4;
+  return {...r,manual:false,frame:{start:w[0],end:w[1]},
+    choices:r.choices.map((c,j)=>j===r.chosen?{...c,frame:{start:w[k],end:w[k+1]}}:c)};
 }
 function showFolioEvidence(container){
   markVariantCounts(container);
@@ -73,7 +111,10 @@ function showFolioEvidence(container){
   const r=rowAt(),words=shownBreak(r);
   const evidence=r&&originalCandidate(r)&&r.choices[0].evidence;
   const reading=r&&!r.manual&&!r.action&&r.chosen<=0&&r.choices[0]?.readingChoice;
-  const msg=r&&originalCandidate(r)&&["retained_hyphen","symbol_boundary"].includes(r.reason)?folioEvidence(r):
+  const other=pairedCitation(r);
+  const msg=other>=0?
+    "新版有两处引文相同，请核对前后文。":
+    r&&originalCandidate(r)&&["retained_hyphen","symbol_boundary","parallel_quote"].includes(r.reason)?folioEvidence(r):
     r&&pageNumberClue(r)?
     "两版各有连续三页的首行数字与页码一致。请核对下划线处的上下文。":
     reading==="edge"?
@@ -92,16 +133,32 @@ function showFolioEvidence(container){
   if(!msg)return;
   const p=document.createElement("p");
   p.className="folioNote";p.textContent=msg;
-  if(words.length===2){
+  if(other>=0){
+    const here=chosen(r).page+1,there=r.choices[other].to.page+1;
+    const link=document.createElement("button");
+    link.className="otherCitation";link.type="button";
+    link.textContent="对照第 "+there+" 页";
+    link.onclick=()=>{
+      if(rowAt()===r&&pairedCitation(r)===other){
+        selectAlternate(other);
+        document.querySelector("#focus .otherCitation")?.focus({preventScroll:true});
+      }
+    };
+    p.append("　当前第 "+here+" 页 ",link);
+  }else if(words.length===2){
     const line=document.createElement("span");
     line.className="breakReading";
     for(const [i,text] of Array.from(words).entries()){
       const part=document.createElement("bdi");
       part.dir="ltr";
       part.textContent=text;
-      line.append(i?"　新版 ":"旧版 ",part);
+      const side=document.createElement("span");
+      side.append(i?"新版 ":"旧版 ",part);
+      line.append(side);
     }
-    line.append("　↵ 表示换行");
+    const key=document.createElement("span");
+    key.textContent="↵ 表示换行";
+    line.append(key);
     p.append(line);
   }else if(r.folioWitness){
     p.append(document.createElement("br"));

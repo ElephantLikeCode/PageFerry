@@ -141,7 +141,25 @@ export function verifyBuild(){
   for(const field of ["grade","runner"])assert.equal(transfer[field],ink[field]);
   assert.deepEqual(Object.keys(ink.sources),Object.keys(draft.sources));
   assert.deepEqual(Object.keys(ink.sources).filter(n=>ink.sources[n]!==draft.sources[n]),["citation/operator.mbt"]);
-  const active=qa===ink.qa?ink:qa===draft.qa?draft:qa===last.qa?last:qa===newer.qa?newer:dist===view.dist?
+  const pressPath="tests/benchmark/folio-press-lock.json";
+  assert.equal(sha(pressPath),"2e46afa1faf0adbb9333cd1ff8f98f80e56349d5523823fcb2f9e485739abba4");
+  const press=json(pressPath);
+  assert.equal(press.previous,sha(saved));
+  assert.equal(press.anchor,ink.qa);
+  for(const k of ["grade","runner","public"])assert.equal(press[k],ink[k]);
+  for(const name of Object.keys(ink.sources))assert(Object.hasOwn(press.sources,name));
+  for(const [name,hash] of Object.entries(press.benchmark)){
+    assert.match(name,/^[a-z_]+\.(?:mjs|py)$/);
+    assert.equal(sha("tests/benchmark/"+name),hash,name);
+  }
+  const replyPath="tests/benchmark/folio-reply-lock.json";
+  assert.equal(sha(replyPath),"bfeec57f0eea6c533ebd9195fe434f79cad0705155739b42fb8bc525cfebc289");
+  const sample=json(replyPath);
+  assert.equal(sample.press,sha(pressPath));
+  assert.equal(sample.base,press.dist);
+  assert.equal(sample.alignment,press.alignment);
+  const active=dist===sample.dist?{...press,dist,sources:{...press.sources,...sample.sources}}:
+    qa===press.qa?press:qa===ink.qa?ink:qa===draft.qa?draft:qa===last.qa?last:qa===newer.qa?newer:dist===view.dist?
     {...transfer,dist,sources:{...transfer.sources,...view.sources}}:transfer;
   for (const [name, hash] of Object.entries(active.sources)) {
     assert.match(name,/^(?:bridge\/folio|citation|tools|web)\/[a-z0-9_-]+\.(?:mjs|js|mbt|css)$/);
