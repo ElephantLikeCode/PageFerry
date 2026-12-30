@@ -21,6 +21,12 @@ const revision=sealed("docs/folio/revisions.json","5f1abc8a78b16f75b2a71f196565a
 const passages=sealed("tests/benchmark/folio-passages-lock.json","189bbcd9e461a3d01ff3f6ce5b8d1c3c180727aa8bf1610418abac3bd71944f8");
 assert.equal(passages.format,"pageferry-passages-1");
 for(const [name,h]of Object.entries(passages.sources))assert.equal(sha(raw(name)),h,name);
+const view=sealed("tests/benchmark/folio-window-lock.json","c35b2d0879f3225f439d487b3c3d56dd21ee5447e4145fbeb890c7dc25c9f7cc");
+assert.equal(view.format,"pageferry-window-1");
+assert.equal(view.parent,sha(raw("tests/benchmark/folio-passages-lock.json")));
+assert.equal(view.previous,passages.reader);
+assert.equal(view.alignment,passages.alignment);
+for(const [name,h]of Object.entries(view.sources))assert.equal(sha(raw(name)),h,name);
 const build=sealed("tests/benchmark/folio-reader-lock.json","1381030c410dea32347df2d75d29ac828f5d6e915d899c6d0181697a19e5c050");
 assert.equal(passages.previous,sha(raw("tests/benchmark/folio-reader-lock.json")));
 assert.equal(passages.base,build.dist);
@@ -166,6 +172,7 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
   if(args.includes("--bundles")){
     assert.equal(verifyBuild().dist,build.dist);
     assert.equal(sha(raw("dist/current/PageFerry-Folio.html")),passages.reader);
+    assert.equal(sha(raw("dist/reader/PageFerry-Folio.html")),view.reader);
     assert.equal(sha(raw("qa/PageFerry-Marks.html")),build.qa);
   }
   const all=audit();

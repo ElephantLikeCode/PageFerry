@@ -1,0 +1,24 @@
+{
+  "alignment": "f3b5580ee1a6505a3f6065a29b0e05d2bd5253d6a23b152c496a6dd38ad55c9a",
+  "format": "pageferry-window-1",
+  "logic": "e6264da2e2faabef708b16a7c467da5202ea86ff335bb62a4ce2cdeede64caf7",
+  "parent": "189bbcd9e461a3d01ff3f6ce5b8d1c3c180727aa8bf1610418abac3bd71944f8",
+  "previous": "0abd2739737a9f5a49caef50b63978ed1691b855102b3f64a1f61de8fbb5978a",
+  "reader": "5f9aff27d0fbc7bb6e2064e269d74af791071945bc79d2ca026e02aeb3a032ca",
+  "samples": [
+    "b2e92abca4cffaead5c46aeb0f90fa80efb282c5975f29edde47b64cecd79743",
+    "b27550beb27451045ad94b34440a7c56ef3e26ba043faf39a9265cf36319de24"
+  ],
+  "sources": {
+    "bridge/frames/frame.mbt": "826ffacd093905f51f405a86f4e86a7546376ef658d975aff0afa297f84ae1db",
+    "bridge/frames/moon.pkg": "a893d7676ef3be87026060bf7226f541f2b9d07aeaa93e488d9708a4ad45dc10",
+    "proofread/frame.mbt": "779a9ade0ca0c4579fdccde5b2aec9eba6c4c884e12268c2a27d15d3013fb25e",
+    "proofread/frame_wbtest.mbt": "cbad1b203e2091ccd9dcae0d40b1eda5a95bee849f677bf83dac8cb22f452353",
+    "tests/benchmark/folio-panel-review.mjs": "e460919b1473aebf3d2b499d0b736fca745c3633c9388bb78305ef4d0486af63",
+    "tests/folio-window.mjs": "9176200b988e9f313bc4436d262bafe842d9bd6d731da050bff4cce59d548fe9",
+    "tools/folio-equation.mjs": "044ae527340d34173f4d96718dfdf11db55f0f6ed999edf1fd37b313d824e433",
+    "tools/folio-window.mjs": "f00aaf82578125661235e0d0c7a2b0f80d4dee683b7e9e1083086d58d47e802c",
+    "web/folio-window.css": "c3a7dc9452b9b7d61c5886e26e55ce6b76db736fbb6b0baedcfad604cf71d579",
+    "web/folio-window.js": "2414299357e5a01753bd074096ea42509230fb68d6c7fc66b720c2e7d9cc4743"
+  }
+}
