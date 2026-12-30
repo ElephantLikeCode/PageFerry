@@ -90,7 +90,7 @@ for(const [dir,src,pin] of [
     '      fact.equivalent=true;row.reason=fact.reason="reset_type";',
     '    }'].join("\n"));
   const keep="  await keepMatchedQuads(a,b,rows,signal);";
-  one(keep,keep+"\n  await keepLigatureEdges(a,b,rows,signal);\n  await keepPrintedEdges(a,b,rows,signal);");
+  one(keep,keep+"\n  await keepLigatureEdges(a,b,rows,signal);\n  await keepPrintedEdges(a,b,rows,signal);\n  await keepTranslatedEdges(a,b,rows,signal);");
   const invalid='Error("这段文字的坐标无效，请改选清楚的文字。")';
   one(invalid,'Object.assign('+invalid+',{code:"folio_invalid_quad"})');
   const fields="  await findEditedFields(a,b,rows,signal);";

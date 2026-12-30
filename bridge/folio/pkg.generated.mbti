@@ -133,6 +133,8 @@ pub fn suggest_wrap(@citation.ReflowPage?, Int32, Int32, @citation.ReflowPage?) 
 
 pub fn suggest_wrap_page(@citation.ReflowPage?, Int32, Int32, @citation.SpellingBook?) -> Int32
 
+pub fn translate_highlight(FixedArray[Double], FixedArray[Double], Int32, Int32, Int32, FixedArray[Double], FixedArray[Double], Double) -> FixedArray[Double]
+
 pub fn type_frame(@citation.Passage?, @citation.Passage?, @citation.PassageIndex, @citation.PassageIndex) -> Bool
 
 pub fn unique(@citation.PassageIndex, String) -> Bool
