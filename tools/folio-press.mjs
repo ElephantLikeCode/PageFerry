@@ -21,8 +21,8 @@ assert.equal(build.alignment,patch.alignment);
 assert.deepEqual(build.plans,patch.plans);
 for(const [file,seal] of [["hyphens",patch.letters],["omissions",patch.omissions]]){
   const src=raw("tests/benchmark/folio_"+file+".py").toString("utf8");
-  assert(src.includes("hijklmnopqr]"));
-  assert.equal(sha(src.replace("hijklmnopqr]","hijklmnop]")),seal);
+  assert(src.includes("hijklmnopqrs]"));
+  assert.equal(sha(src.replace("hijklmnopqrs]","hijklmnop]")),seal);
 }
 assert.deepEqual(patch.readers,{...prior.readers,peer:build.qa});
 assert.deepEqual(patch.checked,[prior.papers.length,prior.papers.reduce((n,p)=>n+p.kinds.length,0)]);
@@ -156,7 +156,11 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
       assert.equal(checked.peer,build.qa);
       if(checked.proof){
         const path="tests/benchmark/folio-proof-lock.json";
-        assert.equal(checked.previous,sha(raw(path)));
+        if(checked.pages){
+          const child="tests/benchmark/folio-quotation-lock.json";
+          assert.equal(checked.previous,sha(raw(child)));
+          assert.equal(JSON.parse(raw(child)).previous,sha(raw(path)));
+        }else assert.equal(checked.previous,sha(raw(path)));
         assert.equal(JSON.parse(raw(path)).previous,sha(lock));
       }else assert.equal(checked.previous,sha(lock));
     }

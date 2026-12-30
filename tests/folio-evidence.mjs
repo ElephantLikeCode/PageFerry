@@ -2,7 +2,7 @@ import fs from "node:fs";
 import assert from "node:assert/strict";
 import {chromium} from "playwright";
 import {fileURLToPath} from "node:url";
-import {audit,digest,groups} from "../tools/folio-quotation.mjs";
+import {audit,digest,groups} from "../tools/folio-margin.mjs";
 import {createHash} from "node:crypto";
 
 const report=audit();
@@ -42,21 +42,37 @@ try{
     assert.equal(groups.retest.length,550);
     assert.equal(groups.referees.length,72);
     assert.equal(groups.follow.length,72+groups.findings.length);
-    assert.equal(groups.overall.length,550+groups.follow.length);
-    for(const field of ["pages","gamma"]){
-      const value=report.follow[field].right.primary;
+    assert.equal(groups.prior.length,550+groups.follow.length);
+    assert.equal(groups.proceedings.length,97);
+    assert.equal(groups.overall.length,groups.prior.length+groups.proceedings.length);
+    for(const field of ["margin","gamma"]){
+      const value=report.proceedings[field].right.primary;
       assert(initial.includes(value.exact.toLocaleString("en-US")+" / "+value.count.toLocaleString("en-US")),field);
     }
-    assert.equal(await $("set").inputValue(),"follow");
+    assert.equal(await $("set").inputValue(),"proceedings");
     assert.equal(await $("mode").inputValue(),"gamma");
     assert.match(await $("papersCount").innerText(),/按论文看/);
-    assert.match(await $("example").locator("a").getAttribute("href"),/PageFerry-Folio\.html#reply$/);
+    assert(await $("slipExample").isVisible());
+    assert.match(await $("slipExample").locator("a").getAttribute("href"),/PageFerry-Folio\.html#slips$/);
     await page.screenshot({path:dir+width+".png"});
+    await $("set").selectOption("conferenceWords");
+    await page.waitForFunction(()=>document.getElementById("mode").value==="within");
+    await rendered();
+    for(const field of ["margin","marginAll"]){
+      const t=report.conferenceWords[field].right.primary;
+      assert((await $("numbers").innerText()).includes(t.exact+" / "+t.count));
+    }
+    await page.evaluate(()=>{location.hash="prior/paragraph"});
+    await page.waitForFunction(()=>document.getElementById("mode").value==="paragraph");
+    await rendered();
+    await $("paper").selectOption("fr02");
+    assert.match(await $("notes").innerText(),/0019.*逐字对齐（选区下沿）/);
     await page.locator("nav a[href='#overall']").click();
     await page.waitForFunction(()=>document.getElementById("about").innerText.includes("对 ACL 论文"));
     assert.equal(await $("set").inputValue(),"overall");
     await rendered();
     assert(await $("jointReview").isVisible());
+    assert.match(await $("example").locator("a").getAttribute("href"),/PageFerry-Folio\.html#reply$/);
     const t=report.overall.notes.together;
     assert((await $("jointIntro").innerText()).includes(t.marks+" 条"));
     assert.match(await $("jointReview").locator("a").getAttribute("href"),/PageFerry-Folio\.html#together$/);
@@ -94,7 +110,7 @@ try{
     const temp=dir+"journal-"+width+".csv";await(await review).saveAs(temp);
     const entries=fs.readFileSync(temp,"utf8").trim().split(/\r?\n/);
     assert.equal(entries.length,1259);
-    assert(entries.every(x=>x.split(",").length===14));
+    assert(entries.every(x=>x.split(",").length===15));
     assert(entries.some(x=>x.startsWith("fn23,0048,")&&x.split(",")[10]==="重复引文"));
     await $("set").selectOption("combined");
     await page.waitForFunction(()=>document.getElementById("scope").innerText.includes("12,181"));
@@ -113,7 +129,7 @@ try{
     await page.locator("nav a[href='#ink']").click();
     await page.waitForFunction(()=>document.getElementById("mode").value==="published");
     await rendered();
-    assert((await $("numbers").innerText()).includes(report.ink.pages.right.primary.exact+" / 252"));
+    assert((await $("numbers").innerText()).includes(report.ink.margin.right.primary.exact+" / 252"));
     assert.match(await $("numbers").innerText(),/108 \/ 252/);
     await $("mode").selectOption("amendment");
     await page.waitForFunction(()=>document.getElementById("numbers").innerText.includes("123 / 252"));
@@ -167,7 +183,7 @@ try{
     await rendered();
     await $("set").selectOption("joined");
     await page.waitForFunction(()=>document.getElementById("scope").textContent.startsWith("276 条"));
-    assert.match(await $("numbers").innerText(),/41 \/ 276/);
+    assert.match(await $("numbers").innerText(),/42 \/ 276/);
     await rendered();
     await $("set").selectOption("older");
     await page.waitForFunction(()=>document.getElementById("scope").innerText.includes("2,553"));
@@ -225,7 +241,7 @@ try{
             assert(await $("empty").isVisible());
           }
           if(group!=="breaks"){
-            const n=report[group].pages.right.primary.count.toLocaleString("en-US");
+            const n=report[group].margin.right.primary.count.toLocaleString("en-US");
             assert((await $("scope").innerText()).includes(n+" 条"),group+" "+m);
           }
         }

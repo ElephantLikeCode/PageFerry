@@ -21,8 +21,11 @@ assert.equal(build.peer,prior.readers.peer);
 assert.equal(build.alignment,patch.alignment);
 assert.deepEqual(patch.plans,{...build.plans,findings:"b84ddab6750a2d5d97cd42558b366d8d1ac7dd7875041b0fcc0e0a5a5c25c2a3"});
 assert.equal(sha(raw("tests/benchmark/folio_findings.py")),"ca6659ed770ac6ca4899135f18047ab74ea5145de5876ec0f6999429b698bcd7");
-assert.equal(patch.letters,sha(raw("tests/benchmark/folio_hyphens.py")));
-assert.equal(patch.omissions,sha(raw("tests/benchmark/folio_omissions.py")));
+for(const [file,pin]of [["folio_hyphens.py",patch.letters],["folio_omissions.py",patch.omissions]]){
+  const text=raw("tests/benchmark/"+file).toString("utf8");
+  assert.equal(text.split("hijklmnopqrs]").length,2);
+  assert.equal(sha(text.replace("hijklmnopqrs]","hijklmnopqr]")),pin);
+}
 assert.deepEqual(patch.readers,{...prior.readers,proof:build.qa});
 assert.deepEqual(patch.checked,[prior.papers.length,prior.papers.reduce((n,p)=>n+p.kinds.length,0)]);
 const changes=new Map(patch.edits.map(([key,seal,edits])=>[key,{seal,edits}]));
@@ -186,7 +189,11 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
     if(checked.qa===build.qa)assert.equal(checked.alignment,build.alignment);
     else{
       assert.equal(checked.proof,build.qa);
-      assert.equal(checked.previous,sha(lock));
+      if(checked.pages){
+        const path="tests/benchmark/folio-quotation-lock.json";
+        assert.equal(checked.previous,sha(raw(path)));
+        assert.equal(JSON.parse(raw(path)).previous,sha(lock));
+      }else assert.equal(checked.previous,sha(lock));
     }
   }
   const all=audit();

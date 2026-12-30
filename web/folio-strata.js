@@ -10,7 +10,7 @@ export function hyphenPapers(papers,name){
     if(!index.length)continue;
     const item={key:p.key,set:p.set,index};
     for(const [field,s]of Object.entries(p)){
-      if(field==="kinds"||/^(?:base|final|rank|lift|reader|gamma|anchor|draft|peer|proof|pages)(?:Plain|Top|All)?$/.test(field)){
+      if(field==="kinds"||/^(?:base|final|rank|lift|reader|gamma|anchor|draft|peer|proof|pages|margin)(?:Plain|Top|All)?$/.test(field)){
         item[field]=index.map(i=>s[i]).join("");
       }
     }
@@ -23,6 +23,7 @@ export function hyphenPapers(papers,name){
     if(p.upgrades)item.upgrades=p.upgrades.map(([n,v])=>[map(n),v]).filter(([n])=>n>0);
     if(p.proofChanges)item.proofChanges=p.proofChanges.map(([n,v])=>[map(n),v]).filter(([n])=>n>0);
     if(p.reordered)item.reordered=p.reordered.map(([n,v])=>[map(n),v]).filter(([n])=>n>0);
+    if(p.marginChanges)item.marginChanges=p.marginChanges.map(([n,v])=>[map(n),v]).filter(([n])=>n>0);
     output.push(item);
   }
   return output;
@@ -39,7 +40,7 @@ export function inkPapers(papers,name){
     if(!index.length)continue;
     const item={key:p.key,parent:p.parent,set:p.set,index};
     for(const [field,s]of Object.entries(p)){
-      if(field==="kinds"||field==="strata"||/^(?:lift|draft|anchor|gamma|peer|proof|pages)(?:Plain|Top|All)?$/.test(field)){
+      if(field==="kinds"||field==="strata"||/^(?:lift|draft|anchor|gamma|peer|proof|pages|margin)(?:Plain|Top|All)?$/.test(field)){
         item[field]=index.map(i=>s[i]).join("");
       }
     }
@@ -50,6 +51,7 @@ export function inkPapers(papers,name){
     if(p.upgrades)item.upgrades=p.upgrades.map(([n,v])=>[index.indexOf(n-1)+1,v]).filter(([n])=>n>0);
     if(p.proofChanges)item.proofChanges=p.proofChanges.map(([n,v])=>[index.indexOf(n-1)+1,v]).filter(([n])=>n>0);
     if(p.reordered)item.reordered=p.reordered.map(([n,v])=>[index.indexOf(n-1)+1,v]).filter(([n])=>n>0);
+    if(p.marginChanges)item.marginChanges=p.marginChanges.map(([n,v])=>[index.indexOf(n-1)+1,v]).filter(([n])=>n>0);
     out.push(item);
   }
   return out;

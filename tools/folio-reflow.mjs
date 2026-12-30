@@ -111,12 +111,12 @@ verifyPacket();
 
 // The two new sample prefixes extend a file-name whitelist. Verify
 // the exact original algorithm, allowing only those two extra letters.
-function registeredScript(name){
+function registeredScript(name,prior="hijklmnop]"){
   const path="tests/benchmark/"+name;
   if(name!=="folio_rectangles.py"&&name!=="folio_witness.py")return sha(path);
   const source=raw(path).toString("utf8");
-  assert.equal(source.split("hijklmnopqr]").length,2);
-  return createHash("sha256").update(source.replace("hijklmnopqr]","hijklmnop]")).digest("hex");
+  assert.equal(source.split("hijklmnopqrs]").length,2);
+  return createHash("sha256").update(source.replace("hijklmnopqrs]",prior)).digest("hex");
 }
 
 export function verifyBuild(){
@@ -189,9 +189,20 @@ export function verifyBuild(){
   for(const name of Object.keys(proof.sources))assert(Object.hasOwn(pages.sources,name));
   for(const [name,hash] of Object.entries(pages.benchmark)){
     assert.match(name,/^[a-z_]+\.(?:mjs|py)$/);
+    assert.equal(registeredScript(name,"hijklmnopqr]"),hash,name);
+  }
+  const marginPath="tests/benchmark/folio-margin-lock.json";
+  assert.equal(sha(marginPath),"4169e1a7c235d38ed1894bedc270d0052093aeb8fbd86a30c8170c1be60df3f9");
+  const margin=json(marginPath);
+  assert.equal(margin.previous,sha(quotationPath));
+  assert.equal(margin.pages,pages.qa);
+  for(const k of ["grade","runner","public","anchor","peer","proof"])assert.equal(margin[k],pages[k]);
+  for(const name of Object.keys(pages.sources))assert(Object.hasOwn(margin.sources,name));
+  for(const [name,hash] of Object.entries(margin.benchmark)){
+    assert.match(name,/^[a-z_]+\.(?:mjs|py)$/);
     assert.equal(sha("tests/benchmark/"+name),hash,name);
   }
-  const active=qa===pages.qa?pages:qa===proof.qa?proof:dist===sample.dist?{...press,dist,sources:{...press.sources,...sample.sources}}:
+  const active=qa===margin.qa?margin:qa===pages.qa?pages:qa===proof.qa?proof:dist===sample.dist?{...press,dist,sources:{...press.sources,...sample.sources}}:
     qa===press.qa?press:qa===ink.qa?ink:qa===draft.qa?draft:qa===last.qa?last:qa===newer.qa?newer:dist===view.dist?
     {...transfer,dist,sources:{...transfer.sources,...view.sources}}:transfer;
   for (const [name, hash] of Object.entries(active.sources)) {

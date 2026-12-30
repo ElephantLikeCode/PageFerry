@@ -1,5 +1,5 @@
 // Optional presentation step after tools/folio.mjs. Only insert a
-// fictional example, its launcher and one line of Chinese help. Check
+// fictional example, its launcher and links to the lab results. Check
 // that every byte of the frozen matcher stays in place.
 import assert from "node:assert/strict";
 import {createHash} from "node:crypto";
@@ -14,8 +14,8 @@ const base=file("tests/benchmark/folio-press-lock.json");
 assert.equal(sha(fs.readFileSync(base)),"2e46afa1faf0adbb9333cd1ff8f98f80e56349d5523823fcb2f9e485739abba4");
 const previous=JSON.parse(fs.readFileSync(base,"utf8"));
 const current={
-  dist:"6d0993469299ef0645c21c83ff9348e8cae77dcd23c6aa80913c591ab087667f",
-  alignment:"6b60ad17fbb5fbd24e98ad30b0cfbfb212baa03f8874d2ad9e420c2b74263cb1"
+  dist:"b96f130bb40e6f7e356fa631021ffeaf2354f2edc6925bc4dd996a922d8b4bdc",
+  alignment:"831e461ec43a722490aeff521e29791e6bcad6dc8f09f22abb581772b5e59ba7"
 };
 const reader=file("dist/PageFerry-Folio.html");
 const source=fs.readFileSync(reader,"utf8");
@@ -51,9 +51,33 @@ const inserts=[
   ['  hide("paperDemo",readingOnly||!!a||!!b);','  hide("replyDemo",readingOnly||!!a||!!b);\n'],
   ['listen("paperDemo",async()=>{',logic+"\n"]
 ];
+// These links only work with the registered, locally generated papers.
+// Respect an existing selection. Never replace the user's files on hashchange.
+const shortcuts=[
+  'listen("pageExample",openPageExample);',
+  'let breakPreview=false;',
+  'function tryBreak(){',
+  '  if(location.hash!=="#break"||readingOnly||abort||project||files.A||files.B||$("demo").disabled)return;',
+  '  breakPreview=true;',
+  '  $("paperDemo").click();',
+  '}',
+  'if(location.hash==="#break")window.addEventListener("load",tryBreak,{once:true});',
+  'window.addEventListener("hashchange",tryBreak);'
+].join("\n");
+const links=registered===current?[
+  ['<span>引文校勘实验版　·　导出副本后请核对原页。</span>',
+   '<span>导出副本后请核对原页。　<a id="studyIndex" href="evidence.html" target="_blank" rel="noopener noreferrer">论文实测 ↗</a></span>'],
+  ['<button id="moreInfo"', '<button type="button" id="pageExample" class="textLink">试同页核对</button>\n  <button id="moreInfo"'],
+  ['  hide("batchDemo",readingOnly||!!a||!!b);','  hide("pageExample",readingOnly||!!a||!!b);\n  hide("batchDemo",readingOnly||!!a||!!b);'],
+  ['listen("batchDemo",async()=>{',shortcuts+'\nlisten("batchDemo",async()=>{'],
+  ['carryReady();navigate(2)}','carryReady();if(breakPreview){resetSearch();mode="all";setView("text");navigate(1)}else navigate(2)}'],
+  ['finally{$("demo").disabled=$("paperDemo").disabled=false}', 'finally{breakPreview=false;$("demo").disabled=$("paperDemo").disabled=false}'],
+  ['<footer class="homefoot">','<footer class="homefoot" id="studyFoot">'],
+  ['.homefoot nav{gap:26px}', '.homefoot nav{gap:26px}#studyIndex{color:var(--teal,#075f57);text-decoration:underline;text-underline-offset:.25em}@media(max-width:520px){#studyFoot>span{display:flex;justify-content:space-between;align-items:center;min-height:38px}#studyFoot nav{gap:8px;flex-wrap:wrap}}']
+]:[];
 function patch(s,strip) {
-  for(const [token,extra]of inserts){
-    const [from,to]=strip?[extra+token,token]:[token,extra+token];
+  for(const [token,target]of [...inserts.map(([key,extra])=>[key,extra+key]),...links]){
+    const [from,to]=strip?[target,token]:[token,target];
     const start=s.indexOf(from);
     assert(start>0&&start===s.lastIndexOf(from),token);
     s=s.slice(0,start)+to+s.slice(start+from.length);

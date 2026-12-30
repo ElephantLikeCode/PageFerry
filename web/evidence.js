@@ -4,23 +4,28 @@ const $ = id => document.getElementById(id);
 const packet=JSON.parse($("records").textContent);
 const size=group=>packet.papers.filter(p=>p.set===group).length;
 const fresh=size("external")+size("late"),more=size("referees")+size("findings");
-const retest=397+size("journal")+fresh,total=retest+more;
+const retest=397+size("journal")+fresh,priorCount=retest+more,conference=size("proceedings"),total=priorCount+conference;
 const sets={
-  follow:["独立复验 · "+more+" 对","锁定自动写入规则后，另取 72 对带评审材料的 eLife 论文和 91 对 Findings 论文。"+
-    (more===163?"两组均完整取得。":(163-more)+" 对没能纳入，未补换。")+"两款工具使用相同文件。最后一次首选调整参考过 eLife 结果，单看新排序请选 Findings。"],
+  proceedings:["新论文 · "+conference+" 对","先锁定阅读器，再从 ACL Anthology 的 8 个其他会议目录核对 98 对论文。"+
+    (conference===98?"全部通过文件校验。":(98-conference)+" 对未通过文件校验，未补换。")+"两款工具读取同一批高亮，使用同一套标准核对导出的副本。"],
+  conferenceWords:["新论文中的断词","只看这批论文中需要拼合换行断词的高亮。全收模拟接受每条首选，未检查笔记是否仍适用。"],
+  prior:["前 "+priorCount+" 对论文","本轮参考过这批论文里的问题。可以切换到段落调整前后，单独看新增与回退。"],
+  priorWords:["前 "+priorCount+" 对中的断词","断词开发与回归样本，包含早期失误。请另看新论文中的断词。"],
+  follow:["此前复验 · "+more+" 对","锁定上一轮自动写入规则后，另取 72 对带评审材料的 eLife 论文和 91 对 Findings 论文。"+
+    (more===163?"两组均完整取得。":(163-more)+" 对没能纳入，未补换。")+"两款工具使用相同文件。上轮首选调整参考过这组 eLife 结果。该次排序另用 Findings 复验。"],
   referees:["复验 · eLife "+size("referees")+" 对","在原定顺序中接着取 72 对，检查同一句话出现在评审意见和作者回复中的情况。"],
-  findingWords:["新排序复验中的断词","来自 Findings。先锁定首选位置的调整，再生成模拟高亮和参照。请区分自动写入和模拟接受全部首选。"],
-  retestWords:["开发与回归中的 418 条断词","取自前 550 对论文，含用于开发的难例。切换到 Findings 里的断词可以单独查看新题。"],
+  findingWords:["上轮排序复验中的断词","来自 Findings。先锁定首选位置的调整，再生成模拟高亮和参照。请区分自动写入和模拟接受全部首选。"],
+  retestWords:["开发与回归中的 418 条断词","取自前 550 对论文，含用于开发的难例。未见样本另列在新论文中。"],
   allWords:["总览中的断词","汇总所有论文中必须拼合换行断词才能核定目标的高亮。含开发样本。"],
-  findings:["新排序复验 · Findings "+size("findings")+" 对","ACL Anthology 的 2023 和 2025 年 Findings 目录中，包含两次不同修订记录且未撤回的论文共 91 篇。逐份核对原始文件校验值。"],
+  findings:["上轮排序 · Findings "+size("findings")+" 对","ACL Anthology 的 2023 和 2025 年 Findings 目录中，包含两次不同修订记录且未撤回的论文共 91 篇。逐份核对原始文件校验值。"],
   followWords:["自动规则复验中的断词","只有合并行末断词后才能确定位置的高亮。左右文字或所属章节有差异时，即使找到了原句也可能留待核对。"],
   retest:["开发与回归 · "+retest+" 对","前 550 对包含用来研究断词、重复引文和数学符号的样本，不能代替独立复验。"],
   blind:["上轮复验 · "+fresh+" 对","先固定上轮阅读器，再检查两组论文。本轮参考过这些结果。按原定顺序选取 48 对 eLife 论文和 82 对 arXiv 预印本，"+(130-fresh)+" 对未能取得，未补换。"],
   external:["上轮 · eLife "+size("external")+" 对","这组论文附有公开评审材料。评审意见可能在作者回复中再出现，同一句话有时能对应两页。"],
   late:["上轮 · arXiv "+size("late")+" 对","在 arXivEdits 数据中继续按顺序选取 82 对预印本，保留下载失败的记录。对比初稿和第二版。"],
   freshWords:["上轮复验中的换行断词","仅统计上轮复验中必须拼合行末断词才能确定位置的高亮。两版都有的固定连字符另做测试。"],
-  overall:["总览 · "+total+" 对论文","汇总 "+(103+size("findings"))+" 对 ACL 论文、"+(294+size("late"))+" 对 arXiv 预印本和 "+(size("journal")+size("external")+size("referees"))+" 对 eLife 论文。含开发样本。其他分组与总览有交集，不能重复计数。"],
-  journal:["开发样本 · eLife 24 对","根据这组论文里一处重复的审稿意见，增加了两处候选间的对照。它们和最新复验中的 eLife 论文没有重复。"],
+  overall:["总览 · "+total+" 对论文","汇总 "+(103+size("findings")+conference)+" 对 ACL 论文、"+(294+size("late"))+" 对 arXiv 预印本和 "+(size("journal")+size("external")+size("referees"))+" 对 eLife 论文。含开发样本。其他分组与总览有交集，不能重复计数。"],
+  journal:["开发样本 · eLife 24 对","根据这组论文里一处重复的审稿意见，增加了两处候选间的对照。其余两批 eLife 论文与这批没有重复。"],
   combined:["前 397 对论文","103 对 ACL 论文和 294 对预印本。可对照申报时的阅读器。包括开发时见过的论文。"],
   next:["公式修复复验 · 63 对","上轮固定阅读器后选取 64 对预印本，1 对下载失败。其余 63 对曾用于开发本轮修复。"],
   spelling:["前 397 对中的换行断词","去除换行造成的连字符后才能对应的高亮。正文里的固定连字符单独检查。"],
@@ -53,17 +58,20 @@ const sets={
   priorChecks:["早期检查 · 87 例","包括一条有争议的旧样例和修正版。两者保留原编号和各自的预期，不能视作完全独立。"]
 };
 const modes={
-  gamma:["pages","gamma"],base:["pages","base"],forced:["pagesAll","gammaAll"],
-  change:["pages","peer"],accepted:["proofAll","peerAll"],choices:["pagesAll","proofAll"],
-  edition:["peer","anchor"],published:["pages","lift"],
+  gamma:["margin","gamma"],base:["margin","base"],forced:["marginAll","gammaAll"],
+  paragraph:["margin","pages"],adjustment:["marginAll","pagesAll"],
+  change:["margin","peer"],accepted:["proofAll","peerAll"],choices:["pagesAll","proofAll"],
+  edition:["peer","anchor"],published:["margin","lift"],
   update:["anchor","lift"],amendment:["anchor","draft"],archive:["lift","base"],
-  within:["pages","pagesAll"],plain:["pages","gammaPlain"],earlier:["reader","base"],priorAll:["pagesAll","baseAll"],
+  within:["margin","marginAll"],plain:["margin","gammaPlain"],earlier:["reader","base"],priorAll:["marginAll","baseAll"],
   order:["rankAll","finalAll"],geometry:["lift","rank"]
 };
 const names={base:"页渡 · 申报时",lift:"公式修复前",rank:"边界调整前",gamma:"Gamma · 默认",finalAll:"排序前 · 全收",
-  pages:"页渡 · 自动",pagesAll:"页渡 · 全收",proof:"调整前 · 自动",proofAll:"调整前 · 全收",peer:"上轮 · 自动",peerAll:"上轮 · 全收",
+  margin:"页渡 · 自动",marginAll:"页渡 · 全收",pages:"上版 · 自动",pagesAll:"上版 · 全收",
+  proof:"上一轮排序前 · 自动",proofAll:"上一轮排序前 · 全收",peer:"审稿版 · 自动",peerAll:"审稿版 · 全收",
   anchor:"符号初版",anchorAll:"符号初版 · 全收",draft:"符号试验版",
   rankAll:"排序后 · 全收",liftAll:"公式修复前 · 全收",baseAll:"申报时 · 全收",gammaAll:"Gamma · 全收",gammaPlain:"Gamma · 无提醒",reader:"页渡 · 断词初版"};
+const marginReasons={D:"两侧段落一致",B:"选区下沿",M:"其他范围调整"};
 const reposition={G:"找回缺失范围",C:"收回多选文字",E:"补齐缺失文字",O:"原句与两侧相符",D:"正文公式编号"};
 const changesSince={T:"从编号标题核对到原句",A:"公式末尾符号",I:"找回整段引文",L:"按原换行重排",M:"其他变化"};
 const upgrades={S:"符号边界",Q:"重复引文",N:"核对页首编号",M:"其他变化"};
@@ -96,6 +104,8 @@ const modeText=s=>names[s].replace(" · "," ");
 let api,visible=[],methods=[],paperList=[];
 function subset(set){
   if(Object.hasOwn(inkArms,set))return inkPapers(subset("ink"),set);
+  if(set==="conferenceWords")return hyphenPapers(subset("proceedings"),"joined");
+  if(set==="priorWords")return hyphenPapers(subset("prior"),"joined");
   if(set==="findingWords")return hyphenPapers(subset("findings"),"joined");
   if(set==="retestWords")return hyphenPapers(subset("retest"),"joined");
   if(set==="allWords")return hyphenPapers(subset("overall"),"joined");
@@ -119,13 +129,15 @@ function subset(set){
   groups.blind=["external","late"];
   groups.retest=[...groups.combined,"journal",...groups.blind];
   groups.follow=["referees","findings"];
-  groups.overall=[...groups.retest,...groups.follow];
+  groups.prior=[...groups.retest,...groups.follow];
+  groups.overall=[...groups.prior,"proceedings"];
   return packet.papers.filter(p=>(groups[set]??[set]).includes(p.set));
 }
 function rowsOf(p){
   return Array.from(p.kinds,(k,i)=>({
     number:serial(p.index?.[i]??i),kind:k,a:p[methods[0]][i],b:p[methods[1]][i],
     endDash:!!p.endDash?.includes(i+1),moved:p.moved?.find(([n])=>n===i+1)?.[1],paint:p.paint?.includes(i+1),
+    revised:p.marginChanges?.find(([n])=>n===i+1)?.[1],
     adjusted:p.reordered?.find(([n])=>n===i+1)?.[1],
     change:p.proofChanges?.find(([n])=>n===i+1)?.[1],
     shared:(p.together?.findIndex(list=>list.includes(i+1))??-1)+1,
@@ -197,7 +209,7 @@ function showWords(){
         if(text===a)pair.append("　→　");
       }
       pair.lang="en";
-      const ok=p.pages[i]==="=";
+      const ok=p.margin[i]==="=";
       line.append(make("code",ref),pair,make("b",ok?"自动写准":"仍待核对",ok?"":"warn"));
       if(cue)line.append(make("small",cue));
       wrap.append(line);
@@ -211,16 +223,17 @@ function showNotes(){
   $("paper").disabled=!paper;
   $("papersNote").textContent=(paperList.length+" 个编号可选。¹ 表示同页字符重合 F1 达到 0.90，仍有偏差。下载包含整组记录。");
   if(!paper)return;
-  for(const {number,kind,a,b,endDash,moved,paint,effect,upgrade,change,shared,adjusted} of rowsOf(paper)){
+  for(const {number,kind,a,b,endDash,moved,paint,effect,upgrade,change,shared,adjusted,revised} of rowsOf(paper)){
     if($("diff").checked&&a===b)continue;
     const tr=make("tr");tr.append(make("td",number),make("td",marks[kind]));
     for(const [i,x] of [a,b].entries()){
       const good=x==="="&&kind!=="E",problem=!"=.?".includes(x);
       const text=methods[i]==="gamma"&&endDash?label[x]+"（仅行末连字符）":
-        methods[i]==="pagesAll"&&adjusted?label[x]+"（"+reposition[adjusted]+"）":
-        /^(?:pages|proof)/.test(methods[i])&&change?label[x]+"（"+changesSince[change]+"）":
-        methods[i]==="pages"&&shared?label[x]+"（同页核对 "+shared+"）":
-        ["rankAll","liftAll","anchorAll","peerAll","proofAll","pagesAll"].includes(methods[i])&&moved?label[x]+"（原第 "+moved+" 处）":
+        /^margin/.test(methods[i])&&revised?label[x]+"（"+marginReasons[revised]+"）":
+        ["marginAll","pagesAll"].includes(methods[i])&&adjusted?label[x]+"（"+reposition[adjusted]+"）":
+        /^(?:pages|proof|margin)/.test(methods[i])&&change?label[x]+"（"+changesSince[change]+"）":
+        methods[i]==="margin"&&shared?label[x]+"（同页核对 "+shared+"）":
+        ["rankAll","liftAll","anchorAll","peerAll","proofAll","pagesAll","marginAll"].includes(methods[i])&&moved?label[x]+"（原第 "+moved+" 处）":
         methods[i]==="peer"&&upgrade?label[x]+"（"+upgrades[upgrade]+"）":
         methods[i]==="anchor"&&effect?label[x]+"（"+effects[effect]+"）":
         methods[i]==="lift"&&paint?label[x]+"（沿用原框）":label[x];
@@ -237,9 +250,9 @@ function refreshPapers(){
   showNotes();
 }
 function download(){
-  const lines=[["编号","批注","类型",...methods.map(modeText),"Gamma 默认仅少行末连字符","页渡新首选的原序号","页渡沿用原框","符号初版变化","复用论文编号","上轮变化","断词与公式变化","同页核对组","本次首选调整"]];
+  const lines=[["编号","批注","类型",...methods.map(modeText),"Gamma 默认仅少行末连字符","页渡新首选的原序号","页渡沿用原框","符号初版变化","复用论文编号","上轮变化","断词与公式变化","同页核对组","上版首选调整","段落与下沿调整"]];
   for(const p of visible)for(const x of rowsOf(p))lines.push([p.key,x.number,marks[x.kind],label[x.a],label[x.b],
-    x.endDash?"是":"",x.moved??"",x.paint?"是":"",effects[x.effect]??"",p.parent??"",upgrades[x.upgrade]??"",changesSince[x.change]??"",x.shared||"",reposition[x.adjusted]??""]);
+    x.endDash?"是":"",x.moved??"",x.paint?"是":"",effects[x.effect]??"",p.parent??"",upgrades[x.upgrade]??"",changesSince[x.change]??"",x.shared||"",reposition[x.adjusted]??"",marginReasons[x.revised]??""]);
   const csv=lines.map(r=>r.join(",")).join("\r\n");
   const file=URL.createObjectURL(new Blob(["\ufeff",csv],{type:"text/csv;charset=utf-8"}));
   const link=make("a");link.href=file;link.download="PageFerry-"+$("set").value+"-"+$("mode").value+".csv";
@@ -249,7 +262,7 @@ function download(){
 // of the notes counts as accepted merely because a group was offered.
 function reviewInfo(papers,methods){
   const groups=papers.filter(p=>p.together?.length);
-  const show=groups.length&&methods.some(m=>/^(?:pages|proof)/.test(m));
+  const show=groups.length&&methods.some(m=>/^margin/.test(m));
   $("jointReview").hidden=!show;
   if(!show)return;
   let count=0,n=0,known=0,exact=0;
@@ -257,10 +270,10 @@ function reviewInfo(papers,methods){
     count+=p.together.length;
     for(const i of p.together.flat()){
       n++;
-      assert(p.proof[i-1]===".");
+      assert(p.margin[i-1]===".");
       if("PJ".includes(p.kinds[i-1])){
         known++;
-        if(p.proofAll[i-1]==="=")exact++;
+        if(p.marginAll[i-1]==="=")exact++;
       }
     }
   }
@@ -271,7 +284,7 @@ function reviewInfo(papers,methods){
 }
 function render(){
   const [requested,method]=location.hash.slice(1).split("/");
-  const set=Object.hasOwn(sets,requested)?requested:"follow";
+  const set=Object.hasOwn(sets,requested)?requested:"proceedings";
   $("set").value=set;visible=subset(set);assert(visible.length>0);
   for(const link of document.querySelectorAll("nav a")){
     if(link.hash==="#"+set)link.setAttribute("aria-current","page");else link.removeAttribute("aria-current");
@@ -283,6 +296,7 @@ function render(){
   const natural=["breaks","fifth","checks","history","priorChecks","combined"].includes(set)?"base":
     set==="ink"||Object.hasOwn(inkArms,set)?"published":
     set==="next"||set==="journal"?"edition":
+    set==="conferenceWords"||set==="allWords"||set==="priorWords"?"within":
     set==="retestWords"||set==="findingWords"?"choices":
     set==="freshWords"?"accepted":
     set==="held"?"earlier":set==="independent"?"base":set==="transfer"?"geometry":"gamma";
@@ -309,8 +323,12 @@ function render(){
   const changes=visible.reduce((n,p)=>n+(p.moved?.length??0),0);
   const paint=visible.reduce((n,p)=>n+(p.paint?.length??0),0);
   const adjusted=visible.reduce((n,p)=>n+(p.reordered?.length??0),0);
-  $("boundary").hidden=mode!=="choices"&&(mode!=="gamma"||!omitted)&&mode!=="order"&&mode!=="geometry";
-  $("boundary").textContent=mode==="choices"?
+  const current=mode==="paragraph"||mode==="adjustment";
+  const revised=visible.reduce((n,p)=>n+(p.marginChanges?.length??0),0);
+  $("boundary").hidden=!current&&mode!=="choices"&&(mode!=="gamma"||!omitted)&&mode!=="order"&&mode!=="geometry";
+  $("boundary").textContent=current?
+    "段落核对和高亮下沿调整共影响 "+revised+" 条记录，含目标不明和仅首选结果改变的条目。":
+    mode==="choices"?
     "本组有 "+adjusted+" 条高亮新增或调整了首选位置，含无法判定的条目。所有原有选项都保留，自动写入没有改变。":
     mode==="geometry"?
     "本组有 "+paint+" 条高亮沿用了原框。位置和是否写入的决定保持不变。重新打开副本后，明确目标中有 "+(d.gained+d.lost)+" 条的逐字对齐结果改变。":
@@ -319,7 +337,7 @@ function render(){
     "Gamma 的 "+fmt(l.primary.near_only+l.primary.other)+" 条偏差中，"+fmt(omitted)+" 条只少了一个行末连字符。定位原段落时，这类结果通常仍有用。";
   $("paired").textContent=mode==="base"||mode==="archive"?
     "与申报时相比，多写准 "+fmt(d.gained)+" 条，原先写准而现在未对齐的有 "+fmt(d.lost)+" 条。":
-    ["geometry","order","update","amendment","edition","published","change","accepted","choices"].includes(mode)?
+    ["geometry","order","update","amendment","edition","published","change","accepted","choices","paragraph","adjustment"].includes(mode)?
     "调整后有 "+fmt(d.gained)+" 条新对齐，"+fmt(d.lost)+" 条失去对齐。":
     "仅"+modeText(a)+"对齐 "+fmt(d.gained)+" 条，仅"+modeText(b)+"对齐 "+fmt(d.lost)+" 条。";
   const warnings=[];
@@ -329,12 +347,13 @@ function render(){
   if(failed)warnings.push("有 "+failed+" 条明确目标所在的整份全收副本导出失败，原记录保留。自动副本单独补测。");
   $("warning").textContent=warnings.join(" ");$("warning").hidden=!warnings.length;
   extras(data);
+  $("slipExample").hidden=!r.joined.count;
   $("example").hidden=!["blind","external","journal","overall","referees","follow","retest"].includes(set);
   reviewInfo(visible,methods);
   $("breakSection").hidden=set!=="breaks";
   if(set==="breaks")showWords();
   $("toolA").textContent=names[a];$("toolB").textContent=names[b];
-  $("diff").checked=["order","geometry","edition","change","accepted","choices"].includes(mode)&&visible.some(p=>p[a]!==p[b]);refreshPapers();
+  $("diff").checked=["order","geometry","edition","change","accepted","choices","paragraph","adjustment"].includes(mode)&&visible.some(p=>p[a]!==p[b]);refreshPapers();
   $("results").hidden=false;
 }
 function checked(fn){
@@ -345,6 +364,7 @@ async function start(){
     for(const link of document.querySelectorAll("header a"))link.href="PageFerry-Folio.html";
     $("example").querySelector("a").href="PageFerry-Folio.html#reply";
     $("jointReview").querySelector("a").href="PageFerry-Folio.html#together";
+    $("slipExample").querySelector("a").href="PageFerry-Folio.html#slips";
   }
   const code=Uint8Array.from(atob("%%MOONBIT%%"),c=>c.charCodeAt(0));
   const module=await new Response(new Blob([code]).stream().pipeThrough(new DecompressionStream("gzip"))).text();

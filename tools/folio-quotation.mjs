@@ -100,8 +100,11 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
   const args=process.argv.slice(2);
   if(args.includes("--bundles")){
     const checked=verifyBuild();
-    assert.equal(checked.qa,build.qa);
-    assert.equal(checked.alignment,build.alignment);
+    if(checked.qa===build.qa)assert.equal(checked.alignment,build.alignment);
+    else{
+      assert.equal(checked.pages,build.qa);
+      assert.equal(checked.previous,sha(lock));
+    }
   }
   const all=audit();
   const sets=args.filter(s=>!["--bundles","--json"].includes(s));

@@ -25,6 +25,7 @@ pub(all) enum Evidence {
   BodyLigatures
   DiscretionaryBreak
   WordFamily
+  VerifiedParagraph
   RetainedHyphen
   SymbolBoundary
   ParallelQuote
@@ -54,6 +55,7 @@ pub fn evidence(
     "reset_type" => Some(BodyLigatures)
     "split_witness" => Some(DiscretionaryBreak)
     "family_witness" => Some(WordFamily)
+    "paragraph_proof" => Some(VerifiedParagraph)
     "retained_hyphen" => Some(RetainedHyphen)
     "parallel_quote" => Some(ParallelQuote)
     "symbol_boundary" => Some(SymbolBoundary)
@@ -92,6 +94,8 @@ pub fn Evidence::message(self : Evidence) -> String {
       "另一页也有这段文字，前后文更接近旧版。可能是原文与引文并存，请核对两处各自的来源。"
     SymbolBoundary =>
       "旧版的划线伸到了下一个符号，候选位置可能少选了它。请对照两页的公式。"
+    VerifiedParagraph =>
+      "高亮文字一致。前后各有一段原文，在两版中都只出现一次。"
     WordFamily =>
       "一版有完整拼写，另一版只见断开的词。两版均有相同词干和另一词形，已核对长段上下文。"
   }

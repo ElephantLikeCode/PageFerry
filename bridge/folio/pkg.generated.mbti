@@ -51,6 +51,8 @@ pub fn curly_page(@citation.ReflowPage?, Int32, Int32, @citation.SpellingBook?) 
 
 pub fn curly_range(@citation.ReflowPage?, Int32, Int32, @citation.ReflowPage?) -> FixedArray[Int32]
 
+pub fn detached_closer(FixedArray[Double], FixedArray[Double], Int32, Int32, Int32, Int32, FixedArray[Double], Double, String) -> Bool
+
 pub fn display_frame(@citation.ReflowPage?, Int32, Int32, @citation.ReflowPage?, Int32, Int32) -> Bool
 
 pub fn ending(String, Int32, Int32) -> Bool
@@ -180,6 +182,8 @@ pub fn terminal_operator(FixedArray[Double], FixedArray[Double], Int32, Int32, F
 pub fn translate_highlight(FixedArray[Double], FixedArray[Double], Int32, Int32, Int32, FixedArray[Double], FixedArray[Double], Double) -> FixedArray[Double]
 
 pub fn type_frame(@citation.Passage?, @citation.Passage?, @citation.PassageIndex, @citation.PassageIndex) -> Bool
+
+pub fn unchanged_interval(@citation.ReflowPage?, Int32, Int32, @citation.ReflowPage?, Int32, Int32, FixedArray[Double], FixedArray[Double]) -> Bool
 
 pub fn unique(@citation.PassageIndex, String) -> Bool
 

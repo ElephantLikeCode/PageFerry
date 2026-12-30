@@ -79,7 +79,7 @@ def classify(left, right):
 
 def inspect(pair, seal):
     assert fitz.VersionBind == "1.26.5"
-    assert re.fullmatch(r"f[efhijklmnopqr]\d\d", pair.name)
+    assert re.fullmatch(r"f[efhijklmnopqrs]\d\d", pair.name)
     assert sha(pair/"lock.json") == seal
     lock = read(pair/"lock.json")
     names = [pair/"old.pdf", pair/"new.pdf"]
