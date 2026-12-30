@@ -11,6 +11,7 @@ moon test --target js
 moon test --target wasm-gc
 moon run cmd/walkthrough --target wasm-gc
 moon run cmd/quote --target wasm-gc
+moon run cmd/quote --target js -- --breaks --json
 python tools/check_module.py
 ```
 
@@ -22,7 +23,7 @@ MoonBit 库从 0.10.0 开始独立版本管理。保留 Desk 0.9.9 的 npm 版�
 
 ## 一次构建当前网页和离线包
 
-使用下文的 Windows 工具链，在仓库根目录执行。安装依赖之后不需要联网。加上 `--test` 可在本机 Chrome 上离线检查开始页、短公式和论文实测页。
+使用下文的 Windows 工具链，在仓库根目录执行。安装依赖之后不需要联网。加上 `--test` 可在本机 Chrome 上离线检查开始页、短公式、两座栈桥和论文实测页，还会对混合断词做穷举对照。
 
 ```sh
 npm ci --ignore-scripts --omit=optional --no-audit --no-fund
@@ -119,9 +120,11 @@ node tests/folio-start.mjs
 node tests/proof.mjs --folio --site --sample
 python tests/inbox_check.py qa/site-ui-sample/inbox1360.pdf qa/site-ui-sample/inbox375.pdf
 python tests/benchmark/folio_paired.py
+python tests/benchmark/folio_linegrade.py
+python tests/benchmark/folio_windowread.py
 ```
 
-公式原框测试的入口为 `dist/reader/PageFerry-Folio.html`。从它加上[首页示例目录](../web/folio-examples.html)，核对定位段和整页摘要后生成 `dist/index.html`。保留计分基准 `dist/PageFerry-Folio.html` 和图注对读版 `dist/current/PageFerry-Folio.html`。[图注构建](../tools/folio-passages.mjs)和[公式预览构建](../tools/folio-window.mjs)分别还原上一份文件，并检查自动定位代码相同。打包文件 `dist/PageFerry-Folio.zip` 还包含 `evidence.html`、使用说明与第三方许可。单独运行 `tools/folio.mjs` 只能生成历史起点。请使用 [folio-reader.mjs](../tools/folio-reader.mjs) 顺序构建，它在临时目录用固定来源重现旧接口，再添加新的候选对读和选区查找。独立运行的测试见[阅读器复验](folio/README.md#复验)。
+公式原框测试的入口为 `dist/reader/PageFerry-Folio.html`。从它加上[首页示例目录](../web/folio-examples.html)，核对定位段和整页摘要后生成 `dist/PageFerry-Paired.html`，保留这份自动迁移复验的网页。再加入[混合断词手动查找](folio/lineends.zh.md)、横线解释和练习，逆向移除变动并核对摘要后输出 `dist/index.html`。保留计分基准 `dist/PageFerry-Folio.html` 和图注对读版 `dist/current/PageFerry-Folio.html`。[图注构建](../tools/folio-passages.mjs)和[公式预览构建](../tools/folio-window.mjs)分别还原上一份文件，并检查自动定位代码相同。打包文件 `dist/PageFerry-Folio.zip` 还包含 `evidence.html`、使用说明与第三方许可。单独运行 `tools/folio.mjs` 只能生成历史起点。请使用 [folio-reader.mjs](../tools/folio-reader.mjs) 顺序构建，它在临时目录用固定来源重现旧接口，再添加新的候选对读和选区查找。独立运行的测试见[阅读器复验](folio/README.md#复验)。
 
 仅复算匿名逐条记录时，无需 PDF、Python、浏览器或第三方 npm 包。下列命令会在本机使用 MoonBit 和 Node.js 打印结果。最新数据及局限见[跨稿复查](folio/revisions.zh.md)，原方法见[复验报告](folio/validation.zh.md)。
 

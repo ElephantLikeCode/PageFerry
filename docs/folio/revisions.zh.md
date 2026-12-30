@@ -1,6 +1,6 @@
 # 两处划线的文字相同，批注应该落在哪里？
 
-[试试重复图注](https://pageferry.100elephants.top/#panels) · [试试公式原框](https://pageferry.100elephants.top/#formula) · [查看逐篇明细](https://pageferry.100elephants.top/evidence.html#current) · [阅读器用法](README.md)
+[试试重复图注](https://pageferry.100elephants.top/#panels) · [试试公式原框](https://pageferry.100elephants.top/#formula) · [查看逐篇明细](https://pageferry.100elephants.top/evidence.html#current) · [阅读器用法](README.md) · [67 对专项测试与两座栈桥](lineends.zh.md)
 
 旧笔记写着“东栈桥”，新版却把同一句图注用在两幅图上。点「改动总览」→「段落重复」，打开那一条，再点「对读 2 处」。先看 (A) 和 (B)，再读笔记。把一个句子印了两次，两个位置都可能逐字匹配。
 
@@ -37,9 +37,9 @@
 
 ### 再用两个公开网页跑一遍
 
-[申报时的网页](https://github.com/ElephantLikeCode/PageFerry/blob/776e92f719fc2da9cdca8d5433f3d765d80232e2/index.html)与当前的 `dist/index.html` 都使用未加测试接口的分发文件。浏览器断网，在空白配置里交替先开新版或旧版，选择同一对 PDF、勾选自动迁移并下载。两版合计导出 232 份 PDF。用同一评分程序逐条读回。
+[申报时的网页](https://github.com/ElephantLikeCode/PageFerry/blob/776e92f719fc2da9cdca8d5433f3d765d80232e2/index.html)与断词修订版 `dist/PageFerry-Paired.html` 都使用未加测试接口的分发文件。当前 `dist/index.html` 另含手动查找和示例，未把这些操作计入自动迁移。浏览器断网，在空白配置里交替先开新版或旧版，选择同一对 PDF、勾选自动迁移并下载。两版合计导出 232 份 PDF。用同一评分程序逐条读回。
 
-| 同一批 116 对新论文 | 申报网页 | 当前网页 |
+| 同一批 116 对新论文 | 申报网页 | 断词修订版 |
 | --- | ---: | ---: |
 | 明确目标中逐字写准 | 4,627 | 4,630 |
 | 明确目标中写入偏差 | 1 | 1 |

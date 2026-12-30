@@ -64,6 +64,17 @@ test "保留原文坐标" {
 
 用 UTF-16 单元从 0 计，右端不含在范围内。实际换行、缩进和连字符仍能从原文取回。`joined` 表示合并过疑似断词，`unknown_letter` 提醒有一个不可读字母，`truncated` 表示还有其他候选。默认保留前 20 处，可通过 `limit` 设置到 80。英语连字符是否有意义需对照原页。网页使用同一底层定位器，另外核对版面和字形。
 
+## 认出同一句里作用不同的两条横线
+
+```sh
+moon run cmd/quote --target wasm-gc -- --breaks
+moon run cmd/quote --target js -- --breaks --json
+```
+
+[两座栈桥](https://pageferry.100elephants.top/#piers)的文字版有两处命中。第一处提到西栈桥。第二处在东栈桥，跨三行。输出分别保留 *long-term* 的连字符、拼回 *recalibration*。起点从 0 计，结束位置不含在区间内。`earlier` 为真时，横线位置相对旧选区，否则相对新版整页。
+
+传入自己的单页文字可用 `--breaks --quote OLD_EXCERPT --after NEW_PAGE`，保留真正的换行。带敏感信息的文本可在进程内调用 [`find_with_compounds` 与 `explain_compounds`](../proofread/README.md)，避开命令行历史。遇到多个候选时，程序不会代选。两处都在同一位置断行时，解释里不会猜测那条横线是否属于原词。
+
 ## 从原文到 PDF 副本
 
 | 工作 | 实现 | 可复验的入口 |

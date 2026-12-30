@@ -1,6 +1,6 @@
 # 页渡 · 引文校勘实验版
 
-[当前离线版](https://pageferry.100elephants.top/PageFerry-Folio.zip)　[试用说明](START-HERE.txt)　[重复图注与最新结果](revisions.zh.md)　[第一稿到第三稿](reader.zh.md)　[断词与早期 165 对论文](reflow.zh.md)　[早期反例](validation.zh.md)　[早期 48 篇](study.zh.md)　[MoonBit 移植复验](citation-port.zh.md)　[构建基础阅读器](../build.md)　[回到项目](../../README.md)
+[当前离线版](https://pageferry.100elephants.top/PageFerry-Folio.zip)　[试用说明](START-HERE.txt)　[两种横线](lineends.zh.md)　[重复图注与最新结果](revisions.zh.md)　[第一稿到第三稿](reader.zh.md)　[断词与早期 165 对论文](reflow.zh.md)　[早期反例](validation.zh.md)　[早期 48 篇](study.zh.md)　[MoonBit 移植复验](citation-port.zh.md)　[构建基础阅读器](../build.md)　[回到项目](../../README.md)
 
 [在线打开](https://pageferry.100elephants.top/)后可直接在文件选择区下方点「断词校对」「重复图注」「短公式」或「找原话」。已有文件时会隐藏这些入口。回到「换文件」并移除所选文件，再试其他示例。
 
@@ -73,6 +73,12 @@
 
 个别文件的字形框没有面积。无法按原样写出的候选会从可选位置中移除，其他有效批注可以照常导出。打开以前的进度时，也会重新核对这些位置。请留意待核对条数和副本清单。
 
+## 两座栈桥，两个行末横线
+
+在「更多示例」打开[两座栈桥](https://pageferry.100elephants.top/#piers)。旧批注写的是东栈桥。第一处出现了完整的句子，但提到西栈桥。第二处横跨三行。看旧稿的 *long-term* 和 *recalibration*，再看新版的换行标记 ↵。两处横线的作用相同吗？
+
+打开任一处预览，再点「用旧版选区查找」可回到列表。点「使用选中位置」只是换了候选。点「确认这条」才会将它放入导出清单。用自己的文件时，入口在「另找位置」中。只有部分尚未确定位置的连续文字能用这项查找。参见[操作、实测与适用范围](lineends.zh.md)。
+
 ## 几百条批注，先核对哪几条
 
 使用「试迁移 360 条」时，310 条已自动迁移，50 条待核对。点「抽查」再选「随机抽样」，每批最多看 12 条，期间不会抽到重复条目。先读左右两段，也可以点「看原页」。如果归属不对，点「退回待办」，导出的批注会少一条。撤销后，数量会恢复。
@@ -130,12 +136,15 @@ node tests/proof.mjs --folio
 python tests/inbox_check.py qa/folio-ui-sample/inbox1360.pdf qa/folio-ui-sample/inbox375.pdf
 python tools/folio_package.py
 node tests/folio-start.mjs
+node tests/folio-mixed.mjs
+node tests/folio-compounds.mjs
+node tests/folio-piers.mjs
 node tests/proof.mjs --folio --site --sample
 python tests/inbox_check.py qa/site-ui-sample/inbox1360.pdf qa/site-ui-sample/inbox375.pdf
 python tests/benchmark/folio_paired.py
 ```
 
-分发版 `dist/index.html` 将试用入口放在一起。`dist/reader/PageFerry-Folio.html` 保留原框实验的入口。`dist/PageFerry-Folio.html` 用于重复计分，`dist/current/PageFerry-Folio.html` 用于复现图注对读的独立测试。四份的自动定位代码摘要须一致。`folio-start.mjs` 在分发版里测试四种窗口下的文件选择和示例。`folio-window.mjs` 专门测试原框预览、明确确认、撤销、进度恢复和导出。
+分发版 `dist/index.html` 将试用入口放在一起。`dist/reader/PageFerry-Folio.html` 保留原框实验的入口。`dist/PageFerry-Folio.html` 用于重复计分，`dist/current/PageFerry-Folio.html` 用于复现图注对读的独立测试。`dist/PageFerry-Paired.html` 是[自动对照](revisions.zh.md)使用的网页。五份的自动定位代码摘要须一致。`folio-start.mjs` 在分发版里测试四种窗口下的文件选择和示例。`folio-window.mjs` 专门测试原框预览、明确确认、撤销、进度恢复和导出。
 
 测试在离线、临时 Chromium 上下文运行。举例用的两版论文由 [folio-paper.mjs](../../tools/folio-paper.mjs) 生成。独立的 [MoonBit 引文库](../../citation/)对不同的编译目标使用同一批测试。PDF 解析和写入分别用 PDF.js 和 pdf-lib。
 

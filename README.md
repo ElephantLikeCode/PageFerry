@@ -25,6 +25,7 @@
 | 想检查什么 | 用内置的虚构样例试一遍 |
 | --- | --- |
 | 连字符是不是换行造成的 | [断词校对](https://pageferry.100elephants.top/#slips)把印刷原样、拼合后的字和笔记放在一起。勾选看过的两条，留下前文有改动的第三条。 |
+| 一句里有的横线该留，有的只是换行 | 打开[两座栈桥](https://pageferry.100elephants.top/#piers)，试着找出原笔记所指的水位计。留意 *long-term* 和 *recalibration* 的印法。 |
 | 段落相同，图号却不同 | 首页点「重复图注」，看 (A)、(B) 及原笔记。自己的文件也能在「改动总览」里找「段落重复」。 |
 | 公式里的符号读不全 | [短公式](https://pageferry.100elephants.top/#formula)按旧框比较两版笔画。看看上下标和原页，再判断旧笔记是否适用。必须手动确认。 |
 | 几百条批注从哪看起 | 首页点「试迁移 360 条」，在「抽查」里选「随机抽样」。可以退回一条已自动迁移的文字，保留其他决定。 |
@@ -42,7 +43,9 @@
 
 **怎样划定“写准”会影响比较。** 97 对论文集修订上，Gamma 的 352 条偏差有 346 条仅少一个行末连字符。只求找回原段落时，Gamma 覆盖更多。另 19 对 eLife 第一稿至第四稿上，它的逐字写准数也更多。页渡在反复改写的材料上仍需人做大量判断。
 
-把[申报网页和当前网页分别跑一遍](docs/folio/revisions.zh.md#再用两个公开网页跑一遍)，同一批 116 对论文的自动写准数从 4,627 条到 4,630 条。新增的三条都来自同一篇。两版已经写入的共同条目中，页码和字形范围没有变化。
+把[申报网页和断词修订版分别跑一遍](docs/folio/revisions.zh.md#再用两个公开网页跑一遍)，同一批 116 对论文的自动写准数从 4,627 条到 4,630 条。新增的三条都来自同一篇。两版已经写入的共同条目中，页码和字形范围没有变化。
+
+在另取的[67 对论文、1,060 条行末横线专项测试](docs/folio/lineends.zh.md)中，页渡自动逐字写准 807 条，253 条留待复核。Gamma 默认逐字写准 1,019 条，41 条有偏差。对同一句中要保留一处横线、拼回另一处的 36 段文字，新增手动查找均找到了完整选区。这些是定向测试，和一般样本分开统计。
 
 [两款工具均接受首选时的表现、未确定位置的条目和两处有争议的参照](docs/folio/revisions.zh.md) · [1,130 对论文的累计记录](https://pageferry.100elephants.top/evidence.html#current) · [四类标记](docs/folio/markup.zh.md) · [早期排版复查](docs/folio/geometry.zh.md)
 
@@ -78,6 +81,7 @@ Mooncakes 已发布 **0.10.0**。主分支和在线阅读器使用 **0.11.0 开�
 
 ```sh
 moon run cmd/quote --target wasm-gc
+moon run cmd/quote --target wasm-gc -- --breaks
 moon run cmd/walkthrough --target wasm-gc
 moon test --target js
 moon test --target wasm-gc
