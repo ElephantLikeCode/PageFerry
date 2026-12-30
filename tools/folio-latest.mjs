@@ -25,9 +25,9 @@ assert.deepEqual(distance.changes,[["fu65",51,"PPP","==="]]);
 assert.deepEqual(distance.replayed,[old.extension.length,old.extension.reduce((a,p)=>a+p.kinds.length,0)]);
 assert.equal(distance.papers.length,48);
 for(const [filename,hash] of Object.entries({
-  rectangles:"42a4534ef3240f2df7947dadc8010145f5eea3ca9dd7527554561929f51e4d3d",
-  omissions:"2d34be6bf090a892465ddf99454d930fbedd1aae45ea45e06de01b9e0a56a261",
-  witness:"4f48eed0bb69e48f0a59567a52be6cfd0c48e6dccc80d88dabaa3ac848577d0d",
+  rectangles:"409fa436ddeb84e2b1603a098641bd1b750bc71e4d0cc6e8f8735f92205e8b90",
+  omissions:"d040bb8e1af8425d72de12c5bc57658f4b4c1e1e2005baf9193defbb488c8ff5",
+  witness:"b44deb43b30d7873f1b991f62436334d66c85dbdee663ab4eec3a41d5721465e",
   parallel:"fda19b32b75ff2cad3bccbdc7e1d9026a864039aabd38892117544e0f02bfa4d"
 }))assert.equal(sha(raw("tests/benchmark/folio_"+filename+".py")),hash,filename);
 

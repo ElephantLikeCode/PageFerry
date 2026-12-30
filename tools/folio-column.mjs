@@ -28,7 +28,7 @@ assert.equal(sha(raw("tests/benchmark/folio_reports.py")),"c0349ef0706ad9eff3dc7
 assert.equal(sha(raw("tests/benchmark/folio_editions.py")),"78b92c0f378997dab2c5e3eeb7c6b804cb724c350cd3202cd87b8629f5835400");
 assert.equal(sha(raw("tests/benchmark/folio_proceedings.py")),"217ddb476566a591cfeff39b5799884c08bff5721ec4ccf8efd9e3f578818316");
 assert.equal(patch.letters,sha(raw("tests/benchmark/folio_hyphens.py")));
-assert.equal(patch.omissions,sha(raw("tests/benchmark/folio_omissions.py").toString("utf8").replace("hijklmnopqrstuvw]","hijklmnopqrstu]")));
+assert.equal(patch.omissions,sha(raw("tests/benchmark/folio_omissions.py").toString("utf8").replace("hijklmnopqrstuvwx]","hijklmnopqrstu]")));
 assert.deepEqual(patch.readers,{...prior.readers,column:build.qa});
 assert.deepEqual(patch.checked,[prior.papers.length,prior.papers.reduce((n,p)=>n+p.kinds.length,0)]);
 const changes=new Map(patch.edits.map(([key,seal,edits])=>[key,{seal,edits}]));

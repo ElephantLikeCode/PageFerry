@@ -20,7 +20,7 @@ assert.equal(build.anchor,prior.readers.anchor);
 assert.equal(build.alignment,patch.alignment);
 assert.deepEqual(build.plans,patch.plans);
 for(const [file,seal] of [["hyphens",patch.letters],["omissions",patch.omissions]]){
-  const src=raw("tests/benchmark/folio_"+file+".py").toString("utf8").replace("hijklmnopqrstuvw]","hijklmnopqrstu]");
+  const src=raw("tests/benchmark/folio_"+file+".py").toString("utf8").replace("hijklmnopqrstuvwx]","hijklmnopqrstu]");
   assert(src.includes("hijklmnopqrstu]"));
   assert.equal(sha(src.replace("hijklmnopqrstu]","hijklmnop]")),seal);
 }

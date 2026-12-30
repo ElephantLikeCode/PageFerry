@@ -114,7 +114,7 @@ verifyPacket();
 function registeredScript(name,prior="hijklmnop]"){
   const path="tests/benchmark/"+name;
   if(name!=="folio_rectangles.py"&&name!=="folio_witness.py")return sha(path);
-  const source=raw(path).toString("utf8").replace("hijklmnopqrstuvw]","hijklmnopqrstu]");
+  const source=raw(path).toString("utf8").replace("hijklmnopqrstuvwx]","hijklmnopqrstu]");
   assert.equal(source.split("hijklmnopqrstu]").length,2);
   return createHash("sha256").update(source.replace("hijklmnopqrstu]",prior)).digest("hex");
 }
@@ -229,7 +229,7 @@ export function verifyBuild(){
   assert.equal(reader.baseQA,column.qa);
   for(const [name,hash] of Object.entries(reader.scripts)){
     assert.match(name,/^[a-z_-]+\.(?:mjs|py)$/);
-    const archived=raw("tests/benchmark/"+name).toString("utf8").replace("hijklmnopqrstuvw]","hijklmnopqrstuv]");
+    const archived=raw("tests/benchmark/"+name).toString("utf8").replace("hijklmnopqrstuvwx]","hijklmnopqrstuv]");
     assert.equal(createHash("sha256").update(archived).digest("hex"),hash,name);
   }
   if(dist===reader.dist){
