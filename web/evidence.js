@@ -1,0 +1,232 @@
+// Display only. Counts, comparison cells and paired differences are
+// computed from the anonymous packet by the compiled MoonBit study.
+const $ = id => document.getElementById(id);
+const packet=JSON.parse($("records").textContent);
+const sets={
+  replication:["独立复验 · 47 对预印本","先锁定这次更新，再处理 48 对预选论文。1 对下载失败，没有替换。其余 47 对中有 21 对需要逐页重建文字索引。"],
+  breaks:["原来待核对的九处断词","从原来的 32 对论文中挑出上一版没自动写入的九条。另两条断词当时已写准。本组用于查错，不能用它估计一般论文的表现。"],
+  new:["全部新论文 · 165 对","包含 46 对 ACL 论文和三批各 32、40、47 对预印本。部分论文用于改进算法，只有最后 47 对独立检验了本次更新。"],
+  acl:["ACL 论文 · 46 对","本轮首次加入的修订论文。含 7 对逐页重建索引和 1 对放宽文件大小限制后取得的论文。"],
+  preprint:["预印本 · 32 对","按预设顺序选取 arXivEdits 中的论文，比较第 1 和第 2 版。含 15 对逐页重建索引的论文。"],
+  held:["中期复验 · 40 对预印本","断词初版在这组上没有多写准。看过结果后，才增加页码和坐标检查，因此这组仅对断词初版独立。"],
+  fifth:["申报时的样本 · 32 对","原有样本中有 11 条与换行断词有关。后续开发使用了这些例子。"],
+  edges:["专测断词附近 · 76 对","复用前两批中的 76 对论文，专挑断词周边划线。另 2 对没有合适位置。本组不计入新增论文数。"],
+  checks:["断词与页码检查 · 79 例","人工构造的 22 例可以写入，另 57 例应暂停。案例含数字变动、重复段落、不同章节和页码中断。"],
+  history:["更早的测试 · 83 对","保留旧样本的两个部分覆盖结果，涉及同一篇论文中的不可见排版控制符。"],
+  priorChecks:["早期检查 · 87 例","包括一条有争议的旧样例和修正版。两者保留原编号和各自的预期，不能视作完全独立。"]
+};
+const modes={
+  gamma:["final","gamma"],base:["final","base"],forced:["finalAll","gammaAll"],
+  within:["final","finalAll"],plain:["final","gammaPlain"],earlier:["reader","base"],priorAll:["finalAll","baseAll"]
+};
+const names={base:"页渡 · 上一版",final:"页渡 · 自动",gamma:"Gamma · 默认",finalAll:"页渡 · 全收",
+  baseAll:"上一版 · 全收",gammaAll:"Gamma · 全收",gammaPlain:"Gamma · 无提醒",reader:"页渡 · 断词初版"};
+const marks={P:"原样文字",J:"换行断词",E:"文字改写",U:"目标未知",V:"应暂停"};
+const label={"=":"逐字对齐",".":"未写入","#":"导出失败","?":"已写，未定","!":"越过保护",
+  P:"少覆盖¹",E:"多覆盖¹",S:"位置偏移¹",p:"少覆盖",e:"多覆盖",s:"位置偏移",d:"位置分离",
+  w:"不同页",b:"空选区",i:"坐标无效",r:"写入多次"};
+const words={
+  "fd04/0021":["infor-↵mation","informa-↵tion","断开的位置变了，附近标题也有改动。"],
+  "fd04/0028":["enhance-↵ment","enhancement","另一版有完整词，两版有相同词干和另一种词形，前后各 144 个字符也吻合。"],
+  "fd15/0016":["opportu-↵nities","opportunities","前文少了 For example，需核对举例的范围。"],
+  "fd15/0019":["political","po-↵litical","后文有 than 和 over 等变化，需核对上下文。"],
+  "fd16/0007":["fea-↵tures","features"],
+  "fd19/0026":["gen-↵erated","generated"],
+  "fd27/0025":["estimation","estima-↵tion"],
+  "fd28/0029":["assessed","as-↵sessed"],
+  "fd28/0032":["processing","process-↵ing"]
+};
+const assert=condition=>{if(!condition)throw Error("Inconsistent evidence")};
+const fmt=n=>n.toLocaleString("en-US"),frac=(n,t)=>t?(100*n/t).toFixed(2)+"%":"—";
+const serial=i=>String(i+1).padStart(4,"0");
+const make=(tag,s,cls)=>{
+  const el=document.createElement(tag);
+  if(cls)el.className=cls;
+  if(s!=null)el.textContent=s;
+  return el;
+};
+const modeText=s=>names[s].replace(" · "," ");
+let api,visible=[],methods=[],paperList=[];
+function subset(set){
+  if(set==="breaks"){
+    return packet.papers.filter(p=>p.set==="fifth").flatMap(p=>{
+      const index=Array.from(p.kinds,(_,i)=>i).filter(i=>p.kinds[i]==="J"&&p.base[i]===".");
+      if(!index.length)return [];
+      const item={key:p.key,index};
+      for(const [k,t]of Object.entries(p))if(k==="kinds"||Object.hasOwn(names,k))item[k]=index.map(i=>t[i]).join("");
+      return [item];
+    });
+  }
+  return packet.papers.filter(p=>set==="new" ? ["acl","preprint","held","replication"].includes(p.set)
+    :set==="checks" ? ["breakChecks","topChecks"].includes(p.set) :p.set===set);
+}
+function rowsOf(p){
+  return Array.from(p.kinds,(k,i)=>({
+    number:serial(p.index?.[i]??i),kind:k,a:p[methods[0]][i],b:p[methods[1]][i]
+  }));
+}
+function summary(rows,a,b){
+  const book=api.newComparison();
+  for(const p of rows)assert(api.comparePaper(book,p.key,p.kinds,p[b],p[a],p.witness?.[b]??"-",p.witness?.[a]??"-"));
+  return JSON.parse(api.comparisonReport(book));
+}
+function renderBars(m,s){
+  const {primary:t}=s,el=$("numbers"),title=make("div",null,"stats");
+  title.append(make("strong",names[m]),make("span",frac(t.exact,t.count),"score"),
+    make("span",fmt(t.exact)+" / "+fmt(t.count)+" 条","ratio"));
+  const bar=make("div",null,"bar"),captions=make("div",null,"counts");
+  bar.setAttribute("aria-hidden","true");
+  const values=[["good",t.exact,"逐字对齐"],["off",t.near_only+t.other,"范围有偏差"],
+    ["held",t.held,"未写入"],["failed",t.failed,"导出失败"]];
+  for(const [cls,n,word] of values){
+    if(cls==="failed"&&!n)continue;
+    const stripe=make("i",null,cls);
+    stripe.style.width=(100*n/t.count)+"%";
+    bar.append(stripe);
+    const count=make("span",null,cls);count.append(make("b",fmt(n)),word);captions.append(count);
+  }
+  el.append(title,bar,captions);
+}
+function extras(data){
+  const {right:r,left:l,joint:j}=data;
+  const el=$("extras");el.replaceChildren();
+  const guards=r.veto.count;
+  $("other").hidden=!guards&&!r.unknown.count&&!r.editorial.count;
+  $("otherTitle").textContent=guards?"应当暂停的样例":"另看改写和无法判定的位置";
+  if(guards){
+    el.append(make("p","这 "+guards+" 个样例都有理由暂停。即使能找到完全相同的文字，也应留给读者核对。"));
+  }else if(r.unknown.count||r.editorial.count){
+    el.append(make("p","这两类不计入上面的对齐率。文字改写后，即使位置相同，原有笔记也可能不再适用。没有可靠目标的高亮只统计写入量。"));
+  }
+  for(const [i,s,w]of [[0,r,j.right_witness],[1,l,j.left_witness]]){
+    const p=make("p");p.append(make("b",modeText(methods[i])+"　"));
+    if(guards){
+      p.append("暂停 "+s.veto.held+" 例，写入 "+s.veto.bypassed+" 例。",
+        s.veto.failed?"另有 "+s.veto.failed+" 例导出失败。":"");
+    }else{
+      const count=s.editorial.count-s.editorial.failed-s.editorial.held;
+      if(s.editorial.count)p.append("改写处写入 "+fmt(count)+" / "+fmt(s.editorial.count)+" 条。");
+      if(s.unknown.count)p.append("目标未知处写入 "+fmt(s.unknown.placed_unknown)+" / "+fmt(s.unknown.count)+" 条。");
+      if(s.unknown.count&&w.untested===0)p.append("其中 "+fmt(w.agreed)+" 条有另一套文字索引支持，"+
+        fmt(w.conflicts)+" 条与其冲突，"+fmt(w.unresolved)+" 条仍无结论。");
+      const missing=s.unknown.failed+s.editorial.failed;
+      if(missing)p.append("这两类中 "+missing+" 条导出失败。");
+    }
+    el.append(p);
+  }
+  if(r.unknown.count&&(!j.right_witness.untested||!j.left_witness.untested)){
+    el.append(make("p","另一套索引只提供位置线索。同名段落、页眉和公式可能产生歧义，旁证不能替代人工判断。"));
+  }
+}
+function showWords(){
+  const wrap=$("wordList");wrap.replaceChildren();
+  for(const p of visible){
+    for(const [i,v]of rowsOf(p).entries()){
+      const ref=p.key+"/"+v.number,[a,b,cue]=words[ref];
+      const line=make("div",null,"word"),pair=make("span");
+      for(const text of [a,b]){
+        const [first,last]=text.split("-↵");pair.append(first);
+        if(last)pair.append(make("em","-↵"),last);
+        if(text===a)pair.append("　→　");
+      }
+      pair.lang="en";
+      const ok=p.final[i]==="=";
+      line.append(make("code",ref),pair,make("b",ok?"自动写准":"仍待核对",ok?"":"warn"));
+      if(cue)line.append(make("small",cue));
+      wrap.append(line);
+    }
+  }
+  assert(wrap.childElementCount===9);
+}
+function showNotes(){
+  const paper=paperList.find(p=>p.key===$("paper").value),tbody=$("notes").tBodies[0];
+  tbody.replaceChildren();$("empty").hidden=!!paper;$("notes").hidden=!paper;
+  $("paper").disabled=!paper;
+  $("papersNote").textContent=(paperList.length+" 个编号可选。¹ 表示同页字符重合 F1 达到 0.90，仍有偏差。下载包含整组记录。");
+  if(!paper)return;
+  for(const {number,kind,a,b} of rowsOf(paper)){
+    if($("diff").checked&&a===b)continue;
+    const tr=make("tr");tr.append(make("td",number),make("td",marks[kind]));
+    for(const x of [a,b]){
+      const good=x==="="&&kind!=="E",problem=!"=.?".includes(x);
+      tr.append(make("td",label[x],good?"okay":problem?"flag":""));
+    }
+    tbody.append(tr);
+  }
+}
+function refreshPapers(){
+  const prev=$("paper").value;
+  paperList=visible.filter(p=>!$("diff").checked||p[methods[0]]!==p[methods[1]]);
+  $("paper").replaceChildren(...paperList.map(p=>new Option(p.key+"  ·  "+p.kinds.length+" 条",p.key)));
+  if(paperList.some(p=>p.key===prev))$("paper").value=prev;
+  showNotes();
+}
+function download(){
+  const lines=[["编号","批注","类型",...methods.map(modeText)]];
+  for(const p of visible)for(const x of rowsOf(p))lines.push([p.key,x.number,marks[x.kind],label[x.a],label[x.b]]);
+  const csv=lines.map(r=>r.join(",")).join("\r\n");
+  const file=URL.createObjectURL(new Blob(["\ufeff",csv],{type:"text/csv;charset=utf-8"}));
+  const link=make("a");link.href=file;link.download="PageFerry-"+$("set").value+"-"+$("mode").value+".csv";
+  document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(file),60000);
+}
+function render(){
+  const [requested,method]=location.hash.slice(1).split("/");
+  const set=Object.hasOwn(sets,requested)?requested:"replication";
+  $("set").value=set;visible=subset(set);assert(visible.length>0);
+  for(const link of document.querySelectorAll("nav a")){
+    if(link.hash==="#"+set)link.setAttribute("aria-current","page");else link.removeAttribute("aria-current");
+  }
+  for(const option of $("mode").options){
+    option.hidden=option.disabled=!visible.every(p=>modes[option.value].every(k=>typeof p[k]==="string"));
+  }
+  const permitted=Array.from($("mode").options).filter(o=>!o.disabled).map(o=>o.value);
+  const natural=["breaks","fifth","checks","history","priorChecks"].includes(set)?"base":
+    set==="held"?"earlier":"gamma";
+  const mode=permitted.includes(method)?method:natural;
+  $("mode").value=mode;methods=modes[mode];const [a,b]=methods;
+  $("about").textContent=sets[set][1];
+  const data=summary(visible,a,b);
+  const {right:r,left:l,joint:j}=data;
+  const n=r.primary.count,d=r.difference;
+  assert(n>0&&n===l.primary.count);
+  $("resultTitle").textContent=r.veto.count?"可以写入的样例":"有明确目标的高亮";
+  $("scope").textContent=fmt(n)+" 条，来自 "+j.papers_with_target+(r.veto.count?" 个样例。":" 对论文。")+
+    (r.joined.count?"其中 "+fmt(r.joined.count)+" 条涉及换行断词。":"");
+  $("numbers").replaceChildren();
+  renderBars(a,r);renderBars(b,l);
+  const failed=r.primary.failed+l.primary.failed;
+  $("failureKey").hidden=!failed;
+  $("detail").textContent="逐字对齐要求页码和覆盖字符的顺序、范围完全一致。"+
+    (r.primary.near_only+l.primary.near_only?"两边偏差中分别有 "+r.primary.near_only+" 和 "+l.primary.near_only+" 条达到同页 F1 0.90。":"");
+  $("paired").textContent="逐条比较，仅"+modeText(a)+"对齐的有 "+fmt(d.gained)+" 条，仅"+
+    modeText(b)+"对齐的有 "+fmt(d.lost)+" 条。";
+  const warnings=[];
+  if(mode==="plain")warnings.push("无提醒项根据 Gamma 的提示标记筛选，并非另一份独立导出的 PDF。");
+  if(methods.some(m=>m.endsWith("All")))warnings.push("“全收”是模拟接受所有首选位置后导出的结果。实际使用时，仍需核对改写和重复段落。");
+  if(failed)warnings.push("有 "+failed+" 条明确目标所在的整份全收副本导出失败，原记录保留。自动副本单独补测。");
+  $("warning").textContent=warnings.join(" ");$("warning").hidden=!warnings.length;
+  extras(data);
+  $("breakSection").hidden=set!=="breaks";
+  if(set==="breaks")showWords();
+  $("toolA").textContent=names[a];$("toolB").textContent=names[b];
+  $("diff").checked=false;refreshPapers();
+  $("results").hidden=false;
+}
+function checked(fn){
+  return ()=>{try{fn()}catch(error){$("results").hidden=true;$("error").hidden=false;throw error}};
+}
+async function start(){
+  const code=Uint8Array.from(atob("%%MOONBIT%%"),c=>c.charCodeAt(0));
+  const module=await new Response(new Blob([code]).stream().pipeThrough(new DecompressionStream("gzip"))).text();
+  const href=URL.createObjectURL(new Blob([module],{type:"text/javascript"}));
+  try{api=await import(href)}finally{URL.revokeObjectURL(href)}
+  for(const [id,[title]]of Object.entries(sets))$("set").add(new Option(title,id));
+  $("set").onchange=()=>{location.hash=$("set").value};
+  $("mode").onchange=()=>{location.hash=$("set").value+"/"+$("mode").value};
+  $("paper").onchange=checked(showNotes);
+  $("diff").onchange=checked(refreshPapers);
+  $("save").onclick=download;
+  window.addEventListener("hashchange",checked(render));
+  render();
+}
+start().catch(error=>{$("results").hidden=true;$("error").hidden=false;console.error(error)});

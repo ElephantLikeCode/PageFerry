@@ -2,6 +2,8 @@
 
 **[在线体验页渡](https://pageferry.100elephants.top/)**　打开后点「试读这篇论文」，无需登录或安装。PDF 只在你的浏览器中处理。
 
+[看九处断词怎样处理](https://pageferry.100elephants.top/evidence.html#breaks)　[按论文查看复验结果](https://pageferry.100elephants.top/evidence.html#replication)　[查看 165 对论文的完整对比](https://pageferry.100elephants.top/evidence.html#new)
+
 **换了新版 PDF，旧版上划过的那句话还成立吗？**
 
 页渡比对两个版本，把能核实位置的批注批量迁移到新副本。文字改过、上下文对不上、同一句出现在多处时，可以并排查看原文和候选，自己决定保留哪一条。
@@ -10,7 +12,7 @@
 
 **[独立运行 MoonBit 核心库](#独立运行-moonbit-核心库)**　在源码目录用 `moon run cmd/quote --target wasm-gc` 看一句引文换页后，旁边的数值如何改变。也能换成自己的文字，无需 PDF、浏览器或 npm。
 
-**[下载当前 Folio 离线版 ZIP](https://pageferry.100elephants.top/PageFerry-Folio.zip)**　[校样演示](docs/folio/README.md)　[新论文实测与局限](docs/folio/validation.zh.md)　[早期 48 篇](docs/folio/study.zh.md)　[引文对照样例](docs/folio/concordance.md)
+**[下载当前 Folio 离线版 ZIP](https://pageferry.100elephants.top/PageFerry-Folio.zip)**　[校样演示](docs/folio/README.md)　[新论文实测与局限](docs/folio/reflow.zh.md)　[早期 48 篇](docs/folio/study.zh.md)　[引文对照样例](docs/folio/concordance.md)
 
 **[下载 Desk 稳定版 ZIP](https://github.com/ElephantLikeCode/PageFerry/releases/download/desk-0.9.9/PageFerry-Desk.zip)**　[三分钟上手](docs/quickstart.zh.md)　[MoonBit 库](README.mbt.md)　[实测与反例](docs/review05.zh.md)　[English](docs/english.md)
 
@@ -27,7 +29,9 @@
 
 ![同一处观测值在两版中从 3.2 mm 变为 5.2 mm，页渡并排列出前后文](docs/folio/comparison.png)
 
-在另外 32 对公开论文中，程序模拟了 1,789 条批注。其中能核对原文字形的 1,485 条，页渡自动写准 1,455 条，剩下 30 条留给读者。比旧版多写准 1 条。[实测报告](docs/folio/validation.zh.md)列出改写、未知目标及与 Gamma PDF 的差异，另附逐条复算方法。
+一行末尾的 *calibra-* 和下一行开头的 *tion*，怎样确认它们原来属于同一个词？看示例里第 2 条的两种印法。上一版在 32 对论文上留下的 9 条断词中，6 条现在可以自动写准，3 条仍需核对附近文字。全部 1,485 条已知目标中，自动写准数从 1,455 增至 1,461。
+
+另取 165 对公开论文，模拟 8,244 条批注。其中 5,334 条有可逐字形核对的目标。勾选自动迁移后，页渡写准 4,758 条，留下 576 条供复核，已写入的目标中未发现错位。Gamma PDF 默认模式写准 5,086 条，另有 247 条与目标字形不完全一致，1 条未写。两款工具的覆盖率有差距。改写和目标未知的条目单列，不能据此推断所有批注都正确。[复验报告](docs/folio/reflow.zh.md)包括最后 47 对独立检验、已知失败和离线复算方法。
 
 ## 在 Desk 稳定版试迁移 360 条
 

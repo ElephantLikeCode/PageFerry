@@ -5,7 +5,10 @@ from zipfile import ZipFile, ZipInfo
 from build_offline import ROOT, DIST, NOTICES, digest
 
 # Prior preview and the Mooncakes 0.10.0 reader remain at their original commits.
-pins = {"PageFerry-Folio.html": "f4e7c8f7bea00f682a2941d2ead87767578fee8eba06554a5a8894a1015a52d7"}
+pins = {
+    "PageFerry-Folio.html": "f4e7c8f7bea00f682a2941d2ead87767578fee8eba06554a5a8894a1015a52d7",
+    "evidence.html": "44e10eb77aa46a87f168357fdf4b826d4063ca8b662e766172ee5061876b1d0b",
+}
 
 def pack():
     files = {}

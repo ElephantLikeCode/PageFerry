@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8f7f0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' blob:; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>高亮迁移实测 · 页渡 PageFerry</title>
+<style>/*EVIDENCE_STYLE*/</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="https://pageferry.100elephants.top/" aria-label="回到页渡">
+    <svg width="28" height="29" viewBox="0 0 28 29" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 4V1H26V23H23 M2 6H21V28H2Z M6 11H17M6 15H16M6 19H12"/><path stroke="#ac421a" d="M6 23H17"/></svg>
+    <span>页渡 <i lang="en">PageFerry</i></span></a>
+  <span class="folio">实验记录　/　<time datetime="2026-12-30">2026.12.30</time></span>
+  <a class="go" href="https://pageferry.100elephants.top/">打开阅读器 ↗</a>
+</header>
+<main>
+  <h1>高亮迁到新版后，<wbr>位置还对吗？</h1>
+  <p class="intro">用公开论文的两个版本模拟读者划线。重新打开导出的 PDF，逐字检查页码和高亮范围。<br class="wide">位置对了，引文的意思也可能变，改写过的段落单独统计。</p>
+  <nav aria-label="选择实验">
+    <a href="#replication">独立复验</a>
+    <a href="#breaks">九处断词</a>
+    <a href="#new">全部新论文</a>
+    <a href="#checks">反例检查</a>
+  </nav>
+  <div class="controls">
+    <label>样本<select id="set" aria-label="样本"></select></label>
+    <label>对照方式<select id="mode" aria-label="对照方式">
+      <option value="gamma">自动写入与 Gamma 默认导出</option>
+      <option value="base">页渡的这次更新与上一版</option>
+      <option value="forced">两款工具均接受全部首选位置</option>
+      <option value="within">页渡自动写入与全部首选位置</option>
+      <option value="plain">自动写入与 Gamma 无提醒项</option>
+      <option value="earlier">断词初版与上一版</option>
+      <option value="priorAll">页渡两版均接受全部首选位置</option>
+    </select></label>
+  </div>
+  <p id="about" class="caption"></p>
+  <noscript>请启用 JavaScript，或阅读下方的文字报告。</noscript>
+  <p id="error" role="alert" hidden>未能读取完整的实验记录。请使用页面末尾的文字报告。</p>
+  <div id="results" hidden>
+    <section aria-labelledby="resultTitle">
+      <h2 id="resultTitle">有明确目标的高亮</h2>
+      <p id="scope" class="scope" aria-live="polite"></p>
+      <div id="numbers"></div>
+      <div class="key"><span class="good">逐字对齐</span><span class="off">范围有偏差</span><span class="held">未写入</span><span class="failed" id="failureKey">导出失败</span></div>
+      <p id="detail" class="caption"></p>
+      <p id="paired"></p>
+      <p id="warning" hidden></p>
+    </section>
+    <section id="other" aria-labelledby="otherTitle"><h2 id="otherTitle">另看改写和无法判定的位置</h2><div id="extras"></div></section>
+    <section id="breakSection" aria-labelledby="breakTitle" hidden>
+      <h2 id="breakTitle">原先待核对的九处断词</h2>
+      <p class="caption">↵ 表示实际换行。仅截取附近的一个单词，原高亮可能只覆盖其一部分。表中列出页渡的自动决定。</p>
+      <div id="wordList"></div>
+    </section>
+    <section aria-labelledby="paperTitle">
+      <h2 id="paperTitle">逐项核对</h2>
+      <div class="pick">
+        <label>编号<select id="paper" aria-label="论文或样例编号"></select></label>
+        <label class="check"><input type="checkbox" id="diff"> 只看两边结果不同的条目</label>
+        <button id="save" type="button">下载本组明细 ↓</button>
+      </div>
+      <p class="caption" id="papersNote"></p>
+      <table id="notes"><thead><tr><th scope="col">批注</th><th scope="col">类型</th><th id="toolA" scope="col"></th><th id="toolB" scope="col"></th></tr></thead><tbody></tbody></table>
+      <p id="empty" hidden>这一组的两种做法给出了相同分类。</p>
+    </section>
+  </div>
+</main>
+<footer>
+  <p>每次切换均在浏览器里用 MoonBit 重新统计。页面只含匿名结果、校验值和九处断词示例，无需上传文件。模拟批注不能代表真实用户的习惯或阅读耗时。</p>
+  <div><a href="https://github.com/ElephantLikeCode/PageFerry/blob/main/docs/folio/reflow.zh.md">研究方法与限制 ↗</a>
+    <a href="https://github.com/ElephantLikeCode/PageFerry/blob/main/docs/folio/reflow.json">匿名结果 ↗</a>
+    <a href="https://github.com/ElephantLikeCode/PageFerry/tree/main/study">MoonBit 复算代码 ↗</a></div>
+  <small>SHA-256　<code>%%DIGEST%%</code></small>
+</footer>
+<script type="application/json" id="records">%%RECORDS%%</script>
+<script type="module">/*EVIDENCE_SCRIPT*/</script>
+</body>
+</html>

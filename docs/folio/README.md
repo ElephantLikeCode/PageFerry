@@ -1,6 +1,6 @@
 # 页渡 · 引文校勘实验版
 
-[当前离线版](https://pageferry.100elephants.top/PageFerry-Folio.zip)　[试用说明](START-HERE.txt)　[新论文与反例](validation.zh.md)　[早期 48 篇](study.zh.md)　[MoonBit 移植复验](citation-port.zh.md)　[构建基础阅读器](../build.md)　[回到项目](../../README.md)
+[当前离线版](https://pageferry.100elephants.top/PageFerry-Folio.zip)　[试用说明](START-HERE.txt)　[断词与 165 对新论文](reflow.zh.md)　[早期反例](validation.zh.md)　[早期 48 篇](study.zh.md)　[MoonBit 移植复验](citation-port.zh.md)　[构建基础阅读器](../build.md)　[回到项目](../../README.md)
 
 ## 先看一处可能改变结论的改动
 
@@ -14,6 +14,18 @@
 4. 回到首页，点「试迁移 360 条」。在「改动总览」点「数字有变」会筛出 5 条。这个筛选要求摘录中只有一处数字替换，也可能命中编号或年份。它不判断单位、统计含义或全文改动。
 
 [起始页](home.png)　[手机上找到新增的 not](wording.png)　[原页对照](narrow.png)　[按数字变化筛选](numbers.png)
+
+## 看一次跨行高亮
+
+在试读论文的「改动总览」里筛选断词，点第 2 条。旧版的 *calibration* 在新版行末断成 *calibra-*，下一行从 *tion* 开始。两处都保留了印刷原貌，↵ 只用来标出换行。打开新版原页，可以看到同一条高亮分成两个框。导出时不改动页面上的文字。
+
+![手机上查看跨行高亮，箭头标出了在新版中移动的断点](line-break.png)
+
+页渡会核对选区两侧的字、段落位置、完整拼写和实际行距。只要有标题或语义变化的线索，仍需看原页。即使高亮在正确的位置，旧的笔记也可能不再适用。[原来没能自动写入的九处断词](https://pageferry.100elephants.top/evidence.html#breaks)可以逐条查看。
+
+离线包中的 **evidence.html** 可直接查看测试记录和下载 CSV，无需导入论文。它只包含公开实验的匿名结果，无法访问你在阅读器中打开的文件。
+
+个别文件的字形框没有面积。无法按原样写出的候选会从可选位置中移除，其他有效批注可以照常导出。打开以前的进度时，也会重新核对这些位置。请留意待核对条数和副本清单。
 
 ## 几百条批注，先核对哪几条
 
@@ -38,6 +50,10 @@
 python tools/build_offline.py
 moon build --target js --release
 node tools/folio.mjs
+node tools/folio-reflow.mjs --bundles new replication checks
+node tools/folio-evidence.mjs
+node tests/folio-evidence.mjs
+node tests/folio-targets.mjs
 node tests/folio-export.mjs
 node tests/folio-paper.mjs
 node tests/folio-inspection.mjs
