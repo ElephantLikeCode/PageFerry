@@ -41,12 +41,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--test", action="store_true",
-        help="also test the start page, saved formula boxes and evidence explorer in a local browser",
+        help="also test navigation, PDF export, comparisons and evidence in a local browser",
     )
     args = parser.parse_args()
     build()
     if args.test:
-        for test in ("start", "window", "evidence", "mixed", "compounds", "piers"):
+        for test in ("start", "window", "evidence", "mixed", "compounds", "piers", "reviews"):
             run("node", f"tests/folio-{test}.mjs")
 
 

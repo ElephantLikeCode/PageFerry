@@ -130,6 +130,59 @@ def exercise(data):
     return page.encode()
 
 
+def with_headings(data):
+    """Add literal headings to the optional place comparison only."""
+    import re
+    import subprocess
+    compiled = (ROOT / "_build/js/release/build/bridge/headings/headings.js").read_text("utf-8").rstrip()
+    export = re.search(r"export\s*\{\s*([a-zA-Z0-9_$]+)\s+as\s+headingCues\s*;?\s*\};?$", compiled)
+    if not export or re.search(r"^(?:import|export)\b|</script", compiled[:export.start()], re.M):
+        raise ValueError("Unexpected section heading module")
+    script = "const headingCues=(()=>{\n" + compiled[:export.start()] + "\nreturn " + export[1] + ";\n})();"
+    logic = (ROOT / "web/folio-sections.js").read_text("utf-8")
+    sample = (ROOT / "web/folio-reviews.js").read_text("utf-8")
+    if sample.count("REVIEW_SAMPLE_FILES") != 1:
+        raise ValueError("Review example template changed")
+    files = subprocess.check_output(["node", "tools/folio-reviews.mjs"], cwd=ROOT).decode("ascii")
+    sample = sample.replace("REVIEW_SAMPLE_FILES", files)
+    css = (ROOT / "web/folio-sections.css").read_text("utf-8")
+    cursor = '  const {cues,text,spans}=info;'
+    title = "(title?'<bdi>'+esc(short(title,35))+'</bdi>':'')"
+    last = '["pierExample","两座栈桥","同一句话断成三行，哪一处说的是东栈桥？"]'
+    entry = '["reviewExample","审稿与回复","一条意见在回复里又出现了，笔记跟哪一处？"]'
+    action = '      if(id==="pierExample")void pierExample(true);'
+    marker = "</script>\n</body>"
+    intro = "(repeated?passageLegend(repeated,hasClue):automatic?\"\":legend)+print(text[0],0)"
+    changes = [
+        (cursor, cursor + "\n  const sections=visibleSectionCues(info);"),
+        (title, "placeHeading(sections[i],title)"),
+        (intro, "(repeated?passageLegend(repeated,hasClue,sections):automatic?\"\":legend)"
+                "+narrowComparison(sections,spans)+print(text[0],0)"),
+        ("function passageLegend(group,hasClue){", "function passageLegend(group,hasClue,sections){"),
+        ('const ref=tag?', 'const ref=sections.length?"两处附近的标题不同，请核对出处。":tag?'),
+        (last, last + ",\n    " + entry),
+        (action, action + '\n      else if(id==="reviewExample")void reviewExample(true);'),
+        ("</style></head>", "\n" + css + "\n</style></head>"),
+        (marker, "\n" + script + "\n" + logic + "\n" + sample + "\n" + marker),
+    ]
+    page = data.decode("utf-8")
+    for old, new in changes:
+        if page.count(old) != 1:
+            raise ValueError("Unexpected comparison template: " + old[:28])
+        page = page.replace(old, new, 1)
+    check = page
+    for old, new in reversed(changes):
+        check = check.replace(new, old, 1)
+    result = page.encode()
+    start = result.index(b"const DATA = {")
+    stop = result.index(b"  return {a,b,rows,names};", start)
+    if (check.encode() != data or
+            digest(result[start:stop]) != "f3b5580ee1a6505a3f6065a29b0e05d2bd5253d6a23b152c496a6dd38ad55c9a"):
+        raise ValueError("Changes outside the comparison and sample")
+    return result
+
+
+
 def pack():
     files = {}
     for name, expected in pins.items():
@@ -151,6 +204,13 @@ def pack():
     reader = exercise(reader)
     if digest(reader) != "8606b220a853416a69212a76a57e8de0ed9bf842a74f678711f548cf96d44cf8":
         raise ValueError("Check the explanation and example page")
+    sample = DIST / "PageFerry-Piers.html"
+    if sample.is_symlink():
+        raise ValueError("Refusing to follow a sample symlink")
+    sample.write_bytes(reader)
+    reader = with_headings(reader)
+    if digest(reader) != "8ddfdb4aac0dd9b84fe4f9238bad6289658081cc9a00e7d5e615de7829868463":
+        raise ValueError("Check the heading comparison and reading exercise")
     print(digest(reader), " index.html")
     files["PageFerry-Folio.html"] = reader
     for name, source in NOTICES.items():

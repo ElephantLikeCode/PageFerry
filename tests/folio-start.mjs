@@ -61,7 +61,7 @@ try{
     }
     await $("removeA").click();
     await $("moreSamples").click();
-    assert.equal(await page.locator("#otherSamples button").count(),6);
+    assert.equal(await page.locator("#otherSamples button").count(),7);
     await snap("index");
     await page.keyboard.press("Escape");
     await $("modal").waitFor({state:"hidden"});
