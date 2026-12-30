@@ -16,6 +16,8 @@ pub fn locate_printed(String, FixedArray[Int32], String, String, String) -> Fixe
 
 pub fn printed_line(FixedArray[Double], FixedArray[Double]) -> FixedArray[Int32]
 
+pub fn repeated_passages(Neighbourhood, Array[Neighbourhood]) -> RepeatedPassage?
+
 // Errors
 
 // Types and methods
@@ -29,6 +31,14 @@ pub(all) struct Neighbourhood {
 pub struct PageHits {
   hits : Array[PrintedHit]
   truncated : Bool
+}
+
+#derive(Eq, @debug.Debug)
+pub struct PassageHint {
+  index : Int32
+  before : Int32
+  after : Int32
+  marker : String?
 }
 
 #derive(Eq, @debug.Debug)
@@ -48,6 +58,12 @@ pub(all) enum Reading {
   Selection
   Incomplete
   Uncertain
+}
+
+#derive(Eq, @debug.Debug)
+pub struct RepeatedPassage {
+  marker : String?
+  alternatives : Array[PassageHint]
 }
 
 #derive(Eq, @debug.Debug)

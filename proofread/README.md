@@ -50,6 +50,44 @@ in which people read them.
   ligatures or apply OCR. Unsupported controls and bidi overrides or isolates
   produce `UnsafeText`.
 
+## Two copies with the same surroundings
+
+`repeated_passages` finds a subset worth inspecting, even if a proposed
+match looks exact. Supply two to twelve distinct locations. Each uses
+the same fields as the original `Neighbourhood`. Results stay in the
+supplied order, with zero-based indices. There is no automatic choice.
+
+```moonbit
+test "two captions share the nearby wording" {
+  let old : @proofread.Neighbourhood = {
+    before: "(A) An observer used the painted scale to find the ",
+    selected: "tide line",
+    after: " on every photograph taken at the harbour.",
+  }
+  let west = { ..old, before: "(B) An observer used the painted scale to find the " }
+  guard @proofread.repeated_passages(old, [west, old]) is Some(report) else {
+    fail("expected two alternatives")
+  }
+  assert_eq(report.marker, Some("(A)"))
+  assert_eq(report.alternatives.length(), 2)
+  assert_eq(report.alternatives[0].marker, Some("(B)"))
+  assert_eq(report.alternatives[1].index, 1)
+}
+```
+
+Each flank must share at least 24 consecutive non-space characters,
+including at least 12 letters in supported writing systems. The counts
+are Unicode scalar values in the supplied text. This differs from the
+UTF-16 offsets used by `find_on_page`. The quotation is case sensitive,
+with whitespace folded and printed dashes retained. The nearest
+parenthesized capital such as `(A)` is a hint. It may be an item label
+or ordinary prose. The reader never infers a figure number from it.
+
+The limit on each side is 512 UTF-16 units, the selection limit is 680.
+Invalid inputs, unsafe controls and fewer than two qualifying copies
+return `None`. That value gives no assurance that a location is unique.
+The caller must check the actual PDF before moving a mark.
+
 ## When the host already knows the glyph layout
 
 - `locate_printed` is the underlying bounded substring search. Supply
