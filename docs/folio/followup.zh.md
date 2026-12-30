@@ -1,5 +1,7 @@
 # 从断词到引文位置，追加 105 对论文
 
+本页保留排序版的原始结果。之后的[边界复验](geometry.zh.md)修复了 fk42 的漏选，补充了 64 对新论文。下表在修复前记录，当前网页可选「页渡调整高亮边界前后」对比。
+
 [逐条复算](https://pageferry.100elephants.top/evidence.html#complete)　[九处断词](https://pageferry.100elephants.top/evidence.html#breaks)　[首批实验](reflow.zh.md)　[本次匿名记录](followup.json)
 
 **这篇报告记录断词修复和候选排序两个步骤。** 如果更关心高亮的位置，先看第一张表。如果手边有几百条笔记，第二张表还列出了各工具会自动写入多少改写和未定目标。所有比较都使用同一批来源 PDF 和同一套字形参照。

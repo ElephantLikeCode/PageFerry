@@ -6,8 +6,8 @@ from build_offline import ROOT, DIST, NOTICES, digest
 
 # Prior preview and the Mooncakes 0.10.0 reader remain at their original commits.
 pins = {
-    "PageFerry-Folio.html": "562b283024db3b5c808815a48841a5f5ae7166f40a715be1e93a8b43d683dcd6",
-    "evidence.html": "fc3d9f88273bc372335fac2db9d720992b812f1608de773bdf55fe5279b2131c",
+    "PageFerry-Folio.html": "78bad04fc202b612f686e073864fc8f3bb7f0f5668dd982e5a95dfe9f14d1c08",
+    "evidence.html": "b0ca1e7eb14e098983da947a5cc2a510294f6787d817532f69f8420c1e4c1bd1",
 }
 
 def pack():

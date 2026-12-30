@@ -22,8 +22,8 @@
   <nav aria-label="选择实验">
     <a href="#independent">复验</a>
     <a href="#breaks">九处断词</a>
-    <a href="#complete">270 对新论文</a>
-    <a href="#older">较早论文</a>
+    <a href="#complete">前 270 对</a>
+    <a href="#transfer">边界复验</a>
     <a href="#checks">反例</a>
   </nav>
   <div class="controls">
@@ -32,6 +32,7 @@
       <option value="gamma">自动写入与 Gamma 默认导出</option>
       <option value="base">页渡自动写入与申报时对比</option>
       <option value="order">页渡调整首选位置前后</option>
+      <option value="geometry">页渡调整高亮边界前后</option>
       <option value="forced">两款工具均接受全部首选位置</option>
       <option value="within">页渡自动写入与全部首选位置</option>
       <option value="plain">自动写入与 Gamma 无提醒项</option>
@@ -46,11 +47,11 @@
     <section aria-labelledby="resultTitle">
       <h2 id="resultTitle">有明确目标的高亮</h2>
       <p id="scope" class="scope" aria-live="polite"></p>
+      <p id="paired"></p>
       <div id="numbers"></div>
       <div class="key"><span class="good">逐字对齐</span><span class="off">范围有偏差</span><span class="held">未写入</span><span class="failed" id="failureKey">导出失败</span></div>
       <p id="detail" class="caption"></p>
       <p id="boundary" class="caption" hidden></p>
-      <p id="paired"></p>
       <p id="warning" hidden></p>
     </section>
     <section id="other" aria-labelledby="otherTitle"><h2 id="otherTitle">另看改写和无法判定的位置</h2><div id="extras"></div></section>
@@ -74,9 +75,11 @@
 </main>
 <footer>
   <p>每次切换均在浏览器里用 MoonBit 重新统计。页面只含匿名结果、校验值和九处断词示例，无需上传文件。模拟批注不能代表真实用户的习惯或阅读耗时。</p>
-  <div><a href="https://github.com/ElephantLikeCode/PageFerry/blob/main/docs/folio/followup.zh.md">研究方法与限制 ↗</a>
+  <div><a href="https://github.com/ElephantLikeCode/PageFerry/blob/main/docs/folio/geometry.zh.md">研究方法与限制 ↗</a>
     <a href="https://github.com/ElephantLikeCode/PageFerry/blob/main/docs/folio/reflow.json">首批记录 ↗</a>
     <a href="https://github.com/ElephantLikeCode/PageFerry/blob/main/docs/folio/followup.json">补充记录 ↗</a>
+    <a href="https://github.com/ElephantLikeCode/PageFerry/blob/main/docs/folio/geometry.json">边界记录 ↗</a>
+    <a href="https://github.com/ElephantLikeCode/PageFerry/blob/main/docs/folio/hyphens.json">连字符分组 ↗</a>
     <a href="https://github.com/ElephantLikeCode/PageFerry/tree/main/study">MoonBit 复算代码 ↗</a></div>
   <small>合并后网页数据 SHA-256　<code>%%DIGEST%%</code></small>
 </footer>

@@ -2,7 +2,7 @@ import fs from "node:fs";
 import assert from "node:assert/strict";
 import {chromium} from "playwright";
 import {fileURLToPath} from "node:url";
-import {audit,digest} from "../tools/folio-followup.mjs";
+import {audit,digest} from "../tools/folio-transfer.mjs";
 import {createHash} from "node:crypto";
 
 const report=audit();
@@ -39,6 +39,7 @@ try{
     assert(initial.includes("1,977 / 2,385"));
     assert(initial.includes("1,961 / 2,385"));
     assert.equal(await $("set").inputValue(),"independent");
+    assert.match(await $("paired").innerText(),/多写准 16 条/);
     await page.screenshot({path:dir+width+".png"});
     await page.locator("nav a[href='#complete']").click();
     await page.waitForFunction(()=>document.getElementById("scope").innerText.includes("9,084"));
@@ -57,8 +58,33 @@ try{
     assert.equal(data.length,13586);
     assert.equal(data.filter(x=>x.split(",")[5]==="是").length,report.complete.notes.dashes);
     assert.equal(data.slice(1).filter(x=>x.split(",")[6]).length,report.complete.notes.moves.length);
-    assert(data.some(x=>x.startsWith("fi08,0002,")&&x.endsWith(",2")));
-    await page.locator("nav a[href='#older']").click();
+    assert(data.some(x=>x.startsWith("fi08,0002,")&&x.split(",")[6]==="2"));
+    assert.equal(data.slice(1).filter(x=>x.split(",")[7]==="是").length,report.complete.notes.points.length);
+    await $("mode").selectOption("geometry");
+    await page.waitForFunction(()=>document.getElementById("boundary").textContent.includes("沿用了原框"));
+    assert(await $("diff").isChecked());
+    assert.equal(await $("paper").inputValue(),"fk42");
+    assert.equal(await $("notes").locator("tbody tr").count(),1);
+    assert.match(await $("notes").innerText(),/0016.*逐字对齐（沿用原框）.*少覆盖/);
+    await rendered();
+    await page.locator("nav a[href='#transfer']").click();
+    const total=report.transfer.lift.right.primary.count.toLocaleString("en-US");
+    await page.waitForFunction(n=>document.getElementById("scope").innerText.includes(n+" 条"),total);
+    assert.equal(await $("mode").inputValue(),"geometry");
+    assert.match(await $("boundary").innerText(),/沿用了原框/);
+    await rendered();
+    await page.screenshot({path:dir+"transfer-"+width+".png"});
+    await $("set").selectOption("relocated");
+    await page.waitForFunction(()=>document.getElementById("scope").textContent.startsWith("13 条"));
+    assert.equal(await $("paper").locator("option").count(),13);
+    await $("paper").selectOption("ff28");
+    assert.match(await $("notes").innerText(),/0036/);
+    await rendered();
+    await $("set").selectOption("joined");
+    await page.waitForFunction(()=>document.getElementById("scope").textContent.startsWith("276 条"));
+    assert.match(await $("numbers").innerText(),/38 \/ 276/);
+    await rendered();
+    await $("set").selectOption("older");
     await page.waitForFunction(()=>document.getElementById("scope").innerText.includes("2,553"));
     assert.equal(await $("mode").inputValue(),"gamma");
     await rendered();
@@ -109,7 +135,7 @@ try{
           await rendered();
           assert((await $("notes").locator("tbody tr").count())>0,group+" "+m);
           if(group!=="breaks"){
-            const n=report[group].final.right.primary.count.toLocaleString("en-US");
+            const n=report[group].lift.right.primary.count.toLocaleString("en-US");
             assert((await $("scope").innerText()).includes(n+" 条"),group+" "+m);
           }
         }

@@ -7,7 +7,7 @@ import {gzipSync} from "node:zlib";
 import {spawnSync} from "node:child_process";
 import {fileURLToPath} from "node:url";
 import path from "node:path";
-import {audit,data,digest} from "./folio-followup.mjs";
+import {audit,data,digest} from "./folio-transfer.mjs";
 
 audit();
 const file=s=>fileURLToPath(new URL("../"+s,import.meta.url));
@@ -15,7 +15,7 @@ const source=s=>fs.readFileSync(file(s),"utf8").replace(/\r\n/g,"\n");
 const study=source("_build/js/release/build/study/study.js");
 assert(study.includes("comparisonReport")&&study.includes("comparePaper"));
 const code=gzipSync(study,{level:9}).toString("base64");
-const script=source("web/evidence.js").replace("%%MOONBIT%%",()=>code);
+const script=source("web/folio-strata.js")+"\n"+source("web/evidence.js").replace("%%MOONBIT%%",()=>code);
 assert(!script.includes("</script")&&!script.includes("%%MOONBIT%%"));
 const syntax=spawnSync(process.execPath,["--input-type=module","--check"],{
   input:script,encoding:"utf8",windowsHide:true
