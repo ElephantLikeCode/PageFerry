@@ -1,4 +1,4 @@
-// Paired, automatic-only replay on the two saved sets. Use unmodified
+// Paired, automatic-only replay on real revisions. Use unmodified
 // downloadable HTML and the public controls. No QA API or saved profile.
 import {createHash} from "node:crypto";
 import fs from "node:fs";
@@ -12,15 +12,22 @@ const read=p=>JSON.parse(fs.readFileSync(p));
 const sha=data=>createHash("sha256").update(data).digest("hex");
 const hash=p=>sha(fs.readFileSync(p));
 const [prior,acl,elife,output]=process.argv.slice(2);
+const lineEnds=elife==="--line-ends";
 if(!prior||!acl||!elife||!output)throw Error("Expected old HTML, ACL set, eLife set and a new output folder outside the checkout.");
 const outside=path.relative(fs.realpathSync(root),fs.realpathSync(path.dirname(path.resolve(output))));
 assert(outside===".."||outside.startsWith(".."+path.sep)||path.isAbsolute(outside));
-const source=path.join(root,"docs/folio/revisions.json");
-assert.equal(hash(source),"5f1abc8a78b16f75b2a71f196565ada0255ac443d5c6639c46b0d473238acbea");
+const source=lineEnds?path.join(acl,"ready.json"):path.join(root,"docs/folio/revisions.json");
+assert.equal(hash(source),lineEnds?"d4b566801a260df77bcfe48194aa8ade28ed4a5c9352b9f781ab94db584f84dc":
+  "5f1abc8a78b16f75b2a71f196565ada0255ac443d5c6639c46b0d473238acbea");
 const study=read(source);
+const rows=lineEnds
+  ?Object.entries(study.records).filter(([,r])=>r.status==="ok")
+    .map(([key,r])=>({key,inputs:r.inputs,kinds:r.flags,gold:r.gold}))
+  :Object.values(study.arms).flatMap(arm=>arm.papers);
+assert.equal(rows.length,lineEnds?67:116);
 const html=[
   ["before",prior,"822bcbabbef3a3741eb79df8e181a845de78e90540922e590ceaaff3bdeb90f6"],
-  ["after",path.join(root,"dist/index.html"),"5cd8f63e93b11d34237ecd2e0dd2ca070584cf8ddcb95ebffcb91da3c33b9fc5"]
+  ["after",path.join(root,"dist/PageFerry-Paired.html"),"5cd8f63e93b11d34237ecd2e0dd2ca070584cf8ddcb95ebffcb91da3c33b9fc5"]
 ];
 for(const [,p,id] of html)assert.equal(hash(p),id);
 fs.mkdirSync(output);
@@ -31,14 +38,15 @@ const errors=[];
 let total=0,failed=0;
 const contexts=new Map();
 try{
-  for(const arm of Object.values(study.arms))for(const row of arm.papers){
+  for(const row of rows){
     const k=row.key;
-    assert(/^f[wx]\d\d$/.test(k));
-    const folder=path.join(k.startsWith("fw")?acl:elife,"pairs",k);
+    assert((lineEnds?/^fy\d\d$/:/^f[wx]\d\d$/).test(k));
+    const folder=path.join(k.startsWith("fx")?elife:acl,"pairs",k);
     const files=["old.pdf","new.pdf"].map(name=>path.join(folder,name));
     const lock=read(path.join(folder,"lock.json"));
     assert.equal(lock.personal,false);
     assert.equal(lock.n,row.kinds.length);
+    if(lineEnds)assert.equal(lock.gold,row.gold);
     assert.deepEqual(files.map(hash),lock.input_sha256);
     assert.equal(sha(lock.input_sha256.join("")),row.inputs,k);
     assert.equal(hash(path.join(folder,"truth.json")),lock.gold);
@@ -89,6 +97,6 @@ try{
     console.log(++total,k,result.before.count,result.after.count);
   }
 }finally{await browser.close()}
-assert.equal(total,116);
+assert.equal(total,rows.length);
 assert.equal(failed,0);
 assert.deepEqual(errors,[]);

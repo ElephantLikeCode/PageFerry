@@ -46,7 +46,7 @@ def main():
     args = parser.parse_args()
     build()
     if args.test:
-        for test in ("start", "window", "evidence"):
+        for test in ("start", "window", "evidence", "mixed", "compounds", "piers"):
             run("node", f"tests/folio-{test}.mjs")
 
 

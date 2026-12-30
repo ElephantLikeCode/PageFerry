@@ -48,6 +48,88 @@ def home(source):
     return result
 
 
+def manual_search(data):
+    """Extend the explicit search action. Preserve the scored page for replay."""
+    import re
+    bundle = ROOT / "_build/js/release/build/bridge/mixed/mixed.js"
+    compiled = bundle.read_text(encoding="utf-8").rstrip()
+    export = re.search(r"export\s*\{\s*([a-zA-Z0-9_$]+)\s+as\s+locateMixed\s*;?\s*\};?$", compiled)
+    if not export or re.search(r"^(?:import|export)\b", compiled[:export.start()], re.M):
+        raise ValueError("Unexpected mixed search module")
+    engine = "const mixedEngine=(()=>{\n" + compiled[:export.start()] + "\nreturn " + export[1] + ";\n})();"
+    handler = (ROOT / "web/folio-compounds.js").read_text("utf-8")
+    needle = "function bindPrintedSearch(row,book,busy,open,clear){"
+    changes = [
+        (needle, engine + "\n" + handler + "\n" + needle),
+        ("const {list,limited}=quotedSpans(book,row,q);",
+         "const {list,limited}=withCompounds(book,row,q,quotedSpans(book,row,q));"),
+        ('const label=(flags&1?" · 断词":"")', 'const label=(flags&4?" · 断词和连字符":flags&1?" · 断词":"")'),
+        ('(list.some(v=>v.flags&1)?"拼合行末断词后，仍需核实连字符。":"");',
+         '(list.some(v=>v.flags&4)?"有的词按换行拼合，有的仍带横线。请对照原页。":'
+         'list.some(v=>v.flags&1)?"拼合行末断词后，仍需核实连字符。":"");'),
+    ]
+    page = data.decode("utf-8")
+    for old, new in changes:
+        if page.count(old) != 1:
+            raise ValueError("Unexpected manual search template")
+        page = page.replace(old, new, 1)
+    inverse = page
+    for old, new in reversed(changes):
+        if inverse.count(new) != 1:
+            raise ValueError("Unexpected manual search output")
+        inverse = inverse.replace(new, old, 1)
+    if inverse.encode() != data:
+        raise ValueError("Reader changes outside the manual search")
+    result = page.encode()
+    start = result.index(b"const DATA = {")
+    stop = result.index(b"  return {a,b,rows,names};", start)
+    if digest(result[start:stop]) != "f3b5580ee1a6505a3f6065a29b0e05d2bd5253d6a23b152c496a6dd38ad55c9a":
+        raise ValueError("Manual search changed the alignment code")
+    return result
+
+
+def exercise(data):
+    """Link one mixed search exercise from the existing examples dialog."""
+    import re
+    bundle = ROOT / "_build/js/release/build/bridge/explain/explain.js"
+    compiled = bundle.read_text(encoding="utf-8").rstrip()
+    export = re.search(r"export\s*\{\s*([a-zA-Z0-9_$]+)\s+as\s+explainMixed\s*;?\s*\};?$", compiled)
+    if not export or re.search(r"^(?:import|export)\b", compiled[:export.start()], re.M):
+        raise ValueError("Unexpected break explanation module")
+    engine = "const explainBreaks=(()=>{\n" + compiled[:export.start()] + "\nreturn " + export[1] + ";\n})();"
+    import subprocess
+    pair = subprocess.check_output(["node", "tools/folio-piers.mjs"], cwd=ROOT).decode("ascii")
+    exercise_js = (ROOT / "web/folio-piers.js").read_text("utf-8").rstrip()
+    if exercise_js.count("PIER_SAMPLE_FILES") != 1:
+        raise ValueError("Mixed example template changed")
+    exercise_js = exercise_js.replace("PIER_SAMPLE_FILES", pair)
+    last = '["demo","笔记和回复","看看回复是否还跟着原来的笔记。"]'
+    entry = '["pierExample","两座栈桥","同一句话断成三行，哪一处说的是东栈桥？"]'
+    invoke = '      $(id).click();'
+    marker = "</script>\n</body>"
+    css = (ROOT / "web/folio-breaks.css").read_text("utf-8")
+    details = (ROOT / "web/folio-breaks.js").read_text("utf-8")
+    show = '    const hits=$("hits");\n    hits.scrollTop=0;\n    if(!list.length)hide("hits");'
+    edits = [
+        ("</style></head>", "\n" + css + "\n</style></head>"),
+        (show, show + "\n    describeBreaks(book,row,list,hits);"),
+        (last, last + ",\n    " + entry),
+        (invoke, "      if(id===\"pierExample\")void pierExample(true);\n      else $(id).click();"),
+        (marker, "\n" + engine + "\n" + details + "\n" + exercise_js + "\n" + marker),
+    ]
+    page = data.decode()
+    for old, new in edits:
+        if page.count(old) != 1:
+            raise ValueError("Example hook changed: " + old[:30])
+        page = page.replace(old, new, 1)
+    prior = page
+    for old, new in reversed(edits):
+        prior = prior.replace(new, old, 1)
+    if prior.encode() != data:
+        raise ValueError("Sample changed the search function")
+    return page.encode()
+
+
 def pack():
     files = {}
     for name, expected in pins.items():
@@ -59,6 +141,16 @@ def pack():
     reader = home(files["PageFerry-Folio.html"])
     if digest(reader) != "5cd8f63e93b11d34237ecd2e0dd2ca070584cf8ddcb95ebffcb91da3c33b9fc5":
         raise ValueError("Review the public reader before packaging")
+    replay = DIST / "PageFerry-Paired.html"
+    if replay.is_symlink() or DIST.is_symlink():
+        raise ValueError("Refusing to follow a replay symlink")
+    replay.write_bytes(reader)
+    reader = manual_search(reader)
+    if digest(reader) != "b69d009b8b1a39f192e7c5eeed3c7fdbe9cf1c8f11dfb8c43a5ed9715a005a6a":
+        raise ValueError("Check the explicit search and the release compiler")
+    reader = exercise(reader)
+    if digest(reader) != "8606b220a853416a69212a76a57e8de0ed9bf842a74f678711f548cf96d44cf8":
+        raise ValueError("Check the explanation and example page")
     print(digest(reader), " index.html")
     files["PageFerry-Folio.html"] = reader
     for name, source in NOTICES.items():
