@@ -13,6 +13,23 @@ For text alone, run `moon run cmd/quote --target wasm-gc` from the repository ro
 
 **[Download Desk and Practice](https://github.com/ElephantLikeCode/PageFerry/releases/download/desk-0.9.9/PageFerry-Desk.zip)** · [MoonBit library](../README.mbt.md) · [Source and tests](../README.md)
 
+## Two line breaks, two decisions
+
+Open the [logbook](https://pageferry.100elephants.top/#logbook).
+A four-page draft has become a five-page revision. Both instances of
+*field-survey* now fit on one line. Choose 抽查 to inspect the mark on
+page two. Only the page count changed. Choose 回到待办 to see the other
+entry. Its heading changed from *Checking the dates* to *Checking the
+readings*. The original note concerns dates only. Without confirmation
+the exported copy contains just the highlight on page two.
+
+On a new set of 72 eLife papers, testing [single marked words](https://pageferry.100elephants.top/evidence.html#single)
+and [ordinary highlights](https://pageferry.100elephants.top/evidence.html#ordinary)
+separately lets you check the trade-off between writing fewer marks and
+placing more of them incorrectly. The source papers are real revisions.
+The annotations are simulated. [Protocol and limitations](folio/counters.zh.md)
+cover both tasks, including results when every first suggestion is used.
+
 ## Review a revision with Folio
 
 [Compare two occurrences of the same quote](https://pageferry.100elephants.top/#reply)

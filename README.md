@@ -4,7 +4,7 @@
 
 页渡在浏览器里把旧版的高亮、笔记和回复带到新版副本。可以批量迁移、抽查和撤回。遇到重排、断词或重复段落时，先把两版并排放在一起，看看批注还属于哪里。
 
-**[在线试读](https://pageferry.100elephants.top/)**　[离线 ZIP](https://pageferry.100elephants.top/PageFerry-Folio.zip)　[图解](docs/folio/README.md)　[九处断词](https://pageferry.100elephants.top/evidence.html#breaks)　[论文实测](https://pageferry.100elephants.top/evidence.html#current)　[English](docs/english.md)
+**[在线试读](https://pageferry.100elephants.top/)**　[离线 ZIP](https://pageferry.100elephants.top/PageFerry-Folio.zip)　[图解](docs/folio/README.md)　[九处断词](https://pageferry.100elephants.top/evidence.html#breaks)　[论文实测](https://pageferry.100elephants.top/evidence.html#ordinary)　[English](docs/english.md)
 
 不用登录或上传文档。没有 PDF 也能试。[对照两幅图](https://pageferry.100elephants.top/#panels)，点「对读 2 处」。两幅图的文字一样，笔记却只提到东栈桥。该把它放回哪幅图？
 
@@ -26,6 +26,7 @@
 | --- | --- |
 | 连字符是不是换行造成的 | [断词校对](https://pageferry.100elephants.top/#slips)把印刷原样、拼合后的字和笔记放在一起。勾选看过的两条，留下前文有改动的第三条。 |
 | 一句里有的横线该留，有的只是换行 | 打开[两座栈桥](https://pageferry.100elephants.top/#piers)，试着找出原笔记所指的水位计。留意 *long-term* 和 *recalibration* 的印法。 |
+| 哪一项真改了标题 | [值班日志](https://pageferry.100elephants.top/#logbook)里有两处 *field-survey*。第 2 页只是页数变了，第 3 页的「核对日期」改成了「核对读数」。点「抽查」比较两条批注的去向。 |
 | 一段审稿意见在回复里被引用 | 试读[审稿与回复](https://pageferry.100elephants.top/#reviews)。两段都以 Summary 开头，看看审稿人和作者各自的标题。 |
 | 段落相同，图号却不同 | 首页点「重复图注」，看 (A)、(B) 及原笔记。自己的文件也能在「改动总览」里找「段落重复」。 |
 | 公式里的符号读不全 | [短公式](https://pageferry.100elephants.top/#formula)按旧框比较两版笔画。看看上下标和原页，再判断旧笔记是否适用。必须手动确认。 |
@@ -33,9 +34,21 @@
 
 ## 实测时看到了什么
 
+[新取 72 篇论文](docs/folio/counters.zh.md)，分别模拟普通批注和只划一个词。锁定两版程序后再取样，逐条回读导出的 PDF。每篇可以有多条批注。
+
+- [普通批注](https://pageferry.100elephants.top/evidence.html#ordinary)共 3,809 条。其中 1,528 条有明确目标，页渡自动写准 1,310 条，其余 218 条留审。两版结果相同。另有 281 条原文改写、2,000 条目标不明，均单列。Gamma 默认写准 1,510 条，18 条有偏差。
+- [只划一个词](https://pageferry.100elephants.top/evidence.html#single)共 800 条。页渡自动写准从 373 条增加到 **390 条**，新增 17 条分布在 13 篇论文上。其余 410 条留审。两版均未观察到自动写偏。Gamma 默认写准 651 条，149 条有偏差。
+- 如果把所有首选都收下，页渡能写准 799 条。剩下一处只圈到 *adhesion*，漏掉了 *re-*。在阅读器里可点「查看完整词」切换预览，再决定要不要确认。这个人工操作不计入自动成绩。
+
+**逐字写准也有局限。** 审稿意见改为在作者回复里引用时，即使整段文字一字未改，笔记的对象也可能变了。我们把[一次真实的跨章节迁移和 2,000 条未知目标的复查](docs/folio/counters.zh.md#高亮位置准确笔记就一定适用吗)单列出来。
+
+**印法会影响结论。** 横线从行内移到行末时，Gamma 把 166 个词都写准了。反方向的 148 个词，它未能逐字写准。页渡的自动写准数分别为 18 和 10，仍有大量条目需要人判断。[分方向比较两款工具](docs/folio/counters.zh.md#最容易被平均数掩盖的区别)时，也列出了只保留 Gamma 无提醒项的结果。
+
+### 历次试验
+
 早先 32 对论文的 1,485 个明确目标里，自动写准从 1,455 条升到 1,461 条。原先需要核对的 [9 条断词](https://pageferry.100elephants.top/evidence.html#breaks)解决了 6 条。另 3 条附近的文字也改了，保留给人判断。
 
-另取 116 对没有参与自动定位开发的论文，生成 6,247 条模拟批注。实际导出并重新打开 PDF 后，逐一核对页码与边界。以下只列能确定原文位置的 4,794 条。
+当时另取 116 对未参与那一版定位程序开发的论文，生成 6,247 条模拟批注。实际导出并重新打开 PDF 后，逐一核对页码与边界。以下只列能确定原文位置的 4,794 条。
 
 | 处理方式 | 逐字写准 | 写入有偏差 | 没写入 |
 | --- | ---: | ---: | ---: |
@@ -48,7 +61,7 @@
 
 在另取的[67 对论文、1,060 条行末横线专项测试](docs/folio/lineends.zh.md)中，页渡自动逐字写准 807 条，253 条留待复核。Gamma 默认逐字写准 1,019 条，41 条有偏差。对同一句中要保留一处横线、拼回另一处的 36 段文字，新增手动查找均找到了完整选区。这些是定向测试，和一般样本分开统计。
 
-[另用 60 篇论文只划一个词](docs/folio/terms.zh.md)，页渡自动写准 416 条，没写入 219 条。模拟接受所有首选能写准 630 条，仍会写偏 5 条。同一批论文的普通取样里，有一段审稿意见在作者回复里出现了第二次。这促成了「对读」里的同页标题提示。
+[另用 60 篇论文只划一个词](docs/folio/terms.zh.md)，当时页渡自动写准 416 条，没写入 219 条。模拟接受所有首选能写准 630 条，仍会写偏 5 条。同一批论文的普通取样里，有一段审稿意见在作者回复里出现了第二次。这促成了「对读」里的同页标题提示。
 
 [两款工具均接受首选时的表现、未确定位置的条目和两处有争议的参照](docs/folio/revisions.zh.md) · [1,130 对论文的累计记录](https://pageferry.100elephants.top/evidence.html#current) · [四类标记](docs/folio/markup.zh.md) · [早期排版复查](docs/folio/geometry.zh.md)
 

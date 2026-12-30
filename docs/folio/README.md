@@ -1,6 +1,6 @@
 # 页渡 · 引文校勘实验版
 
-[当前离线版](https://pageferry.100elephants.top/PageFerry-Folio.zip)　[试用说明](START-HERE.txt)　[两种横线](lineends.zh.md)　[单词与重复引文](terms.zh.md)　[重复图注与最新结果](revisions.zh.md)　[第一稿到第三稿](reader.zh.md)　[断词与早期 165 对论文](reflow.zh.md)　[早期反例](validation.zh.md)　[早期 48 篇](study.zh.md)　[MoonBit 移植复验](citation-port.zh.md)　[构建基础阅读器](../build.md)　[回到项目](../../README.md)
+[当前离线版](https://pageferry.100elephants.top/PageFerry-Folio.zip)　[试用说明](START-HERE.txt)　[新测 72 对论文](counters.zh.md)　[两种横线](lineends.zh.md)　[单词与重复引文](terms.zh.md)　[重复图注与最新结果](revisions.zh.md)　[第一稿到第三稿](reader.zh.md)　[断词与早期 165 对论文](reflow.zh.md)　[早期反例](validation.zh.md)　[早期 48 篇](study.zh.md)　[MoonBit 移植复验](citation-port.zh.md)　[构建基础阅读器](../build.md)　[回到项目](../../README.md)
 
 [在线打开](https://pageferry.100elephants.top/)后可直接在文件选择区下方点「断词校对」「重复图注」「短公式」或「找原话」。已有文件时会隐藏这些入口。回到「换文件」并移除所选文件，再试其他示例。
 
@@ -18,6 +18,18 @@
 4. 回到首页，点「试迁移 360 条」。在「改动总览」点「数字有变」会筛出 5 条。这个筛选要求摘录中只有一处数字替换，也可能命中编号或年份。它不判断单位、统计含义或全文改动。
 
 [起始页](home.png)　[手机上找到新增的 not](wording.png)　[原页对照](narrow.png)　[按数字变化筛选](numbers.png)
+
+## 有两条换行，只搬一条
+
+[值班日志](https://pageferry.100elephants.top/#logbook)里，*field-survey* 在初稿换行，新版回到一行。两版都印有连字符。
+
+1. 点「抽查」。第 2 页右下角的页数从 4 变为 5，页渡核对过两版相邻的页码，保留了这一条。
+2. 点「回到待办」。第 3 页除了总页数变化，标题还从核对日期变成了核对读数。把改动和原笔记一起看，再决定这条是否该跟过去。
+3. 先别确认，点「导出副本」。重开可见只有第 2 页有高亮。确定要迁移另一条时，回到阅读器确认它，再保存一份副本。
+
+从「改动总览」进入「断词校对」。两版都印有连字符的词可在同一张清单里核对。选区和两侧各 72 个字符相符时，可以读到连贯的句子片段。标题有变、位置不止一处或附近另有改动的条目仍需单独核对。可勾选项默认留空。点「确认所选」才计入副本，「撤销」可以退回整批操作。
+
+如果另一处候选包含上一行的前缀，点「查看完整词」对照短选区。检查标题和原页后再点「确认这条」。[单词与普通取样的实测](counters.zh.md)把未写入和写偏分开列出。
 
 ## 两幅图用了一样的图注
 
