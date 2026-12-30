@@ -33,6 +33,7 @@ engines = {
     "pfpara": ("Folio", "646e6400b698af031bee0730931cf0854091b976b98b8262c91b63c873d04c65"),
     "pfsafe": ("Folio", "be5aaa6dccb9e78e9745cd7d969a8b88b261b5d4818c0a00b0d06686f454b85e"),
     "pfleaf": ("Folio", "bdfd5b9145fdc07a8000ff009d6968853840f9f313a22c5ae54fe7e2ad150762"),
+    "pfrank": ("Folio", "2ceb610f5431bc67ea6856dc29374977f47eb2cf6e12d6fbe2810137c8746745"),
 }
 
 
@@ -127,7 +128,7 @@ def run(method):
     api=None
     used=0
     for key, lock in sources():
-        assert re.fullmatch(r"(?:f[abc]\d{2,3}|f[defghij]\d{2}|p[cdelxyz]\d{3})",key)
+        assert re.fullmatch(r"(?:f[abc]\d{2,3}|f[defghijk]\d{2}|p[cdelxyz]\d{3})",key)
         folder=base/"pairs"/key
         assert sha(folder/"lock.json")==lock
         item=read(folder/"lock.json")

@@ -110,12 +110,22 @@ function verifyPacket() {
 verifyPacket();
 
 export function verifyBuild(){
-  for (const [name, hash] of Object.entries(last.sources)) {
+  // Keep the original experiment frozen. A newer reader can reuse the
+  // source check without replacing historical inputs or output hashes.
+  const path = "tests/benchmark/folio-order-lock.json";
+  assert.equal(sha(path),"948e650847f7e754de382dd75c8dea4bb280500e92e341488dcd30864c9a2bd6");
+  const newer = json(path);
+  assert.equal(newer.public,last.qa);
+  assert.equal(newer.grade,last.grade);
+  assert.equal(newer.runner,last.runner);
+  const active = sha("qa/PageFerry-Folio.html")===last.qa ? last : newer;
+  for (const [name, hash] of Object.entries(active.sources)) {
     assert.match(name,/^(?:bridge\/folio|citation|tools|web)\/[a-z0-9_-]+\.(?:mjs|js|mbt)$/);
     assert.equal(sha(name),hash,name);
   }
-  assert.equal(sha("qa/PageFerry-Folio.html"),last.qa);
-  assert.equal(sha("dist/PageFerry-Folio.html"),last.dist);
+  assert.equal(sha("qa/PageFerry-Folio.html"),active.qa);
+  assert.equal(sha("dist/PageFerry-Folio.html"),active.dist);
+  return active;
 }
 
 export function recount(rows,left,right) {

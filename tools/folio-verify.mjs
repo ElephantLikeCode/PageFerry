@@ -17,16 +17,16 @@ assert(names.length <= 1);
 const method = names[0] ?? (reflow ? "pfleaf" : "pfreadback");
 const jobs = [];
 const profiles = new Map(reflow ? [
-  ["pfreadback", "base"], ["pfpara", "reader"], ["pfleaf", "final"], ["gamma", "gamma"],
+  ["pfreadback", "base"], ["pfpara", "reader"], ["pfleaf", "final"], ["pfrank","rank"], ["gamma", "gamma"],
 ] : [
   ["pfreadback", "reader"], ["pfproofread", "interim"],
   ["pfcitation", "prior"], ["gamma", "gamma"],
 ]);
 const profile = profiles.get(method);
 assert(profile, "Choose a method from " + [...profiles.keys()].join(", "));
-const filename = reflow ? "reflow.json" : "marks.json";
-const packet = JSON.parse(fs.readFileSync(new URL("../docs/folio/" + filename, import.meta.url), "utf8"));
-assert.equal(packet.format, reflow ? "pageferry-reflow-1" : "pageferry-recount-1");
+const packet = reflow ? (await import("./folio-followup.mjs")).data :
+  JSON.parse(fs.readFileSync(new URL("../docs/folio/marks.json", import.meta.url), "utf8"));
+assert.equal(packet.format, reflow ? "pageferry-combined-1" : "pageferry-recount-1");
 const papers = new Map(packet.papers.map(p => [p.key, p]));
 assert.equal(papers.size, packet.papers.length);
 const sha = data => createHash("sha256").update(data).digest("hex");
@@ -42,7 +42,7 @@ const choices = controls ? manifest : recovery ? manifest.pairs : manifest.choic
 
 let runs = 0, marks = 0, skipped = 0, fragments = 0, unavailable = 0, unavailableMarks = 0;
 for (const [key, choice] of Object.entries(choices)) {
-  assert.match(key, /^(?:f[abcdefghi]\d{2}|p[cdelxyz]\d{3})$/);
+  assert.match(key, /^(?:f[abcdefghijk]\d{2}|p[cdelxyz]\d{3})$/);
   const p = papers.get(key);
   const prep = controls ? choice : read("prepared", key + ".json");
   if (reflow && !p && Object.hasOwn(packet.excluded, key)) {

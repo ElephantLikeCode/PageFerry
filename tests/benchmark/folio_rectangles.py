@@ -47,7 +47,7 @@ def vertices(page, copy):
 
 def transmit(key, folder, out):
     require(folder.name == key == out.name and
-            re.fullmatch(r"f[abcdefghij]\d\d|p[cdelxyz]\d{3}|h[eir]\d\d", key))
+            re.fullmatch(r"f[abcdefghijk]\d\d|p[cdelxyz]\d{3}|h[eir]\d\d", key))
     seal = json.loads((folder / "lock.json").read_bytes())
     require(seal["personal"] is False)
     raw = (folder / "truth.json").read_bytes()
