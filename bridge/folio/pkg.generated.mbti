@@ -105,6 +105,8 @@ pub fn retain(@inspection.ExportAudit, Int32) -> Bool
 
 pub fn retained_compound(@citation.Passage?, @citation.Passage?, @citation.SpellingBook?, @citation.SpellingBook?, FixedArray[Double], FixedArray[Double]) -> Bool
 
+pub fn review_quote(@citation.ReflowPage?, Int32, Int32, @citation.ReflowPage?, Int32, Int32) -> Bool
+
 pub fn running_header(@citation.Passage?, @citation.Passage?, Int32, Int32, @citation.RunningHeads, @citation.RunningHeads, @citation.PassageIndex, @citation.PassageIndex) -> Bool
 
 pub fn running_heads(Int32) -> @citation.RunningHeads

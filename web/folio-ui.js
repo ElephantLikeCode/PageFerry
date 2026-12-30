@@ -62,7 +62,12 @@ function showFolioEvidence(container){
   if(!head)return;
   const r=rowAt(),words=shownBreak(r);
   const evidence=r&&originalCandidate(r)&&r.choices[0].evidence;
-  const msg=r&&contextualRow(r)!==r?
+  const reading=r&&!r.manual&&!r.action&&r.chosen<=0&&r.choices[0]?.readingChoice;
+  const msg=reading==="edge"?
+    "第一处保留原选区，另一处会连同行末的连接号一起选中。请按引用范围选择。":
+    reading==="flanks"?
+    "第一处的划线文字与两侧片段都能对上。其他位置也保留了，请确认笔记属于哪一段。":
+    r&&contextualRow(r)!==r?
     "换行之外，附近的文字也有变化。请核对划线前后的改动。":
     evidence==="wrap_location"?
     (r.changedHeading?"已按前后文找到一处候选，附近标题也有改动。请核对原页。":

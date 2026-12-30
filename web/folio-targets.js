@@ -66,3 +66,47 @@ async function revisitTargets(origin,changes){
   }
   return count;
 }
+
+// A literal hit and a possible edit can compete for the same note.
+// The choice here affects review order only. The automatic decision,
+// ties, changed wording and any competing destination remain visible.
+const reviewBooks=new WeakMap();
+async function orderForReading(a,rows,b,signal){
+  for(const row of rows){
+    signal?.throwIfAborted();
+    const x=row.from,items=row.choices,first=items[0];
+    if(items.length<2||items.length>6||row.batch||row.action||row.manual||
+       row.chosen>0||row.byRule||row.invalidTargets||row.changedHeading||row.folioWitness||
+       !["review","changed"].includes(row.status)||!["reused","claimed","slot"].includes(row.reason)||
+       !row.risks.length||row.risks.some(r=>!["scope","tie","weak","revision","claimed"].includes(r))||
+       row.sameQuadKey||row.transformedQuad||!items.slice(1).some(c=>c.exact&&c.evidence==="quote")||
+       !wrapSource(a,row,b)||first.to.tail||first.to.parts||
+       first.to.pin||!["revision","quote","anchors"].includes(first.evidence))continue;
+    const p=a.pages[x.page];
+    if(uncertainAt(p,{start:Math.max(0,x.start-96),end:Math.min(p.text.length,x.end+96)}))continue;
+    let match=null;
+    for(const item of items){
+      const y=item.to,q=b.pages[y.page];
+      if(!item.exact||item.evidence!=="quote"||!q?.offsets||y.parts||y.tail||y.pin||
+         q.rotation||q.dynamic||b.inkStamps.has(y.page)||
+         uncertainAt(q,{start:Math.max(0,y.start-96),end:Math.min(q.text.length,y.end+96)}))continue;
+      if(!citation.reviewQuote(wrapPage(a,x.page,reviewBooks),x.start,x.end,
+                                wrapPage(b,y.page,reviewBooks),y.start,y.end))continue;
+      if(match){match=null;break}
+      match=item;
+    }
+    if(!match||match===first)continue;
+    const y=match.to;
+    const edge=row.reason==="slot"&&first.to.page===y.page&&
+      surplusDash(b.pages[y.page],first.to,y.start,y.end);
+    // Never replace a possible insertion or deletion with a narrower
+    // reading. The only edge difference eligible here is the visible
+    // line-end dash. The larger candidate remains available.
+    if(!edge&&(row.reason==="slot"||match.context_score-first.context_score<12||
+        (first.to.page===y.page&&first.to.start<y.end&&y.start<first.to.end)))continue;
+    if(!a.core.reversible(await a.grid(x.page),x.start,x.end)||
+       !b.core.reversible(await b.grid(y.page),y.start,y.end))continue;
+    row.choices=[match,...items.filter(c=>c!==match)];
+    match.readingChoice=edge?"edge":"flanks";
+  }
+}

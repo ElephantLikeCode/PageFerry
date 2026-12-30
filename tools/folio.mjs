@@ -94,7 +94,7 @@ for(const [dir,src,pin] of [
   const invalid='Error("这段文字的坐标无效，请改选清楚的文字。")';
   one(invalid,'Object.assign('+invalid+',{code:"folio_invalid_quad"})');
   const fields="  await findEditedFields(a,b,rows,signal);";
-  one(fields,fields+"\n  await checkPrintableTargets(b,rows,signal);");
+  one(fields,fields+"\n  await checkPrintableTargets(b,rows,signal);\n  await orderForReading(a,rows,b,signal);");
   const begin=s.indexOf("const DATA = {"),end=s.indexOf("  return {a,b,rows,names};",begin);
   assert(begin>0&&end>begin);
   engines.push(sha(s.slice(begin,end)));
@@ -159,15 +159,18 @@ for(const [dir,src,pin] of [
       '!row.manual&&["soft_break","split_witness","family_witness"].includes(row.reason)&&row.status==="same"');
     one('function readingTitle(r,reason){',[
       'function readingTitle(r,reason){',
+      '  if(!r.manual&&!r.action&&r.choices?.[0]?.readingChoice&&r.chosen<=0)return r.choices[0].readingChoice==="edge"?"核对高亮的边界":"同一句话，先核对前后文";',
       '  if(contextualRow(r)!==r)return "断词附近有改动";',
       '  if(originalCandidate(r)&&r.status==="same"&&["split_witness","family_witness"].includes(reason))return "断行位置不同";',
       '  if(originalCandidate(r)&&r.choices[0].evidence==="wrap_location")return r.changedHeading?"找到候选，标题有变":"请核对候选位置";'
     ].join("\n"));
     one('function readingHint(r,reason,signals) {',[
       'function readingHint(r,reason,signals) {',
+      '  if(!r.manual&&!r.action&&r.choices?.[0]?.readingChoice&&r.chosen<=0)return "请看原页。确认前不会写入。";',
       '  if(contextualRow(r)!==r)return "下划线内是选区，旁边的文字仅供核对。";',
       '  if(originalCandidate(r)&&r.status==="same"&&["split_witness","family_witness"].includes(reason))return "在“整页”里查看高亮是否覆盖原词。";'
     ].join("\n"));
+    one('const type=c.evidence==="edited_box"', 'const type=c.readingChoice==="edge"?"原范围":c.readingChoice==="flanks"?"两侧相符":c.evidence==="edited_box"');
     one('function annotatedDiff(r){','function annotatedDiff(r){\n  const sourceRow=r;r=contextualRow(r);');
     one('  const old=r.patch?.label||clipText(project.a,r.from);\n  const next=clipText(project.b,to),choice=r.choices[r.chosen];',[
       '  const choice=r.choices[r.chosen];',

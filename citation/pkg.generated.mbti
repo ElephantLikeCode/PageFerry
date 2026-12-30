@@ -294,6 +294,7 @@ pub fn ReflowPage::break_example(Self, Int32, Int32, Self, Int32, Int32) -> (Str
 pub fn ReflowPage::compare_wrap(Self, Int32, Int32, Self, Int32, Int32, FixedArray[Double], FixedArray[Double]) -> WrapEvidence
 pub fn ReflowPage::family_wrap(Self, Int32, Int32, Self, Int32, Int32, FixedArray[Double], FixedArray[Double]) -> Bool
 pub fn ReflowPage::nearby_change(Self, Int32, Int32, Self, Int32, Int32) -> (Int32, Int32, Int32, Int32)?
+pub fn ReflowPage::review_quote(Self, Int32, Int32, Self, Int32, Int32) -> Bool
 pub fn ReflowPage::suggest(Self, Int32, Int32, Self) -> (Int32, Int32)?
 pub fn ReflowPage::suggest_page(Self, Int32, Int32, SpellingBook) -> Int32?
 
