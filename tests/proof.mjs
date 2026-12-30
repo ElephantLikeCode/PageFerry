@@ -25,14 +25,20 @@ if(folio){
   const record="tests/benchmark/folio-reader-lock.json";
   assert.equal(sha(record),"1381030c410dea32347df2d75d29ac828f5d6e915d899c6d0181697a19e5c050");
   const frozen=JSON.parse(fs.readFileSync(record,"utf8"));
-  const current=publicPage||sha(dist)===frozen.dist;
-  const ref=current?"qa/PageFerry-Marks.html":"qa/PageFerry-Folio.html";
-  if(current){
-    assert.equal(sha(ref),frozen.qa);
+  // The offline replay keeps the original matcher. The public reader
+  // and the page inside its downloadable ZIP share the later matcher.
+  const measurement=publicPage?{
+    reader:"qa/PageFerry-Counters.html",
+    qa:"5185b1972c82fdf05487264e10b03cc6b14c2ffe65fb359f7268eefb151010ab",
+    alignment:"be85cdbafee58831fdeb9cb6fc7f61b06b8ba531fa3479e33f9431a5ea875184"
+  }:sha(dist)===frozen.dist?{...frozen,reader:"qa/PageFerry-Marks.html"}:null;
+  const ref=measurement?.reader??"qa/PageFerry-Folio.html";
+  if(measurement){
+    assert.equal(sha(ref),measurement.qa);
     const text=fs.readFileSync(dist,"utf8");
     const a=text.indexOf("const DATA = {"),b=text.indexOf("  return {a,b,rows,names};",a);
     assert(a>0&&b>a);
-    assert.equal(createHash("sha256").update(text.slice(a,b)).digest("hex"),frozen.alignment);
+    assert.equal(createHash("sha256").update(text.slice(a,b)).digest("hex"),measurement.alignment);
   }
   assert(engine(dist).length>1000000&&engine(dist)===engine(ref));
 }else if(desk){
