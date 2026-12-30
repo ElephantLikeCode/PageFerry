@@ -16,6 +16,7 @@ const sealed=(file,hash)=>{
   return JSON.parse(b);
 };
 const distance=sealed("docs/folio/distance.json","a4762f25bd53e68cab81ccab814499af9d63863c722cac3cb7650f35816da62b");
+const eleven=sealed("docs/folio/eleven.json","5e195c2a541b7246d60ca42e29beffd44dfa7263b1958ba3afa59e7aab0bf771");
 const splits=sealed("docs/folio/splits.json","cfe8d11f07c97173dfffa2d91f7c3c01bc813dec01f5271836069db8e836ed91");
 const revision=sealed("docs/folio/revisions.json","5f1abc8a78b16f75b2a71f196565ada0255ac443d5c6639c46b0d473238acbea");
 const passages=sealed("tests/benchmark/folio-passages-lock.json","189bbcd9e461a3d01ff3f6ce5b8d1c3c180727aa8bf1610418abac3bd71944f8");
@@ -137,7 +138,27 @@ for(const p of more.currentWords){
 }
 assert.deepEqual(disputed.sort(),["ft08/52","fx01/10"]);
 export const groups={...old,repair,distance:fresh,distanceWords:hyphenPapers(fresh,"joined"),...more};
-export const data={...archive,latest:distance,revision,splits};
+assert.equal(eleven.format,"pageferry-eleven-1");
+assert.deepEqual(eleven.programs,splits.programs);
+const original=new Map();
+for(const p of archive.papers.filter(p=>p.set==="fifth")){
+  for(let i=0;i<p.kinds.length;i++)if(p.kinds[i]==="J"){
+    const record=eleven.entries[p.key]?.find(([n])=>n===i+1);
+    assert(record&&["inside","context"].includes(record[1]));
+    assert.equal(p.gamma[i],"=");
+    original.set(p.key+"/"+(i+1),[p.base[i],p.column[i],record[1]]);
+  }
+}
+assert.equal(Object.values(eleven.entries).flat().length,original.size);
+assert.equal(original.size,11);
+const held=Array.from(original.values()).filter(([a])=>a===".");
+assert.equal(held.length,9);
+for(const [kind,n,ready]of [["inside",4,2],["context",5,4]]){
+  const matches=held.filter(t=>t[2]===kind);
+  assert.equal(matches.length,n);
+  assert.equal(matches.filter(t=>t[1]==="=").length,ready);
+}
+export const data={...archive,latest:distance,revision,splits,eleven};
 export const digest=sha(JSON.stringify(data));
 const studies=["repair","distance","distanceWords",...Object.keys(more)];
 export function audit(){

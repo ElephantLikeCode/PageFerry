@@ -1,0 +1,101 @@
+{
+  "entries": {
+    "fd04": [
+      [
+        21,
+        "inside",
+        "insufficient"
+      ],
+      [
+        28,
+        "inside",
+        "insufficient"
+      ]
+    ],
+    "fd12": [
+      [
+        63,
+        "context",
+        "same",
+        120,
+        120,
+        true
+      ]
+    ],
+    "fd15": [
+      [
+        16,
+        "inside",
+        "insufficient"
+      ],
+      [
+        19,
+        "context",
+        "same",
+        5,
+        13,
+        true
+      ]
+    ],
+    "fd16": [
+      [
+        7,
+        "context",
+        "same",
+        3,
+        10,
+        true
+      ]
+    ],
+    "fd19": [
+      [
+        26,
+        "inside",
+        "insufficient"
+      ]
+    ],
+    "fd24": [
+      [
+        7,
+        "inside",
+        "insufficient"
+      ]
+    ],
+    "fd27": [
+      [
+        25,
+        "context",
+        "same",
+        30,
+        52,
+        true
+      ]
+    ],
+    "fd28": [
+      [
+        29,
+        "context",
+        "same",
+        62,
+        24,
+        true
+      ],
+      [
+        32,
+        "context",
+        "same",
+        120,
+        18,
+        true
+      ]
+    ]
+  },
+  "format": "pageferry-eleven-1",
+  "programs": {
+    "acl_blind": "bd291f2b9f0b4d30b682666c1db28b5b86151a4b624647087098180811788960",
+    "acl_boundary": "e08cadd4aeabaf42e672bafffd8b5d1fea0075b1b52a820b78b64fb412ede3f5",
+    "acl_stage": "cb5662d84f065f604bf60d43acf26a0ef80a3f8795a0acc67e8334950112d840",
+    "folio_spans": "63ba785acf6b35658da32aa28afa1e986727bc9fce28fb3b14e455dc514975ea",
+    "gold": "43c854d8951358d0c4585ebb46e780d30038050b2a930b7a4441830407c434cf"
+  }
+}

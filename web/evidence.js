@@ -174,7 +174,8 @@ function archivePapers(set){
 const opinion={other:"另有落点",same:"支持原参照",insufficient:"信息不足",shared:"位置难辨",close:"两处接近"};
 function perspective(p,i){
   if(p.kinds[i]!=="J")return;
-  const q=packet.splits.entries[p.key]?.find(([n])=>n===(p.index?.[i]??i)+1);
+  const table=packet.splits.entries[p.key]??packet.eleven.entries[p.key];
+  const q=table?.find(([n])=>n===(p.index?.[i]??i)+1);
   if(q)return {type:q[1]==="inside"?"选区断词":"选文相同",remark:opinion[q[2]]};
 }
 function rowsOf(p){
@@ -272,7 +273,8 @@ function showWords(){
       }
       pair.lang="en";
       const ok=p.column[i]==="=";
-      line.append(make("code",ref),pair,make("b",ok?"自动写准":"仍待核对",ok?"":"warn"));
+      const type=perspective(p,i).type;
+      line.append(make("code",ref),pair,make("b",type+"　"+(ok?"自动写准":"仍待核对"),ok?"":"warn"));
       if(cue)line.append(make("small",cue));
       wrap.append(line);
     }

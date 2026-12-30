@@ -291,6 +291,8 @@ try{
     await page.waitForFunction(()=>document.querySelectorAll(".word").length===9);
     await rendered();
     assert.equal(await page.locator(".word b.warn").count(),3);
+    assert.equal(await page.locator(".word b").filter({hasText:"选区断词"}).count(),4);
+    assert.equal(await page.locator(".word b.warn").filter({hasText:"选文相同"}).count(),1);
     assert.equal(await page.locator(".word b:not(.warn)").count(),6);
     assert.match(await $("numbers").innerText(),/6 \/ 9/);
     await $("diff").check();
@@ -306,6 +308,8 @@ try{
     const name=dir+"marks-"+width+".csv";await csv.saveAs(name);
     const lines=fs.readFileSync(name,"utf8").trim().split(/\r?\n/);
     assert.equal(lines.length,10);
+    assert.equal(lines.filter(s=>s.split(",")[16]==="选区断词").length,4);
+    assert.equal(lines.filter(s=>s.split(",")[16]==="选文相同").length,5);
     assert(lines.some(r=>r.startsWith("fd04,0021,换行断词,未写入,未写入")));
     await $("set").selectOption("new");
     await page.waitForFunction(()=>document.querySelector("#scope").innerText.includes("5,334"));
