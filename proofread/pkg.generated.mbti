@@ -10,6 +10,8 @@ pub fn compare(Neighbourhood, Neighbourhood) -> SideBySide
 
 pub fn compare_places(FixedArray[String]) -> FixedArray[Int32]
 
+pub fn compound_line(String, String) -> CompoundLine?
+
 pub fn explain_compounds(String, String) -> Array[BreakHint]
 
 pub fn find_on_page(String, String, limit? : Int32) -> Result[PageHits, SearchError]
@@ -39,6 +41,14 @@ pub struct BreakHint {
   left : String
   right : String
 }
+
+pub struct CompoundLine {
+  head : String
+  tail : String
+  old_wrapped : Bool
+}
+pub fn CompoundLine::display(Self) -> (String, String)
+pub fn CompoundLine::selects_tail(Self, String) -> Bool
 
 pub(all) struct Neighbourhood {
   before : String

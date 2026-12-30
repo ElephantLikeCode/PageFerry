@@ -18,12 +18,12 @@ def check_consumer(work, target, version):
     # These functions import the library from the consumer package below.
     samples = re.findall(r"^```moonbit(?: nocheck)?\n(.+?)^```", (target / "README.mbt.md").read_text("utf-8"),
                          re.MULTILINE | re.DOTALL)
-    if len(samples) != 4:
-        raise ValueError("Expected all four library examples in the package README")
+    if len(samples) != 5:
+        raise ValueError("Expected all five library examples in the package README")
     readme = (target / "proofread" / "README.md").read_text("utf-8")
     demos = re.findall(r"^```moonbit\n(.+?)^```", readme, re.MULTILINE | re.DOTALL)
-    if len(demos) != 4:
-        raise ValueError("Expected all four proofread examples")
+    if len(demos) != 5:
+        raise ValueError("Expected all five proofread examples")
     samples.extend(demos)
     consumer = work / "consumer"
     consumer.mkdir()
@@ -42,6 +42,9 @@ test "library usage in the package README" {
   assert_eq(inspect_cut("Local calibra-\\ntion changed."), Some("calibra-\\ntion"))
   assert_eq(inspect_cut("Calibration and calibration."), None)
   assert_eq(inspect_cut("calibra-\\ntion calibration"), None)
+  assert_eq(omitted_prefix("re-opening", "re-\\nopening", "opening"), Some("re-"))
+  assert_eq(omitted_prefix("re-opening", "re-opening", "opening"), None)
+  assert_eq(omitted_prefix("re-opening", "pre-\\nopening", "opening"), None)
   assert_eq(missing_on_readback(), Some(1))
   assert_eq(@citation.number_caption("x 1%", "x 2%"), "1% → 2%")
   assert_eq(@citation.cue_caption("x 3 mm", "x 3 cm"), "单位有变　mm → cm")

@@ -10,7 +10,7 @@ standard library. [Try the PDF reader](https://pageferry.100elephants.top/)
 for a browser application that uses this library with PDF.js and pdf-lib.
 The package itself does not parse or write PDFs.
 
-The four examples below use the imports of a separate application.
+The five examples below use the imports of a separate application.
 The repository tests them together in a clean consumer project on
 JavaScript and Wasm GC with `python tools/check_module.py`.
 
@@ -98,6 +98,31 @@ The result is a hint for inspection. A hyphen can be part of a word.
 A repeated passage can have different meanings in the two editions.
 [Search limits and the raw-layout API](https://github.com/ElephantLikeCode/PageFerry/blob/main/proofread/README.md)
 describe the flags and offset convention.
+
+## Check the first line of a compound
+
+A text search can return *opening* when the old highlight covered
+*re-opening*. If another candidate includes the preceding line, compare
+the printed strings before offering to change that range. This function
+returns the missing part. It does not mutate either highlight.
+
+```moonbit nocheck
+///|
+fn omitted_prefix(old : String, full : String, short : String) -> String? {
+  guard @proofread.compound_line(old, full) is Some(line) else { return None }
+  if line.selects_tail(short) {
+    Some(line.head)
+  } else {
+    None
+  }
+}
+```
+
+The text alone cannot prove that two ranges overlap. Check their page
+and common endpoint in the PDF. See [the reading API](https://github.com/ElephantLikeCode/PageFerry/blob/main/proofread/README.md)
+for exact limits. For page totals such as `4 of 12`, the
+[layout API](https://github.com/ElephantLikeCode/PageFerry/blob/main/citation/README.md)
+requires a run of three adjacent measured footers.
 
 ## Verify a saved highlight
 

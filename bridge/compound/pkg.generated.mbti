@@ -1,0 +1,13 @@
+// Generated file, DON'T EDIT IT
+package "ElephantLikeCode/page_ferry/bridge/compound"
+
+// Values
+pub fn compound_readings(String, String, String) -> FixedArray[String]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

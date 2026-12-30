@@ -97,6 +97,31 @@ the same place gives no hint. The adjacent runs of lowercase letters may
 be fragments. Empty hints do not establish equivalence. This is a reading
 aid for a selected candidate, with a 4,096-unit bound on each input.
 
+## Recover a prefix on the previous line
+
+In the revision, a short highlight may cover only the second line of a
+word. Before offering a longer candidate, compare the two selections as
+printed. `compound_line` accepts one line feed immediately after a
+literal ASCII hyphen or U+2010. Both selections must contain the same
+dash and identical letters. Each side holds 2–24 ASCII letters.
+
+```moonbit
+test "the beginning of a marked word moved to the preceding line" {
+  let hit = @proofread.compound_line("re-opening", "re-\nopening").unwrap()
+  assert_eq(hit.display(), ("re-opening", "re-↵opening"))
+  assert_true(hit.selects_tail("opening"))
+  assert_eq(hit.head, "re-")
+  assert_true(@proofread.compound_line("re-opening", "opening") is None)
+  assert_true(@proofread.compound_line("re-opening", "reopening") is None)
+}
+```
+
+The display arrow is a reading cue. Retain the original text for lookup
+and export. A host must check the word boundaries, require both candidate
+ranges to end on the same glyph of the same page and verify what the
+reader selected. A different occurrence of *opening* would also pass
+the string test on its own.
+
 ## Two copies with the same surroundings
 
 `repeated_passages` finds a subset worth inspecting, even if a proposed
