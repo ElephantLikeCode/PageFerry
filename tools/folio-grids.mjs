@@ -54,7 +54,8 @@ export async function verifyCopies(jobs, progress) {
         assert(columns, p.key + " incomplete readback");
         assert.deepEqual(JSON.parse(columns), {
           automatic: p[profile], all_suggestions: p[profile + "All"],
-          unassigned: 0, second_unassigned: profile === "gamma" ? 0 : p.extraFragments ?? 0,
+          unassigned: 0, second_unassigned: profile === "gamma" ? 0 :
+            (p.fragments?.[profile] ?? p.extraFragments ?? 0),
         }, p.key + " " + profile + " differs from the original classification");
         book = undefined;
         marks += p.kinds.length;

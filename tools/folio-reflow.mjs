@@ -1,0 +1,174 @@
+// Recount anonymous classifications. Offline, no third-party dependencies.
+// Pass --bundles when also checking locally rebuilt candidate HTML files.
+import {readFileSync} from "node:fs";
+import {createHash} from "node:crypto";
+import {pathToFileURL} from "node:url";
+import assert from "node:assert/strict";
+import {newComparison, comparePaper, comparisonReport} from "../_build/js/release/build/study/study.js";
+
+const raw = name => readFileSync(new URL("../" + name, import.meta.url));
+const sha = name => createHash("sha256").update(raw(name)).digest("hex");
+const json = name => JSON.parse(raw(name).toString("utf8"));
+export const digest = sha("docs/folio/reflow.json");
+export const data = json("docs/folio/reflow.json");
+const expected = {
+  history:[83,4846], fifth:[32,1789], acl:[46,2616], preprint:[32,1435],
+  held:[40,2057], replication:[47,2136], edges:[76,2026],
+  priorChecks:[87,87], breakChecks:[55,55], topChecks:[24,24]
+};
+const prefixes = {
+  fa:"history", fb:"history", fc:"history", fd:"fifth", fe:"acl", ff:"preprint", fg:"edges",
+  fh:"held", fi:"replication", pc:"priorChecks", pd:"priorChecks", pl:"priorChecks",
+  pe:"priorChecks", px:"breakChecks", py:"breakChecks", pz:"topChecks"
+};
+const original = new Map(json("docs/folio/marks.json").papers.map(p=>[p.key,p]));
+const first = "tests/benchmark/folio-reflow-lock.json";
+const second = "tests/benchmark/folio-replication-lock.json";
+const initial = json(first), last = json(second);
+const external = ["acl","preprint","held","replication"];
+const methods = ["base","reader","final","gamma","gammaPlain","gammaAll","baseAll","readerAll","finalAll",
+                 "baseTop","readerTop","finalTop"];
+const saved = [["fh21","baseAll"],["fh21","readerAll"],["fi43","baseAll"]];
+const valid = /^(?:f[abcdefghi]\d{2}|p[cdelxyz]\d{3})$/;
+function verifyPacket() {
+  assert.equal(data.format,"pageferry-reflow-1");
+  assert.equal(digest,"b02eac594beb5f282c73aca8e87b88136a1ff959e0dfdc7c4d97665ce3c2ef95");
+  assert.deepEqual(data.readers,{base:initial.other, reader:initial.qa, final:last.qa});
+  assert.equal(data.readers.base,last.public);
+  assert.deepEqual(data.locks,{held:sha(first), replication:sha(second)});
+  assert.equal(data.plans["replication/plan"],last.selection);
+  assert.equal(data.bundle,last.dist);
+  assert.equal(data.alignment,last.alignment);
+  assert.equal(last.grade, initial.grade);
+  assert.equal(last.runner, initial.runner);
+  assert.equal(sha("tests/benchmark/grade.py"),last.grade);
+  assert.equal(sha("tests/benchmark/match.mjs"),last.runner);
+  for (const [k, v] of Object.entries(initial.plans)) assert.equal(data.plans[k],v);
+  assert.deepEqual(data.excluded,{fg25:"empty",fg27:"empty",fi23:"missing"});
+  const keys=new Set(), reused=new Set(), prior=new Set();
+  for (const p of data.papers) {
+    assert.match(p.key,valid);
+    assert(!keys.has(p.key) && !Object.hasOwn(data.excluded,p.key));
+    keys.add(p.key);
+    assert.equal(p.set,prefixes[p.key.slice(0,2)]);
+    assert.match(p.inputs,/^[0-9a-f]{64}$/);
+    assert.match(p.kinds,p.set.endsWith("Checks") ? /^[PJV]$/ : /^[PJEU]+$/);
+    const hasWitness=external.includes(p.set);
+    assert.equal(Boolean(p.witness),hasWitness);
+    if (hasWitness) assert.deepEqual(Object.keys(p.witness).sort(),["final","gamma"]);
+    if (p.set==="edges") {
+      assert.match(p.reuses,/^f[ef]\d\d$/);
+      assert(keys.has(p.reuses)&&!reused.has(p.reuses));
+      reused.add(p.reuses);
+    } else assert(!p.reuses);
+    if (p.set==="held") assert(Object.hasOwn(initial.sample,p.key));
+    if (original.has(p.key)) {
+      const o=original.get(p.key);
+      prior.add(p.key);
+      for (const s of ["inputs","kinds","gamma","gammaPlain","gammaAll","supplement"]) {
+        assert.equal(p[s],o[s],p.key+" "+s);
+      }
+      for (const s of ["","Top","All"]) assert.equal(p["base"+s],o["reader"+s],p.key+s);
+    }
+    for (const m of methods) {
+      const required = m.startsWith("reader") ? !["replication","topChecks"].includes(p.set)
+        : m.startsWith("gamma") ? !["breakChecks","topChecks"].includes(p.set) : true;
+      assert.equal(Object.hasOwn(p,m),required,p.key+" "+m);
+      if (!required) continue;
+      assert.equal(p[m].length,p.kinds.length,p.key);
+      const unavailable=saved.some(([k,n])=>k===p.key&&n===m);
+      assert.equal(p[m].includes("#"),unavailable,p.key+" "+m);
+      if (unavailable) assert.equal(p[m],"#".repeat(p.kinds.length));
+    }
+    for (const [m,n] of Object.entries(p.fragments??{})) {
+      assert(["base","reader","final"].includes(m) && Object.hasOwn(p,m));
+      assert(Number.isInteger(n) && n>0 && n<=p.kinds.length && !p[m+"All"].includes("#"));
+    }
+  }
+  assert.equal(prior.size,original.size);
+  assert.equal(keys.size,522);
+  assert.equal(reused.size,76);
+}
+verifyPacket();
+
+export function verifyBuild(){
+  for (const [name, hash] of Object.entries(last.sources)) {
+    assert.match(name,/^(?:bridge\/folio|citation|tools|web)\/[a-z0-9_-]+\.(?:mjs|js|mbt)$/);
+    assert.equal(sha(name),hash,name);
+  }
+  assert.equal(sha("qa/PageFerry-Folio.html"),last.qa);
+  assert.equal(sha("dist/PageFerry-Folio.html"),last.dist);
+}
+
+export function recount(rows,left,right) {
+  assert(rows.length>0);
+  const book=newComparison();
+  for (const p of rows) {
+    assert.equal(typeof p[left],"string",p.key);
+    assert.equal(typeof p[right],"string",p.key);
+    assert(comparePaper(book,p.key,p.kinds,p[left],p[right],
+      p.witness?.[left]??"-",p.witness?.[right]??"-"),p.key+" "+left+" "+right);
+  }
+  const result=JSON.parse(comparisonReport(book));
+  const {joint:j,right:r,left:l}=result;
+  const d=r.difference;
+  assert.equal(j.papers_with_target,d.ahead+d.behind+d.tied);
+  assert.equal(j.cells.reduce((n,v)=>n+v,0),r.primary.count);
+  assert.equal(r.primary.exact-l.primary.exact,d.gained-d.lost);
+  for (const [side,stats] of [["left",l],["right",r]]) {
+    const w=j[side+"_witness"];
+    assert.equal(Object.values(w).reduce((n,v)=>n+v,0),stats.unknown.count);
+    if (!w.untested) assert.equal(w.agreed+w.conflicts+w.unresolved,stats.unknown.placed_unknown);
+    assert.equal(stats.primary.count+stats.editorial.count+stats.unknown.count+stats.veto.count,stats.marks);
+    for (const label of ["printed","joined","primary","editorial","unknown","veto"]) {
+      const a=stats[label];
+      assert.equal(a.exact+a.near_only+a.other+a.held+a.failed+a.placed_unknown+a.bypassed,a.count);
+    }
+  }
+  return result;
+}
+
+export const groups = Object.fromEntries([...Object.keys(expected),"new","checks"].map(set=>[set,
+  data.papers.filter(p=>set==="new" ? external.includes(p.set)
+    : set==="checks" ? ["breakChecks","topChecks"].includes(p.set) : p.set===set)
+]));
+export function audit() {
+  const result={};
+  for (const [set,rows] of Object.entries(groups)) {
+    const [papers,marks] = expected[set]??(set==="new" ? [165,8244] : [79,79]);
+    assert.equal(rows.length,papers,set);
+    const reports=result[set]={};
+    for (const name of methods.filter(m=>rows.every(p=>Object.hasOwn(p,m)))) {
+      const r=reports[name]=recount(rows,"base",name);
+      assert.equal(r.right.papers,papers);
+      assert.equal(r.right.marks,marks);
+    }
+    if (reports.gamma) reports.vsGamma=recount(rows,"gamma","final");
+    const extra=rows.filter(p=>p.supplement);
+    if (extra.length) {
+      reports.pagewise=recount(extra,"base","final");
+      reports.standard=recount(rows.filter(p=>!p.supplement&&!p.large),"base","final");
+    }
+  }
+  return result;
+}
+
+if (process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href) {
+  const args=process.argv.slice(2);
+  if(args.includes("--bundles")) verifyBuild();
+  const reports=audit(),selected=args.filter(x=>x!=="--bundles" && x!=="--json");
+  for(const set of selected) assert(Object.hasOwn(reports,set),"Unknown cohort "+set);
+  const subset=selected.length?Object.fromEntries(selected.map(x=>[x,reports[x]])):reports;
+  if(args.includes("--json")) console.log(JSON.stringify(subset,null,2));
+  else for(const [set,r]of Object.entries(subset)) {
+    console.log("\n"+set+" · "+r.final.right.papers+" pairs · "+r.final.right.marks+
+      " marks (primary = P + J)");
+    console.table(methods.filter(m=>r[m]).map(method=>{
+      const {right:v,joint:j}=r[method],{primary:t,difference:d}=v;
+      return {method,exact:t.exact,near:t.near_only,other:t.other,held:t.held,failed:t.failed,
+        E:v.editorial.count-v.editorial.held-v.editorial.failed,U:v.unknown.placed_unknown,
+        V:v.veto.bypassed,gain:d.gained,loss:d.lost,papers:[d.ahead,d.tied,d.behind].join("/"),
+        off:j.right_off};
+    }));
+  }
+}

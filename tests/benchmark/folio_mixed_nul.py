@@ -20,7 +20,7 @@ def recover(original):
     st.Index = Pagewise
     pairs, sides = {}, {}
     for key in sorted(plan["choices"]):
-        assert re.fullmatch(r"fh[0-9]{2}", key)
+        assert re.fullmatch(r"f[hi][0-9]{2}", key)
         prior = read(original / "prepared" / (key+".json"))
         if prior != {"status": "preparation", "error": "AssertionError", "line": 69}:
             continue

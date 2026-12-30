@@ -2,7 +2,9 @@
 
 PF_LAB points at an output directory made by folio_controls, folio_holdout,
 folio_confirm or folio_supplement. No paper or local output is published.
-The optional --gamma needs an isolated Gamma installation on loopback.
+The optional --gamma and --gamma-only need an isolated Gamma installation
+on loopback. --automatic-supplement preserves a failed combined export,
+then retries only its automatic output in a new, linked directory.
 """
 from collections import Counter
 import json
@@ -29,14 +31,16 @@ engines = {
     "pfproofread": ("Folio", "36b666a97ca4222ad99b3e7db032252e615f5afd4b4e66dfe660e64fa1f8c092"),
     "pfreadback": ("Folio", "6d89d6a8ca2da438a6804484d90513d7cb71121adb9a656d49b9b45e048ac19e"),
     "pfpara": ("Folio", "646e6400b698af031bee0730931cf0854091b976b98b8262c91b63c873d04c65"),
+    "pfsafe": ("Folio", "be5aaa6dccb9e78e9745cd7d969a8b88b261b5d4818c0a00b0d06686f454b85e"),
+    "pfleaf": ("Folio", "bdfd5b9145fdc07a8000ff009d6968853840f9f313a22c5ae54fe7e2ad150762"),
 }
 
 
 def current_folio():
     """Do not reuse a score or run directory for a different engine."""
     actual = sha(root/"qa"/"PageFerry-Folio.html")
-    for key in ("pffolio", "pfcitation", "pfproofread", "pfreadback", "pfpara"):
-        if actual == engines[key][1]:
+    for key, (bundle, pin) in engines.items():
+        if bundle == "Folio" and actual == pin:
             return key
     raise ValueError("Unverified Folio build. Check the compiler and the source revision.")
 
@@ -67,15 +71,63 @@ def trial(method, allowed, destination, client):
     name, expected = engines[method]
     html = root/"qa"/f"PageFerry-{name}.html"
     assert sha(html) == expected
-    subprocess.run(["node",here/"match.mjs",html,*allowed,destination],
-                   check=True,cwd=root,timeout=360)
+    try:
+        subprocess.run(["node",here/"match.mjs",html,*allowed,destination],
+                       check=True,cwd=root,timeout=360,capture_output=True)
+    except subprocess.CalledProcessError as failure:
+        (destination/"run.log").write_bytes(failure.stdout + failure.stderr)
+        raise
+
+
+def supplement(method, key, files, prior):
+    """Keep the two receipts separate. A missing suggested.pdf here is
+    unavailable, never a zero-match run. Only handle a writer failure."""
+    assert method in ("pfreadback", "pfpara")
+    assert prior == base/"outputs"/method/key and prior.resolve() == prior
+    failure = read(prior/"run.json")
+    assert failure["ok"] is False and failure["tool"] == method and failure["key"] == key
+    assert failure["qa"] == engines[method][1]
+    assert failure["input_sha256"] == [sha(f) for f in files]
+    assert failure["out"]["run.log"] == sha(prior/"run.log")
+    assert b"writeCopy" in (prior/"run.log").read_bytes()
+    name = method + "solo"
+    folder = base/"outputs"/name/key
+    assert folder.resolve() == folder
+    receipt = folder/"run.json"
+    if not receipt.exists():
+        folder.mkdir(parents=True,exist_ok=False)
+        # match.mjs recognises this basename and skips only the second PDF.
+        dest = folder/"mz-auto"
+        dest.mkdir()
+        tick = time.monotonic()
+        info = dict(tool=name, key=key, qa=failure["qa"], mode="automatic only",
+                    input_sha256=failure["input_sha256"], supplement=sha(prior/"run.json"))
+        try:
+            trial(method,files,dest,None)
+            info.update(ok=True)
+        except Exception as exc:
+            info.update(ok=False,error=type(exc).__name__)
+        for f in dest.iterdir():
+            assert f.name in ("raw.pdf","positions.json","run.log") and f.is_file()
+            f.rename(folder/f.name)
+        info.update(sec=round(time.monotonic()-tick,3),
+                    out={p.name:sha(p) for p in folder.iterdir() if p.is_file()})
+        pin(receipt,info)
+    result = read(receipt)
+    assert result["ok"] and result["tool"] == name and result["key"] == key
+    assert result["mode"] == "automatic only" and result["supplement"] == sha(prior/"run.json")
+    assert result["qa"] == failure["qa"] and result["input_sha256"] == failure["input_sha256"]
+    assert set(result["out"]) == {"positions.json", "raw.pdf"}
+    assert all(sha(folder/f)==s for f,s in result["out"].items())
+    return name
 
 def run(method):
     assert base == grade.DATA and fitz.VersionBind=="1.26.5"
     counts=Counter()
     api=None
+    used=0
     for key, lock in sources():
-        assert re.fullmatch(r"(?:f[abc]\d{2,3}|f[defgh]\d{2}|p[cdelxy]\d{3})",key)
+        assert re.fullmatch(r"(?:f[abc]\d{2,3}|f[defghij]\d{2}|p[cdelxyz]\d{3})",key)
         folder=base/"pairs"/key
         assert sha(folder/"lock.json")==lock
         item=read(folder/"lock.json")
@@ -86,11 +138,17 @@ def run(method):
         assert output.resolve()==output
         receipt=output/"run.json"
         if not receipt.is_file():
-            if method=="gamma" and api is None:
+            if method=="gamma":
+                needed=sum(f.stat().st_size for f in files)
+                assert 0 < needed <= 75_000_000
+            if method=="gamma" and (api is None or used+needed>75_000_000):
                 import gamma_local
                 from gamma_review import Client
                 assert gamma_local.SERVER=="http://127.0.0.1:19041"
                 api=Client()
+                used=0
+            if method=="gamma":
+                used+=needed
             output.mkdir(parents=True, exist_ok=True)
             if list(output.iterdir()):
                 raise ValueError("Incomplete previous attempt. Preserve the evidence and use a separate output tree.")
@@ -113,12 +171,19 @@ def run(method):
             raise ValueError("The stored run used a different Folio build.")
         assert result["input_sha256"]==[sha(p) for p in files]
         assert all(sha(output/f)==value for f,value in result["out"].items())
+        actual=method
+        if not result["ok"] and method in ("pfreadback","pfpara") and "--automatic-supplement" in sys.argv:
+            actual=supplement(method,key,files,output)
+            print(key,method,"writer failed; automatic-only supplement",actual,flush=True)
         with fitz.open(files[1]) as doc:
-            record=grade.grade_one(folder,method,doc,{})
+            record=grade.grade_one(folder,actual,doc,{})
         assert len(record["rows"])==3*item["n"]
-        print(key,method,item["n"],record["state"],record["issues"],flush=True)
-        pin(base/"scores"/method/(key+".json"),record)
+        print(key,actual,item["n"],record["state"],record["issues"],flush=True)
+        pin(base/"scores"/actual/(key+".json"),record)
         for r in record["rows"]:
+            if actual!=method and r["method"]==actual+"_all":
+                counts[r["method"],r["kind"],"unavailable"]+=1
+                continue
             label=r["result"]
             if r["kind"]=="unknown" and label=="unsafe":
                 label="placed_unknown"
@@ -129,9 +194,10 @@ def run(method):
         print(*parts,n)
 
 if __name__=="__main__":
-    folio = current_folio()
-    if "--folio-only" not in sys.argv:
-        run("pfdesk")
-    run(folio)
-    if "--gamma" in sys.argv:
+    if "--gamma-only" not in sys.argv:
+        folio = current_folio()
+        if "--folio-only" not in sys.argv:
+            run("pfdesk")
+        run(folio)
+    if "--gamma" in sys.argv or "--gamma-only" in sys.argv:
         run("gamma")

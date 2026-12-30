@@ -46,7 +46,8 @@ def vertices(page, copy):
 
 
 def transmit(key, folder, out):
-    require(folder.name == key == out.name and re.fullmatch(r"f[abcdefgh]\d\d|p[cdelxy]\d{3}", key))
+    require(folder.name == key == out.name and
+            re.fullmatch(r"f[abcdefghij]\d\d|p[cdelxyz]\d{3}|h[eir]\d\d", key))
     seal = json.loads((folder / "lock.json").read_bytes())
     require(seal["personal"] is False)
     raw = (folder / "truth.json").read_bytes()
@@ -77,7 +78,22 @@ def transmit(key, folder, out):
                 positions = json.loads((out / "positions.json").read_bytes())
                 require(len(positions) == len(truth))
                 require({a["note"] for a in positions} == set(truth))
-                require(not any(a["opts"] if mode else a["status"] == "same" for a in positions))
+                if mode == 1 and run.get("mode") == "automatic only":
+                    # A separately recorded retry of the automatic copy.
+                    # The other export failed. Its outcome is unavailable,
+                    # never an empty list of recommendations.
+                    require(0 in docs and run["tool"].endswith("solo"))
+                    require(re.fullmatch(r"[0-9a-f]{64}", run["supplement"]))
+                    require(out.parent.name == run["tool"])
+                    first = out.parent.parent / run["tool"][:-4] / key / "run.json"
+                    data = first.read_bytes()
+                    require(hashlib.sha256(data).hexdigest() == run["supplement"])
+                    prior = json.loads(data)
+                    require(prior["ok"] is False and prior["key"] == key)
+                    require(prior["qa"] == run["qa"] and prior["input_sha256"] == seal["input_sha256"])
+                    require(prior["tool"] + "solo" == run["tool"])
+                else:
+                    require(not any(a["opts"] if mode else a["status"] == "same" for a in positions))
         emit("pair", key, len(original), records, list(docs))
         for i, page in enumerate(original):
             copies = {n: doc[i] for n, doc in docs.items()}

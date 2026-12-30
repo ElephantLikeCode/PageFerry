@@ -6,9 +6,15 @@ pub fn add_paper(Study, String, String, String, String) -> Bool
 
 pub fn begin_copies(Int32, String) -> Copies?
 
+pub fn compare_paper(Comparison, String, String, String, String, String, String) -> Bool
+
+pub fn comparison_report(Comparison) -> String
+
 pub fn finish_copies(Copies?) -> String
 
 pub fn inspect_sheet(Copies?, Int32, FixedArray[Int32], FixedArray[Double], String) -> Bool
+
+pub fn new_comparison() -> Comparison
 
 pub fn new_study() -> Study
 
@@ -19,6 +25,8 @@ pub fn summary(Study) -> String
 // Errors
 
 // Types and methods
+type Comparison
+
 type Copies
 
 type Study
