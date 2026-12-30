@@ -7,7 +7,7 @@ import {gzipSync} from "node:zlib";
 import {spawnSync} from "node:child_process";
 import {fileURLToPath} from "node:url";
 import path from "node:path";
-import {audit,data,digest} from "./folio-ink.mjs";
+import {audit,data,digest} from "./folio-press.mjs";
 
 audit();
 const file=s=>fileURLToPath(new URL("../"+s,import.meta.url));

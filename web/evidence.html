@@ -20,8 +20,8 @@
   <h1>高亮迁到新版后，<wbr>位置还对吗？</h1>
   <p class="intro">用公开论文的两个版本模拟读者划线。重新打开导出的 PDF，逐字检查页码和高亮范围。<br class="wide">位置对了，引文的意思也可能变，改写过的段落单独统计。</p>
   <nav aria-label="选择实验">
-    <a href="#combined">总览</a>
-    <a href="#next">新论文</a>
+    <a href="#blind">新论文</a>
+    <a href="#overall">总览</a>
     <a href="#breaks">九处断词</a>
     <a href="#ink">公式与词</a>
     <a href="#checks">反例</a>
@@ -30,9 +30,11 @@
     <label>样本<select id="set" aria-label="样本"></select></label>
     <label>对照方式<select id="mode" aria-label="对照方式">
       <option value="gamma">自动写入与 Gamma 默认导出</option>
+      <option value="edition">页渡本轮与上轮对比</option>
+      <option value="published">页渡本轮与公式修复前对比</option>
       <option value="base">页渡自动写入与申报时对比</option>
-      <option value="update">页渡本轮与上轮对比</option>
-      <option value="amendment">页渡本轮与公式试验版对比</option>
+      <option value="update">页渡上轮与公式修复前对比</option>
+      <option value="amendment">页渡上轮与公式试验版对比</option>
       <option value="order">页渡调整首选位置前后</option>
       <option value="geometry">页渡调整高亮边界前后</option>
       <option value="forced">两款工具均接受全部首选位置</option>
@@ -40,7 +42,7 @@
       <option value="plain">自动写入与 Gamma 无提醒项</option>
       <option value="earlier">断词初版与申报时对比</option>
       <option value="priorAll">页渡与申报时均接受全部首选</option>
-      <option value="archive">页渡上轮与申报时对比</option>
+      <option value="archive">公式修复前与申报时对比</option>
     </select></label>
   </div>
   <p id="about" class="caption"></p>
@@ -52,12 +54,17 @@
       <p id="scope" class="scope" aria-live="polite"></p>
       <p id="paired"></p>
       <div id="numbers"></div>
-      <div class="key"><span class="good">逐字对齐</span><span class="off">范围有偏差</span><span class="held">未写入</span><span class="failed" id="failureKey">导出失败</span></div>
+      <div class="key"><span class="good">逐字对齐</span><span class="off">范围或位置有偏差</span><span class="held">未写入</span><span class="failed" id="failureKey">导出失败</span></div>
+      <p id="papersCount" class="caption"></p>
       <p id="detail" class="caption"></p>
       <p id="boundary" class="caption" hidden></p>
       <p id="warning" hidden></p>
     </section>
     <section id="other" aria-labelledby="otherTitle"><h2 id="otherTitle">另看改写和无法判定的位置</h2><div id="extras"></div></section>
+    <aside id="example" hidden>
+      <span>同一句话同时出现在正文和作者回复里，批注应该跟到哪一页？</span>
+      <a href="https://pageferry.100elephants.top/#reply">用虚构的审稿样例试一次 →</a>
+    </aside>
     <section id="breakSection" aria-labelledby="breakTitle" hidden>
       <h2 id="breakTitle">原先待核对的九处断词</h2>
       <p class="caption">↵ 表示实际换行。仅截取附近的一个单词，原高亮可能只覆盖其一部分。表中列出页渡的自动决定。</p>
@@ -78,8 +85,9 @@
 </main>
 <footer>
   <p>每次切换均在浏览器里用 MoonBit 重新统计。页面只含匿名结果、校验值和九处断词示例，无需上传文件。模拟批注不能代表真实用户的习惯或阅读耗时。</p>
-  <div><a href="https://github.com/ElephantLikeCode/PageFerry/blob/main/docs/folio/ink.zh.md">研究方法与限制 ↗</a>
-    <a href="https://github.com/ElephantLikeCode/PageFerry/blob/main/docs/folio/ink.json">本轮记录 ↗</a>
+  <div><a href="https://github.com/ElephantLikeCode/PageFerry/blob/main/docs/folio/press.zh.md">研究方法与限制 ↗</a>
+    <a href="https://github.com/ElephantLikeCode/PageFerry/blob/main/docs/folio/press.json">本轮记录 ↗</a>
+    <a href="https://github.com/ElephantLikeCode/PageFerry/blob/main/docs/folio/ink.json">公式记录 ↗</a>
     <a href="https://github.com/ElephantLikeCode/PageFerry/blob/main/docs/folio/reflow.json">首批记录 ↗</a>
     <a href="https://github.com/ElephantLikeCode/PageFerry/blob/main/docs/folio/followup.json">补充记录 ↗</a>
     <a href="https://github.com/ElephantLikeCode/PageFerry/blob/main/docs/folio/geometry.json">边界记录 ↗</a>

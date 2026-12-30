@@ -11,13 +11,15 @@ const dir = process.env.PF_LAB;
 assert(dir && path.isAbsolute(dir), "Set PF_LAB to an absolute experiment directory.");
 const args = process.argv.slice(2);
 const pdf = args.includes("--pdf");
-const ink = args.includes("--ink");
+const press = args.includes("--press");
+const ink = press || args.includes("--ink");
 const reflow = ink || args.includes("--reflow");
-const names = args.filter(s => !["--pdf","--reflow","--ink"].includes(s));
+const names = args.filter(s => !["--pdf","--reflow","--ink","--press"].includes(s));
 assert(names.length <= 1);
-const method = names[0] ?? (ink ? "pfanchor8" : reflow ? "pflift" : "pfreadback");
+const method = names[0] ?? (press ? "pfpress" : ink ? "pfanchor8" : reflow ? "pflift" : "pfreadback");
 const jobs = [];
 const profiles = new Map(reflow ? [
+  ...(press ? [["pfpress","peer"]] : []),
   ...(ink ? [["pfanchor7","draft"],["pfanchor8","anchor"]] : []),
   ["pfreadback", "base"], ["pfpara", "reader"], ["pfleaf", "final"], ["pfrank","rank"], ["pflift","lift"], ["gamma", "gamma"],
 ] : [
@@ -26,10 +28,11 @@ const profiles = new Map(reflow ? [
 ]);
 const profile = profiles.get(method);
 assert(profile, "Choose a method from " + [...profiles.keys()].join(", "));
-const packet = ink ? (await import("./folio-ink.mjs")).data :
+const packet = press ? (await import("./folio-press.mjs")).data :
+  ink ? (await import("./folio-ink.mjs")).data :
   reflow ? (await import("./folio-transfer.mjs")).data :
   JSON.parse(fs.readFileSync(new URL("../docs/folio/marks.json", import.meta.url), "utf8"));
-assert.equal(packet.format, ink ? "pageferry-ink-1" : reflow ? "pageferry-transfer-1" : "pageferry-recount-1");
+assert.equal(packet.format, press ? "pageferry-press-1" : ink ? "pageferry-ink-1" : reflow ? "pageferry-transfer-1" : "pageferry-recount-1");
 const papers = new Map(packet.papers.map(p => [p.key, p]));
 assert.equal(papers.size, packet.papers.length);
 const sha = data => createHash("sha256").update(data).digest("hex");
@@ -49,7 +52,12 @@ for (const [key, choice] of Object.entries(choices)) {
   const p = papers.get(key);
   const prep = controls ? choice : read("prepared", key + ".json");
   if (reflow && !p && Object.hasOwn(packet.excluded, key)) {
-    assert(!recovery && !controls && packet.excluded[key] === prep.status, key);
+    assert(!recovery && !controls, key);
+    const why=packet.excluded[key];
+    if(press && /^http(?:404|410|500)$/.test(why)){
+      assert.equal(prep.status,"missing",key);
+      assert.equal(read("exceptions",key+".json").status,why,key);
+    }else assert.equal(why,prep.status,key);
     skipped++;
     continue;
   }

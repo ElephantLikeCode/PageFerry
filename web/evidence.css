@@ -54,6 +54,10 @@ h2{font-size:24px;line-height:1.5}
 #warning{margin-top:8px}
 #extras p{margin-top:10px}
 #extras b{color:var(--ink)}
+#example{margin:24px 0 8px;padding:16px 0 0;border-top:1px solid var(--rule);display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:6px 18px}
+#example span{font:600 17px/1.7 var(--serif)}
+#example a{font-size:15px}
+#papersCount{color:var(--ink);max-width:unset}
 .word{align-items:baseline;gap:8px 15px;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid var(--rule)}
 .word code{font-size:13px;color:var(--quiet)}
 .word b{font-size:15px;font-weight:600;color:var(--teal)}

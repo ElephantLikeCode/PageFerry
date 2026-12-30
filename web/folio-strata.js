@@ -10,7 +10,7 @@ export function hyphenPapers(papers,name){
     if(!index.length)continue;
     const item={key:p.key,set:p.set,index};
     for(const [field,s]of Object.entries(p)){
-      if(field==="kinds"||/^(?:base|final|rank|lift|reader|gamma|anchor|draft)(?:Plain|Top|All)?$/.test(field)){
+      if(field==="kinds"||/^(?:base|final|rank|lift|reader|gamma|anchor|draft|peer)(?:Plain|Top|All)?$/.test(field)){
         item[field]=index.map(i=>s[i]).join("");
       }
     }
@@ -20,6 +20,7 @@ export function hyphenPapers(papers,name){
     }
     if(p.moved)item.moved=p.moved.map(([n,v])=>[map(n),v]).filter(([n])=>n>0);
     if(p.effect)item.effect=p.effect.map(([n,v])=>[map(n),v]).filter(([n])=>n>0);
+    if(p.upgrades)item.upgrades=p.upgrades.map(([n,v])=>[map(n),v]).filter(([n])=>n>0);
     output.push(item);
   }
   return output;
@@ -36,7 +37,7 @@ export function inkPapers(papers,name){
     if(!index.length)continue;
     const item={key:p.key,parent:p.parent,set:p.set,index};
     for(const [field,s]of Object.entries(p)){
-      if(field==="kinds"||field==="strata"||/^(?:lift|draft|anchor|gamma)(?:Plain|Top|All)?$/.test(field)){
+      if(field==="kinds"||field==="strata"||/^(?:lift|draft|anchor|gamma|peer)(?:Plain|Top|All)?$/.test(field)){
         item[field]=index.map(i=>s[i]).join("");
       }
     }
@@ -44,6 +45,7 @@ export function inkPapers(papers,name){
     const slots=unknown.map((_,j)=>j).filter(j=>index.includes(unknown[j]));
     item.witness=Object.fromEntries(Object.entries(p.witness).map(([key,v])=>[key,slots.map(i=>v[i]).join("")]));
     if(p.effect)item.effect=p.effect.map(([n,v])=>[index.indexOf(n-1)+1,v]).filter(([n])=>n>0);
+    if(p.upgrades)item.upgrades=p.upgrades.map(([n,v])=>[index.indexOf(n-1)+1,v]).filter(([n])=>n>0);
     out.push(item);
   }
   return out;
