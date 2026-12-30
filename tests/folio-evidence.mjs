@@ -70,8 +70,9 @@ try{
     assert.equal(await $("set").inputValue(),"extension");
     assert.equal(await $("mode").inputValue(),"gamma");
     assert.match(await $("papersCount").innerText(),/按论文看/);
-    assert(await $("slipExample").isVisible());
-    assert.match(await $("slipExample").locator("a").getAttribute("href"),/PageFerry-Folio\.html#slips$/);
+    assert(await $("otherPlace").isVisible());
+    assert.match(await $("otherCases").innerText(),/ft08\/0052/);
+    assert(await $("slipExample").isHidden());
     await page.screenshot({path:dir+width+".png"});
     const coverage=await $("proximity").innerText();
     for(const side of ["column","gamma"]){
@@ -120,7 +121,49 @@ try{
     await rendered();
     await $("paper").selectOption("fr02");
     assert.match(await $("notes").innerText(),/0019.*逐字对齐（选区下沿）/);
-    await page.locator("nav a[href='#overall']").click();
+    await page.locator("nav a[href='#current']").click();
+    const headline=report.current.column.right.primary;
+    await page.waitForFunction(n=>document.getElementById("set").value==="current"&&
+      document.getElementById("scope").innerText.includes(n+" 条"),headline.count.toLocaleString("en-US"));
+    assert.equal(groups.current.length,groups.overall.length+groups.distance.length+
+      groups.workshops.length+groups.annual.length+groups.later.length);
+    assert.equal(groups.currentWords.reduce((n,p)=>n+p.kinds.length,0),report.current.column.right.joined.count);
+    assert.equal(report.currentWords.column.right.primary.exact,report.current.column.right.joined.exact);
+    assert.match(await $("warning").innerText(),/含开发用例/);
+    await rendered();
+    await page.screenshot({path:dir+"current-"+width+".png"});
+    for(const id of ["workshops","annual","later","currentWords","insideWords","contextWords"]){
+      await $("set").selectOption(id);
+      const fmt=v=>v.toLocaleString("en-US");
+      await page.waitForFunction(([g,n])=>location.hash==="#"+g&&
+        document.getElementById("scope").innerText.includes(n+" 条"),
+        [id,fmt(report[id].column.right.primary.count)]);
+      for(const field of ["column","gamma"]){
+        const stat=report[id][field].right.primary;
+        assert((await $("numbers").innerText()).includes(fmt(stat.exact)+" / "+fmt(stat.count)),id+" "+field);
+      }
+      await rendered();
+      if(id==="insideWords"){
+        assert(await $("otherPlace").isHidden());
+        assert(await $("slipExample").isVisible());
+        assert.match(await $("slipExample").locator("a").getAttribute("href"),/PageFerry-Folio\.html#slips$/);
+      }
+    }
+    assert(await $("otherPlace").isVisible());
+    assert.match(await $("otherCases").innerText(),/ft08\/0052、fx01\/0010/);
+    assert.match(await $("otherPlace").locator("a").getAttribute("href"),/PageFerry-Folio\.html#panels$/);
+    const detailFile=dir+"context-"+width+".csv";
+    const batch=page.waitForEvent("download");await $("save").click();
+    await(await batch).saveAs(detailFile);
+    const contextRows=fs.readFileSync(detailFile,"utf8").trim().split(/\r?\n/).slice(1).map(line=>line.split(","));
+    assert.equal(contextRows.length,report.contextWords.column.right.primary.count);
+    assert(contextRows.every(a=>a.length===18&&a[16]==="选文相同"&&a[17]));
+    assert.deepEqual(contextRows.filter(a=>a[17]==="另有落点").map(a=>a.slice(0,2).join("/")),
+      ["ft08/0052","fx01/0010"]);
+    await $("paper").selectOption("fx01");
+    assert.match(await $("notes").innerText(),/参照有分歧/);
+    assert.equal(await $("notes").locator("tbody tr").count(),1);
+    await $("set").selectOption("overall");
     await page.waitForFunction(()=>document.getElementById("about").innerText.includes("对 ACL 论文"));
     assert.equal(await $("set").inputValue(),"overall");
     await rendered();
@@ -164,7 +207,8 @@ try{
     const entries=fs.readFileSync(temp,"utf8").trim().split(/\r?\n/);
     assert.equal(entries.length,1259);
     assert.equal(entries[0].split(",")[15],"断词与落点调整");
-    assert(entries.every(x=>x.split(",").length===16));
+    assert.deepEqual(entries[0].split(",").slice(16),["断词细分","保留连字符的独立复查"]);
+    assert(entries.every(x=>x.split(",").length===18));
     assert(entries.some(x=>x.startsWith("fn23,0048,")&&x.split(",")[10]==="重复引文"));
     await $("set").selectOption("combined");
     await page.waitForFunction(()=>document.getElementById("scope").innerText.includes("12,181"));

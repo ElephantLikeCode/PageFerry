@@ -19,5 +19,7 @@ assert.deepEqual(hyphenPapers([p],"ends")[0].index,[2,3]);
 assert.deepEqual(hyphenPapers([p],"retained")[0].index,[0,2,4,6]);
 assert.deepEqual(hyphenPapers([{...p,press:[]}],"retained"),[]);
 assert.throws(()=>hyphenPapers([p],"constructor"));
+assert.deepEqual(hyphenPapers([p],"joined",(_,n)=>n===6)[0].index,[5]);
+assert.deepEqual(hyphenPapers([p],"joined",(_,n)=>n===5),[]);
 assert.equal(JSON.stringify(p),before);
 console.log("Verified overlapping strata and original observation numbers.");

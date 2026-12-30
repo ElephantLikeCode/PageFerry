@@ -1,11 +1,11 @@
 // Shared by the offline browser and the command-line recount. Preserve
 // original ordinal numbers in the CSV and remap only the local indices.
 export const hyphenArms={ends:1,retained:2,relocated:4,incoming:8,joined:0};
-export function hyphenPapers(papers,name){
+export function hyphenPapers(papers,name,accept){
   if(!Object.hasOwn(hyphenArms,name))throw Error("Unknown spelling stratum");
   const output=[];
   for(const p of papers){
-    const index=name==="joined"?Array.from(p.kinds,(_,i)=>i).filter(i=>p.kinds[i]==="J"):
+    const index=name==="joined"?Array.from(p.kinds,(_,i)=>i).filter(i=>p.kinds[i]==="J"&&(!accept||accept(p,i+1))):
       (p.press??[]).filter(([,mask])=>mask&hyphenArms[name]).map(([n])=>n-1);
     if(!index.length)continue;
     const item={key:p.key,set:p.set,index};
@@ -76,4 +76,25 @@ export function readerPaper(p,edits=[]){
     row["column"+ending]=marks;
   }
   return row;
+}
+
+// Each source pair contributes once. The old headline excludes the
+// extra typography passes, stress fixtures and early pilot inputs.
+export function readerGroups(earlier,distance,revision,splits){
+  const {fw,fx}=revision.arms;
+  const conference=fw.papers.map(p=>readerPaper(p));
+  const workshops=conference.filter(p=>+p.key.slice(2)<=27);
+  const annual=conference.filter(p=>+p.key.slice(2)>27);
+  const later=fx.papers.map(p=>readerPaper(p));
+  const current=[...earlier.map(p=>readerPaper(p,distance.changes)),
+    ...distance.papers.map(p=>readerPaper(p)),...conference,...later];
+  if(new Set(current.map(p=>p.key)).size!==current.length||
+     new Set(current.map(p=>p.inputs)).size!==current.length)throw Error("Duplicate paper");
+  const currentWords=hyphenPapers(current,"joined");
+  // A joined reference can refer to a word outside the selection, or
+  // to the same printed text in more than one place. Show them apart.
+  const scope=name=>hyphenPapers(current,"joined",(p,n)=>
+    splits.entries[p.key]?.find(item=>item[0]===n)?.[1]===name);
+  const insideWords=scope("inside"),contextWords=scope("context");
+  return {workshops,annual,later,current,currentWords,insideWords,contextWords};
 }
