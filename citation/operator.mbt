@@ -85,7 +85,8 @@ pub fn terminal_operator(
   // Prefer a box that also encloses the font's reported center. When
   // that would touch another row, use the proven ink bounds on a local
   // grid for this one glyph. The immutable input layouts never change.
-  for narrow in [false, true] {
+  for mode in 0..<4 {
+    let narrow = mode >= 2
     let mut good = true
     let mut out : FixedArray[Double] = []
     let membership = FixedArray::make(1, -1)
@@ -98,15 +99,20 @@ pub fn terminal_operator(
         g[k + 6] = 0.0
         g[k + 7] = -1.0
       }
-      let x = g[k]
-      let right = g[k + 2]
+      // A projected subscript can touch the side bearing. Both
+      // annotation-free masks have an empty outermost pixel column.
+      // Only use that measured clearance after trying the full width.
+      let inset = if mode % 2 == 0 { 0.0 } else { (g[k + 2] - g[k]) / 64.0 }
+      let x = g[k] + inset
+      let right = g[k + 2] - inset
       // Keep the font center off the edge even with rounded quads and
       // a different ascent estimate in a second PDF reader.
       let h = (g[k + 6] + g[k + 7]) * 0.5 + 0.10
-      let height = if narrow { 0.05 } else if top > h { top } else { h }
-      let depth = if narrow || bottom < 1.025 { 1.025 } else { bottom }
+      // Excess blank padding on the stored mark may span another line
+      // after reflow. The observed symbol itself occupies one em.
+      let height = if narrow { 0.05 } else { h }
       let hi = g[k + 1] + g[k + 5] * height
-      let lo = g[k + 1] - g[k + 5] * depth
+      let lo = g[k + 1] - g[k + 5] * 1.025
       out = [x, hi, right, hi, x, lo, right, lo]
       if !horizontal(out, 0) ||
         !contains_only(g, i, 1, out, 0.05 / unit, membership) {

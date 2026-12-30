@@ -1,4 +1,40 @@
 ///|
+test "trim empty margin instead of dropping the operator's reported center" {
+  let h = operator_run()
+  // The original generous padding would strike the line above on the
+  // new sheet. There is room for both the ink and the reported center.
+  h[24] = 19
+  h[25] = 35
+  h[26] = 23
+  h[27] = 35
+  let a = operator_run()
+  let q = @citation.terminal_operator(
+    a,
+    h,
+    2,
+    2,
+    [4, 35.5, 28, 35.5, 4, 17.5, 28, 17.5],
+    1,
+    ring_mask(),
+    ring_mask(),
+  )
+  assert_eq(q.length(), 8)
+  assert_true(q[1] > 30 && q[1] < 33 && q[5] < 18)
+  assert_eq(a, operator_run())
+}
+
+///|
+test "spend at most the edge clearance confirmed on the two masked crops" {
+  let h = operator_run()
+  h[24] = 27.93
+  let q = paint_operator(h, ring_mask())
+  assert_eq(q.length(), 8)
+  assert_true(q[0] > 18 && q[2] < h[24] && q[2] >= 28 - 10.0 / 64.0)
+  h[24] = 27.6
+  assert_eq(paint_operator(h, ring_mask()).length(), 0)
+}
+
+///|
 fn label_run(scale : Double) -> FixedArray[Double] {
   let g = shift_cells(0, 0)
   for i in 0..<6 {

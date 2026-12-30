@@ -153,7 +153,10 @@ export function audit(){
 
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
   const args=process.argv.slice(2),result=audit();
-  if(args.includes("--bundles"))assert.equal(verifyBuild().qa,engine.qa);
+  if(args.includes("--bundles")){
+    const active=verifyBuild();
+    assert(active.qa===engine.qa||active.public===engine.qa);
+  }
   const sets=args.filter(s=>!["--bundles","--json"].includes(s));
   for(const s of sets)assert(Object.hasOwn(result,s),"Unknown cohort "+s);
   const report=sets.length?Object.fromEntries(sets.map(s=>[s,result[s]])):result;

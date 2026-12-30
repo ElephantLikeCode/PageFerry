@@ -36,6 +36,7 @@ engines = {
     "pfrank": ("Folio", "2ceb610f5431bc67ea6856dc29374977f47eb2cf6e12d6fbe2810137c8746745"),
     "pflift": ("Folio", "7752b8c54566a26928480aa045db112943d8c891d571daa6677ba4078335dcb7"),
     "pfanchor7": ("Folio", "ce99a188f20a6d6fddea2fc3d9fbeafe1757957fcb6640d20f98a56af873ec6c"),
+    "pfanchor8": ("Folio", "17e6a585e6d1ea2541a2d6931d45817d25707cc7c5037c5140e5254ea6434ad5"),
 }
 
 

@@ -131,7 +131,17 @@ export function verifyBuild(){
   assert.equal(view.alignment,transfer.alignment);
   const qa=sha("qa/PageFerry-Folio.html");
   const dist=sha("dist/PageFerry-Folio.html");
-  const active=qa===last.qa?last:qa===newer.qa?newer:dist===view.dist?
+  const proto="tests/benchmark/folio-next-lock.json", saved="tests/benchmark/folio-ink-lock.json";
+  assert.equal(sha(proto),"0314b1825faa3cc624a328a33e4b343ffa3124e1b7cd280a6692f3450c8acfea");
+  assert.equal(sha(saved),"1beb9d263951674ddb52b7ddfef3b0c4a0976d9919945e5b0bbb697c91718eaa");
+  const draft=json(proto),ink=json(saved);
+  assert.equal(ink.prototype,sha(proto));
+  assert.equal(ink.public,transfer.qa);
+  for(const field of ["public","grade","runner","selection","stress"])assert.equal(draft[field],ink[field]);
+  for(const field of ["grade","runner"])assert.equal(transfer[field],ink[field]);
+  assert.deepEqual(Object.keys(ink.sources),Object.keys(draft.sources));
+  assert.deepEqual(Object.keys(ink.sources).filter(n=>ink.sources[n]!==draft.sources[n]),["citation/operator.mbt"]);
+  const active=qa===ink.qa?ink:qa===draft.qa?draft:qa===last.qa?last:qa===newer.qa?newer:dist===view.dist?
     {...transfer,dist,sources:{...transfer.sources,...view.sources}}:transfer;
   for (const [name, hash] of Object.entries(active.sources)) {
     assert.match(name,/^(?:bridge\/folio|citation|tools|web)\/[a-z0-9_-]+\.(?:mjs|js|mbt|css)$/);
