@@ -99,6 +99,9 @@ fn description(difference : @plaintext.Difference) -> String {
 ///|
 fn usage() -> Unit {
   println(
+    "moon run cmd/quote --target wasm-gc -- --breaks [--quote TEXT --after PAGE] [--json]",
+  )
+  println(
     "moon run cmd/quote --target wasm-gc -- --before OLD --after NEW --quote TEXT",
   )
   println(
@@ -126,6 +129,10 @@ fn main {
   let args = arguments()
   if args.length() == 1 && args[0] == "--help" {
     usage()
+    return
+  }
+  if parse_breaks(args) is Some(opts) {
+    show_breaks(opts)
     return
   }
   guard parse(args) is Some(opts) else {

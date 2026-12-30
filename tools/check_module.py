@@ -21,8 +21,8 @@ def check_consumer(work, target, version):
         raise ValueError("Expected all four library examples in the package README")
     readme = (target / "proofread" / "README.md").read_text("utf-8")
     demos = re.findall(r"^```moonbit\n(.+?)^```", readme, re.MULTILINE | re.DOTALL)
-    if len(demos) != 2:
-        raise ValueError("Expected both proofread package examples")
+    if len(demos) != 3:
+        raise ValueError("Expected all three proofread examples")
     samples.extend(demos)
     consumer = work / "consumer"
     consumer.mkdir()
@@ -116,6 +116,15 @@ def main():
             if (len(candidates) != 1 or candidates[0]["target"]["page"] != 1
                     or candidates[0]["numeric_change"] != "3.2 → 5.2"):
                 raise ValueError(f"Unexpected quotation result on {backend}")
+            output = run(["moon", "run", "cmd/quote", "--target", backend, "--",
+                          "--breaks", "--json"], cwd=target, check=True, stdout=PIPE, encoding="utf-8")
+            result = json.loads(output.stdout)
+            hits = result["candidates"]
+            if (result["truncated"] or len(hits) != 2 or hits[0]["breaks"] or
+                    [m["reading"] for m in hits[1]["breaks"]] != ["long-term", "recalibration"] or
+                    [m["retained"] for m in hits[1]["breaks"]] != [True, False] or
+                    [m["offset"] for m in hits[1]["breaks"]] != [144, 190]):
+                raise ValueError(f"Unexpected line-ending result on {backend}")
         moon(target, "run", "cmd/walkthrough", "--target", "wasm-gc")
         check_consumer(work, target, version)
 

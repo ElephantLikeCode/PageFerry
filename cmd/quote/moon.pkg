@@ -1,4 +1,5 @@
 import {
+  "ElephantLikeCode/page_ferry/proofread",
   "ElephantLikeCode/page_ferry/plaintext",
   "ElephantLikeCode/page_ferry/citation",
   "moonbitlang/core/env",

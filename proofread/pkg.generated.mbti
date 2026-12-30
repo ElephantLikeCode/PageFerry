@@ -10,7 +10,13 @@ pub fn compare(Neighbourhood, Neighbourhood) -> SideBySide
 
 pub fn compare_places(FixedArray[String]) -> FixedArray[Int32]
 
+pub fn explain_compounds(String, String) -> Array[BreakHint]
+
 pub fn find_on_page(String, String, limit? : Int32) -> Result[PageHits, SearchError]
+
+pub fn find_with_compounds(String, String, limit? : Int32) -> Result[PageHits, SearchError]
+
+pub fn locate_mixed(String, FixedArray[Int32], String, FixedArray[Int32], String, String) -> FixedArray[Int32]
 
 pub fn locate_printed(String, FixedArray[Int32], String, String, String) -> FixedArray[Int32]
 
@@ -23,6 +29,15 @@ pub fn repeated_passages(Neighbourhood, Array[Neighbourhood]) -> RepeatedPassage
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug)
+pub struct BreakHint {
+  in_earlier : Bool
+  offset : Int32
+  retain : Bool
+  left : String
+  right : String
+}
+
 pub(all) struct Neighbourhood {
   before : String
   selected : String

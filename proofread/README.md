@@ -50,6 +50,53 @@ in which people read them.
   ligatures or apply OCR. Unsupported controls and bidi overrides or isolates
   produce `UnsafeText`.
 
+## A compound next to a discretionary break
+
+In a quotation with both *long-term* and *calibration*, the printer
+may wrap both words after a dash. Keeping both dashes changes the
+second word. Removing both changes the first. Use the additional
+`find_with_compounds` search if the original line breaks are available.
+
+```moonbit
+test "retain the first dash and join the other word" {
+  let printed = "long-\nterm calibra-\ntion"
+  let quote = "long-term calibration"
+  guard @proofread.find_with_compounds(printed, quote) is Ok(r) else {
+    fail("invalid input")
+  }
+  assert_eq(r.hits.length(), 1)
+  let h = r.hits[0]
+  assert_true(h.joined)
+  assert_eq(printed[h.start:h.end].to_owned(), printed)
+  let hints = @proofread.explain_compounds(quote, printed)
+  assert_eq(hints.length(), 2)
+  assert_true(hints[0].retain)
+  assert_false(hints[1].retain)
+  assert_eq(hints[0].offset, 4)
+  assert_eq(hints[1].left + hints[1].right, "calibration")
+}
+```
+
+The extra pass searches once without the internal dashes, then checks
+each intervening gap. A fixed hyphen must have the same visible sign on
+the other side, even if that sign is at a line end. A dash can be missing
+only opposite an eligible break. Matching uses the original character
+indices. It neither rewrites a page nor decides what a word means.
+
+The original two readings still run first. The mixed pass ignores a
+query with an unknown character and requires at least seven remaining
+units after indexing the hyphens. Results are merged in page order up
+to the same limit. The lower-level `locate_mixed` receives two arrays
+of possible **line-end** indices. Never mark every hyphen optional.
+Use the original text and check the page before confirming an excerpt.
+
+For a complete mixed pair, `explain_compounds(earlier, revised)` returns
+the breaks that the opposite printing resolves. Each `offset` is a UTF-16
+index into the indicated input. A line-final hyphen in both printings at
+the same place gives no hint. The adjacent runs of lowercase letters may
+be fragments. Empty hints do not establish equivalence. This is a reading
+aid for a selected candidate, with a 4,096-unit bound on each input.
+
 ## Two copies with the same surroundings
 
 `repeated_passages` finds a subset worth inspecting, even if a proposed

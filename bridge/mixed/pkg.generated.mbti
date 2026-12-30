@@ -1,0 +1,13 @@
+// Generated file, DON'T EDIT IT
+package "ElephantLikeCode/page_ferry/bridge/mixed"
+
+// Values
+pub fn locate_mixed(String, FixedArray[Int32], String, FixedArray[Int32], String, String) -> FixedArray[Int32]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits
