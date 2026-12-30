@@ -2,6 +2,7 @@
 // computed from the anonymous packet by the compiled MoonBit study.
 const $ = id => document.getElementById(id);
 const packet=JSON.parse($("records").textContent);
+const imprints=imprintGroups(JSON.parse($("imprints").textContent));
 const size=group=>packet.papers.filter(p=>p.set===group).length;
 const fresh=size("external")+size("late"),more=size("referees")+size("findings");
 const retest=397+size("journal")+fresh,priorCount=retest+more,conference=size("proceedings"),exposed=priorCount+conference;
@@ -10,7 +11,13 @@ const newest=packet.latest;
 const extraStudies=readerGroups(archivePapers("overall"),newest,packet.revision,packet.splits);
 const missing=Object.keys(packet.revision.arms.fw.missing).length;
 const sets={
-  current:["阅读器总览 · "+extraStudies.current.length.toLocaleString("en-US")+" 对","每篇论文只选一对版本。包含开发中研究过的论文，不能拿总数预测在新文档中的表现。以下样本和总览有重叠。"],
+  ordinary:["普通批注 · 新论文 72 对","在 72 篇未参与这次开发的 eLife 论文上，分别取第一至第三版、第二至第三版和第一至第二版各 24 对。选区由程序生成，和单词任务分开统计。"],
+  single:["单独划词 · 800 条","同批 72 篇论文中，71 篇有合适的单词。只划词本身，不向两边扩选。各类印法分层取样。下列四组都来自这 800 条。"],
+  inline:["单词 · 横线移到行内","旧版的连字符在行末，新版移到行内。两版都印有横线。只划这个词，少圈一个字形也算偏差。"],
+  wrapped:["单词 · 横线移到行末","旧版写在一行，新版在连字符后换行。两版都印有横线。和上一组的换行方向相反。"],
+  changedBreak:["单词 · 断点或拼法改变","一版有换行横线，另一版连写，或两版换行位置不同。和两版都保留同一处横线的情形分开。"],
+  sameBreak:["单词 · 两版在同处断行","两版都在同一个行末横线后换行。这些词的迁移通常比换了断点容易。"],
+  current:["历史总览 · "+extraStudies.current.length.toLocaleString("en-US")+" 对","连字符与页码调整前的记录。每篇论文只选一对版本。包含开发中研究过的论文，和部分历史样本有重叠。"],
   currentWords:["总览中的换行断词","这里仅列需要拼合行末断词才能确定目标的条目。对照方式可切换为「页渡自动写入与接受全部首选」。选区对齐也要核对原批注的意思。"],
   insideWords:["断词 · 选区内的连字符","选区本身的字符有差异，去掉行末连字符后才能对齐。两端的标点、大写和数字仍可能改变原意。"],
   contextWords:["断词 · 选区文字相同","两版划线的文字相同。拼合换行处才找到唯一位置，有时是因为附近断词，有时是另一段相同原句的印法不同。"],
@@ -80,6 +87,7 @@ const sets={
   priorChecks:["早期检查 · 87 例","包括一条有争议的旧样例和修正版。两者保留原编号和各自的预期，不能视作完全独立。"]
 };
 const modes={
+  renew:["column","priorWord"],renewAll:["columnAll","priorWordAll"],
   gamma:["column","gamma"],base:["column","base"],forced:["columnAll","gammaAll"],
   placement:["column","margin"],selection:["columnAll","marginAll"],
   paragraph:["margin","pages"],adjustment:["marginAll","pagesAll"],
@@ -89,7 +97,7 @@ const modes={
   within:["column","columnAll"],plain:["column","gammaPlain"],earlier:["reader","base"],priorAll:["columnAll","baseAll"],
   order:["rankAll","finalAll"],geometry:["lift","rank"]
 };
-const names={base:"页渡 · 申报时",lift:"公式修复前",rank:"边界调整前",gamma:"Gamma · 默认",finalAll:"排序前 · 全收",
+const names={priorWord:"调整前 · 自动",priorWordAll:"调整前 · 全收",base:"页渡 · 申报时",lift:"公式修复前",rank:"边界调整前",gamma:"Gamma · 默认",finalAll:"排序前 · 全收",
   column:"页渡 · 自动",columnAll:"页渡 · 全收",margin:"上版 · 自动",marginAll:"上版 · 全收",
   pages:"段落调整前 · 自动",pagesAll:"段落调整前 · 全收",
   proof:"上一轮排序前 · 自动",proofAll:"上一轮排序前 · 全收",peer:"审稿版 · 自动",peerAll:"审稿版 · 全收",
@@ -101,8 +109,9 @@ const reposition={G:"找回缺失范围",C:"收回多选文字",E:"补齐缺失�
 const changesSince={T:"从编号标题核对到原句",A:"公式末尾符号",I:"找回整段引文",L:"按原换行重排",M:"其他变化"};
 const upgrades={S:"符号边界",Q:"重复引文",N:"核对页首编号",M:"其他变化"};
 const effects={W:"断词前后文",H:"保留连字符",I:"核对字形",R:"留给读者核对",M:"其他边界变化"};
+const gammaAlerts={P:"无提醒",R:"近似",C:"另有建议",L:"未找到"};
 const marks={P:"原样文字",J:"换行断词",E:"文字改写",U:"目标未知",V:"应暂停"};
-const label={"=":"逐字对齐",".":"未写入","#":"导出失败","?":"已写，未定","!":"越过保护",
+const label={h:"仅少行末连字符¹",H:"仅少行末连字符","~":"有偏差¹",x:"有偏差","+":"已写，未定","=":"逐字对齐",".":"未写入","#":"导出失败","?":"已写，未定","!":"越过保护",
   P:"少覆盖¹",E:"多覆盖¹",S:"位置偏移¹",p:"少覆盖",e:"多覆盖",s:"位置偏移",d:"位置分离",
   w:"不同页",b:"空选区",i:"坐标无效",r:"写入多次"};
 const words={
@@ -128,6 +137,7 @@ const make=(tag,s,cls)=>{
 const modeText=s=>names[s].replace(" · "," ");
 let api,visible=[],methods=[],paperList=[];
 function subset(set){
+  if(Object.hasOwn(imprints,set))return imprints[set];
   if(Object.hasOwn(extraStudies,set))return extraStudies[set];
   if(set==="distance")return newest.papers.map(p=>readerPaper(p));
   if(set==="repair")return subset("extension").map(p=>readerPaper(p,newest.changes));
@@ -173,7 +183,8 @@ function archivePapers(set){
 }
 const opinion={other:"另有落点",same:"支持原参照",insufficient:"信息不足",shared:"位置难辨",close:"两处接近"};
 function perspective(p,i){
-  if(p.kinds[i]!=="J")return;
+  if(p.form)return {type:imprintFlags[p.form[i]]};
+  if(p.imprint||p.kinds[i]!=="J")return;
   const table=packet.splits.entries[p.key]??packet.eleven.entries[p.key];
   const q=table?.find(([n])=>n===(p.index?.[i]??i)+1);
   if(q)return {type:q[1]==="inside"?"选区断词":"选文相同",remark:opinion[q[2]]};
@@ -296,13 +307,14 @@ function showNotes(){
   if(!paper)return;
   for(const [i,{number,kind,a,b,endDash,moved,paint,effect,upgrade,change,shared,adjusted,revised,latest}] of rowsOf(paper).entries()){
     if(!include(paper,i))continue;
-    const extra=perspective(paper,i);
+    const extra=perspective(paper,i),alert=gammaAlerts[paper.alerts?.[i]];
     const tr=make("tr");
     const type=extra?extra.type+(extra.remark==="另有落点"?"（参照有分歧）":""):marks[kind];
     tr.append(make("td",number),make("td",type));
     for(const [i,x] of [a,b].entries()){
-      const good=x==="="&&kind!=="E",problem=!"=.?".includes(x);
-      const text=methods[i]==="gamma"&&endDash?label[x]+"（仅行末连字符）":
+      const good=x==="="&&kind!=="E",problem=!"=.?+".includes(x);
+      const text=methods[i]==="gamma"&&alert&&alert!=="无提醒"?label[x]+"（"+alert+"）":
+        methods[i]==="gamma"&&endDash&&!paper.imprint?label[x]+"（仅行末连字符）":
         /^column/.test(methods[i])&&latest?label[x]+"（"+edits[latest]+"）":
         /^(?:column|margin)/.test(methods[i])&&revised?label[x]+"（"+marginReasons[revised]+"）":
         ["columnAll","marginAll","pagesAll"].includes(methods[i])&&adjusted?label[x]+"（"+reposition[adjusted]+"）":
@@ -337,11 +349,14 @@ function refreshPapers(){
 }
 function download(){
   const lines=[["编号","批注","类型",...methods.map(modeText),"Gamma 默认仅少行末连字符","页渡新首选的原序号","页渡沿用原框","符号初版变化","复用论文编号","上轮变化","断词与公式变化","同页核对组","上版首选调整","段落与下沿调整","断词与落点调整","断词细分","保留连字符的独立复查"]];
+  const recent=visible[0]?.imprint;
+  if(recent)lines[0].push("Gamma 初始提示");
   for(const p of visible)for(const [i,x] of rowsOf(p).entries()){
     const extra=perspective(p,i);
     lines.push([p.key,x.number,marks[x.kind],label[x.a],label[x.b],
     x.endDash?"是":"",x.moved??"",x.paint?"是":"",effects[x.effect]??"",p.parent??"",upgrades[x.upgrade]??"",changesSince[x.change]??"",x.shared||"",reposition[x.adjusted]??"",marginReasons[x.revised]??"",edits[x.latest]??"",
       extra?.type??"",extra?.remark??""]);
+    if(recent)lines.at(-1).push(gammaAlerts[p.alerts[i]]);
   }
   const csv=lines.map(r=>r.join(",")).join("\r\n");
   const file=URL.createObjectURL(new Blob(["\ufeff",csv],{type:"text/csv;charset=utf-8"}));
@@ -375,16 +390,17 @@ function reviewInfo(papers,methods){
 function render(){
   inspect=undefined;
   const [requested,method]=location.hash.slice(1).split("/");
-  const set=Object.hasOwn(sets,requested)?requested:"distance";
+  const set=Object.hasOwn(sets,requested)?requested:"ordinary";
+  const latest=Object.hasOwn(imprints,set);
   $("set").value=set;visible=subset(set);assert(visible.length>0);
   for(const link of document.querySelectorAll("nav a")){
-    if(link.hash==="#"+set)link.setAttribute("aria-current","page");else link.removeAttribute("aria-current");
+    if(link.hash==="#"+set||(latest&&set!=="ordinary"&&link.hash==="#single"))link.setAttribute("aria-current","page");else link.removeAttribute("aria-current");
   }
   for(const option of $("mode").options){
     option.hidden=option.disabled=!visible.every(p=>modes[option.value].every(k=>typeof p[k]==="string"));
   }
   const permitted=Array.from($("mode").options).filter(o=>!o.disabled).map(o=>o.value);
-  const natural=["breaks","fifth","checks","history","priorChecks","combined"].includes(set)?"base":
+  const natural=latest&&set!=="ordinary"?"renew":["breaks","fifth","checks","history","priorChecks","combined"].includes(set)?"base":
     set==="ink"||Object.hasOwn(inkArms,set)?"published":
     set==="next"||set==="journal"?"edition":
     set==="exposedWords"||set==="conferenceWords"||set==="allWords"||set==="priorWords"?"within":
@@ -425,8 +441,11 @@ function render(){
   const position=mode==="placement"||mode==="selection";
   const current=mode==="paragraph"||mode==="adjustment";
   const revised=visible.reduce((n,p)=>n+(p.marginChanges?.length??0),0);
-  $("boundary").hidden=!position&&!current&&mode!=="choices"&&(mode!=="gamma"||!omitted)&&mode!=="order"&&mode!=="geometry";
-  $("boundary").textContent=position?
+  const revision=mode==="renew"||mode==="renewAll";
+  $("boundary").hidden=!revision&&!position&&!current&&mode!=="choices"&&(mode!=="gamma"||!omitted)&&mode!=="order"&&mode!=="geometry";
+  $("boundary").textContent=revision?
+    "逐篇比较有明确位置的高亮，"+d.ahead+" 篇写准得更多，"+d.behind+" 篇更少，"+d.tied+" 篇相同。没有明确目标的论文不参与这项比较。":
+    position?
     "先按栏宽核对断行，再按连续原文和字形核对落点。同一批高亮中，"+d.ahead+" 对论文的逐字对齐数增加，"+d.behind+" 对减少，"+d.tied+" 对不变。":
     current?
     "段落核对和高亮下沿调整共影响 "+revised+" 条记录，含目标不明和仅首选结果改变的条目。":
@@ -439,7 +458,7 @@ function render(){
     "Gamma 的 "+fmt(l.primary.near_only+l.primary.other)+" 条偏差中，"+fmt(omitted)+" 条只少了一个行末连字符。定位原段落时，这类结果通常仍有用。";
   $("paired").textContent=mode==="base"||mode==="archive"?
     "与申报时相比，多写准 "+fmt(d.gained)+" 条，原先写准而现在未对齐的有 "+fmt(d.lost)+" 条。":
-    ["geometry","order","update","amendment","edition","published","change","accepted","choices","paragraph","adjustment","placement","selection"].includes(mode)?
+    ["renew","renewAll","geometry","order","update","amendment","edition","published","change","accepted","choices","paragraph","adjustment","placement","selection"].includes(mode)?
     "调整后有 "+fmt(d.gained)+" 条新对齐，"+fmt(d.lost)+" 条失去对齐。":
     "仅"+modeText(a)+"对齐 "+fmt(d.gained)+" 条，仅"+modeText(b)+"对齐 "+fmt(d.lost)+" 条。";
   const warnings=[];
@@ -455,7 +474,8 @@ function render(){
     perspective(p,i)?.remark==="另有落点"?p.key+"/"+serial(p.index?.[i]??i):"").filter(Boolean));
   $("otherPlace").hidden=!contested.length;
   $("otherCases").textContent=contested.join("、")+" 有另一处也吻合。保留连字符的独立复查与原参照选了不同位置。表中仍按原参照计分。";
-  $("slipExample").hidden=!r.joined.count||!!contested.length;
+  $("logbook").hidden=!latest;
+  $("slipExample").hidden=latest||!r.joined.count||!!contested.length;
   $("example").hidden=!!contested.length||!["reports","blind","external","journal","overall","referees","follow","retest","current","later"].includes(set);
   reviewInfo(visible,methods);
   const assist=["distance","repair"].includes(set);
@@ -472,7 +492,7 @@ function render(){
   $("breakSection").hidden=set!=="breaks";
   if(set==="breaks")showWords();
   $("toolA").textContent=names[a];$("toolB").textContent=names[b];
-  $("diff").checked=["order","geometry","edition","change","accepted","choices","paragraph","adjustment","placement","selection"].includes(mode)&&visible.some(p=>p[a]!==p[b]);refreshPapers();
+  $("diff").checked=["renew","renewAll","order","geometry","edition","change","accepted","choices","paragraph","adjustment","placement","selection"].includes(mode)&&visible.some(p=>p[a]!==p[b]);refreshPapers();
   $("results").hidden=false;
 }
 function checked(fn){
@@ -485,13 +505,19 @@ async function start(){
     $("example").querySelector("a").href="PageFerry-Folio.html#reply";
     $("jointReview").querySelector("a").href="PageFerry-Folio.html#together";
     $("otherPlace").querySelector("a").href="PageFerry-Folio.html#panels";
+    $("logbook").querySelector("a").href="PageFerry-Folio.html#logbook";
     $("slipExample").querySelector("a").href="PageFerry-Folio.html#slips";
   }
   const code=Uint8Array.from(atob("%%MOONBIT%%"),c=>c.charCodeAt(0));
   const module=await new Response(new Blob([code]).stream().pipeThrough(new DecompressionStream("gzip"))).text();
   const href=URL.createObjectURL(new Blob([module],{type:"text/javascript"}));
   try{api=await import(href)}finally{URL.revokeObjectURL(href)}
-  for(const [id,[title]]of Object.entries(sets))$("set").add(new Option(title,id));
+  const recent=make("optgroup"),archive=make("optgroup");
+  recent.label="本轮独立测试";archive.label="历史复验与反例";
+  for(const [id,[title]]of Object.entries(sets)){
+    (Object.hasOwn(imprints,id)?recent:archive).append(new Option(title,id));
+  }
+  $("set").append(recent,archive);
   $("set").onchange=()=>{location.hash=$("set").value};
   $("mode").onchange=()=>{location.hash=$("set").value+"/"+$("mode").value};
   $("paper").onchange=checked(showNotes);

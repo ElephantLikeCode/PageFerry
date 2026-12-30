@@ -15,7 +15,7 @@ const source=s=>fs.readFileSync(file(s),"utf8").replace(/\r\n/g,"\n");
 const study=source("_build/js/release/build/study/study.js");
 assert(study.includes("comparisonReport")&&study.includes("comparePaper"));
 const code=gzipSync(study,{level:9}).toString("base64");
-const script=source("web/folio-strata.js")+"\n"+source("web/evidence.js").replace("%%MOONBIT%%",()=>code);
+const script=source("web/folio-strata.js")+"\n"+source("web/folio-imprints.js")+"\n"+source("web/evidence.js").replace("%%MOONBIT%%",()=>code);
 assert(!script.includes("</script")&&!script.includes("%%MOONBIT%%"));
 const syntax=spawnSync(process.execPath,["--input-type=module","--check"],{
   input:script,encoding:"utf8",windowsHide:true
@@ -23,12 +23,22 @@ const syntax=spawnSync(process.execPath,["--input-type=module","--check"],{
 assert.equal(syntax.status,0,syntax.stderr);
 const records=JSON.stringify(data);
 assert(!/[<>&]/.test(records));
+const asHash=text=>createHash("sha256").update(text).digest("hex");
+const saved=source("docs/folio/counters.json");
+const pin=source("tests/benchmark/folio_counterresults.py").match(/^TABLE = "([a-f0-9]{64})"$/m);
+assert(pin&&pin[1]===asHash(saved));
+const sample=JSON.parse(saved);
+assert.equal(sample.format,"pageferry-counters-1");
+const studyData=JSON.stringify(sample.cohorts.test);
+assert(!/[<>&]/.test(studyData));
 const text=source("web/evidence.html")
+  .replace("%%TEST_DIGEST%%",()=>asHash(studyData))
+  .replace("%%IMPRINTS%%",()=>studyData)
   .replace("/*EVIDENCE_STYLE*/",()=>source("web/evidence.css"))
   .replace("%%DIGEST%%",()=>digest)
   .replace("%%RECORDS%%",()=>records)
   .replace("/*EVIDENCE_SCRIPT*/",()=>script);
-assert(!/%%[A-Z]+%%|\/\*EVIDENCE_|window\.testing/i.test(text));
+assert(!/%%[A-Z_]+%%|\/\*EVIDENCE_|window\.testing/i.test(text));
 const target=file("dist/evidence.html"),root=path.dirname(target);
 fs.mkdirSync(root,{recursive:true});
 assert.equal(fs.realpathSync(root),root);

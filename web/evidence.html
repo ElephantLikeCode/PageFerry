@@ -13,17 +13,18 @@
   <a class="brand" href="https://pageferry.100elephants.top/" aria-label="回到页渡">
     <svg width="28" height="29" viewBox="0 0 28 29" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 4V1H26V23H23 M2 6H21V28H2Z M6 11H17M6 15H16M6 19H12"/><path stroke="#ac421a" d="M6 23H17"/></svg>
     <span>页渡 <i lang="en">PageFerry</i></span></a>
-  <span class="folio">实验记录　/　<time datetime="2026-12-30">2026.12.30</time></span>
+  <span class="folio">实验记录　/　<time datetime="2026-12-31">2026.12.31</time></span>
   <a class="go" href="https://pageferry.100elephants.top/">打开阅读器 ↗</a>
 </header>
 <main>
-  <h1>高亮迁到新版后，<wbr>位置还对吗？</h1>
+  <h1><span>高亮迁到新版后，</span><wbr><span>位置还对吗？</span></h1>
   <p class="intro">用公开论文模拟划线，导出 PDF 后重新核对页码和范围。改写的段落另计。</p>
   <nav aria-label="选择实验">
-    <a href="#distance">跨版复验</a>
-    <a href="#current">总览</a>
+    <a href="#ordinary">普通批注</a>
+    <a href="#single">单词</a>
     <a href="#breaks">九处断词</a>
-    <a href="#ink">公式与词</a>
+    <a href="#current">旧总览</a>
+    <a href="#ink">公式</a>
     <a href="#checks">反例</a>
   </nav>
   <div class="controls">
@@ -36,6 +37,8 @@
       <option value="forced">两款工具均接受全部首选位置</option>
       </optgroup>
       <optgroup label="页渡的改动">
+      <option value="renew">连字符与页码调整前后 · 自动</option>
+      <option value="renewAll">连字符与页码调整前后 · 全收</option>
       <option value="placement">断词与落点调整前后 · 自动</option>
       <option value="selection">断词与落点调整前后 · 全收</option>
       <option value="paragraph">段落与下沿调整前后 · 自动</option>
@@ -79,6 +82,10 @@
       <p id="warning" hidden></p>
     </section>
     <section id="other" aria-labelledby="otherTitle"><h2 id="otherTitle">另看改写和无法判定的位置</h2><div id="extras"></div></section>
+    <aside id="logbook" hidden>
+      <span>两条批注都遇到了换行，为什么只有一条可以照搬？</span>
+      <a href="https://pageferry.100elephants.top/#logbook">用值班日志试一次 →</a>
+    </aside>
     <aside id="humanReview" hidden>
       <span id="humanIntro"></span>
       <a href="https://pageferry.100elephants.top/#reply">试着挑出正文所在的那一处 →</a>
@@ -122,7 +129,9 @@
 </main>
 <footer>
   <p>每次切换均在浏览器里用 MoonBit 重新统计。页面只含匿名结果、校验值和九处断词示例，无需上传文件。模拟批注不能代表真实用户的习惯或阅读耗时。</p>
-  <div><a href="https://github.com/ElephantLikeCode/PageFerry/blob/main/docs/folio/revisions.zh.md">新论文与总览 ↗</a>
+  <div><a href="https://github.com/ElephantLikeCode/PageFerry/blob/main/docs/folio/counters.zh.md">单词和普通批注的独立测试 ↗</a>
+    <a href="https://github.com/ElephantLikeCode/PageFerry/blob/main/docs/folio/counters.json">本轮匿名记录 ↗</a>
+    <a href="https://github.com/ElephantLikeCode/PageFerry/blob/main/docs/folio/revisions.zh.md">早先的跨版研究 ↗</a>
     <a href="https://github.com/ElephantLikeCode/PageFerry/blob/main/docs/folio/splits.json">逐条断词复查 ↗</a>
     <a href="https://github.com/ElephantLikeCode/PageFerry/blob/main/docs/folio/revisions.json">新增记录 ↗</a>
     <a href="https://github.com/ElephantLikeCode/PageFerry/blob/main/docs/folio/reader.zh.md">跨版研究与限制 ↗</a>
@@ -138,8 +147,10 @@
     <a href="https://github.com/ElephantLikeCode/PageFerry/blob/main/docs/folio/geometry.json">边界记录 ↗</a>
     <a href="https://github.com/ElephantLikeCode/PageFerry/blob/main/docs/folio/hyphens.json">连字符分组 ↗</a>
     <a href="https://github.com/ElephantLikeCode/PageFerry/tree/main/study">MoonBit 复算代码 ↗</a></div>
-  <small>合并后网页数据 SHA-256　<code>%%DIGEST%%</code></small>
+  <small>独立测试数据 SHA-256　<code>%%TEST_DIGEST%%</code></small>
+  <small>历史数据 SHA-256　<code>%%DIGEST%%</code></small>
 </footer>
+<script type="application/json" id="imprints">%%IMPRINTS%%</script>
 <script type="application/json" id="records">%%RECORDS%%</script>
 <script type="module">/*EVIDENCE_SCRIPT*/</script>
 </body>

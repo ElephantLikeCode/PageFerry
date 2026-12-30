@@ -5,6 +5,32 @@ import {fileURLToPath} from "node:url";
 import {audit,digest,groups} from "../tools/folio-latest.mjs";
 import {createHash} from "node:crypto";
 
+// Independent count from the six raw columns and the initial warning flags, without using the
+// web grouping function or the compiled scorer.
+const test=JSON.parse(fs.readFileSync(new URL("../docs/folio/counters.json",import.meta.url))).cohorts.test;
+const filter={ordinary:null,single:"SDRAMK",inline:"D",wrapped:"K",changedBreak:"RAM",sameBreak:"S"};
+const arms={plain:["trial","gammaPlain"],gamma:["trial","gamma"],forced:["trialAll","gammaAll"],within:["trial","trialAll"],
+  renew:["trial","base"],renewAll:["trialAll","baseAll"]};
+function testCounts(group,m){
+  const tag=filter[group];
+  let total=0,aligned=0,errors=0,held=0,unknown=0,edits=0;
+  for(const row of Object.values(tag?test.words:test.ordinary)){
+    if(row.empty)continue;
+    for(const [i,k] of Array.from(row.kind).entries()){
+      if(tag&&!tag.includes(row.flags[i]))continue;
+      const char=m==="gammaPlain"?(row.gammaFlags[i]==="P"?row.gamma[i]:"."):row[m][i];
+      if(k==="E"||k==="U"){
+        if(char==="+"){if(k==="U")unknown++;else edits++}
+        else assert.equal(char,".");
+        continue;
+      }
+      total++;
+      if(char==="=")aligned++;else if(char===".")held++;else errors++;
+    }
+  }
+  return {total,aligned,errors,held,unknown,edits};
+}
+const commas=n=>n.toLocaleString("en-US");
 const report=audit();
 const file=new URL("../dist/evidence.html",import.meta.url).href;
 const dir=fileURLToPath(new URL("../qa/evidence/",import.meta.url));
@@ -32,8 +58,56 @@ try{
         ...[...document.querySelectorAll("td,th,.word,button,.bar,select")].map(e=>e.scrollWidth-e.clientWidth)]);
       assert(Math.max(...wide)<=1,"overflow at "+width+" "+page.url().split("#").at(-1)+" "+Math.max(...wide));
     };
+    const checkedStudy=async(group,m)=>{
+      assert.equal(await $("set").inputValue(),group);
+      assert.equal(await $("mode").inputValue(),m);
+      assert(await $("logbook").isVisible());
+      assert.match(await $("logbook").locator("a").getAttribute("href"),/PageFerry-Folio\.html#logbook$/);
+      assert.equal(await $("mode").locator("option:enabled").count(),6);
+      for(const [i,field] of arms[m].entries()){
+        const {total,aligned,errors,held,edits,unknown}=testCounts(group,field);
+        assert.equal(await page.locator(".ratio").nth(i).innerText(),commas(aligned)+" / "+commas(total)+" 条");
+        const actual=await page.locator(".counts").nth(i).locator("b").allTextContents();
+        assert.deepEqual(actual,[aligned,errors,held].map(commas));
+        if(group==="ordinary"){
+          const p=await $("extras").locator("p").nth(i+1).innerText();
+          assert(p.includes("改写处写入 "+commas(edits)+" / "));
+          assert(p.includes("目标未知处写入 "+commas(unknown)+" / "));
+        }
+      }
+    };
     await page.goto(file);
     await rendered();
+    assert.deepEqual(JSON.parse(await $("imprints").textContent()),test);
+    await checkedStudy("ordinary","gamma");
+    await page.screenshot({path:dir+"ordinary-"+width+".png"});
+    await page.locator("nav a[href='#single']").click();
+    await page.waitForFunction(()=>document.querySelector("#mode").value==="renew");
+    await checkedStudy("single","renew");
+    await rendered();
+    await page.screenshot({path:dir+"single-"+width+".png"});
+    assert.equal(await $("diff").isChecked(),true);
+    const expected=Object.entries(test.words).filter(([,r])=>!r.empty&&r.base!==r.trial).map(([k])=>k);
+    const names=await $("paper").locator("option").evaluateAll(items=>items.map(i=>i.value));
+    assert.deepEqual(names,expected);
+    const take=page.waitForEvent("download");
+    await $("save").click();
+    const rows=dir+"single-"+width+".csv";
+    await(await take).saveAs(rows);
+    const saved=fs.readFileSync(rows,"utf8").trim().split(/\r?\n/).slice(1);
+    assert.equal(saved.length,800);
+    assert(saved.some(s=>s.includes("横线移到行内")));
+    assert(saved.some(s=>s.includes("横线移到行末")));
+    await $("set").selectOption("inline");
+    await page.waitForFunction(()=>location.hash==="#inline"&&document.querySelector("#set").value==="inline");
+    await $("mode").selectOption("gamma");
+    await page.waitForFunction(()=>location.hash==="#inline/gamma"&&document.querySelector("#mode").value==="gamma");
+    await rendered();
+    await checkedStudy("inline","gamma");
+    await $("set").selectOption("distance");
+    await page.waitForFunction(()=>location.hash==="#distance"&&!document.getElementById("humanReview").hidden);
+    await rendered();
+    assert(await $("logbook").isHidden());
     assert.equal(await $("set").inputValue(),"distance");
     assert.match(await $("humanScope").innerText(),/1 条改选第二处/);
     assert.match(await $("humanReview").locator("a").getAttribute("href"),/PageFerry-Folio\.html#reply$/);
@@ -342,7 +416,9 @@ try{
             assert.equal(await $("notes").locator("tbody tr").count(),0);
             assert(await $("empty").isVisible());
           }
-          if(group!=="breaks"){
+          if(Object.hasOwn(filter,group)){
+            await checkedStudy(group,m);
+          }else if(group!=="breaks"){
             const n=report[group].column.right.primary.count.toLocaleString("en-US");
             assert((await $("scope").innerText()).includes(n+" 条"),group+" "+m);
           }

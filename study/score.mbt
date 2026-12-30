@@ -18,6 +18,12 @@ fn outcome(group : UInt16, code : UInt16) -> Outcome? {
     '.' => Some(Held)
     '#' => Some(Failed)
     '?' if group == 'U' => Some(Unlabelled)
+    '+' if group == 'U' || group == 'E' => Some(Unlabelled)
+    // In the word study h and H mean just the terminal dash
+    // is missing. Lower-case h reaches the near-overlap cutoff.
+    // x adapts its "!" mismatch, reserved here for policy probes.
+    '~' | 'h' if group == 'P' || group == 'J' => Some(Near)
+    'H' | 'x' if group == 'P' || group == 'J' => Some(Other)
     '!' if group == 'V' => Some(Bypassed)
     _ if group == 'U' || group == 'V' => None
     '=' => Some(Exact)
@@ -78,7 +84,7 @@ fn Counts::accumulate(self : Counts, value : Outcome, raw : UInt16) -> Unit {
   }
   // Diagnostics overlap the near/other counts.
   match raw {
-    'P' | 'p' => self.partial += 1
+    'P' | 'p' | 'h' | 'H' => self.partial += 1
     'E' | 'e' => self.extra += 1
     'S' | 's' => self.shifted += 1
     'w' => self.wrong_page += 1
