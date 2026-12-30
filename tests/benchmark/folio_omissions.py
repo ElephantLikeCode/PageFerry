@@ -13,7 +13,7 @@ from folio_compare import base, fitz, grade, read, sha, sources
 
 def inspect(directory, key, seal, outputs=None):
     assert fitz.VersionBind == "1.26.5"
-    assert re.fullmatch(r"f[defhijklmnopqrstuv]\d{2}", key)
+    assert re.fullmatch(r"f[defhijklmnopqrstuvw]\d{2}", key)
     pair = directory/"pairs"/key
     out = (directory/"outputs" if outputs is None else outputs)/"gamma"/key
     assert sha(pair/"lock.json") == seal

@@ -22,7 +22,7 @@ assert.equal(build.alignment,patch.alignment);
 assert.deepEqual(patch.plans,{...build.plans,findings:"b84ddab6750a2d5d97cd42558b366d8d1ac7dd7875041b0fcc0e0a5a5c25c2a3"});
 assert.equal(sha(raw("tests/benchmark/folio_findings.py")),"ca6659ed770ac6ca4899135f18047ab74ea5145de5876ec0f6999429b698bcd7");
 for(const [file,pin]of [["folio_hyphens.py",patch.letters],["folio_omissions.py",patch.omissions]]){
-  const text=raw("tests/benchmark/"+file).toString("utf8").replace("hijklmnopqrstuv]","hijklmnopqrstu]");
+  const text=raw("tests/benchmark/"+file).toString("utf8").replace("hijklmnopqrstuvw]","hijklmnopqrstu]");
   assert.equal(text.split("hijklmnopqrstu]").length,2);
   assert.equal(sha(text.replace("hijklmnopqrstu]","hijklmnopqr]")),pin);
 }

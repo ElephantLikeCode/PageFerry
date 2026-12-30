@@ -23,7 +23,7 @@ assert.equal(release.prototype,block.prototype);
 // The identifier allow-list was extended for the additional study arms.
 // Reconstruct the exact earlier files, including their original patterns.
 for(const [name,hash] of [["hyphens",block.letters],["omissions",block.omissions]]){
-  const src=file("tests/benchmark/folio_"+name+".py").toString("utf8").replace("hijklmnopqrstuv]","hijklmnopqrstu]");
+  const src=file("tests/benchmark/folio_"+name+".py").toString("utf8").replace("hijklmnopqrstuvw]","hijklmnopqrstu]");
   assert(src.includes("hijklmnopqrstu]"));
   assert.equal(sha(src.replace("hijklmnopqrstu]","hijklm]")),hash);
 }
