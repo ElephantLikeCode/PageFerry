@@ -11,17 +11,19 @@ const dir = process.env.PF_LAB;
 assert(dir && path.isAbsolute(dir), "Set PF_LAB to an absolute experiment directory.");
 const args = process.argv.slice(2);
 const pdf = args.includes("--pdf");
-const margin = args.includes("--margin");
+const column = args.includes("--column");
+const margin = column || args.includes("--margin");
 const quotation = margin || args.includes("--quotation");
 const proof = quotation || args.includes("--proof");
 const press = proof || args.includes("--press");
 const ink = press || args.includes("--ink");
 const reflow = ink || args.includes("--reflow");
-const names = args.filter(s => !["--pdf","--reflow","--ink","--press","--proof","--quotation","--margin"].includes(s));
+const names = args.filter(s => !["--pdf","--reflow","--ink","--press","--proof","--quotation","--margin","--column"].includes(s));
 assert(names.length <= 1);
-const method = names[0] ?? (margin ? "pfparagraph11" : quotation ? "pfpages" : proof ? "pfproof9" : press ? "pfpress" : ink ? "pfanchor8" : reflow ? "pflift" : "pfreadback");
+const method = names[0] ?? (column ? "pfcolumn12" : margin ? "pfparagraph11" : quotation ? "pfpages" : proof ? "pfproof9" : press ? "pfpress" : ink ? "pfanchor8" : reflow ? "pflift" : "pfreadback");
 const jobs = [];
 const profiles = new Map(reflow ? [
+  ...(column ? [["pfcolumn12","column"]] : []),
   ...(margin ? [["pfparagraph11","margin"]] : []),
   ...(quotation ? [["pfpages","pages"]] : []),
   ...(proof ? [["pfproof9","proof"]] : []),
@@ -34,14 +36,15 @@ const profiles = new Map(reflow ? [
 ]);
 const profile = profiles.get(method);
 assert(profile, "Choose a method from " + [...profiles.keys()].join(", "));
-const packet = margin ? (await import("./folio-margin.mjs")).data :
+const packet = column ? (await import("./folio-column.mjs")).data :
+  margin ? (await import("./folio-margin.mjs")).data :
   quotation ? (await import("./folio-quotation.mjs")).data :
   proof ? (await import("./folio-proof.mjs")).data :
   press ? (await import("./folio-press.mjs")).data :
   ink ? (await import("./folio-ink.mjs")).data :
   reflow ? (await import("./folio-transfer.mjs")).data :
   JSON.parse(fs.readFileSync(new URL("../docs/folio/marks.json", import.meta.url), "utf8"));
-assert.equal(packet.format, margin ? "pageferry-margin-1" : quotation ? "pageferry-quotation-1" : proof ? "pageferry-proof-1" : press ? "pageferry-press-1" : ink ? "pageferry-ink-1" : reflow ? "pageferry-transfer-1" : "pageferry-recount-1");
+assert.equal(packet.format, column ? "pageferry-column-1" : margin ? "pageferry-margin-1" : quotation ? "pageferry-quotation-1" : proof ? "pageferry-proof-1" : press ? "pageferry-press-1" : ink ? "pageferry-ink-1" : reflow ? "pageferry-transfer-1" : "pageferry-recount-1");
 const papers = new Map(packet.papers.map(p => [p.key, p]));
 assert.equal(papers.size, packet.papers.length);
 const sha = data => createHash("sha256").update(data).digest("hex");
@@ -57,7 +60,7 @@ const choices = controls ? manifest : recovery ? manifest.pairs : manifest.choic
 
 let runs = 0, marks = 0, skipped = 0, fragments = 0, unavailable = 0, unavailableMarks = 0;
 for (const [key, choice] of Object.entries(choices)) {
-  assert.match(key, /^(?:f[abcdefghijklmnopqrs]\d{2}|p[cdelmxyz]\d{3})$/);
+  assert.match(key, /^(?:f[abcdefghijklmnopqrstu]\d{2}|p[cdelmxyz]\d{3})$/);
   const p = papers.get(key);
   const prep = controls ? choice : read("prepared", key + ".json");
   if (reflow && !p && Object.hasOwn(packet.excluded, key)) {

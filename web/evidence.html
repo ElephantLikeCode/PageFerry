@@ -18,9 +18,9 @@
 </header>
 <main>
   <h1>高亮迁到新版后，<wbr>位置还对吗？</h1>
-  <p class="intro">用公开论文的两个版本模拟读者划线。重新打开导出的 PDF，逐字检查页码和高亮范围。<br class="wide">位置对了，引文的意思也可能变，改写过的段落单独统计。</p>
+  <p class="intro">用公开论文模拟划线，导出 PDF 后重新核对页码和范围。改写的段落另计。</p>
   <nav aria-label="选择实验">
-    <a href="#proceedings">独立复验</a>
+    <a href="#extension">独立复验</a>
     <a href="#overall">总览</a>
     <a href="#breaks">九处断词</a>
     <a href="#ink">公式与词</a>
@@ -36,6 +36,8 @@
       <option value="forced">两款工具均接受全部首选位置</option>
       </optgroup>
       <optgroup label="页渡的改动">
+      <option value="placement">断词与落点调整前后 · 自动</option>
+      <option value="selection">断词与落点调整前后 · 全收</option>
       <option value="paragraph">段落与下沿调整前后 · 自动</option>
       <option value="adjustment">段落与下沿调整前后 · 全收</option>
       <option value="choices">上版首选位置调整前后</option>
@@ -63,8 +65,13 @@
     <section aria-labelledby="resultTitle">
       <h2 id="resultTitle">有明确目标的高亮</h2>
       <p id="scope" class="scope" aria-live="polite"></p>
-      <p id="paired"></p>
       <div id="numbers"></div>
+      <p id="paired"></p>
+      <div id="passage" hidden>
+        <b>如果只用来找回原段落呢？</b>
+        <p id="proximity"></p>
+        <p class="caption">把同页、字符重合 F1 ≥ 0.90 的位置也算入。仍可能漏掉负号或公式符号，引用前要核对原文。</p>
+      </div>
       <div class="key"><span class="good">逐字对齐</span><span class="off">范围或位置有偏差</span><span class="held">未写入</span><span class="failed" id="failureKey">导出失败</span></div>
       <p id="papersCount" class="caption"></p>
       <p id="detail" class="caption"></p>
@@ -92,6 +99,7 @@
     </section>
     <section aria-labelledby="paperTitle">
       <h2 id="paperTitle">逐项核对</h2>
+      <div id="limited" hidden><span id="showing"></span> <button type="button" id="resetRows">显示全部条目</button></div>
       <div class="pick">
         <label>编号<select id="paper" aria-label="论文或样例编号"></select></label>
         <label class="check"><input type="checkbox" id="diff"> 只看两边结果不同的条目</label>
@@ -105,8 +113,9 @@
 </main>
 <footer>
   <p>每次切换均在浏览器里用 MoonBit 重新统计。页面只含匿名结果、校验值和九处断词示例，无需上传文件。模拟批注不能代表真实用户的习惯或阅读耗时。</p>
-  <div><a href="https://github.com/ElephantLikeCode/PageFerry/blob/main/docs/folio/margin.zh.md">研究方法与限制 ↗</a>
-    <a href="https://github.com/ElephantLikeCode/PageFerry/blob/main/docs/folio/margin.json">本轮记录 ↗</a>
+  <div><a href="https://github.com/ElephantLikeCode/PageFerry/blob/main/docs/folio/column.zh.md">研究方法与限制 ↗</a>
+    <a href="https://github.com/ElephantLikeCode/PageFerry/blob/main/docs/folio/column.json">本轮记录 ↗</a>
+    <a href="https://github.com/ElephantLikeCode/PageFerry/blob/main/docs/folio/margin.zh.md">段落实验 ↗</a>
     <a href="https://github.com/ElephantLikeCode/PageFerry/blob/main/docs/folio/quotation.json">首选记录 ↗</a>
     <a href="https://github.com/ElephantLikeCode/PageFerry/blob/main/docs/folio/proof.json">前次复验 ↗</a>
     <a href="https://github.com/ElephantLikeCode/PageFerry/blob/main/docs/folio/press.json">审稿记录 ↗</a>

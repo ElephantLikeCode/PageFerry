@@ -2,7 +2,7 @@ import fs from "node:fs";
 import assert from "node:assert/strict";
 import {chromium} from "playwright";
 import {fileURLToPath} from "node:url";
-import {audit,digest,groups} from "../tools/folio-margin.mjs";
+import {audit,digest,groups} from "../tools/folio-column.mjs";
 import {createHash} from "node:crypto";
 
 const report=audit();
@@ -44,21 +44,59 @@ try{
     assert.equal(groups.follow.length,72+groups.findings.length);
     assert.equal(groups.prior.length,550+groups.follow.length);
     assert.equal(groups.proceedings.length,97);
-    assert.equal(groups.overall.length,groups.prior.length+groups.proceedings.length);
-    for(const field of ["margin","gamma"]){
-      const value=report.proceedings[field].right.primary;
+    assert.equal(groups.exposed.length,groups.prior.length+groups.proceedings.length);
+    assert.equal(groups.exposed.length,809);
+    assert.equal(groups.extension.length,groups.reports.length+groups.editions.length);
+    assert.equal(groups.overall.length,groups.exposed.length+groups.extension.length);
+    for(const field of ["column","gamma"]){
+      const value=report.extension[field].right.primary;
       assert(initial.includes(value.exact.toLocaleString("en-US")+" / "+value.count.toLocaleString("en-US")),field);
     }
-    assert.equal(await $("set").inputValue(),"proceedings");
+    assert.equal(await $("set").inputValue(),"extension");
     assert.equal(await $("mode").inputValue(),"gamma");
     assert.match(await $("papersCount").innerText(),/按论文看/);
     assert(await $("slipExample").isVisible());
     assert.match(await $("slipExample").locator("a").getAttribute("href"),/PageFerry-Folio\.html#slips$/);
     await page.screenshot({path:dir+width+".png"});
+    const coverage=await $("proximity").innerText();
+    for(const side of ["column","gamma"]){
+      const p=report.extension[side].right.primary;
+      assert(coverage.includes((p.exact+p.near_only).toLocaleString("en-US")+" 条"));
+    }
+    const off=$("numbers").locator("button.off[data-method='gamma']");
+    assert.equal(await off.count(),1);
+    await off.click();
+    await rendered();
+    assert(await $("limited").isVisible());
+    assert(await $("diff").isHidden());
+    const errorsShown=groups.extension.filter(p=>Array.from(p.kinds).some((t,i)=>
+      "PJ".includes(t)&&!"=#.".includes(p.gamma[i]))).length;
+    assert.equal(await $("paper").locator("option").count(),errorsShown);
+    assert((await $("notes").locator("tbody tr").count())>0);
+    await $("resetRows").click();
+    assert.equal(await $("paper").locator("option").count(),groups.extension.length);
+    assert(await $("limited").isHidden());
+    await $("numbers").locator("button.held[data-method='column']").click();
+    assert.match(await $("showing").textContent(),/未写入/);
+    assert.match(await $("notes").textContent(),/未写入/);
+    await $("set").selectOption("extensionWords");
+    await page.waitForFunction(()=>document.getElementById("limited").hidden);
+    assert.equal(await $("mode").inputValue(),"gamma");
+    await $("mode").selectOption("placement");
+    await page.waitForFunction(()=>document.getElementById("boundary").textContent.includes("栏宽"));
+    await rendered();
+    await page.evaluate(()=>{location.hash="proceedings/selection"});
+    await page.waitForFunction(()=>document.getElementById("mode").value==="selection");
+    await rendered();
+    for(const [key,id] of [["fs38","0039"],["fs63","0062"],["fs91","0039"]]){
+      await $("paper").selectOption(key);
+      const note=await $("notes").innerText();
+      assert(note.includes(id)&&note.includes("逐字对齐"),key);
+    }
     await $("set").selectOption("conferenceWords");
     await page.waitForFunction(()=>document.getElementById("mode").value==="within");
     await rendered();
-    for(const field of ["margin","marginAll"]){
+    for(const field of ["column","columnAll"]){
       const t=report.conferenceWords[field].right.primary;
       assert((await $("numbers").innerText()).includes(t.exact+" / "+t.count));
     }
@@ -110,7 +148,8 @@ try{
     const temp=dir+"journal-"+width+".csv";await(await review).saveAs(temp);
     const entries=fs.readFileSync(temp,"utf8").trim().split(/\r?\n/);
     assert.equal(entries.length,1259);
-    assert(entries.every(x=>x.split(",").length===15));
+    assert.equal(entries[0].split(",")[15],"断词与落点调整");
+    assert(entries.every(x=>x.split(",").length===16));
     assert(entries.some(x=>x.startsWith("fn23,0048,")&&x.split(",")[10]==="重复引文"));
     await $("set").selectOption("combined");
     await page.waitForFunction(()=>document.getElementById("scope").innerText.includes("12,181"));
@@ -129,7 +168,7 @@ try{
     await page.locator("nav a[href='#ink']").click();
     await page.waitForFunction(()=>document.getElementById("mode").value==="published");
     await rendered();
-    assert((await $("numbers").innerText()).includes(report.ink.margin.right.primary.exact+" / 252"));
+    assert((await $("numbers").innerText()).includes(report.ink.column.right.primary.exact+" / 252"));
     assert.match(await $("numbers").innerText(),/108 \/ 252/);
     await $("mode").selectOption("amendment");
     await page.waitForFunction(()=>document.getElementById("numbers").innerText.includes("123 / 252"));
@@ -183,7 +222,7 @@ try{
     await rendered();
     await $("set").selectOption("joined");
     await page.waitForFunction(()=>document.getElementById("scope").textContent.startsWith("276 条"));
-    assert.match(await $("numbers").innerText(),/42 \/ 276/);
+    assert((await $("numbers").innerText()).includes(report.joined.column.right.primary.exact+" / 276"));
     await rendered();
     await $("set").selectOption("older");
     await page.waitForFunction(()=>document.getElementById("scope").innerText.includes("2,553"));
@@ -212,7 +251,7 @@ try{
     await $("set").selectOption("new");
     await page.waitForFunction(()=>document.querySelector("#scope").innerText.includes("5,334"));
     await $("mode").selectOption("forced");
-    await page.waitForFunction(n=>document.querySelector("#numbers").innerText.includes(n+" / 5,334"),report.new.pagesAll.right.primary.exact.toLocaleString("en-US"));
+    await page.waitForFunction(n=>document.querySelector("#numbers").innerText.includes(n+" / 5,334"),report.new.columnAll.right.primary.exact.toLocaleString("en-US"));
     await rendered();
     assert.match(await $("warning").innerText(),/全收/);
     await $("set").selectOption("checks");
@@ -241,7 +280,7 @@ try{
             assert(await $("empty").isVisible());
           }
           if(group!=="breaks"){
-            const n=report[group].margin.right.primary.count.toLocaleString("en-US");
+            const n=report[group].column.right.primary.count.toLocaleString("en-US");
             assert((await $("scope").innerText()).includes(n+" 条"),group+" "+m);
           }
         }

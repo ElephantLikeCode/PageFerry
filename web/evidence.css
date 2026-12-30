@@ -16,9 +16,9 @@ header{margin-top:16px;min-height:60px;border-bottom:2px solid var(--ink);gap:24
 .brand svg{color:var(--teal)}
 .folio{font-size:13px;color:var(--quiet)}
 .go{margin-left:auto;font-size:14px;font-weight:600}
-h1{font-size:clamp(32px,4.6vw,50px);line-height:1.34;letter-spacing:.01em;margin:48px 0 15px}
+h1{font-size:clamp(32px,4.6vw,50px);line-height:1.34;letter-spacing:.01em;margin:32px 0 10px}
 .intro{font-size:17px;line-height:1.86;color:#374941}
-nav{margin:28px 0 26px;gap:clamp(16px,4vw,44px);border-bottom:1px solid var(--rule)}
+nav{margin:19px 0 20px;gap:clamp(16px,4vw,44px);border-bottom:1px solid var(--rule)}
 nav a{color:var(--quiet);font-weight:600;display:block;margin-bottom:-1px;padding:8px 0 12px;border-bottom:3px solid transparent}
 nav [aria-current]{color:var(--teal);border-color:currentColor}
 .controls,.pick{gap:10px 28px;flex-wrap:wrap;align-items:flex-end}
@@ -32,7 +32,7 @@ section{padding-top:23px;margin:32px 0 0;border-top:1px solid var(--ink)}
 h2{font-size:24px;line-height:1.5}
 #results section:first-child{margin-top:26px}
 #scope{margin-top:3px}
-#numbers{margin-top:25px}
+#numbers{margin-top:16px}
 .stats{align-items:baseline;flex-wrap:wrap;gap:5px 18px}
 .stats strong{font-size:16px;line-height:1.5}
 .stats .score{margin-left:auto;font:normal 26px Georgia,serif;letter-spacing:0;color:var(--teal)}
@@ -85,13 +85,21 @@ footer{margin:46px 0 60px;padding-top:18px;border-top:2px solid var(--ink);font-
 footer div{gap:7px 24px;flex-wrap:wrap;margin-top:8px}
 footer small{display:block;overflow-wrap:anywhere;margin-top:16px}
 code{font-family:Consolas,ui-monospace,monospace}
+#numbers .counts button{color:inherit;font:inherit;padding:0 2px;margin:0;min-height:32px;text-decoration-color:var(--quiet);text-underline-offset:3px}
+#numbers .counts button:hover{color:var(--teal);text-decoration-thickness:2px}
+.counts{align-items:center}
+#passage{padding:14px 0 16px;margin:19px 0 6px;border-block:1px solid var(--rule);font-size:15px}
+#passage b{font:600 17px/1.75 var(--serif)}
+#passage p{margin-top:3px}
+#limited{display:flex;align-items:center;flex-wrap:wrap;gap:4px 18px;font-size:15px}
+#paperTitle{scroll-margin-top:22px}
 @media(max-width:675px){
  body{width:auto;margin:0 20px;font-size:15px}
  header{margin-top:4px;gap:10px}
  .folio,.wide{display:none}
- h1{margin:29px 0 12px;font-size:32px}
+ h1{margin:20px 0 9px;font-size:28px}
  h2{font-size:22px}
- .intro{font-size:15px;line-height:1.8}
+ .intro{font-size:14px;line-height:1.7}
  nav{font-size:14px;gap:4px;justify-content:space-between;margin:20px 0}
  nav a{padding-bottom:9px}
  .controls label{flex-basis:100%;min-width:0}
