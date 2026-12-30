@@ -39,7 +39,7 @@ pub fn evidence(
     return None
   }
   match reason {
-    "folio_sequence" => Some(Sequence)
+    "folio_sequence" | "folio_running" => Some(Sequence)
     "folio_imprint" if witnessed => Some(PageRange)
     "folio_print" if witnessed => Some(Typography)
     "folio_publication" if witnessed => Some(StatusChange)

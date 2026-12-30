@@ -1,6 +1,7 @@
 // Leave the published Desk bundle immutable. Compose the same matching
 // code into the offline test fixture and the reader with no testing API.
 import {gzipSync} from "node:zlib";
+import {spawnSync} from "node:child_process";
 import {tidePaper} from "./folio-paper.mjs";
 import fs from "node:fs";
 import path from "node:path";
@@ -10,7 +11,7 @@ import assert from "node:assert/strict";
 const root=fileURLToPath(new URL("../",import.meta.url));
 const sha=v=>createHash("sha256").update(v).digest("hex");
 const read=f=>fs.readFileSync(path.join(root,f),"utf8").replace(/\r\n/g,"\n");
-const js=["folio","folio-guards","folio-edges","folio-reprint","folio-lines","folio-reflow"].map(f=>read("web/"+f+".js")).join("\n");
+const js=["folio","folio-guards","folio-edges","folio-reprint","folio-lines","folio-reflow","folio-targets","folio-running"].map(f=>read("web/"+f+".js")).join("\n");
 const bridge=read("_build/js/release/build/bridge/folio/folio.js");
 assert(bridge.includes("pageSeries")&&bridge.includes("concordance")&&!bridge.includes("</script")&&!js.includes("</script"));
 const encoded=gzipSync(bridge,{level:9}).toString("base64");
@@ -60,6 +61,10 @@ for(const [dir,src,pin] of [
     '       fact.exact&&!fact.uncertain&&await academicSupport(a,row,b,target,null)){',
     '      row.reason=fact.reason="folio_sequence";row.status=fact.status="same";row.risks=fact.risks=[];',
     '    }',
+    '    if(row.status==="review"&&row.reason==="scope"&&fact.exact&&!fact.uncertain&&',
+    '       await confirmedNumberAboveText(a,row,b,target,editionHazard(a,row,b,target))){',
+    '      row.reason=fact.reason="folio_running";row.status=fact.status="same";row.risks=fact.risks=[];',
+    '    }',
     '    if(row.status==="same"&&fact.exact&&!fact.uncertain&&await adjoiningWrap(a,row,b,target)){',
     '      row.reason=fact.reason="surrounding";row.status=fact.status="review";row.risks=fact.risks=["surrounding"];',
     '    }',
@@ -75,7 +80,8 @@ for(const [dir,src,pin] of [
     '      if(row.changedHeading){',
     '        const supported=await stableTypesetting(a,row,b,target,row.changedHeading)||',
     '           await academicSupport(a,row,b,target,row.changedHeading)||',
-    '           await reprintEvidence(a,row,b,target,row.changedHeading);',
+    '           await reprintEvidence(a,row,b,target,row.changedHeading)||',
+    '           await confirmedNumberAboveText(a,row,b,target,row.changedHeading);',
     '        if(supported){row.folioWitness=row.changedHeading;row.reason=fact.reason=supported;row.changedHeading=null}',
     '      }',label].join("\n"));
   const afterType='      if(row.reason!=="letter_heading")row.reason=fact.reason="letter_body";\n    }';
@@ -85,11 +91,23 @@ for(const [dir,src,pin] of [
     '    }'].join("\n"));
   const keep="  await keepMatchedQuads(a,b,rows,signal);";
   one(keep,keep+"\n  await keepLigatureEdges(a,b,rows,signal);\n  await keepPrintedEdges(a,b,rows,signal);");
+  const invalid='Error("这段文字的坐标无效，请改选清楚的文字。")';
+  one(invalid,'Object.assign('+invalid+',{code:"folio_invalid_quad"})');
+  const fields="  await findEditedFields(a,b,rows,signal);";
+  one(fields,fields+"\n  await checkPrintableTargets(b,rows,signal);");
   const begin=s.indexOf("const DATA = {"),end=s.indexOf("  return {a,b,rows,names};",begin);
   assert(begin>0&&end>begin);
   engines.push(sha(s.slice(begin,end)));
   if(dir==="dist"){
     assert(!s.includes("window.testing"));
+    const pens='    const marked=project.rows.filter(r=>r.pens&&changes[r.index].action==="keep");';
+    one(pens,[
+      "    const origin=project;",
+      "    const unprintable=await revisitTargets(origin,changes);",
+      "    if(project!==origin)return;",
+      "    recheck+=unprintable;",pens
+    ].join("\n"));
+    one(" 条旧版自动迁移的批注需要重新核对，已放回待办。"," 条批注的位置需要重新核对，已放回待办。");
     const left=s.indexOf('<section class="cover">');
     const right=s.indexOf("</section>",left)+"</section>".length;
     assert(left>0&&right>left);
@@ -167,6 +185,16 @@ for(const [dir,src,pin] of [
     one("'+compareExcerpt(r)+'","'+(current==='wrap'?'<span class=\"indexBreak\" dir=\"ltr\">'+esc(words[0])+' → '+esc(words[1])+'</span>':clue&&current===clue.kind?'<span class=\"indexCue\">'+esc(clue.text)+'</span>':'')+compareExcerpt(r)+'");
     one('c.evidence==="field"?"前后文有变"','c.evidence==="field"?"有改动"');
   }
+  // All the local scripts share a single module scope. Catch duplicate
+  // declarations and other syntax errors before replacing either file.
+  const open='<script type="module">',close='</script>';
+  const start=s.indexOf(open),stop=s.lastIndexOf(close);
+  assert(start>0&&start===s.lastIndexOf(open)&&stop>start);
+  const syntax=spawnSync(process.execPath,["--input-type=module","--check"],{
+    input:s.slice(start+open.length,stop),encoding:"utf8",windowsHide:true,
+  });
+  if(syntax.error)throw syntax.error;
+  assert.equal(syntax.status,0,syntax.stderr?.slice(-1500));
   const target=path.join(root,dir,"PageFerry-Folio.html");
   assert.equal(fs.realpathSync(path.dirname(target)),path.dirname(target));
   if(fs.existsSync(target))assert(!fs.lstatSync(target).isSymbolicLink()&&fs.lstatSync(target).isFile());

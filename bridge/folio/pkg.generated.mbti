@@ -13,6 +13,8 @@ pub fn append(@citation.PageSeries, Int32, String, FixedArray[Int32], FixedArray
 
 pub fn append_at_foot(@citation.PageSeries, Int32, Int32, @citation.PrintedPage?, FixedArray[Double], FixedArray[Double], Double) -> Bool
 
+pub fn append_head(@citation.RunningHeads, Int32, @citation.PrintedPage?, FixedArray[Double], FixedArray[Double], Double) -> Bool
+
 pub fn audit_complete(@inspection.ExportAudit) -> Bool
 
 pub fn bound_leaf(@citation.Passage?, @citation.Passage?, @citation.PassageIndex, @citation.PassageIndex, Int32, Int32, Int32, Int32, Int32, Int32, FixedArray[Double], FixedArray[Double]) -> Bool
@@ -50,6 +52,8 @@ pub fn heading(String, String, Int32, Int32, Int32, Int32) -> Bool
 pub fn heading_step(@citation.Passage?, @citation.Passage?, Int32, Bool, Bool, Bool) -> Int32
 
 pub fn identical_body(@citation.Passage?, @citation.Passage?) -> Bool
+
+pub fn interrupted_number(Int32, String, String, String) -> Bool
 
 pub fn keep_printed_edges(FixedArray[Double], FixedArray[Double], Int32, Int32, FixedArray[Double], FixedArray[Double], Double) -> Bool
 
@@ -100,6 +104,10 @@ pub fn reprint_evidence(@citation.Passage?, @citation.Passage?, @citation.Passag
 pub fn retain(@inspection.ExportAudit, Int32) -> Bool
 
 pub fn retained_compound(@citation.Passage?, @citation.Passage?, @citation.SpellingBook?, @citation.SpellingBook?, FixedArray[Double], FixedArray[Double]) -> Bool
+
+pub fn running_header(@citation.Passage?, @citation.Passage?, Int32, Int32, @citation.RunningHeads, @citation.RunningHeads, @citation.PassageIndex, @citation.PassageIndex) -> Bool
+
+pub fn running_heads(Int32) -> @citation.RunningHeads
 
 pub fn same_boundary(FixedArray[Double], Int32, Int32, FixedArray[Double], Int32, Int32, String, String) -> Bool
 

@@ -1,6 +1,9 @@
 // A new candidate cannot inherit evidence about an old one.
 const originalCandidate=r=>!r.manual&&r.chosen===0&&!!chosen(r);
 function folioEvidence(r){
+  if(r?.invalidTargets&&!chosen(r))return r.choices.length?
+    "有候选位置无法生成有效的高亮框。请检查其他位置，或在新版另找位置。":
+    "候选文字无法生成有效的高亮框。笔记已保留，请在新版另找位置或跳过这条。";
   return r?citation.explanation(r.reason||"",originalCandidate(r),r.folioWitness?.length===2):"";
 }
 // A display-only window. No mutation of the selection, saved excerpts,

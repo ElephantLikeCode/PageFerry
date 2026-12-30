@@ -75,7 +75,8 @@ try{
   assert(!/引用前核对|澜|观测计划|潮位观测|这句话能支持|核对校准记录/.test(text));
   assert.match(text,/calibra-↵tion record against the clock printout/);
   assert.match(text,/median error/);
-  if(await $("savePDF").isEnabled()){
+  assert(await $("savePDF").isEnabled(), "The real paper demo must allow saving a PDF");
+  {
     const dst=out+width+".pdf";await save("savePDF",dst);
     const pdf=await PDFDocument.load(fs.readFileSync(dst));
     assert.equal(pdf.getPageCount(),3);
@@ -91,6 +92,7 @@ try{
       }
     }
     assert.deepEqual(owners.map(r=>r[0]),[1,1,3]);
+    assert.equal(owners.filter(r=>r[1].startsWith("核对校准记录")).length,1);
     console.log("Tide proof",width,"three checked notes, two withheld");
     assert(owners.length>0&&!owners.some(([p,n])=>p===2||/引用前核对|这句话能支持/.test(n)));
   }

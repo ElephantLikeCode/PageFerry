@@ -7,6 +7,14 @@ function editionHazard(a,row,b,to){
   if(!p.lines[1]||!q.lines[1]||Math.max(p.lines[1],q.lines[1])>130||
      p.lines[1]>x.start||q.lines[1]>to.start)return null;
   const l=pageLabel(p,0),r=pageLabel(q,0);
+  if(l!==r&&/^\d{1,5}$/.test(l)&&/^\d{1,5}$/.test(r)){
+    const broken=(book,i,label)=>{
+      const prev=book.pages[i-1],next=book.pages[i+1];
+      return prev?.lines?.length&&next?.lines?.length&&
+        citation.interruptedNumber(i,pageLabel(prev,0),label,pageLabel(next,0));
+    };
+    if(broken(a,x.page,l)||broken(b,to.page,r))return [l,r];
+  }
   return citation.headingAlert(l,r,x.page,to.page,a.count,b.count)?[l,r]:null;
 }
 

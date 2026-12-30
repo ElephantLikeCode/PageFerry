@@ -33,6 +33,8 @@ pub fn heading_alert(String, String, Int32, Int32, Int32, Int32) -> Bool
 
 pub fn imprint(String) -> Imprint?
 
+pub fn interrupted_number(Int32, String, String, String) -> Bool
+
 pub fn ligature_ending(String, Int32, Int32) -> Bool
 
 pub fn literal(String) -> String
@@ -238,6 +240,7 @@ pub fn Passage::line_witness(Self, Self, SpellingBook, SpellingBook, FixedArray[
 pub fn Passage::printed(Self) -> String
 pub fn Passage::reset_type(Self, Self, PassageIndex, PassageIndex) -> Bool
 pub fn Passage::retained_compound(Self, Self, SpellingBook, SpellingBook, FixedArray[Double], FixedArray[Double]) -> Bool
+pub fn Passage::running_header(Self, Self, Int32, Int32, RunningHeads, RunningHeads, PassageIndex, PassageIndex) -> Bool
 pub fn Passage::secondary_heading(Self, Self, Bool) -> Int32?
 pub fn Passage::shared_flanks(Self, Self) -> (Int32, Int32)
 pub fn Passage::stable_opening(Self, Self) -> Bool
@@ -293,6 +296,10 @@ pub fn ReflowPage::family_wrap(Self, Int32, Int32, Self, Int32, Int32, FixedArra
 pub fn ReflowPage::nearby_change(Self, Int32, Int32, Self, Int32, Int32) -> (Int32, Int32, Int32, Int32)?
 pub fn ReflowPage::suggest(Self, Int32, Int32, Self) -> (Int32, Int32)?
 pub fn ReflowPage::suggest_page(Self, Int32, Int32, SpellingBook) -> Int32?
+
+type RunningHeads
+pub fn RunningHeads::append(Self, Int32, PrintedPage, FixedArray[Double], FixedArray[Double], Double) -> Bool
+pub fn RunningHeads::new(Int32) -> Self
 
 type SpellingBook
 pub fn SpellingBook::attests(Self, String, String) -> Bool
