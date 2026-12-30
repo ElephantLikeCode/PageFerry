@@ -50,7 +50,8 @@ export async function sheets(revised,mode="foot"){
         revised&&mode==="literal-negation"?"Each copy should not include a signed ":
         "Each copy should include a signed ";
       const near=dates?" sheet for every":" form for every";
-      const far=dates?"visit to the gauge.":"station listed in the log.";
+      const far=dates?"visit to the gauge.":mode==="literal-quantity"?
+        "station listed in the "+(revised?"2026":"2025")+" log.":"station listed in the log.";
       const after=near+" "+far;
       const end=dates?"If the original sheet is missing, contact the observer before filing the report.":"The keeper should compare the dates with the time shown on the harbour clock.";
       const tail=dates?"Do not change anything in the register until you have written permission.":

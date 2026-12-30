@@ -26,6 +26,8 @@ pub fn locate_printed(String, FixedArray[Int32], String, String, String) -> Fixe
 
 pub fn preview_frame(String, String, FixedArray[Double], FixedArray[Double], FixedArray[Double], Int32, Int32, FixedArray[Int32], FixedArray[Int32]) -> Bool
 
+pub fn printed_context(Neighbourhood, Neighbourhood) -> Neighbourhood?
+
 pub fn printed_line(FixedArray[Double], FixedArray[Double]) -> FixedArray[Int32]
 
 pub fn repeated_passages(Neighbourhood, Array[Neighbourhood]) -> RepeatedPassage?

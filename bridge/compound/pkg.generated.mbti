@@ -2,6 +2,8 @@
 package "ElephantLikeCode/page_ferry/bridge/compound"
 
 // Values
+pub fn compound_context(String, String, String, String, String, String) -> FixedArray[String]
+
 pub fn compound_readings(String, String, String) -> FixedArray[String]
 
 // Errors

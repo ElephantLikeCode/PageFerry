@@ -140,3 +140,51 @@ def guarded(data):
             raise ValueError("Refusing to follow a replay symlink")
         path.write_bytes(content)
     return result
+
+
+def compound_view(data):
+    """Add a reversible reading hint after the frozen reader has run."""
+    page = data.decode()
+    source = ROOT / "_build/js/release/build/bridge/compound/compound.js"
+    compiled = source.read_text("utf-8").rstrip()
+    export = re.search(
+        r"export\s*\{\s*([a-zA-Z0-9_$]+)\s+as\s+compoundContext,\s*"
+        r"([a-zA-Z0-9_$]+)\s+as\s+compoundReadings\s*;?\s*\};?$", compiled)
+    if not export or re.search(r"^(?:import|export)\b|</script", compiled[:export.start()], re.M):
+        raise ValueError("Unexpected compound preview module")
+    script = ("const [compoundContext,compoundReadings]=(()=>{\n" + compiled[:export.start()] +
+              "\nreturn [" + export[1] + "," + export[2] + "];\n})();")
+    view = (ROOT / "web/folio-compound-view.js").read_text("utf-8")
+    place = "function shownBreak(r){\n  if(!r||!originalCandidate(r))return [];"
+    detail = "  const counterNote=counterEvidence(r);"
+    message = '    counterNote?counterNote:'
+    key = '      const [label,al,bl,ar,br]=slipEngine(...u,...v);\n      Object.assign(memo,{u,v,label,al,bl,ar,br});'
+    printed = """      const literal=printedDeskSelection(r,u,v);
+      const [label,al,bl,ar,br]=literal?.check||slipEngine(...u,...v);
+      Object.assign(memo,{u,v,label,al,bl,ar,br,literal});"""
+    reason = '      !["scope","surrounding","slot"].includes(r.reason)||'
+    check = """      (memo.literal?(r.reason!=="typography"||r.status!=="review"||
+        r.risks.length!==1||r.risks[0]!=="typography"||!(r.choices[0].context_score>=95)):
+        !["scope","surrounding","slot"].includes(r.reason))||"""
+    risk = '        r.risks.some(x=>!["scope","surrounding","revision"].includes(x))||'
+    anchor = 'function prefixPreview('
+    if view.count(anchor) != 1:
+        raise ValueError("Unexpected preview source")
+    page = replace_once(page, [
+        (place, script + "\n" + view + "\n" + place +
+         "\n  const moved=printedSelection(r);\n  if(moved.length===2)return moved;"),
+        (detail, detail + "\n  const split=prefixPreview(r);\n  if(split){offerFullWord(head,r,split);return}"),
+        (message, message + '\n    r&&r.reason==="typography"&&printedSelection(r).length===2?'
+         '"两版都印了连字符。请核对换行处和这条笔记。":'),
+        (key, printed),
+        (reason, check),
+        (risk, risk.replace("r.risks.some", "!memo.literal&&r.risks.some")),
+        ('const selected=m.label==="same"||', 'const selected=m.literal?printedDeskQuote(m.literal.quote):m.label==="same"||'),
+        ("可勾选条目在拼合断词后，选区及前后各 72 个字符一致。", "可勾选项核对了选区及前后各 72 个字符，词内原有的连字符保留。"),
+        ("</style></head>", "\n.prefixChoice bdi{font:600 1.12em var(--print);overflow-wrap:anywhere}"
+         ".prefixChoice button{white-space:normal}\n</style></head>"),
+    ])
+    result = page.encode()
+    if b"window.testing" in result or core(result) != core(data):
+        raise ValueError("The compound preview must not change matching")
+    return result

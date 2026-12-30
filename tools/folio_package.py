@@ -215,6 +215,9 @@ def pack():
     reader = folio_counters.guarded(reader)
     if digest(reader) != "59ce835b4a90c9916837dbc7b6d53ca5e3bbf57861fcfde33b7653d597f4ed9e":
         raise ValueError("Check the reflow reader and displayed page-counter evidence")
+    reader = folio_counters.compound_view(reader)
+    if digest(reader) != "4aa36c7043079a6b7580a82ebf50e0191760a5041181e5d6d9797edd745f4751":
+        raise ValueError("Verify the compound selection and prefix preview")
     print(digest(reader), " index.html")
     files["PageFerry-Folio.html"] = reader
     for name, source in NOTICES.items():

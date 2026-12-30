@@ -212,6 +212,11 @@ each placement. Recheck the original documents when resuming a session.
 - `compare` takes two `Neighbourhood` values. `Reading` distinguishes a
   changed selection, edits before or after it, edits on both sides,
   matching context, insufficient surrounding text and uncertainty.
+- `printed_context` takes two `Neighbourhood` values. When one word moves
+  across lines with its hyphen intact, it can return the inline spelling
+  plus 72 UTF-16 units on each side. Read this as a preview. Word spaces
+  are significant and another split word in either margin blocks it.
+  Check the PDF, competing locations and title before offering any action.
 - `compare_places` retains candidate order. Its input is the old quotation
   followed by two to twelve alternatives. Each consists of three strings
   (before, selected, after). See [the source](https://github.com/ElephantLikeCode/PageFerry/blob/main/proofread/places.mbt)
