@@ -79,15 +79,16 @@ fn Passage::read_frame(self : Passage) -> ReadingFrame? {
 /// A line-end dash must be the actual final glyph, not a minus sign in
 /// the middle of a row, not a break between columns, and not a spurious
 /// newline inferred from the text alone.
-fn PrintedPage::physical_cut(
+fn PrintedPage::continuation(
   p : PrintedPage,
   cut : Int32,
   grid : FixedArray[Double],
-  old : SpellingBook,
-  next : SpellingBook,
   paragraph : Bool,
-) -> Bool {
+) -> (String, String)? {
   let raw = p.raw
+  if !line_dash(raw, cut) || grid.length() != p.text.length() * 8 {
+    return None
+  }
   let mut a = cut
   let mut b = cut + 2
   while lower_at(raw, a - 1) {
@@ -100,7 +101,7 @@ fn PrintedPage::physical_cut(
     !isolated(raw, b) ||
     cut - a > 24 ||
     b - cut - 2 > 24 {
-    return false
+    return None
   }
   let mut lo = 0
   let mut hi = p.lines.length()
@@ -113,7 +114,7 @@ fn PrintedPage::physical_cut(
     }
   }
   if lo == 0 || lo == p.lines.length() {
-    return false
+    return None
   }
   let dash = p.lines[lo] - 1
   let left_size = cut - a
@@ -135,10 +136,23 @@ fn PrintedPage::physical_cut(
       ) &&
       !(paragraph && p.paragraph_column(grid, lo, dash, left_size, right_size))
     ) {
+    return None
+  }
+  Some((raw[a:cut].to_owned(), raw[cut + 2:b].to_owned()))
+}
+
+///|
+fn PrintedPage::physical_cut(
+  p : PrintedPage,
+  cut : Int32,
+  grid : FixedArray[Double],
+  old : SpellingBook,
+  next : SpellingBook,
+  paragraph : Bool,
+) -> Bool {
+  guard p.continuation(cut, grid, paragraph) is Some((l, r)) else {
     return false
   }
-  let l = raw[a:cut].to_owned()
-  let r = raw[cut + 2:b].to_owned()
   old.attests(l, r) && next.attests(l, r)
 }
 

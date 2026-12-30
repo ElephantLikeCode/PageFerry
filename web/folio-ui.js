@@ -3,6 +3,29 @@ const originalCandidate=r=>!r.manual&&r.chosen===0&&!!chosen(r);
 function folioEvidence(r){
   return r?citation.explanation(r.reason||"",originalCandidate(r),r.folioWitness?.length===2):"";
 }
+// A display-only window. No mutation of the selection, saved excerpts,
+// candidates, warnings or the original PDF's highlight coordinates.
+const reviewFrames=new WeakMap();
+function contextualRow(r){
+  if(!originalCandidate(r)||!["review","changed"].includes(r.status)||
+     r.changedHeading||r.type!=="Highlight"||!r.anchored||r.issue||r.patch||
+     r.strokes||!r.from||r.frame&&r.choices[0].frame)return r;
+  const {a,b}=project,x=r.from,y=chosen(r);
+  if(x.pin||y.pin||x.tail||y.tail||x.parts||y.parts)return r;
+  const prior=reviewFrames.get(r);
+  let window=prior?.x===x&&prior?.y===y?prior.window:null;
+  if(!window){
+    const p=a.pages[x.page],q=b.pages[y.page];
+    if(!p?.offsets||!q?.offsets||!nearbyDash(p,x)&&!nearbyDash(q,y))return r;
+    window=citation.nearbyChange(wrapPage(a,x.page),x.start,x.end,
+      wrapPage(b,y.page),y.start,y.end);
+    reviewFrames.set(r,{x,y,window});
+  }
+  if(window.length!==4)return r;
+  const [first,last,start,end]=window;
+  return {...r,frame:{start:first,end:last},
+    choices:[{...r.choices[0],frame:{start,end}},...r.choices.slice(1)]};
+}
 // Expand purely numeric changes to the whole run of digits, e.g.
 // mark 30 and 90 rather than 3 and 9. Never cross the annotation boundary.
 // Only the display changes: the PDF geometry and the diff remain untouched.
@@ -21,15 +44,45 @@ function numericVariants(container){
   }
   for(const mark of container.querySelectorAll(".excerpt mark,.indexPassage mark"))expand(mark);
 }
+function shownBreak(r){
+  if(!r||!originalCandidate(r))return [];
+  if(!["family_witness","split_witness","wrap_location"].includes(r.choices[0].evidence)&&
+     contextualRow(r)===r)return [];
+  const {a,b}=project,x=r.from,y=chosen(r);
+  if(!x||!y||x.pin||y.pin||x.tail||y.tail||x.parts||y.parts)return [];
+  return citation.wrapExample(wrapPage(a,x.page),x.start,x.end,
+    wrapPage(b,y.page),y.start,y.end);
+}
 function showFolioEvidence(container){
   markVariantCounts(container);
   const head=container.querySelector(".deskPage > .readLabel");
   if(!head)return;
-  const r=rowAt(),msg=folioEvidence(r);
+  const r=rowAt(),words=shownBreak(r);
+  const evidence=r&&originalCandidate(r)&&r.choices[0].evidence;
+  const msg=r&&contextualRow(r)!==r?
+    "换行之外，附近的文字也有变化。请核对划线前后的改动。":
+    evidence==="wrap_location"?
+    (r.changedHeading?"已按前后文找到一处候选，附近标题也有改动。请核对原页。":
+     "已按前后文找到一处候选。请核对断词和所属段落，再决定是否保留。"):
+    evidence==="family_witness"?folioEvidence(r):words.length===2 ?
+    (r.changedHeading?"断行位置变了，附近标题也有改动。请核对标题。":
+     r.status==="same"?"两版都有完整拼写，已核对选区及前后文。":
+     "断行位置变了。请结合前后文确认这处选区。") : folioEvidence(r);
   if(!msg)return;
   const p=document.createElement("p");
   p.className="folioNote";p.textContent=msg;
-  if(r.folioWitness){
+  if(words.length===2){
+    const line=document.createElement("span");
+    line.className="breakReading";
+    for(const [i,text] of Array.from(words).entries()){
+      const part=document.createElement("bdi");
+      part.dir="ltr";
+      part.textContent=text;
+      line.append(i?"　新版 ":"旧版 ",part);
+    }
+    line.append("　↵ 表示换行");
+    p.append(line);
+  }else if(r.folioWitness){
     p.append(document.createElement("br"));
     r.folioWitness.forEach((text,i)=>{
       if(i)p.append(" → ");
@@ -39,20 +92,21 @@ function showFolioEvidence(container){
   head.after(p);
 }
 
-function folioPassage(book,t,frame){
+function folioPassage(book,t,frame,showBreak=false){
   if(!t||t.pin||t.patch||t.parts)return "";
   const raw=clipText(book,t);
   if(!raw)return "";
+  const excerpt=showBreak?citation.printBreaks(raw):raw;
   if(!t.tail&&frame&&frame.start<=t.start&&frame.end>=t.end){
     const p=book.pages[t.page];
     if(frame.end<=p.text.length&&frame.start>=0){
       const left=p.raw.slice(p.offsets[frame.start],p.offsets[t.start]);
       const gap=p.raw.slice(p.offsets[t.start],p.offsets[t.end]).match(/\s*$/u)[0];
       const right=gap+p.raw.slice(p.offsets[t.end],p.offsets[frame.end]);
-      return citation.passage(raw,left,right);
+      return citation.passage(excerpt,left,right);
     }
   }
-  return citation.literal(raw);
+  return citation.literal(excerpt);
 }
 
 function exportConcordance(){
@@ -62,9 +116,11 @@ function exportConcordance(){
   const data=rows.map(r=>{
     const skip=r.action==="skip",t=skip?null:chosen(r);
     const visual=!!(r.strokes||r.patch||visualMark(r));
+    const showBreak=!!t&&!visual&&originalCandidate(r)&&
+      ["family_witness","split_witness","wrap_location"].includes(r.choices[0].evidence);
     const excerpt=(book,span,frame)=>({
       first:span?.page??-1,last:span?.tail?.page??-1,
-      text:skip||visual?"":folioPassage(book,span,frame)
+      text:skip||visual?"":folioPassage(book,span,frame,showBreak)
     });
     // For an optional MoonBit record field, absence is encoded by omission.
     const original=!!t&&originalCandidate(r);

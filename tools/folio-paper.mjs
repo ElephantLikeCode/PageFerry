@@ -54,13 +54,18 @@ export async function tidePaper(revised){
   put("Abstract",66,577,16,bold);
   passage(547,"We compare three instruments using observations from the same twelve mornings.");
   passage(525,"The reference gauge stood at the end of the eastern pier.","reference gauge","方法部分也要交代基准仪的位置。");
-  passage(503,"We measured the distance between each reading and the reference water level.");
+  passage(503,"We checked the calibration of each gauge against the same reference level.");
   passage(481,"The observations span two weeks, including a period of unusually high tides.");
   put("1    Site and method",66,425,16,bold);
   passage(394,"The pier, marsh and inlet gauges shared a clock and a common vertical datum.");
-  passage(372,"A second observer recorded water levels independently.","second observer","复核独立观测的记录。");
-  passage(350,"Each value is the median of six readings collected over the same interval.");
-  passage(328,"We use absolute error throughout, with smaller values indicating closer agreement.");
+  // One unchanged phrase now crosses a physical line. It remains a
+  // single PDF highlight. Other nearby words and punctuation are identical.
+  passage(372,"For each morning observation, a second observer checked the instrument"+
+    (revised?" calibra-":""));
+  passage(352,(revised?"tion":"calibration")+" record against the clock printout kept with the monthly logbook.",
+    "calibration record against the clock printout","核对校准记录和时钟读数。");
+  passage(331,"Each value is the median of six readings collected over the same interval.");
+  passage(310,"We use absolute error throughout, with smaller values indicating closer agreement.");
   stroke(66,273,546,273);
   put("Field notebook",66,241,13,italic,teal);
   put("All sites, observations and numbers in this example were invented.",66,218,12,roman,soft);

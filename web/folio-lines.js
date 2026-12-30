@@ -7,12 +7,17 @@ function spellingCatalogue(book){
   }
   return spellingCatalogues.get(book);
 }
-function adjoiningWrap(a,row,b,y){
+async function adjoiningWrap(a,row,b,y){
   const x=row.from;
   if(row.reason!=="aligned"||row.type!=="Highlight"||!x||!y||x.tail||x.parts||x.pin||
      y.tail||y.parts||y.pin||row.strokes||row.patch||row.issue||!row.anchored)return false;
   const p=a.pages[x.page],q=b.pages[y.page];
-  return p.offsets&&q.offsets&&citation.adjacentWrap(printSpan(p,x),printSpan(q,y));
+  if(!p.offsets||!q.offsets)return false;
+  const before=printSpan(p,x),after=printSpan(q,y);
+  if(!citation.adjacentWrap(before,after))return false;
+  if(!wrapSource(a,row,b)||!equalView(p,q)||q.rotation||q.dynamic||!validTarget(b,row,y))return true;
+  return !citation.retainedCompound(before,after,wrapBook(a,relatedBooks).spelling,
+    wrapBook(b,relatedBooks).spelling,await a.grid(x.page),await b.grid(y.page));
 }
 async function checkedLineBreak(a,row,b,y){
   const x=row.from,c=row.choices[0];

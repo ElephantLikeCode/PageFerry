@@ -31,8 +31,10 @@
 
 ### 2 · 旧版第 1 页 → 新版第 1 页
 
-    旧版　second observer
-    新版　second observer
+选区附近有行末断字。核对了原词拼写、上下文和换行处的字形位置。
+
+    旧版　calibration record against the clock printout
+    新版　calibra-↵tion record against the clock printout
 
 ### 5 · 旧版第 2 页 → 新版第 3 页
 

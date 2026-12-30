@@ -66,6 +66,10 @@ body:not(.working) .topline,.home{max-width:1160px}
 .textOnly .deskPage .refine{margin-top:12px}
 .folioNote{margin:0 0 14px;font:14px/1.7 var(--ui);overflow-wrap:anywhere;color:var(--muted)}
 .folioNote bdi{font:16px/1.55 var(--print);color:var(--ink)}
+.breakReading{display:block;margin-top:.25em;font-size:13px;text-wrap:pretty}
+.breakReading bdi{font-variant-ligatures:none;overflow-wrap:anywhere}
+.indexBreak{display:block;color:var(--ink);font:italic 16px/1.5 var(--print);overflow-wrap:anywhere}
+.indexBreak+.oneLine{color:var(--muted);font-size:14px}
 .folioDownload{border-block:1px solid var(--rule);padding:5px 0 10px;margin:13px 0;line-height:1.65}
 .folioDownload .textLink{min-height:36px}
 .readLabel :is(.changedNumber,.changedCue){font:500 15px/1.6 var(--ui);color:var(--red);margin-left:auto;overflow-wrap:anywhere}

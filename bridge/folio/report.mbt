@@ -20,6 +20,31 @@ pub fn literal(s : String) -> String {
 }
 
 ///|
+/// Show a physical break in a selected excerpt. Do not join a
+/// hyphenated word or replace any actual letter inside the quotation.
+#export_name("printBreaks")
+pub fn print_breaks(s : String) -> String {
+  let result = StringBuilder()
+  let mut start = 0
+  for i in 2..<s.length() {
+    if s[i].to_int() == 10 &&
+      s[i - 1].to_int() is (45 | 0x2010) &&
+      s[i - 2].to_int() is (97..<=122) &&
+      i + 1 < s.length() &&
+      s[i + 1].to_int() is (97..<=122) {
+      result.write_string(s[start:i].to_owned())
+      result.write_char('↵')
+      start = i + 1
+    }
+  }
+  if start == 0 {
+    return s
+  }
+  result.write_string(s[start:].to_owned())
+  result.to_string()
+}
+
+///|
 #export_name("passage")
 pub fn passage(raw : String, left : String, right : String) -> String {
   @citation.passage(raw, left, right)

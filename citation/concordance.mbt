@@ -24,6 +24,7 @@ pub(all) enum Evidence {
   TableStyle
   BodyLigatures
   DiscretionaryBreak
+  WordFamily
 }
 
 ///|
@@ -49,6 +50,7 @@ pub fn evidence(
     "caption_style" if witnessed => Some(TableStyle)
     "reset_type" => Some(BodyLigatures)
     "split_witness" => Some(DiscretionaryBreak)
+    "family_witness" => Some(WordFamily)
     _ => None
   }
 }
@@ -78,6 +80,8 @@ pub fn Evidence::message(self : Evidence) -> String {
       "引文中有印刷连字。展开连字后两侧原文一致，这一段在两版中均只出现一次。"
     DiscretionaryBreak =>
       "选区附近有行末断字。核对了原词拼写、上下文和换行处的字形位置。"
+    WordFamily =>
+      "一版有完整拼写，另一版只见断开的词。两版均有相同词干和另一词形，已核对长段上下文。"
   }
 }
 

@@ -41,6 +41,20 @@ try{
   assert.equal(await page.locator("#indexRows [data-jump]").getAttribute("data-jump"),"3");
   assert(await page.locator("#indexRows").evaluate(x=>x.scrollWidth<=x.clientWidth+1));
   await page.screenshot({path:out+"phrases-"+width+".png"});
+  await page.locator("[data-slice=wrap]").click();
+  assert.equal(await page.locator("#indexRows [data-jump]").count(),1);
+  assert.equal(await page.locator("[data-jump]").getAttribute("data-jump"),"1");
+  assert.equal(await page.locator(".indexBreak").innerText(),"calibration → calibra-↵tion");
+  assert(await $("indexRows").evaluate(x=>x.scrollWidth<=x.clientWidth+1));
+  await page.screenshot({path:out+"wrap-index-"+width+".png"});
+  await page.locator("#indexRows [data-jump]").click();
+  await page.locator(".breakReading").waitFor({state:"visible"});
+  assert.deepEqual(await page.locator(".breakReading bdi").allTextContents(),
+    ["calibration","calibra-↵tion"]);
+  assert(await page.locator(".folioNote").evaluate(x=>x.scrollWidth<=x.clientWidth+1));
+  await page.screenshot({path:out+"wrap-"+width+".png"});
+  await $("overview").click();
+  await page.locator("[data-slice=cue]").click();
   await page.locator("#indexRows [data-jump]").click();
   await page.locator(".changedCue").waitFor({state:"visible"});
   await $("prev").click();
@@ -58,7 +72,8 @@ try{
   assert.match(text,/was not 〔significant after adjustment〕/);
   assert.match(text,/否定词有变　新增 not/);
   assert.match(text,/候选第 3 页/);
-  assert(!/引用前核对|澜|观测计划|潮位观测|这句话能支持/.test(text));
+  assert(!/引用前核对|澜|观测计划|潮位观测|这句话能支持|核对校准记录/.test(text));
+  assert.match(text,/calibra-↵tion record against the clock printout/);
   assert.match(text,/median error/);
   if(await $("savePDF").isEnabled()){
     const dst=out+width+".pdf";await save("savePDF",dst);
@@ -69,6 +84,9 @@ try{
       const annots=pg.node.Annots();
       for(let j=0;j<(annots?.size()||0);j++){
         const annot=annots.lookup(j);
+        if(annot.lookup(PDFName.of("Contents")).decodeText().startsWith("核对校准记录")){
+          assert.equal(annot.lookup(PDFName.of("QuadPoints")).size(),16);
+        }
         owners.push([i+1,annot.lookup(PDFName.of("Contents")).decodeText()]);
       }
     }

@@ -36,9 +36,144 @@ fn wrapped_near(s : String) -> Bool {
 }
 
 ///|
+#derive(Eq)
+priv enum BorderDash {
+  LineEnd
+  InWord
+  NoDash
+}
+
+///|
+/// A fragment can begin just after a word break. Its printed text
+/// may match exactly even if the dash is now inside a line (a real
+/// compound). The same applies if it ends just before that dash.
+fn PrintedPage::dash_kind(self : PrintedPage, index : Int32) -> BorderDash {
+  if index < 0 || index >= self.text.length() {
+    return NoDash
+  }
+  let raw = self.raw
+  let pos = self.starts[index]
+  if line_dash(raw, pos) {
+    LineEnd
+  } else if raw[pos].to_int() is (45 | 0x2010 | 0x2011 | 0x2212) &&
+    lower_at(raw, pos - 1) &&
+    lower_at(raw, pos + 1) {
+    InWord
+  } else {
+    NoDash
+  }
+}
+
+///|
+/// A deliberately different question from attests: the hyphen is
+/// *part of* this word. Do not join it in the evidence or in the PDF.
+fn SpellingBook::kept_dash(
+  self : SpellingBook,
+  left : String,
+  right : String,
+  spelling : String,
+) -> Bool {
+  let key = "=" + spelling
+  if self.known.get(key) is Some(answer) {
+    return answer
+  }
+  if self.credit < self.units || self.known.length() >= 512 {
+    return false
+  }
+  self.credit -= self.units
+  let mut found = false
+  for raw in self.raw {
+    if simple_copy(raw.to_lower(), left + right) {
+      self.known[key] = false
+      return false
+    }
+    if !found && simple_copy(raw, spelling) {
+      found = true
+    }
+  }
+  self.known[key] = found
+  found
+}
+
+///|
+fn PrintedPage::same_compound(
+  self : PrintedPage,
+  other : PrintedPage,
+  i : Int32,
+  j : Int32,
+  grid : FixedArray[Double],
+  first : SpellingBook,
+  second : SpellingBook,
+) -> Bool {
+  let cut = self.starts[i]
+  guard self.continuation(cut, grid, false) is Some((l, r)) else {
+    return false
+  }
+  if !plain_half(l) || !plain_half(r) || l.length() + r.length() < 7 {
+    return false
+  }
+  let word = l + self.raw[cut:cut + 1].to_owned() + r
+  let lo = other.starts[j] - l.length()
+  let hi = other.starts[j] + 1 + r.length()
+  lo >= 0 &&
+  hi <= other.raw.length() &&
+  isolated(other.raw, lo - 1) &&
+  isolated(other.raw, hi) &&
+  other.raw[lo:hi].to_owned() == word &&
+  first.kept_dash(l, r, word) &&
+  second.kept_dash(l, r, word)
+}
+
+///|
+/// Narrow exception to the border warning on an already aligned
+/// selection. A recurring compound may have a line break after its
+/// real hyphen. A single ambiguous edge anywhere keeps the warning.
+pub fn Passage::retained_compound(
+  a : Passage,
+  b : Passage,
+  old : SpellingBook,
+  next : SpellingBook,
+  left : FixedArray[Double],
+  right : FixedArray[Double],
+) -> Bool {
+  if a.last - a.first < 16 ||
+    a.last - a.first > 440 ||
+    printed_words(a.printed()) != printed_words(b.printed()) ||
+    (a.full_line() && b.full_line()) {
+    return false
+  }
+  let mut found = false
+  for (i, j) in [(a.first - 1, b.first - 1), (a.last, b.last)] {
+    match (a.page.dash_kind(i), b.page.dash_kind(j)) {
+      (LineEnd, InWord) => {
+        if !a.page.same_compound(b.page, i, j, left, old, next) {
+          return false
+        }
+        found = true
+      }
+      (InWord, LineEnd) => {
+        if !b.page.same_compound(a.page, j, i, right, next, old) {
+          return false
+        }
+        found = true
+      }
+      (x, y) => if x != y { return false }
+    }
+  }
+  found
+}
+
+///|
 /// A difference in the placement of an ordinary space or line feed
-/// is harmless. Retain the literal hyphen until geometry resolves it.
+/// is harmless. Retain a changed hyphen until the reader resolves it.
 pub fn Passage::adjacent_wrap(a : Passage, b : Passage) -> Bool {
+  for edge in [(a.first - 1, b.first - 1), (a.last, b.last)] {
+    let (i, j) = edge
+    match (a.page.dash_kind(i), b.page.dash_kind(j)) {
+      (LineEnd, InWord) | (InWord, LineEnd) => return true
+      _ => ()
+    }
+  }
   if !a.full_line() || !b.full_line() || a.printed() != b.printed() {
     return false
   }

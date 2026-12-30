@@ -10,7 +10,7 @@ import assert from "node:assert/strict";
 const root=fileURLToPath(new URL("../",import.meta.url));
 const sha=v=>createHash("sha256").update(v).digest("hex");
 const read=f=>fs.readFileSync(path.join(root,f),"utf8").replace(/\r\n/g,"\n");
-const js=["folio","folio-guards","folio-edges","folio-reprint","folio-lines"].map(f=>read("web/"+f+".js")).join("\n");
+const js=["folio","folio-guards","folio-edges","folio-reprint","folio-lines","folio-reflow"].map(f=>read("web/"+f+".js")).join("\n");
 const bridge=read("_build/js/release/build/bridge/folio/folio.js");
 assert(bridge.includes("pageSeries")&&bridge.includes("concordance")&&!bridge.includes("</script")&&!js.includes("</script"));
 const encoded=gzipSync(bridge,{level:9}).toString("base64");
@@ -52,21 +52,23 @@ for(const [dir,src,pin] of [
   one(ready,"    citation=await loadCitations();\n"+ready);
   const at="function reprintNumber(x){";
   one(at,js+"\n"+at);
+  const topChoice="    const top=row.choices[0],target=top?.to;";
+  one(topChoice,'    if(row.status!=="same"){await recoverWrap(a,row,b);await suggestPassage(a,row,b)}\n'+topChoice);
   const match='    if(row.status==="same"&&fact.exact&&!fact.uncertain){';
   one(match,[
     '    if(row.status==="review"&&row.reason==="scope"&&row.risks.length===1&&row.risks[0]==="scope"&&',
     '       fact.exact&&!fact.uncertain&&await academicSupport(a,row,b,target,null)){',
     '      row.reason=fact.reason="folio_sequence";row.status=fact.status="same";row.risks=fact.risks=[];',
     '    }',
-    '    if(row.status==="same"&&fact.exact&&!fact.uncertain&&adjoiningWrap(a,row,b,target)){',
+    '    if(row.status==="same"&&fact.exact&&!fact.uncertain&&await adjoiningWrap(a,row,b,target)){',
     '      row.reason=fact.reason="surrounding";row.status=fact.status="review";row.risks=fact.risks=["surrounding"];',
     '    }',
-    '    if(!fact.uncertain&&row.status!=="same"&&await checkedLineBreak(a,row,b,target)){',
-    '      top.evidence=row.reason=fact.reason="split_witness";',
+    '    if(!fact.uncertain&&row.status!=="same"&&(await checkedLineBreak(a,row,b,target)||await pairedWrap(a,row,b,target))){',
+    '      top.evidence=row.reason=fact.reason=row.relatedSpelling?"family_witness":"split_witness";',
     '      top.exact=fact.exact=true;row.status=fact.status="same";row.risks=fact.risks=[];',
     '    }',match].join("\n"));
   const equivalent='fact.equivalent=row.reason==="soft_break"';
-  one(equivalent,'fact.equivalent=row.reason==="split_witness"||row.reason==="soft_break"');
+  one(equivalent,'fact.equivalent=row.reason==="family_witness"||row.reason==="split_witness"||row.reason==="soft_break"');
   const label='      if(row.changedHeading){\n        row.reason=fact.reason="heading_change";';
   one(label,[
     '      if(!row.changedHeading)row.changedHeading=editionHazard(a,row,b,target)||structuredChange(a,row,b,target);',
@@ -135,14 +137,34 @@ for(const [dir,src,pin] of [
     const report='<div class="utilities"><button id="report"';
     one(report,'<div class="folioDownload"><button id="concordance" class="textLink">下载引文对照（Markdown）</button><p>按处理状态列出两版页码和原文片段。含候选位置，不附文件名、批注作者或笔记。</p></div>'+report);
     one('listen("report",exportReport);','listen("concordance",exportConcordance);listen("report",exportReport);');
-    one("const group=versionGroup(r);totals[group]++;","const group=versionGroup(r);totals[group]++;\n    const clue=excerptChange(r);if(clue)totals[clue.kind]=(totals[clue.kind]||0)+1;");
-    one("return {r,group};","return {r,group,clue};");
-    one('v=>current==="all"||current===v.group','v=>current==="all"||current===v.group||current===v.clue?.kind');
-    one('Object.entries({all:"全部",...groups})','Object.entries({all:"全部",number:"数字有变",cue:"用词与符号",...groups})');
-    one('仅对照有批注的片段。页码按旧版 → 新版显示。','页码顺序为旧版 → 新版。仅提示摘录中单处数字、用词或符号变化。');
+    one('!row.manual&&row.reason==="soft_break"&&row.status==="same"',
+      '!row.manual&&["soft_break","split_witness","family_witness"].includes(row.reason)&&row.status==="same"');
+    one('function readingTitle(r,reason){',[
+      'function readingTitle(r,reason){',
+      '  if(contextualRow(r)!==r)return "断词附近有改动";',
+      '  if(originalCandidate(r)&&r.status==="same"&&["split_witness","family_witness"].includes(reason))return "断行位置不同";',
+      '  if(originalCandidate(r)&&r.choices[0].evidence==="wrap_location")return r.changedHeading?"找到候选，标题有变":"请核对候选位置";'
+    ].join("\n"));
+    one('function readingHint(r,reason,signals) {',[
+      'function readingHint(r,reason,signals) {',
+      '  if(contextualRow(r)!==r)return "下划线内是选区，旁边的文字仅供核对。";',
+      '  if(originalCandidate(r)&&r.status==="same"&&["split_witness","family_witness"].includes(reason))return "在“整页”里查看高亮是否覆盖原词。";'
+    ].join("\n"));
+    one('function annotatedDiff(r){','function annotatedDiff(r){\n  const sourceRow=r;r=contextualRow(r);');
+    one('  const old=r.patch?.label||clipText(project.a,r.from);\n  const next=clipText(project.b,to),choice=r.choices[r.chosen];',[
+      '  const choice=r.choices[r.chosen];',
+      '  const display=t=>r!==sourceRow||originalCandidate(r)&&["split_witness","family_witness","wrap_location"].includes(choice.evidence)?citation.printBreaks(t):t;',
+      '  const old=r.patch?.label||display(clipText(project.a,r.from));',
+      '  const next=display(clipText(project.b,to));'
+    ].join("\n"));
+    one("const group=versionGroup(r);totals[group]++;","const group=versionGroup(r);totals[group]++;\n    const clue=excerptChange(r),words=shownBreak(r);if(words.length===2)totals.wrap=(totals.wrap||0)+1;\n    if(clue)totals[clue.kind]=(totals[clue.kind]||0)+1;");
+    one("return {r,group};","return {r,group,clue,words};");
+    one('v=>current==="all"||current===v.group','v=>current==="all"||current===v.group||current===v.clue?.kind||current==="wrap"&&v.words.length===2');
+    one('Object.entries({all:"全部",...groups})','Object.entries({all:"全部",number:"数字有变",cue:"用词与符号",wrap:"断词换行",...groups})');
+    one('仅对照有批注的片段。页码按旧版 → 新版显示。','仅对照有批注的片段。页码为旧版 → 新版，↵ 表示换行。');
     one('    $("modalContent").scrollTop=0;\n  }\n  $("indexFilters")','    numericVariants($("indexRows"));\n    $("modalContent").scrollTop=0;\n  }\n  $("indexFilters")');
-    one('shown.slice(start,start+perPage).map(({r,group})=>','shown.slice(start,start+perPage).map(({r,group,clue})=>');
-    one("'+compareExcerpt(r)+'","'+(clue&&current===clue.kind?'<span class=\"indexCue\">'+esc(clue.text)+'</span>':'')+compareExcerpt(r)+'");
+    one('shown.slice(start,start+perPage).map(({r,group})=>','shown.slice(start,start+perPage).map(({r,group,clue,words})=>');
+    one("'+compareExcerpt(r)+'","'+(current==='wrap'?'<span class=\"indexBreak\" dir=\"ltr\">'+esc(words[0])+' → '+esc(words[1])+'</span>':clue&&current===clue.kind?'<span class=\"indexCue\">'+esc(clue.text)+'</span>':'')+compareExcerpt(r)+'");
     one('c.evidence==="field"?"前后文有变"','c.evidence==="field"?"有改动"');
   }
   const target=path.join(root,dir,"PageFerry-Folio.html");
