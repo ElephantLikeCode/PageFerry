@@ -102,7 +102,7 @@ node tools/folio-latest.mjs --json
 node tools/folio-panel-counts.mjs
 ```
 
-[新增记录](revisions.json)每篇一行，沿用[第一稿到第三稿](reader.zh.md)的编码。`P`、`J`、`E`、`U` 表示原文、断词、改写和未知。`desk` 和 `gamma` 是写入结果，`All` 后缀是接受首选后再导出的结果。`gammaPlain` 仅按提醒过滤，与另行导出是两回事。程序从每条分类重新汇总，并核对取样、脚本和上轮资料的摘要。
+[新增记录](revisions.json)每篇一行，沿用[第一稿到第三稿](reader.zh.md)的编码。`P`、`J`、`E`、`U` 表示原文、断词、改写和未知。`desk` 和 `gamma` 是写入结果，`All` 后缀是接受首选后再导出的结果。`gammaPlain` 仅按提醒过滤，与另行导出是两回事。程序从每条分类重新汇总，并核对取样、脚本和上轮资料的摘要。`acl_stage`、`gold`、`acl_blind` 和 `acl_boundary` 当时仅在最后一个换行多一个回车。Git 导出时去掉这个回车。校验时只还原这一个字节，再与原摘要逐项比较。
 
 要复验输入，另行获取获准使用的出版物，设置仓库外的 `PF_LAB`，不同批次使用不同的空目录。脚本默认只选样，`--fetch` 和 `--prepare` 分别下载与生成模拟批注。
 

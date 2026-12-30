@@ -144,7 +144,13 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
   const args=process.argv.slice(2),result=audit();
   if(args.includes("--bundles")){
     const built=verifyBuild();
-    assert(built.qa===order.qa||built.public===order.qa);
+    // More recent readers name the transfer build as their public
+    // predecessor. Verify both links back to the original ordering run.
+    const saved=bytes("tests/benchmark/folio-transfer-lock.json");
+    assert.equal(sha(saved),"47dc61eb266232eddccc8ee6fd9a4ae56b4a7b4b73d8044c4bb3f4d7c0d1b9f0");
+    const transfer=JSON.parse(saved);
+    assert.equal(transfer.public,order.qa);
+    assert(built.qa===order.qa||built.public===order.qa||built.public===transfer.qa);
   }
   const sets=args.filter(x=>!["--bundles","--json"].includes(x));
   for(const s of sets)assert(Object.hasOwn(result,s),"Unknown cohort "+s);

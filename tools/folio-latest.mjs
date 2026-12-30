@@ -5,7 +5,7 @@ import {createHash} from "node:crypto";
 import {pathToFileURL} from "node:url";
 import assert from "node:assert/strict";
 import {data as archive,groups as old,digest as parent,audit as previous} from "./folio-column.mjs";
-import {recount,verifyBuild} from "./folio-reflow.mjs";
+import {recount,verifyBuild,frozenHash} from "./folio-reflow.mjs";
 import {readerGroups,readerPaper,hyphenPapers} from "../web/folio-strata.js";
 
 const raw=file=>readFileSync(new URL("../"+file,import.meta.url));
@@ -115,7 +115,7 @@ assert.equal(splits.pairs,more.current.length);
 assert.deepEqual(Object.keys(splits.programs).sort(),
   ["acl_blind","acl_boundary","acl_stage","folio_spans","gold"]);
 for(const [name,h] of Object.entries(splits.programs)){
-  assert.equal(sha(raw("tests/benchmark/"+name+".py")),h,name);
+  assert.equal(frozenHash("tests/benchmark/"+name+".py"),h,name);
 }
 assert.deepEqual(Object.keys(splits.entries).sort(),more.currentWords.map(p=>p.key).sort());
 const disputed=[];

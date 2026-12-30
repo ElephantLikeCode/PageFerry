@@ -24,11 +24,15 @@ const prefixes = {
 const original = new Map(json("docs/folio/marks.json").papers.map(p=>[p.key,p]));
 const first = "tests/benchmark/folio-reflow-lock.json";
 const second = "tests/benchmark/folio-replication-lock.json";
-// Three frozen inputs had CRLF on the recording machine. Git presents
+// One manifest and the last newline of six source files had CRLF. Git presents
 // LF in a clean checkout. Reconstruct those historical bytes only for
 // the known LF files, without normalizing arbitrary mixed line endings,
 // parsed JSON, trailing spaces, or any other source.
-function frozenHash(name) {
+const terminalCRLF=new Set([
+  "grade.py","match.mjs","gold.py","acl_stage.py","acl_blind.py","acl_boundary.py"
+].map(name=>"tests/benchmark/"+name));
+export function frozenHash(name) {
+  if(name!==second&&!terminalCRLF.has(name))return sha(name);
   const buf = raw(name);
   if (buf.includes(13)) return createHash("sha256").update(buf).digest("hex");
   const text = buf.toString("utf8");
@@ -36,8 +40,7 @@ function frozenHash(name) {
   let original;
   if (name === second) original = text.replaceAll("\n","\r\n");
   else {
-    assert(["tests/benchmark/grade.py","tests/benchmark/match.mjs"].includes(name));
-    assert(text.endsWith("\n"));
+    assert(text.endsWith("\n"),name);
     original = text.slice(0,-1) + "\r\n";
   }
   return createHash("sha256").update(original).digest("hex");
@@ -113,7 +116,7 @@ verifyPacket();
 // the exact original algorithm, allowing only those two extra letters.
 function registeredScript(name,prior="hijklmnop]"){
   const path="tests/benchmark/"+name;
-  if(name!=="folio_rectangles.py"&&name!=="folio_witness.py")return sha(path);
+  if(name!=="folio_rectangles.py"&&name!=="folio_witness.py")return frozenHash(path);
   const source=raw(path).toString("utf8").replace("hijklmnopqrstuvwx]","hijklmnopqrstu]");
   assert.equal(source.split("hijklmnopqrstu]").length,2);
   return createHash("sha256").update(source.replace("hijklmnopqrstu]",prior)).digest("hex");
