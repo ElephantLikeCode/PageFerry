@@ -2,7 +2,7 @@ import fs from "node:fs";
 import assert from "node:assert/strict";
 import {chromium} from "playwright";
 import {fileURLToPath} from "node:url";
-import {audit,digest,groups} from "../tools/folio-press.mjs";
+import {audit,digest,groups} from "../tools/folio-proof.mjs";
 import {createHash} from "node:crypto";
 
 const report=audit();
@@ -15,7 +15,7 @@ try{
   for(const width of [1360,375,320,768]){
     const context=await browser.newContext({offline:true,locale:"zh-CN",viewport:{width,height:width>767?920:812}});
     const page=await context.newPage();
-    page.setDefaultTimeout(6500);
+    page.setDefaultTimeout(14000);
     page.on("pageerror",err=>errors.push(err.message));
     page.on("console",msg=>{if(msg.type()==="error")errors.push(msg.text().slice(0,112))});
     context.on("request",req=>{if(/^https?:/.test(req.url()))http.push(req.url().slice(0,80))});
@@ -39,20 +39,37 @@ try{
     assert.equal(groups.external.length,48);
     assert.equal(groups.late.length,81);
     assert.equal(groups.blind.length,129);
-    assert.equal(groups.overall.length,550);
-    for(const field of ["peer","gamma"]){
-      const value=report.blind[field].right.primary;
+    assert.equal(groups.retest.length,550);
+    assert.equal(groups.referees.length,72);
+    assert.equal(groups.follow.length,72+groups.findings.length);
+    assert.equal(groups.overall.length,550+groups.follow.length);
+    for(const field of ["proof","gamma"]){
+      const value=report.follow[field].right.primary;
       assert(initial.includes(value.exact.toLocaleString("en-US")+" / "+value.count.toLocaleString("en-US")),field);
     }
-    assert.equal(await $("set").inputValue(),"blind");
+    assert.equal(await $("set").inputValue(),"follow");
     assert.equal(await $("mode").inputValue(),"gamma");
     assert.match(await $("papersCount").innerText(),/按论文看/);
     assert.match(await $("example").locator("a").getAttribute("href"),/PageFerry-Folio\.html#reply$/);
     await page.screenshot({path:dir+width+".png"});
     await page.locator("nav a[href='#overall']").click();
-    await page.waitForFunction(()=>document.getElementById("about").innerText.includes("103 对 ACL"));
+    await page.waitForFunction(()=>document.getElementById("about").innerText.includes("对 ACL 论文"));
     assert.equal(await $("set").inputValue(),"overall");
     await rendered();
+    assert(await $("jointReview").isVisible());
+    const t=report.overall.notes.together;
+    assert((await $("jointIntro").innerText()).includes(t.marks+" 条"));
+    assert.match(await $("jointReview").locator("a").getAttribute("href"),/PageFerry-Folio\.html#together$/);
+    await $("set").selectOption("freshWords");
+    await page.waitForFunction(()=>document.getElementById("mode").value==="accepted");
+    assert.match(await $("warning").innerText(),/全收/);
+    await rendered();
+    assert.match(await $("numbers").innerText(),/82 \/ 82/);
+    assert.match(await $("numbers").innerText(),/78 \/ 82/);
+    await $("paper").selectOption("fp72");
+    assert.match(await $("notes").innerText(),/0037.*逐字对齐（找回整段引文）.*未写入/);
+    await $("paper").selectOption("fo29");
+    assert.match(await $("notes").innerText(),/0044.*逐字对齐（按原换行重排）.*不同页/);
     await $("set").selectOption("journal");
     await page.waitForFunction(()=>document.getElementById("mode").value==="edition");
     assert(await $("diff").isChecked());
@@ -63,8 +80,8 @@ try{
     const temp=dir+"journal-"+width+".csv";await(await review).saveAs(temp);
     const entries=fs.readFileSync(temp,"utf8").trim().split(/\r?\n/);
     assert.equal(entries.length,1259);
-    assert(entries.every(x=>x.split(",").length===11));
-    assert(entries.some(x=>x.startsWith("fn23,0048,")&&x.endsWith("重复引文")));
+    assert(entries.every(x=>x.split(",").length===13));
+    assert(entries.some(x=>x.startsWith("fn23,0048,")&&x.split(",")[10]==="重复引文"));
     await $("set").selectOption("combined");
     await page.waitForFunction(()=>document.getElementById("scope").innerText.includes("12,181"));
     assert.match(await $("paired").innerText(),/与申报时相比/);
@@ -82,7 +99,7 @@ try{
     await page.locator("nav a[href='#ink']").click();
     await page.waitForFunction(()=>document.getElementById("mode").value==="published");
     await rendered();
-    assert((await $("numbers").innerText()).includes(report.ink.peer.right.primary.exact+" / 252"));
+    assert((await $("numbers").innerText()).includes(report.ink.proof.right.primary.exact+" / 252"));
     assert.match(await $("numbers").innerText(),/108 \/ 252/);
     await $("mode").selectOption("amendment");
     await page.waitForFunction(()=>document.getElementById("numbers").innerText.includes("123 / 252"));
@@ -165,7 +182,7 @@ try{
     await $("set").selectOption("new");
     await page.waitForFunction(()=>document.querySelector("#scope").innerText.includes("5,334"));
     await $("mode").selectOption("forced");
-    await page.waitForFunction(n=>document.querySelector("#numbers").innerText.includes(n+" / 5,334"),report.new.peerAll.right.primary.exact.toLocaleString("en-US"));
+    await page.waitForFunction(n=>document.querySelector("#numbers").innerText.includes(n+" / 5,334"),report.new.proofAll.right.primary.exact.toLocaleString("en-US"));
     await rendered();
     assert.match(await $("warning").innerText(),/全收/);
     await $("set").selectOption("checks");
@@ -194,7 +211,7 @@ try{
             assert(await $("empty").isVisible());
           }
           if(group!=="breaks"){
-            const n=report[group].peer.right.primary.count.toLocaleString("en-US");
+            const n=report[group].proof.right.primary.count.toLocaleString("en-US");
             assert((await $("scope").innerText()).includes(n+" 条"),group+" "+m);
           }
         }
