@@ -114,7 +114,7 @@ verifyPacket();
 function registeredScript(name,prior="hijklmnop]"){
   const path="tests/benchmark/"+name;
   if(name!=="folio_rectangles.py"&&name!=="folio_witness.py")return sha(path);
-  const source=raw(path).toString("utf8");
+  const source=raw(path).toString("utf8").replace("hijklmnopqrstuv]","hijklmnopqrstu]");
   assert.equal(source.split("hijklmnopqrstu]").length,2);
   return createHash("sha256").update(source.replace("hijklmnopqrstu]",prior)).digest("hex");
 }
@@ -211,7 +211,7 @@ export function verifyBuild(){
   for(const name of Object.keys(margin.sources))assert(Object.hasOwn(column.sources,name));
   for(const [name,hash] of Object.entries(column.benchmark)){
     assert.match(name,/^[a-z_]+\.(?:mjs|py)$/);
-    assert.equal(sha("tests/benchmark/"+name),hash,name);
+    assert.equal(registeredScript(name,"hijklmnopqrstu]"),hash,name);
   }
   const deskPath="tests/benchmark/folio-slips-lock.json";
   assert.equal(sha(deskPath),"8e4f5d079a6e839b17b1469860346824544c7c4ec952803d88ba177522a7fddc");
@@ -221,12 +221,34 @@ export function verifyBuild(){
   assert.equal(desk.qa,column.qa);
   assert.equal(desk.base,column.dist);
   assert.equal(desk.alignment,column.alignment);
-  const active=dist===desk.dist?{...column,dist,sources:{...column.sources,...desk.sources}}:
+  const readerPath="tests/benchmark/folio-reader-lock.json";
+  assert.equal(sha(readerPath),"1381030c410dea32347df2d75d29ac828f5d6e915d899c6d0181697a19e5c050");
+  const reader=json(readerPath);
+  assert.equal(reader.format,"pageferry-reader-1");
+  assert.equal(reader.parent,sha(deskPath));
+  assert.equal(reader.baseQA,column.qa);
+  for(const [name,hash] of Object.entries(reader.scripts)){
+    assert.match(name,/^[a-z_-]+\.(?:mjs|py)$/);
+    assert.equal(sha("tests/benchmark/"+name),hash,name);
+  }
+  if(dist===reader.dist){
+    assert.equal(sha("qa/PageFerry-Marks.html"),reader.qa);
+    assert.equal(sha("dist/PageFerry-Marks.html"),reader.base);
+    for(const name of ["qa/PageFerry-Marks.html","dist/PageFerry-Marks.html","dist/PageFerry-Folio.html"]){
+      const text=raw(name).toString("utf8");
+      const i=text.indexOf("const DATA = {"), j=text.indexOf("  return {a,b,rows,names};",i);
+      assert(i>0&&j>i);
+      assert.equal(createHash("sha256").update(text.slice(i,j)).digest("hex"),reader.alignment);
+      if(name.startsWith("dist/"))assert(!text.includes("window.testing"));
+    }
+  }
+  const active=dist===reader.dist?{...column,dist,sources:{...column.sources,...desk.sources,...reader.sources}}:
+    dist===desk.dist?{...column,dist,sources:{...column.sources,...desk.sources}}:
     qa===column.qa?column:qa===margin.qa?margin:qa===pages.qa?pages:qa===proof.qa?proof:dist===sample.dist?{...press,dist,sources:{...press.sources,...sample.sources}}:
     qa===press.qa?press:qa===ink.qa?ink:qa===draft.qa?draft:qa===last.qa?last:qa===newer.qa?newer:dist===view.dist?
     {...transfer,dist,sources:{...transfer.sources,...view.sources}}:transfer;
   for (const [name, hash] of Object.entries(active.sources)) {
-    assert.match(name,/^(?:bridge\/(?:folio|proofread)|citation|proofread|tools|web)\/[a-z0-9_-]+\.(?:mjs|js|mbt|css)$/);
+    assert.match(name,/^(?:bridge\/(?:folio|proofread|places|locate|overhang|strip)|citation|proofread|tools|web)\/[a-z0-9_-]+\.(?:mjs|js|mbt|css)$/);
     assert.equal(sha(name),hash,name);
   }
   assert.equal(sha("qa/PageFerry-Folio.html"),active.qa);

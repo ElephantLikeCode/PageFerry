@@ -1,0 +1,43 @@
+{
+  "alignment": "f3b5580ee1a6505a3f6065a29b0e05d2bd5253d6a23b152c496a6dd38ad55c9a",
+  "base": "2b4a4075e5315d42068627c5864063c3fbbdd06a9de30fed1c9495740f2bc099",
+  "baseQA": "e8db5913aa584ce556684541b1b517b046c9c7fd2d6f63bbb312b6865edb9de3",
+  "dist": "f9b99b2a2f3edf5f0f8acd6ad4c438bb9637cd85bac3ccfbfb898bde7ef1affd",
+  "format": "pageferry-reader-1",
+  "parent": "8e4f5d079a6e839b17b1469860346824544c7c4ec952803d88ba177522a7fddc",
+  "qa": "1ccac301d65014e4912f01c1080e9aaf766e46ad725cb49cbf0fcf0f010422c1",
+  "scripts": {
+    "folio_distance.py": "e075b6878d9d3bbafee978e349d522aba0a04a63dc0d8ebe26cab4ba07163ecf",
+    "folio_mark_checks.py": "45d6408071a4ee1f723fb1a728f62261c18de784052670eac6a582fcd81c9113",
+    "folio_omissions.py": "49287b2801e6d0e38f25ac1457af605e00577c1ec47d833076083c09a6499720",
+    "folio_panel.py": "6de884f34f9ace324ca544bd576714ff2884dc38ae082e6b395d6ba5ba1c1a4a",
+    "folio_rectangles.py": "7cb5d2d3e0d11882d702206fc55f8e100321ef324a651be05737ac054b1c38d8",
+    "folio_styles.py": "c6809edb7daed6a48f5f94c7096a36f715c20d8b23bc7b283d810a9260c03834",
+    "mark-checks.mjs": "373b01a7a86704fe7f8ab6480f5de5bcced67f3fe5546608cee2380dd44a3010",
+    "panel.mjs": "0861d7b9c8d0d4eb62c3c434f2ede585612d4b64474b9113b85beb5947f44825"
+  },
+  "sources": {
+    "bridge/locate/locate.mbt": "54e948c0926f176373348e4f53a1bd216a734915f15db9860e5a7cc46760efd2",
+    "bridge/overhang/overhang.mbt": "7fc018b37b47184d6128d12d3de028ec095748a4c0db57f40247ebeab0fffaab",
+    "bridge/places/places.mbt": "631e53fe961085de0a2d025e3ae9bb6ecf04976f0f4d99becadc6feda3642125",
+    "bridge/strip/strip.mbt": "0747a9c856a41dcc43494d4e027af6219361a2357fe851932942022bbc41dbde",
+    "citation/overhang.mbt": "518318138caa9e7ccb36f9bcfcc8501071a4a07f0c1e212c7edc3ba055e463df",
+    "proofread/locate.mbt": "90c893df37582a82f307fa411cd63a4a3088c3a160b7a61ae51dd7ff437a1832",
+    "proofread/places.mbt": "11af98cdcfc9d4227d8be9a9fa33818c72303e4517879232325eec474ceb2a22",
+    "proofread/strip.mbt": "65566a5eae9bd362c3deb81710e673a6c22b8dc0bece37fe22a58b57e6d35703",
+    "tools/folio-marks.mjs": "45af479d41181571c425d1693d323862d8462da8ec0887e6a959e385fe5f2e10",
+    "tools/folio-places.mjs": "0cf654432312c176b6b9addaf78822329bbc4fe5a6eda2d36e8b525ec424b92d",
+    "tools/folio-reader.mjs": "b976d90c79b7b853be9be1a14776ebd69de9d7973a3257b9bf8f984d2c4f9719",
+    "tools/folio-reference.mjs": "628feab51f5c3ed0becd02f910bba1baecf7551a13431f25152f1bab092ad77c",
+    "web/folio-locate.css": "45f27524be3202f853613648e2454eaa617d0a403090b2d2184c5360f12e33ba",
+    "web/folio-locate.js": "373607b83ccf3c76424234fa528bae9195ce29d80e09483bf307be9947970633",
+    "web/folio-overhang.js": "811130e359c02f3227af1afba0602b41cee5b2d061b6811ee18e2c20a2a701cd",
+    "web/folio-places.css": "2968db5be97aa4c4215737ee08cc53b8b935bb7da1f71a544da8ca8c37ed9617",
+    "web/folio-places.js": "b1cef019d16e422819e6e625e0dfb0267779c326c569b5b7da7d27152ec31227",
+    "web/folio-strip.js": "00ecb36bd5529c1d3f7c4881a0d6a1999a8ab03a4c99eb79fa910d08df2e31e5"
+  },
+  "studies": {
+    "distance": "5d91913f757d31717fe2e7dd1a9bae9196a109ebbdeaee88411896214f9d8a38",
+    "styles": "4b387eb8924e63167d7a6317e86146af055b7a1e1a3e98036e7f7288243ef45c"
+  }
+}

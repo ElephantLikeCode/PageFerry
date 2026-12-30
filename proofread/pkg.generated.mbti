@@ -8,6 +8,12 @@ import {
 // Values
 pub fn compare(Neighbourhood, Neighbourhood) -> SideBySide
 
+pub fn compare_places(FixedArray[String]) -> FixedArray[Int32]
+
+pub fn locate_printed(String, FixedArray[Int32], String, String, String) -> FixedArray[Int32]
+
+pub fn printed_line(FixedArray[Double], FixedArray[Double]) -> FixedArray[Int32]
+
 // Errors
 
 // Types and methods

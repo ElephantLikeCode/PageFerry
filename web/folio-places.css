@@ -1,0 +1,24 @@
+#modal.placesView{width:min(865px,calc(100% - 24px));max-height:94dvh}
+#modal.placesView #modalContent{overflow-anchor:none}
+#seePlaces{font:inherit;line-height:1.65;color:var(--teal,#00635c);text-decoration:underline;text-underline-offset:.25em;white-space:nowrap}
+.placeLegend,.placeMeta,.placeLabel,.placeNote{font-size:14px;line-height:1.6}
+.placeLegend{margin:0 0 15px;color:var(--muted)}
+.placeEntry{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 20px;border-top:1px solid var(--rule);padding:17px 0}
+.placeMeta{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 14px;font-weight:650;color:var(--ink)}
+.placeMeta bdi{font-weight:400;color:var(--muted)}
+.placeLabel{color:var(--muted);text-align:right}
+.placeSentence{font-family:Georgia,"Noto Serif CJK SC",serif;font-size:17px;line-height:1.7;overflow-wrap:anywhere;margin:0}
+.placeSentence strong{font-weight:600;color:#174d45;background:#dcefe7;box-decoration-break:clone}
+.placeSentence u{color:#07554f;font-weight:600;text-decoration-color:#23796d;text-underline-offset:.2em}
+.placeSentence em{color:#8e3313;background:#f9e6da;font-style:normal}
+.placeEntry button{font-size:14px;justify-self:end;align-self:end;min-height:34px;white-space:nowrap}
+.placeOld .placeSentence{grid-column:1 / -1}
+.placeNote{margin:-4px 0 20px;overflow-wrap:anywhere}
+.wordCut{display:inline-block;width:2px;height:1em;margin-inline:2px;background:#a94218;vertical-align:text-bottom}
+@media(max-width:630px){
+ .placeSentence{grid-column:1 / -1;font-size:16px}
+ .placeEntry{gap:6px 10px;padding:12px 0}
+ .placeMeta,.placeLegend,.placeLabel,.placeNote{font-size:13px}
+ .placeEntry button{grid-column:1 / -1;min-height:40px}
+ .placeMeta bdi{flex-basis:100%;line-height:1.4;font-size:12px}
+}

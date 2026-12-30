@@ -1,0 +1,13 @@
+// Generated file, DON'T EDIT IT
+package "ElephantLikeCode/page_ferry/bridge/strip"
+
+// Values
+pub fn printed_line(FixedArray[Double], FixedArray[Double]) -> FixedArray[Int32]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

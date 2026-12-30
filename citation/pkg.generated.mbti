@@ -45,6 +45,8 @@ pub fn interrupted_number(Int32, String, String, String) -> Bool
 
 pub fn ligature_ending(String, Int32, Int32) -> Bool
 
+pub fn ligature_quad(FixedArray[Double], FixedArray[Double], Int32, Int32, Int32, FixedArray[Double], FixedArray[Double], Double) -> FixedArray[Double]
+
 pub fn literal(String) -> String
 
 pub fn measured_strip(FixedArray[Double], FixedArray[Double], Int32, Int32, FixedArray[Double], Double, FixedArray[Int32], FixedArray[Int32], Int32) -> FixedArray[Double]

@@ -1,0 +1,11 @@
+.finder .quoteTools{display:flex;align-items:baseline;gap:1em;min-width:0;margin:5px 0;border-bottom:1px solid var(--rule);padding:0 0 4px}
+.finder .quoteTools button{flex:0 0 auto;text-decoration:underline;text-underline-offset:3px}
+.finder .quoteTools bdi{min-width:0;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;font:15px/1.5 Georgia,"Times New Roman",serif}
+#hits [data-quote-hit]{display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:baseline}
+#hits [data-quote-hit] bdi{overflow-wrap:anywhere;line-height:1.5}
+#hits [data-quote-hit]:focus-visible{outline-offset:-2px}
+@media(max-width:600px){
+  #hits [data-quote-hit]{grid-template-columns:minmax(0,1fr);gap:2px}
+  .finder .quoteTools{gap:10px;font-size:14px}
+  .finder #positionText{overflow-wrap:anywhere}
+}
