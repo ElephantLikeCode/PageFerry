@@ -44,15 +44,15 @@ def inputs(root, key, row):
     return result, "ok"
 
 
-def prepare(root, task, check):
+def prepare(root, task, check, *, registration=PLAN, size=60):
     assert __debug__ and fitz.VersionBind == "1.26.5"
     assert OUT not in (Path.cwd(), root) and not OUT.is_relative_to(root)
     assert not root.is_relative_to(OUT)
     raw = (root / "plan.json").read_bytes()
-    assert sha(raw) == PLAN
+    assert sha(raw) == registration
     plan = json.loads(raw)
-    assert len(plan["choices"]) == 60
-    pin(OUT / "plan.json", {"source": PLAN, "task": task, "choices": plan["choices"]})
+    assert len(plan["choices"]) == size
+    pin(OUT / "plan.json", {"source": registration, "task": task, "choices": plan["choices"]})
     st.Index = Pagewise
     done = {}
     for key, row in plan["choices"].items():
@@ -78,8 +78,8 @@ def prepare(root, task, check):
     print(task, len(done), Counter(r["status"] for r in done.values()),
           sum(r.get("n", 0) for r in done.values()),
           Counter("".join(r.get("flags", "") for r in done.values())), flush=True)
-    if len(done) == 60:
-        print(pin(OUT / "ready.json", {"source": PLAN, "task": task, "records": done}))
+    if len(done) == size:
+        print(pin(OUT / "ready.json", {"source": registration, "task": task, "records": done}))
 
 
 if __name__ == "__main__":
@@ -87,5 +87,11 @@ if __name__ == "__main__":
     p.add_argument("folder", type=Path)
     p.add_argument("task", choices=["words", "ordinary"])
     p.add_argument("--check", action="store_true")
+    p.add_argument("--cohort", choices=["terms", "pilot", "test"], default="terms")
     args = p.parse_args()
-    prepare(args.folder.resolve(), args.task, args.check)
+    if args.cohort == "terms":
+        prepare(args.folder.resolve(), args.task, args.check)
+    else:
+        from folio_counterset import STUDY, TEST
+        prepare(args.folder.resolve(), args.task, args.check,
+                registration=STUDY if args.cohort == "pilot" else TEST, size=72)

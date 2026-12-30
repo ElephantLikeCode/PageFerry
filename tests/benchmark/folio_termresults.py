@@ -79,7 +79,7 @@ def export(grade, path, truth, doc, cache, mode):
     return "".join(marks), locations, across
 
 
-def isolated_check(grade, pair, exports, key, truth, row, doc):
+def isolated_check(grade, pair, files, truth, row, doc):
     """PDFium checks the entire isolated-word experiment independently."""
     import fitz
     import pypdfium2
@@ -88,8 +88,8 @@ def isolated_check(grade, pair, exports, key, truth, row, doc):
     with fitz.open(pair / "old.pdf") as src:
         marks, source = readback(grade, src, pair / "old.pdf", truth, "before")
     assert marks == "=" * len(truth)
-    for mode, tool in LABELS.items():
-        path = exports / tool / key / "raw.pdf"
+    for mode, folder in files.items():
+        path = folder / "raw.pdf"
         if not path.exists():
             assert set(row[mode]) == {"."}
             continue
@@ -102,7 +102,7 @@ def isolated_check(grade, pair, exports, key, truth, row, doc):
                 assert source[i] != "!" and text[i] != "!"
 
 
-def compare(folder, key, item, readers, task):
+def compare(folder, key, item, readers, task, *, labels=LABELS, trial=None):
     import fitz
     import grade
     pair = folder / "pairs" / key
@@ -116,9 +116,12 @@ def compare(folder, key, item, readers, task):
     if task == "words":
         row["flags"] = item["flags"]
     loc, cache = {}, {}
+    files = {label: folder / "outputs" / tool / key for label, tool in labels.items()}
+    if trial is not None:
+        files["trial"] = trial / key
     with fitz.open(pair / "new.pdf") as doc:
-        for label, tool in LABELS.items():
-            out = folder / "outputs" / tool / key
+        for label, tool in labels.items():
+            out = files[label]
             run = read(out / "run.json")
             assert run["ok"] and run["key"] == key and run["tool"] == tool
             assert run["input_sha256"] == lock["input_sha256"]
@@ -135,7 +138,7 @@ def compare(folder, key, item, readers, task):
                 if extra:
                     row[mode + "Tails"] = extra
         if task == "words":
-            isolated_check(grade, pair, folder / "outputs", key, truth, row, doc)
+            isolated_check(grade, pair, files, truth, row, doc)
     for suffix in ("", "All"):
         diff = [i for i, (x, y) in enumerate(zip(loc["base"+suffix], loc["trial"+suffix]), 1) if x != y]
         if diff:

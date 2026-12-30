@@ -49,7 +49,8 @@ def conferences(folder):
     return {f"fz{n:02}": items[k] for n, k in enumerate(sorted(items), 1)}
 
 
-def journals(tree):
+def inventory(tree):
+    """Return selected papers and the exclusions for later, disjoint cohorts."""
     source = json.loads(tree.read_bytes())
     assert source["sha"] == TREE and not source["truncated"]
     versions = defaultdict(dict)
@@ -100,6 +101,11 @@ def journals(tree):
             used.add(k)
             past.update(edition[i][0] for i in edition)
     assert len(used) == 319 and len(past) == 638
+    return selected, versions, used, past
+
+
+def journals(tree):
+    selected, _, _, _ = inventory(tree)
     return selected
 
 

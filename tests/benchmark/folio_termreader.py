@@ -37,7 +37,7 @@ def readers():
     return [("pfreader13", base), ("pfterm01", dest)]
 
 
-def reference(task):
+def reference(task, stamps=READY):
     """Use the same offline service and adapter as the other paper batches."""
     from folio_compare import trial
     import gamma_local
@@ -45,9 +45,12 @@ def reference(task):
     assert __debug__ and not OUT.is_relative_to(ROOT)
     assert gamma_local.SERVER == "http://127.0.0.1:19041"
     ready = (OUT / "ready.json").read_bytes()
-    assert sha(ready) == READY[task]
+    assert sha(ready) == stamps[task]
     client, used = None, 0
     for key, item in json.loads(ready)["records"].items():
+        if item["status"] != "ok":
+            assert task == "words" and item["status"] == "empty"
+            continue
         folder = OUT / "pairs" / key
         data = (folder / "lock.json").read_bytes()
         lock = json.loads(data)
@@ -78,11 +81,15 @@ def reference(task):
         print(task, key, "gamma", sorted(files), flush=True)
 
 
-def run(task, builds):
+def run(task, builds, stamps=READY):
+    assert __debug__ and not OUT.is_relative_to(ROOT)
     raw = (OUT / "ready.json").read_bytes()
-    assert sha(raw) == READY[task]
+    assert sha(raw) == stamps[task]
     jobs = json.loads(raw)["records"]
     for key, item in jobs.items():
+        if item["status"] != "ok":
+            assert task == "words" and item["status"] == "empty"
+            continue
         pair = OUT / "pairs" / key
         data = (pair / "lock.json").read_bytes()
         lock = json.loads(data)
