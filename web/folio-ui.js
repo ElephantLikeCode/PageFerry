@@ -63,7 +63,9 @@ function showFolioEvidence(container){
   const r=rowAt(),words=shownBreak(r);
   const evidence=r&&originalCandidate(r)&&r.choices[0].evidence;
   const reading=r&&!r.manual&&!r.action&&r.chosen<=0&&r.choices[0]?.readingChoice;
-  const msg=reading==="edge"?
+  const msg=r&&pageNumberClue(r)?
+    "两版各有连续三页的首行数字与页码一致。请核对下划线处的上下文。":
+    reading==="edge"?
     "第一处保留原选区，另一处会连同行末的连接号一起选中。请按引用范围选择。":
     reading==="flanks"?
     "第一处的划线文字与两侧片段都能对上。其他位置也保留了，请确认笔记属于哪一段。":

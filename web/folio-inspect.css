@@ -27,4 +27,8 @@
  #autoStatus:has(#sampleCheck:not([hidden])){flex-wrap:wrap;gap:0 6px}
  #autoStatus:has(#sampleCheck:not([hidden])) .autoActions{gap:8px;margin-left:auto}
  #autoStatus:has(#sampleCheck:not([hidden])) button{padding-inline:1px}
+ #autoStatus:has(#cardReview:not([hidden])){flex-wrap:wrap;gap:0 5px;padding-inline:11px}
+ #autoStatus:has(#cardReview:not([hidden])) .autoActions{margin-left:auto;gap:7px}
+ #autoStatus:has(#cardReview:not([hidden])) button{padding-inline:1px}
+ #autoStatus:has(#cardReview:not([hidden])) #autoCount{text-wrap:balance}
 }

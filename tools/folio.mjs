@@ -159,6 +159,7 @@ for(const [dir,src,pin] of [
       '!row.manual&&["soft_break","split_witness","family_witness"].includes(row.reason)&&row.status==="same"');
     one('function readingTitle(r,reason){',[
       'function readingTitle(r,reason){',
+      '  if(pageNumberClue(r))return "核对原段落";',
       '  if(!r.manual&&!r.action&&r.choices?.[0]?.readingChoice&&r.chosen<=0)return r.choices[0].readingChoice==="edge"?"核对高亮的边界":"同一句话，先核对前后文";',
       '  if(contextualRow(r)!==r)return "断词附近有改动";',
       '  if(originalCandidate(r)&&r.status==="same"&&["split_witness","family_witness"].includes(reason))return "断行位置不同";',
@@ -166,12 +167,22 @@ for(const [dir,src,pin] of [
     ].join("\n"));
     one('function readingHint(r,reason,signals) {',[
       'function readingHint(r,reason,signals) {',
+      '  if(pageNumberClue(r))return "打开整页，确认这条笔记仍属于同一段。";',
       '  if(!r.manual&&!r.action&&r.choices?.[0]?.readingChoice&&r.chosen<=0)return "请看原页。确认前不会写入。";',
       '  if(contextualRow(r)!==r)return "下划线内是选区，旁边的文字仅供核对。";',
       '  if(originalCandidate(r)&&r.status==="same"&&["split_witness","family_witness"].includes(reason))return "在“整页”里查看高亮是否覆盖原词。";'
     ].join("\n"));
     one('const type=c.evidence==="edited_box"', 'const type=c.readingChoice==="edge"?"原范围":c.readingChoice==="flanks"?"两侧相符":c.evidence==="edited_box"');
-    one('function annotatedDiff(r){','function annotatedDiff(r){\n  const sourceRow=r;r=contextualRow(r);');
+    one('function annotatedDiff(r){','function annotatedDiff(r,reading=false){\n  const sourceRow=r;r=contextualRow(r);');
+    one('const [was,now,signals]=annotatedDiff(row);\n  const explanation=',
+        'const [was,now,signals]=annotatedDiff(row,true);\n  const explanation=');
+    one('    const line=i=>head[i]+"<br>… <u>"+body[i]+"</u>";',[
+      '    if(reading&&pageNumberClue(r)){',
+      '      return [head[0]+"<br>"+numberedExcerpt(project.a,r.from,body[0]),',
+      '        head[1]+"<br>"+numberedExcerpt(project.b,to,body[1]),head[2],head[3]];',
+      '    }',
+      '    const line=i=>head[i]+"<br>… <u>"+body[i]+"</u>";'
+    ].join("\n"));
     one('  const old=r.patch?.label||clipText(project.a,r.from);\n  const next=clipText(project.b,to),choice=r.choices[r.chosen];',[
       '  const choice=r.choices[r.chosen];',
       '  const display=t=>r!==sourceRow||originalCandidate(r)&&["split_witness","family_witness","wrap_location"].includes(choice.evidence)?citation.printBreaks(t):t;',
@@ -181,7 +192,7 @@ for(const [dir,src,pin] of [
     one("const group=versionGroup(r);totals[group]++;","const group=versionGroup(r);totals[group]++;\n    const clue=excerptChange(r),words=shownBreak(r);if(words.length===2)totals.wrap=(totals.wrap||0)+1;\n    if(clue)totals[clue.kind]=(totals[clue.kind]||0)+1;");
     one("return {r,group};","return {r,group,clue,words};");
     one('v=>current==="all"||current===v.group','v=>current==="all"||current===v.group||current===v.clue?.kind||current==="wrap"&&v.words.length===2');
-    one('Object.entries({all:"全部",...groups})','Object.entries({all:"全部",number:"数字有变",cue:"用词与符号",wrap:"断词换行",...groups})');
+    one('Object.entries({all:"全部",...groups})','Object.entries({all:"全部",number:"数字有变",cue:"用词与符号",wrap:"断词换行",pagination:"页首数字",...groups})');
     one('仅对照有批注的片段。页码按旧版 → 新版显示。','仅对照有批注的片段。页码为旧版 → 新版，↵ 表示换行。');
     one('    $("modalContent").scrollTop=0;\n  }\n  $("indexFilters")','    numericVariants($("indexRows"));\n    $("modalContent").scrollTop=0;\n  }\n  $("indexFilters")');
     one('shown.slice(start,start+perPage).map(({r,group})=>','shown.slice(start,start+perPage).map(({r,group,clue,words})=>');

@@ -118,9 +118,23 @@ export function verifyBuild(){
   assert.equal(newer.public,last.qa);
   assert.equal(newer.grade,last.grade);
   assert.equal(newer.runner,last.runner);
-  const active = sha("qa/PageFerry-Folio.html")===last.qa ? last : newer;
+  const pin="tests/benchmark/folio-transfer-lock.json";
+  const ui="tests/benchmark/folio-presentation-lock.json";
+  assert.equal(sha(pin),"47dc61eb266232eddccc8ee6fd9a4ae56b4a7b4b73d8044c4bb3f4d7c0d1b9f0");
+  assert.equal(sha(ui),"caf0222c39dbb9421aa9fbbf491c9be3e7a14aef3d7baf5e3daca5a52346bcec");
+  const transfer=json(pin),view=json(ui);
+  assert.equal(transfer.public,newer.qa);
+  assert.equal(transfer.grade,newer.grade);
+  assert.equal(transfer.runner,newer.runner);
+  assert.equal(view.parent,sha(pin));
+  assert.equal(view.qa,transfer.qa);
+  assert.equal(view.alignment,transfer.alignment);
+  const qa=sha("qa/PageFerry-Folio.html");
+  const dist=sha("dist/PageFerry-Folio.html");
+  const active=qa===last.qa?last:qa===newer.qa?newer:dist===view.dist?
+    {...transfer,dist,sources:{...transfer.sources,...view.sources}}:transfer;
   for (const [name, hash] of Object.entries(active.sources)) {
-    assert.match(name,/^(?:bridge\/folio|citation|tools|web)\/[a-z0-9_-]+\.(?:mjs|js|mbt)$/);
+    assert.match(name,/^(?:bridge\/folio|citation|tools|web)\/[a-z0-9_-]+\.(?:mjs|js|mbt|css)$/);
     assert.equal(sha(name),hash,name);
   }
   assert.equal(sha("qa/PageFerry-Folio.html"),active.qa);

@@ -1,0 +1,13 @@
+{
+  "alignment": "469dc0aaf9bce7fa0ca4095d08c8b08e2e60f80f719f7e33c3c9a7604ac911c4",
+  "dist": "78bad04fc202b612f686e073864fc8f3bb7f0f5668dd982e5a95dfe9f14d1c08",
+  "parent": "47dc61eb266232eddccc8ee6fd9a4ae56b4a7b4b73d8044c4bb3f4d7c0d1b9f0",
+  "qa": "7752b8c54566a26928480aa045db112943d8c891d571daa6677ba4078335dcb7",
+  "scope": "Reading labels, index filters, context and layout only. The matcher QA bundle and reference alignment remain unchanged.",
+  "sources": {
+    "tools/folio.mjs": "fa96ef39d92efa3d9facb91fcf0a350fa029fa2bf3d7f8e44dae07a4cc8beef2",
+    "web/folio-inspect.css": "20fd274e223a2e5a738c18fcd27054c817e92b2faf07929e350bc493adde8373",
+    "web/folio-numbers.js": "e4c38c073c0a98f0ced7def002b4531bb136775091c828b45b36f92df5f045cc",
+    "web/folio-ui.js": "15ef659b5a734f317972fd841e96490778c65935fec5b821877a9944be1cc4c4"
+  }
+}
