@@ -11,15 +11,17 @@ const dir = process.env.PF_LAB;
 assert(dir && path.isAbsolute(dir), "Set PF_LAB to an absolute experiment directory.");
 const args = process.argv.slice(2);
 const pdf = args.includes("--pdf");
-const proof = args.includes("--proof");
+const quotation = args.includes("--quotation");
+const proof = quotation || args.includes("--proof");
 const press = proof || args.includes("--press");
 const ink = press || args.includes("--ink");
 const reflow = ink || args.includes("--reflow");
-const names = args.filter(s => !["--pdf","--reflow","--ink","--press","--proof"].includes(s));
+const names = args.filter(s => !["--pdf","--reflow","--ink","--press","--proof","--quotation"].includes(s));
 assert(names.length <= 1);
-const method = names[0] ?? (proof ? "pfproof9" : press ? "pfpress" : ink ? "pfanchor8" : reflow ? "pflift" : "pfreadback");
+const method = names[0] ?? (quotation ? "pfpages" : proof ? "pfproof9" : press ? "pfpress" : ink ? "pfanchor8" : reflow ? "pflift" : "pfreadback");
 const jobs = [];
 const profiles = new Map(reflow ? [
+  ...(quotation ? [["pfpages","pages"]] : []),
   ...(proof ? [["pfproof9","proof"]] : []),
   ...(press ? [["pfpress","peer"]] : []),
   ...(ink ? [["pfanchor7","draft"],["pfanchor8","anchor"]] : []),
@@ -30,12 +32,13 @@ const profiles = new Map(reflow ? [
 ]);
 const profile = profiles.get(method);
 assert(profile, "Choose a method from " + [...profiles.keys()].join(", "));
-const packet = proof ? (await import("./folio-proof.mjs")).data :
+const packet = quotation ? (await import("./folio-quotation.mjs")).data :
+  proof ? (await import("./folio-proof.mjs")).data :
   press ? (await import("./folio-press.mjs")).data :
   ink ? (await import("./folio-ink.mjs")).data :
   reflow ? (await import("./folio-transfer.mjs")).data :
   JSON.parse(fs.readFileSync(new URL("../docs/folio/marks.json", import.meta.url), "utf8"));
-assert.equal(packet.format, proof ? "pageferry-proof-1" : press ? "pageferry-press-1" : ink ? "pageferry-ink-1" : reflow ? "pageferry-transfer-1" : "pageferry-recount-1");
+assert.equal(packet.format, quotation ? "pageferry-quotation-1" : proof ? "pageferry-proof-1" : press ? "pageferry-press-1" : ink ? "pageferry-ink-1" : reflow ? "pageferry-transfer-1" : "pageferry-recount-1");
 const papers = new Map(packet.papers.map(p => [p.key, p]));
 assert.equal(papers.size, packet.papers.length);
 const sha = data => createHash("sha256").update(data).digest("hex");

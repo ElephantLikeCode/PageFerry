@@ -2,7 +2,7 @@ import fs from "node:fs";
 import assert from "node:assert/strict";
 import {chromium} from "playwright";
 import {fileURLToPath} from "node:url";
-import {audit,digest,groups} from "../tools/folio-proof.mjs";
+import {audit,digest,groups} from "../tools/folio-quotation.mjs";
 import {createHash} from "node:crypto";
 
 const report=audit();
@@ -43,7 +43,7 @@ try{
     assert.equal(groups.referees.length,72);
     assert.equal(groups.follow.length,72+groups.findings.length);
     assert.equal(groups.overall.length,550+groups.follow.length);
-    for(const field of ["proof","gamma"]){
+    for(const field of ["pages","gamma"]){
       const value=report.follow[field].right.primary;
       assert(initial.includes(value.exact.toLocaleString("en-US")+" / "+value.count.toLocaleString("en-US")),field);
     }
@@ -60,6 +60,20 @@ try{
     const t=report.overall.notes.together;
     assert((await $("jointIntro").innerText()).includes(t.marks+" 条"));
     assert.match(await $("jointReview").locator("a").getAttribute("href"),/PageFerry-Folio\.html#together$/);
+    // In these historical comparisons only the review order changed.
+    for(const [key,n,prev]of [["retestWords",418,414],["findingWords",38,37],["followWords",54,53]]){
+      await page.evaluate(k=>{location.hash=k+"/choices"},key);
+      await page.waitForFunction(([k,total])=>document.getElementById("set").value===k&&
+        document.getElementById("mode").value==="choices"&&
+        document.getElementById("numbers").innerText.includes(total+" / "+total),[key,n]);
+      assert((await $("numbers").innerText()).includes(prev+" / "+n));
+      assert.equal(report[key].pagesAll.right.primary.exact,n);
+      if(key==="findingWords"){
+        await $("paper").selectOption("fr13");
+        assert.match(await $("notes").innerText(),/0002/);
+      }
+      await rendered();
+    }
     await $("set").selectOption("freshWords");
     await page.waitForFunction(()=>document.getElementById("mode").value==="accepted");
     assert.match(await $("warning").innerText(),/全收/);
@@ -80,7 +94,7 @@ try{
     const temp=dir+"journal-"+width+".csv";await(await review).saveAs(temp);
     const entries=fs.readFileSync(temp,"utf8").trim().split(/\r?\n/);
     assert.equal(entries.length,1259);
-    assert(entries.every(x=>x.split(",").length===13));
+    assert(entries.every(x=>x.split(",").length===14));
     assert(entries.some(x=>x.startsWith("fn23,0048,")&&x.split(",")[10]==="重复引文"));
     await $("set").selectOption("combined");
     await page.waitForFunction(()=>document.getElementById("scope").innerText.includes("12,181"));
@@ -99,7 +113,7 @@ try{
     await page.locator("nav a[href='#ink']").click();
     await page.waitForFunction(()=>document.getElementById("mode").value==="published");
     await rendered();
-    assert((await $("numbers").innerText()).includes(report.ink.proof.right.primary.exact+" / 252"));
+    assert((await $("numbers").innerText()).includes(report.ink.pages.right.primary.exact+" / 252"));
     assert.match(await $("numbers").innerText(),/108 \/ 252/);
     await $("mode").selectOption("amendment");
     await page.waitForFunction(()=>document.getElementById("numbers").innerText.includes("123 / 252"));
@@ -182,7 +196,7 @@ try{
     await $("set").selectOption("new");
     await page.waitForFunction(()=>document.querySelector("#scope").innerText.includes("5,334"));
     await $("mode").selectOption("forced");
-    await page.waitForFunction(n=>document.querySelector("#numbers").innerText.includes(n+" / 5,334"),report.new.proofAll.right.primary.exact.toLocaleString("en-US"));
+    await page.waitForFunction(n=>document.querySelector("#numbers").innerText.includes(n+" / 5,334"),report.new.pagesAll.right.primary.exact.toLocaleString("en-US"));
     await rendered();
     assert.match(await $("warning").innerText(),/全收/);
     await $("set").selectOption("checks");
@@ -211,7 +225,7 @@ try{
             assert(await $("empty").isVisible());
           }
           if(group!=="breaks"){
-            const n=report[group].proof.right.primary.count.toLocaleString("en-US");
+            const n=report[group].pages.right.primary.count.toLocaleString("en-US");
             assert((await $("scope").innerText()).includes(n+" 条"),group+" "+m);
           }
         }

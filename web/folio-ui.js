@@ -117,6 +117,16 @@ function showFolioEvidence(container){
     r&&originalCandidate(r)&&["retained_hyphen","symbol_boundary","parallel_quote"].includes(r.reason)?folioEvidence(r):
     r&&pageNumberClue(r)?
     "两版各有连续三页的首行数字与页码一致。请核对下划线处的上下文。":
+    reading==="original"?
+    "第一处保留了原句与两侧文字。请核对章节和批注的指向，其他位置仍可选择。":
+    reading==="display"?
+    "两处都有相同的公式名。第一处保留旧版编号 "+r.choices[0].number+"，另一处标为 "+r.choices[0].alternate+"。请核对引用的公式。":
+    reading==="crop"?
+    "两处选区有重叠。第一处的起止文字与原文相符，另一处多选了文字。请核对引号与断行。":
+    reading==="extend"?
+    "第一处按原文两端补足了选区。另一处较短，请确认要保留哪一段。":
+    reading==="gap"?
+    "引文两端都能对上，请核对句中的空格、标点和换行。":
     reading==="lines"?
     "两页都有原句。第一处连同附近的换行也与旧版相同，请核对它属于哪段文字。":
     reading==="edge"?

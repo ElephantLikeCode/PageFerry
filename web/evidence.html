@@ -29,9 +29,18 @@
   <div class="controls">
     <label>样本<select id="set" aria-label="样本"></select></label>
     <label>对照方式<select id="mode" aria-label="对照方式">
+      <optgroup label="实际使用">
       <option value="gamma">自动写入与 Gamma 默认导出</option>
+      <option value="plain">自动写入与 Gamma 无提醒项</option>
+      <option value="within">页渡自动写入与接受全部首选</option>
+      <option value="forced">两款工具均接受全部首选位置</option>
+      </optgroup>
+      <optgroup label="页渡的改动">
+      <option value="choices">本次首选位置调整前后</option>
       <option value="change">页渡本轮与上轮自动写入</option>
-      <option value="accepted">页渡本轮与上轮均接受全部首选</option>
+      <option value="accepted">前次断词调整前后均接受全部首选</option>
+      </optgroup>
+      <optgroup label="历史版本">
       <option value="edition">上轮与符号初版对比</option>
       <option value="published">页渡本轮与公式修复前对比</option>
       <option value="base">页渡自动写入与申报时对比</option>
@@ -39,12 +48,10 @@
       <option value="amendment">符号初版与公式试验版对比</option>
       <option value="order">早期首选位置调整前后</option>
       <option value="geometry">页渡调整高亮边界前后</option>
-      <option value="forced">两款工具均接受全部首选位置</option>
-      <option value="within">页渡自动写入与全部首选位置</option>
-      <option value="plain">自动写入与 Gamma 无提醒项</option>
       <option value="earlier">断词初版与申报时对比</option>
       <option value="priorAll">页渡与申报时均接受全部首选</option>
       <option value="archive">公式修复前与申报时对比</option>
+      </optgroup>
     </select></label>
   </div>
   <p id="about" class="caption"></p>

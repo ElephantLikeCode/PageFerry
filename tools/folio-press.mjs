@@ -154,7 +154,11 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
     if(checked.qa===build.qa)assert.equal(checked.alignment,build.alignment);
     else{
       assert.equal(checked.peer,build.qa);
-      assert.equal(checked.previous,sha(lock));
+      if(checked.proof){
+        const path="tests/benchmark/folio-proof-lock.json";
+        assert.equal(checked.previous,sha(raw(path)));
+        assert.equal(JSON.parse(raw(path)).previous,sha(lock));
+      }else assert.equal(checked.previous,sha(lock));
     }
   }
   const all=audit();

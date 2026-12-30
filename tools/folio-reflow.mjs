@@ -180,7 +180,18 @@ export function verifyBuild(){
     assert.match(name,/^[a-z_]+\.(?:mjs|py)$/);
     assert.equal(registeredScript(name),hash,name);
   }
-  const active=qa===proof.qa?proof:dist===sample.dist?{...press,dist,sources:{...press.sources,...sample.sources}}:
+  const quotationPath="tests/benchmark/folio-quotation-lock.json";
+  assert.equal(sha(quotationPath),"0e2825a9adb2eee32faeaa90e81dd44e62b5826a0ce0babf8272fe272fdd0fa0");
+  const pages=json(quotationPath);
+  assert.equal(pages.previous,sha(proofPath));
+  assert.equal(pages.proof,proof.qa);
+  for(const k of ["grade","runner","public","anchor","peer"])assert.equal(pages[k],proof[k]);
+  for(const name of Object.keys(proof.sources))assert(Object.hasOwn(pages.sources,name));
+  for(const [name,hash] of Object.entries(pages.benchmark)){
+    assert.match(name,/^[a-z_]+\.(?:mjs|py)$/);
+    assert.equal(sha("tests/benchmark/"+name),hash,name);
+  }
+  const active=qa===pages.qa?pages:qa===proof.qa?proof:dist===sample.dist?{...press,dist,sources:{...press.sources,...sample.sources}}:
     qa===press.qa?press:qa===ink.qa?ink:qa===draft.qa?draft:qa===last.qa?last:qa===newer.qa?newer:dist===view.dist?
     {...transfer,dist,sources:{...transfer.sources,...view.sources}}:transfer;
   for (const [name, hash] of Object.entries(active.sources)) {
