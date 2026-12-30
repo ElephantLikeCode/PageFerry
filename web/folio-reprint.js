@@ -74,3 +74,32 @@ function printTypeFrame(a,row,b,y){
   return citation.typeFrame(printSpan(a.pages[x.page],x),printSpan(b.pages[y.page],y),
     pressIndex(a),pressIndex(b));
 }
+
+// A hyphen was printed twice. Unlike a discretionary break, both
+// selections must contain it. No changes to the section or text gates.
+const compoundIndexes=new WeakMap(),compoundBooks=new WeakMap();
+function compoundIndex(book){
+  if(!compoundIndexes.has(book))compoundIndexes.set(book,citation.passageIndex(book.pages.map(p=>p.text)));
+  return compoundIndexes.get(book);
+}
+async function keptCompound(a,row,b,y){
+  const x=row.from;
+  if(row.type!=="Highlight"||row.status!=="same"||row.risks.length||row.changedHeading||
+     row.folioWitness||row.replies?.length||row.paper?.role||row.paper?.blocked||
+     !typeEligible(a,row,b,y)||!row.choices[0].exact||a.inkStamps.has(x.page)||
+     b.inkStamps.has(y.page)||Math.abs(x.page-y.page)>1||
+     row.choices.slice(1).some(c=>!(row.choices[0].context_score-c.context_score>=24)))return false;
+  const p=a.pages[x.page],q=b.pages[y.page];
+  const hasBreak=z=>/[a-z]{2}[-\u2010]\n[a-z]{2}/u.test(z);
+  if(!p.offsets||!q.offsets||!similarPaper(p,q)||
+     hasBreak(clipText(a,x))===hasBreak(clipText(b,y))||wrapAlert(a,row,b,y)||
+     !wrapOwner(a,x,b,y))return false;
+  for(const [map,s] of [[p,x],[q,y]]){
+    if(s.start<40||s.end+40>map.text.length||
+       uncertainAt(map,{start:s.start-40,end:s.end+40}))return false;
+  }
+  const g=await a.grid(x.page),h=await b.grid(y.page);
+  if(!a.core.reversible(g,x.start,x.end)||!b.core.reversible(h,y.start,y.end))return false;
+  return citation.keepsHyphen(printSpan(p,x),printSpan(q,y),compoundIndex(a),compoundIndex(b),
+    wrapBook(a,compoundBooks).spelling,wrapBook(b,compoundBooks).spelling,g,h);
+}

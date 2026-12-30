@@ -25,6 +25,8 @@ pub(all) enum Evidence {
   BodyLigatures
   DiscretionaryBreak
   WordFamily
+  RetainedHyphen
+  SymbolBoundary
 }
 
 ///|
@@ -51,6 +53,8 @@ pub fn evidence(
     "reset_type" => Some(BodyLigatures)
     "split_witness" => Some(DiscretionaryBreak)
     "family_witness" => Some(WordFamily)
+    "retained_hyphen" => Some(RetainedHyphen)
+    "symbol_boundary" => Some(SymbolBoundary)
     _ => None
   }
 }
@@ -80,6 +84,10 @@ pub fn Evidence::message(self : Evidence) -> String {
       "引文中有印刷连字。展开连字后两侧原文一致，这一段在两版中均只出现一次。"
     DiscretionaryBreak =>
       "选区附近有行末断字。核对了原词拼写、上下文和换行处的字形位置。"
+    RetainedHyphen =>
+      "两版都有带连字符的完整拼写。换行的位置变了，连字符保留。"
+    SymbolBoundary =>
+      "旧版的划线伸到了下一个符号，候选位置可能少选了它。请对照两页的公式。"
     WordFamily =>
       "一版有完整拼写，另一版只见断开的词。两版均有相同词干和另一词形，已核对长段上下文。"
   }

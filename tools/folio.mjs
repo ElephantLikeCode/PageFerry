@@ -88,9 +88,12 @@ for(const [dir,src,pin] of [
   one(afterType,[afterType,
     '    else if(!fact.equivalent&&!fact.uncertain&&fact.exact&&printTypeFrame(a,row,b,target)){',
     '      fact.equivalent=true;row.reason=fact.reason="reset_type";',
+    '    }',
+    '    else if(!fact.equivalent&&!fact.uncertain&&fact.exact&&await keptCompound(a,row,b,target)){',
+    '      fact.equivalent=true;top.evidence=row.reason=fact.reason="retained_hyphen";',
     '    }'].join("\n"));
   const keep="  await keepMatchedQuads(a,b,rows,signal);";
-  one(keep,keep+"\n  await keepLigatureEdges(a,b,rows,signal);\n  await keepPrintedEdges(a,b,rows,signal);\n  await keepTranslatedEdges(a,b,rows,signal);");
+  one(keep,keep+"\n  await keepLigatureEdges(a,b,rows,signal);\n  await keepPrintedEdges(a,b,rows,signal);\n  await keepTranslatedEdges(a,b,rows,signal);\n  await keepFinalOperators(a,b,rows,signal);\n  await checkFinalSymbol(a,rows,signal);");
   const invalid='Error("这段文字的坐标无效，请改选清楚的文字。")';
   one(invalid,'Object.assign('+invalid+',{code:"folio_invalid_quad"})');
   const fields="  await findEditedFields(a,b,rows,signal);";
@@ -156,10 +159,12 @@ for(const [dir,src,pin] of [
     one(report,'<div class="folioDownload"><button id="concordance" class="textLink">下载引文对照（Markdown）</button><p>按处理状态列出两版页码和原文片段。含候选位置，不附文件名、批注作者或笔记。</p></div>'+report);
     one('listen("report",exportReport);','listen("concordance",exportConcordance);listen("report",exportReport);');
     one('!row.manual&&row.reason==="soft_break"&&row.status==="same"',
-      '!row.manual&&["soft_break","split_witness","family_witness"].includes(row.reason)&&row.status==="same"');
+      '!row.manual&&["soft_break","split_witness","family_witness","retained_hyphen"].includes(row.reason)&&row.status==="same"');
     one('function readingTitle(r,reason){',[
       'function readingTitle(r,reason){',
       '  if(pageNumberClue(r))return "核对原段落";',
+      '  if(originalCandidate(r)&&reason==="retained_hyphen")return "保留了连字符";',
+      '  if(originalCandidate(r)&&reason==="symbol_boundary")return "核对公式末尾";',
       '  if(!r.manual&&!r.action&&r.choices?.[0]?.readingChoice&&r.chosen<=0)return r.choices[0].readingChoice==="edge"?"核对高亮的边界":"同一句话，先核对前后文";',
       '  if(contextualRow(r)!==r)return "断词附近有改动";',
       '  if(originalCandidate(r)&&r.status==="same"&&["split_witness","family_witness"].includes(reason))return "断行位置不同";',
@@ -168,6 +173,8 @@ for(const [dir,src,pin] of [
     one('function readingHint(r,reason,signals) {',[
       'function readingHint(r,reason,signals) {',
       '  if(pageNumberClue(r))return "打开整页，确认这条笔记仍属于同一段。";',
+      '  if(originalCandidate(r)&&reason==="retained_hyphen")return "点“整页”查看换行前后的高亮。";',
+      '  if(originalCandidate(r)&&reason==="symbol_boundary")return "先看整页。若有遗漏，请在新版重选，或先跳过。";',
       '  if(!r.manual&&!r.action&&r.choices?.[0]?.readingChoice&&r.chosen<=0)return "请看原页。确认前不会写入。";',
       '  if(contextualRow(r)!==r)return "下划线内是选区，旁边的文字仅供核对。";',
       '  if(originalCandidate(r)&&r.status==="same"&&["split_witness","family_witness"].includes(reason))return "在“整页”里查看高亮是否覆盖原词。";'
@@ -185,7 +192,7 @@ for(const [dir,src,pin] of [
     ].join("\n"));
     one('  const old=r.patch?.label||clipText(project.a,r.from);\n  const next=clipText(project.b,to),choice=r.choices[r.chosen];',[
       '  const choice=r.choices[r.chosen];',
-      '  const display=t=>r!==sourceRow||originalCandidate(r)&&["split_witness","family_witness","wrap_location"].includes(choice.evidence)?citation.printBreaks(t):t;',
+      '  const display=t=>r!==sourceRow||originalCandidate(r)&&["split_witness","family_witness","wrap_location","retained_hyphen"].includes(choice.evidence)?citation.printBreaks(t):t;',
       '  const old=r.patch?.label||display(clipText(project.a,r.from));',
       '  const next=display(clipText(project.b,to));'
     ].join("\n"));

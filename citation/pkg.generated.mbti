@@ -39,6 +39,8 @@ pub fn ligature_ending(String, Int32, Int32) -> Bool
 
 pub fn literal(String) -> String
 
+pub fn missed_end(FixedArray[Double], Int32, FixedArray[Double], Double) -> Bool
+
 pub fn moved_page(MovedPage, MovedPage) -> Bool
 
 pub fn number_caption(String, String) -> String
@@ -59,7 +61,11 @@ pub fn printed_words(String) -> String
 
 pub fn renumbered_range(Imprint, Imprint, Int32, Int32) -> Bool
 
+pub fn scaled_label(FixedArray[Double], FixedArray[Double], Int32, Int32, Int32, FixedArray[Double], FixedArray[Double], Double) -> FixedArray[Double]
+
 pub fn shared_boundary(FixedArray[Double], Int32, Int32, FixedArray[Double], Int32, Int32, String, String) -> Bool
+
+pub fn terminal_operator(FixedArray[Double], FixedArray[Double], Int32, Int32, FixedArray[Double], Double, FixedArray[Int32], FixedArray[Int32]) -> FixedArray[Double]
 
 pub fn translated_highlight(FixedArray[Double], FixedArray[Double], Int32, Int32, Int32, FixedArray[Double], FixedArray[Double], Double) -> FixedArray[Double]
 
@@ -158,6 +164,8 @@ pub(all) enum Evidence {
   BodyLigatures
   DiscretionaryBreak
   WordFamily
+  RetainedHyphen
+  SymbolBoundary
 }
 pub fn Evidence::message(Self) -> String
 
@@ -238,6 +246,7 @@ pub fn Passage::edition_proof(Self, Self, PassageIndex, PassageIndex, Int32, Int
 pub fn Passage::heading_step(Self, Self, Int32, Bool, Bool) -> HeadingStep
 pub fn Passage::heading_verdict(Self, Self, Int32) -> HeadingStep
 pub fn Passage::identical_body(Self, Self) -> Bool
+pub fn Passage::keeps_hyphen(Self, Self, PassageIndex, PassageIndex, SpellingBook, SpellingBook, FixedArray[Double], FixedArray[Double]) -> Bool
 pub fn Passage::line_witness(Self, Self, SpellingBook, SpellingBook, FixedArray[Double], FixedArray[Double]) -> Bool
 pub fn Passage::printed(Self) -> String
 pub fn Passage::reset_type(Self, Self, PassageIndex, PassageIndex) -> Bool
@@ -296,6 +305,7 @@ pub fn ReflowPage::break_example(Self, Int32, Int32, Self, Int32, Int32) -> (Str
 pub fn ReflowPage::compare_wrap(Self, Int32, Int32, Self, Int32, Int32, FixedArray[Double], FixedArray[Double]) -> WrapEvidence
 pub fn ReflowPage::family_wrap(Self, Int32, Int32, Self, Int32, Int32, FixedArray[Double], FixedArray[Double]) -> Bool
 pub fn ReflowPage::nearby_change(Self, Int32, Int32, Self, Int32, Int32) -> (Int32, Int32, Int32, Int32)?
+pub fn ReflowPage::offset_wrap(Self, Int32, Int32, Self, Int32, Int32, FixedArray[Double], FixedArray[Double]) -> Bool
 pub fn ReflowPage::review_quote(Self, Int32, Int32, Self, Int32, Int32) -> Bool
 pub fn ReflowPage::suggest(Self, Int32, Int32, Self) -> (Int32, Int32)?
 pub fn ReflowPage::suggest_page(Self, Int32, Int32, SpellingBook) -> Int32?

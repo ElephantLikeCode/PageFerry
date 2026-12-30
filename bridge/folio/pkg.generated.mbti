@@ -57,6 +57,8 @@ pub fn interrupted_number(Int32, String, String, String) -> Bool
 
 pub fn keep_printed_edges(FixedArray[Double], FixedArray[Double], Int32, Int32, FixedArray[Double], FixedArray[Double], Double) -> Bool
 
+pub fn keeps_hyphen(@citation.Passage?, @citation.Passage?, @citation.PassageIndex, @citation.PassageIndex, @citation.SpellingBook?, @citation.SpellingBook?, FixedArray[Double], FixedArray[Double]) -> Bool
+
 pub fn line_witness(@citation.Passage?, @citation.Passage?, @citation.SpellingBook?, @citation.SpellingBook?, FixedArray[Double], FixedArray[Double]) -> Bool
 
 pub fn literal(String) -> String
@@ -64,6 +66,8 @@ pub fn literal(String) -> String
 pub fn lookup_item(@inspection.ExportAudit, String) -> Int32
 
 pub fn make_index(FixedArray[String]) -> @citation.PassageIndex
+
+pub fn missed_end(FixedArray[Double], Int32, FixedArray[Double], Double) -> Bool
 
 pub fn moved(String, String) -> Bool
 
@@ -74,6 +78,8 @@ pub fn note_matches(String, String, String, String, String, String, Bool) -> Boo
 pub fn number_change(String, String) -> String
 
 pub fn offset(@citation.AbstractSite?) -> Int32
+
+pub fn offset_wrap(@citation.ReflowPage?, Int32, Int32, @citation.ReflowPage?, Int32, Int32, FixedArray[Double], FixedArray[Double]) -> Bool
 
 pub fn open_sheet(@inspection.ExportAudit, Int32, Int32) -> Bool
 
@@ -115,6 +121,8 @@ pub fn same_boundary(FixedArray[Double], Int32, Int32, FixedArray[Double], Int32
 
 pub fn same_trace(FixedArray[Double], FixedArray[Double], Bool) -> Bool
 
+pub fn scale_label(FixedArray[Double], FixedArray[Double], Int32, Int32, Int32, FixedArray[Double], FixedArray[Double], Double) -> FixedArray[Double]
+
 pub fn seal(@inspection.ExportAudit) -> Bool
 
 pub fn secondary(@citation.Passage?, @citation.Passage?, Bool) -> Int32
@@ -132,6 +140,8 @@ pub fn stamp_start(String, Int32) -> Int32
 pub fn suggest_wrap(@citation.ReflowPage?, Int32, Int32, @citation.ReflowPage?) -> FixedArray[Int32]
 
 pub fn suggest_wrap_page(@citation.ReflowPage?, Int32, Int32, @citation.SpellingBook?) -> Int32
+
+pub fn terminal_operator(FixedArray[Double], FixedArray[Double], Int32, Int32, FixedArray[Double], Double, FixedArray[Int32], FixedArray[Int32]) -> FixedArray[Double]
 
 pub fn translate_highlight(FixedArray[Double], FixedArray[Double], Int32, Int32, Int32, FixedArray[Double], FixedArray[Double], Double) -> FixedArray[Double]
 

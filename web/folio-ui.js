@@ -49,6 +49,16 @@ function numericVariants(container){
 }
 function shownBreak(r){
   if(!r||!originalCandidate(r))return [];
+  if(r.choices[0].evidence==="retained_hyphen"){
+    const x=r.from,y=chosen(r);
+    if(!x||!y)return [];
+    const a=clipText(project.a,x),b=clipText(project.b,y);
+    const part=s=>s.match(/[a-z]{2,24}[-\u2010]\n[a-z]{2,24}/u)?.[0];
+    const left=part(a),right=part(b),word=left||right;
+    if(!word||!(left?b:a).includes(word.replace("\n","")))return [];
+    const printed=word.replace("\n","↵"),straight=word.replace("\n","");
+    return left?[printed,straight]:[straight,printed];
+  }
   if(!["family_witness","split_witness","wrap_location"].includes(r.choices[0].evidence)&&
      contextualRow(r)===r)return [];
   const {a,b}=project,x=r.from,y=chosen(r);
@@ -63,7 +73,8 @@ function showFolioEvidence(container){
   const r=rowAt(),words=shownBreak(r);
   const evidence=r&&originalCandidate(r)&&r.choices[0].evidence;
   const reading=r&&!r.manual&&!r.action&&r.chosen<=0&&r.choices[0]?.readingChoice;
-  const msg=r&&pageNumberClue(r)?
+  const msg=r&&originalCandidate(r)&&["retained_hyphen","symbol_boundary"].includes(r.reason)?folioEvidence(r):
+    r&&pageNumberClue(r)?
     "两版各有连续三页的首行数字与页码一致。请核对下划线处的上下文。":
     reading==="edge"?
     "第一处保留原选区，另一处会连同行末的连接号一起选中。请按引用范围选择。":
@@ -127,7 +138,7 @@ function exportConcordance(){
     const skip=r.action==="skip",t=skip?null:chosen(r);
     const visual=!!(r.strokes||r.patch||visualMark(r));
     const showBreak=!!t&&!visual&&originalCandidate(r)&&
-      ["family_witness","split_witness","wrap_location"].includes(r.choices[0].evidence);
+      ["family_witness","split_witness","wrap_location","retained_hyphen"].includes(r.choices[0].evidence);
     const excerpt=(book,span,frame)=>({
       first:span?.page??-1,last:span?.tail?.page??-1,
       text:skip||visual?"":folioPassage(book,span,frame,showBreak)

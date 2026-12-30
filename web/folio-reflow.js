@@ -4,6 +4,7 @@
 const wrapBooks=new WeakMap();
 const suggestionBooks=new WeakMap();
 const relatedBooks=new WeakMap();
+const offsetBooks=new WeakMap();
 function wrapBook(book,cache){
   let entry=cache.get(book);
   if(!entry){
@@ -97,6 +98,11 @@ async function wrapEvidence(a,row,b,y,reviewOnly=false){
   if(!a.core.reversible(g,x.start,x.end)||!b.core.reversible(h,y.start,y.end))return 0;
   const proof=citation.compareWrap(wrapPage(a,x.page),x.start,x.end,
     wrapPage(b,y.page),y.start,y.end,g,h);
+  if(!reviewOnly&&proof!==2&&x.page===y.page&&row.choices.length===1&&
+     !uncertainAt(p,{start:Math.max(0,x.start-164),end:Math.min(p.text.length,x.end+164)})&&
+     !uncertainAt(q,{start:Math.max(0,y.start-164),end:Math.min(q.text.length,y.end+164)})&&
+     citation.offsetWrap(wrapPage(a,x.page,offsetBooks),x.start,x.end,
+       wrapPage(b,y.page,offsetBooks),y.start,y.end,g,h))return 2;
   if(proof||reviewOnly||x.page!==y.page||!equalView(p,q)||row.choices.length!==1||
      row.reason!=="slot"||row.status!=="changed"||x.end-x.start<30||
      row.choices[0].text_score<95||row.choices[0].context_score<90)return proof;
