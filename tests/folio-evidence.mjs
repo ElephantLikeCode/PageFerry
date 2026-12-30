@@ -2,7 +2,7 @@ import fs from "node:fs";
 import assert from "node:assert/strict";
 import {chromium} from "playwright";
 import {fileURLToPath} from "node:url";
-import {audit,digest,groups} from "../tools/folio-column.mjs";
+import {audit,digest,groups} from "../tools/folio-latest.mjs";
 import {createHash} from "node:crypto";
 
 const report=audit();
@@ -34,6 +34,21 @@ try{
     };
     await page.goto(file);
     await rendered();
+    assert.equal(await $("set").inputValue(),"distance");
+    assert.match(await $("humanScope").innerText(),/1 条改选第二处/);
+    assert.match(await $("humanReview").locator("a").getAttribute("href"),/PageFerry-Folio\.html#reply$/);
+    for(const field of ["column","gamma"]){
+      const score=report.distance[field].right.primary;
+      assert((await $("numbers").innerText()).includes(score.exact+" / "+score.count));
+    }
+    await page.screenshot({path:dir+"distance-"+width+".png"});
+    await $("set").selectOption("repair");
+    await page.waitForFunction(()=>document.getElementById("humanScope").textContent.includes("核对同页范围"));
+    await rendered();
+    await $("paper").selectOption("fu65");
+    assert.match(await $("notes").innerText(),/共用字形已补齐/);
+    await $("set").selectOption("extension");
+    await page.waitForFunction(()=>document.getElementById("humanReview").hidden);
     const initial=await $("numbers").innerText();
     assert.equal(createHash("sha256").update(await $("records").textContent()).digest("hex"),digest);
     assert.equal(groups.external.length,48);

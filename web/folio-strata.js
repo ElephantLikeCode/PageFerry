@@ -58,3 +58,22 @@ export function inkPapers(papers,name){
   }
   return out;
 }
+
+// In the new studies "column" always denotes the current automatic PDF.
+// Older snapshots retain their original method labels and byte strings.
+export function readerPaper(p,edits=[]){
+  const {key,kinds,inputs,gamma,gammaAll,gammaPlain,endDash}=p;
+  const row={key,kinds,inputs,gamma,gammaAll,gammaPlain};
+  if(endDash)row.endDash=endDash;
+  if(p.witness)row.witness={column:p.witness.column,gamma:p.witness.gamma};
+  for(const [slot,ending] of ["","Top","All"].entries()){
+    let marks=p[(p.desk?"desk":"column")+ending];
+    for(const [id,num,before,after] of edits)if(id===key){
+      if(marks[num-1]!==before[slot])throw Error("Unexpected previous grade for "+key);
+      marks=marks.slice(0,num-1)+after[slot]+marks.slice(num);
+      if(!slot)(row.columnChanges??=[]).push([num,"F"]);
+    }
+    row["column"+ending]=marks;
+  }
+  return row;
+}

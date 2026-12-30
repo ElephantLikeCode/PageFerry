@@ -6,9 +6,13 @@ const size=group=>packet.papers.filter(p=>p.set===group).length;
 const fresh=size("external")+size("late"),more=size("referees")+size("findings");
 const retest=397+size("journal")+fresh,priorCount=retest+more,conference=size("proceedings"),exposed=priorCount+conference;
 const elife=size("reports"),acl=size("editions"),recent=elife+acl,total=exposed+recent;
+const newest=packet.latest;
 const sets={
-  extension:["新论文 · "+recent+" 对","先固定算法，再用 "+elife+" 对 eLife 和 "+acl+" 对 ACL 论文测试。"+(158-recent?158-recent+" 对未能配对，未补样。":"")],
-  extensionWords:["新论文中的断词","高亮里有单词在行末断开。必须拼合断词才能确定新版中的位置。"],
+  distance:["跨版复验 · 48 对","在 48 篇 eLife 论文中，从第一稿直接迁到第三稿。用同一批模拟高亮比较两款工具。锁定阅读器后才运行。"],
+  distanceWords:["跨版中的两处断词","这批论文只有两条明确目标需要拼合换行的单词。样本太小，不能据此估计一般表现。"],
+  repair:["修正字形后重测 · "+recent+" 对","复测原来 "+recent+" 对论文。新版只改变一条结果，fi 和 ff 等相连的字母可能共用一个字形。修复参考了这次失误。"],
+  extension:["前版复验 · "+recent+" 对","先固定算法，再用 "+elife+" 对 eLife 和 "+acl+" 对 ACL 论文测试。"+(158-recent?158-recent+" 对未能配对，未补样。":"")],
+  extensionWords:["前版复验中的断词","高亮里有单词在行末断开。必须拼合断词才能确定新版中的位置。"],
   reports:["eLife · "+elife+" 对","新抽取的 "+elife+" 篇 eLife 论文，各取两个版本。部分文章含作者回复，可能重复正文。"],
   reportWords:["eLife 中的断词","只看新一批 eLife 中必须拼合行末断词的高亮。"],
   editions:["ACL · "+acl+" 对","选自 ACL Anthology 另 12 个文集的勘误配对。两版差异可能很小。"],
@@ -33,7 +37,7 @@ const sets={
   external:["上轮 · eLife "+size("external")+" 对","这组论文附有公开评审材料。评审意见可能在作者回复中再出现，同一句话有时能对应两页。"],
   late:["上轮 · arXiv "+size("late")+" 对","在 arXivEdits 数据中继续按顺序选取 82 对预印本，保留下载失败的记录。对比初稿和第二版。"],
   freshWords:["上轮复验中的换行断词","仅统计上轮复验中必须拼合行末断词才能确定位置的高亮。两版都有的固定连字符另做测试。"],
-  overall:["总览 · "+total+" 对论文","汇总 "+(103+size("findings")+conference+acl)+" 对 ACL 论文、"+(294+size("late"))+" 对 arXiv 预印本和 "+(size("journal")+size("external")+size("referees")+elife)+" 对 eLife 论文。含开发样本。其他分组与总览有交集，不能重复计数。"],
+  overall:["前版总览 · "+total+" 对论文","汇总 "+(103+size("findings")+conference+acl)+" 对 ACL 论文、"+(294+size("late"))+" 对 arXiv 预印本和 "+(size("journal")+size("external")+size("referees")+elife)+" 对 eLife 论文。含开发样本。其他分组与总览有交集，不能重复计数。"],
   journal:["开发样本 · eLife 24 对","根据这组论文里一处重复的审稿意见，增加了两处候选间的对照。其余两批 eLife 论文与这批没有重复。"],
   combined:["前 397 对论文","103 对 ACL 论文和 294 对预印本。可对照申报时的阅读器。包括开发时见过的论文。"],
   next:["公式修复复验 · 63 对","上轮固定阅读器后选取 64 对预印本，1 对下载失败。其余 63 对曾用于开发本轮修复。"],
@@ -82,7 +86,7 @@ const names={base:"页渡 · 申报时",lift:"公式修复前",rank:"边界调�
   proof:"上一轮排序前 · 自动",proofAll:"上一轮排序前 · 全收",peer:"审稿版 · 自动",peerAll:"审稿版 · 全收",
   anchor:"符号初版",anchorAll:"符号初版 · 全收",draft:"符号试验版",
   rankAll:"排序后 · 全收",liftAll:"公式修复前 · 全收",baseAll:"申报时 · 全收",gammaAll:"Gamma · 全收",gammaPlain:"Gamma · 无提醒",reader:"页渡 · 断词初版"};
-const edits={R:"栏宽未通过",S:"核对行末与拼写",Q:"按连续原文定位",A:"核对相邻文字和字形",M:"其他调整"};
+const edits={F:"共用字形已补齐",R:"栏宽未通过",S:"核对行末与拼写",Q:"按连续原文定位",A:"核对相邻文字和字形",M:"其他调整"};
 const marginReasons={D:"两侧段落一致",B:"选区下沿",M:"其他范围调整"};
 const reposition={G:"找回缺失范围",C:"收回多选文字",E:"补齐缺失文字",O:"原句与两侧相符",D:"正文公式编号"};
 const changesSince={T:"从编号标题核对到原句",A:"公式末尾符号",I:"找回整段引文",L:"按原换行重排",M:"其他变化"};
@@ -115,6 +119,9 @@ const make=(tag,s,cls)=>{
 const modeText=s=>names[s].replace(" · "," ");
 let api,visible=[],methods=[],paperList=[];
 function subset(set){
+  if(set==="distance")return newest.papers.map(p=>readerPaper(p));
+  if(set==="repair")return subset("extension").map(p=>readerPaper(p,newest.changes));
+  if(set==="distanceWords")return hyphenPapers(subset("distance"),"joined");
   if(Object.hasOwn(inkArms,set))return inkPapers(subset("ink"),set);
   if(set==="extensionWords")return hyphenPapers(subset("extension"),"joined");
   if(set==="exposedWords")return hyphenPapers(subset("exposed"),"joined");
@@ -340,7 +347,7 @@ function reviewInfo(papers,methods){
 function render(){
   inspect=undefined;
   const [requested,method]=location.hash.slice(1).split("/");
-  const set=Object.hasOwn(sets,requested)?requested:"extension";
+  const set=Object.hasOwn(sets,requested)?requested:"distance";
   $("set").value=set;visible=subset(set);assert(visible.length>0);
   for(const link of document.querySelectorAll("nav a")){
     if(link.hash==="#"+set)link.setAttribute("aria-current","page");else link.removeAttribute("aria-current");
@@ -409,7 +416,7 @@ function render(){
     "仅"+modeText(a)+"对齐 "+fmt(d.gained)+" 条，仅"+modeText(b)+"对齐 "+fmt(d.lost)+" 条。";
   const warnings=[];
   if((mode==="choices"||methods.includes("pagesAll"))&&["referees","follow","followWords","retestWords","allWords","overall"].includes(set))warnings.push("本组含调整首选时见过的样例。新排序另用 Findings 验证。");
-  if(position&&!["reports","editions","extension","extensionWords","reportWords","editionWords"].includes(set))warnings.push("含分析过的样例。独立比较请选新论文。");
+  if(position&&!["reports","editions","extension","extensionWords","reportWords","editionWords"].includes(set))warnings.push("含分析过的样例。对比前版请选前版复验。");
   if(mode==="plain")warnings.push("无提醒项根据 Gamma 的提示标记筛选，并非另一份独立导出的 PDF。");
   if(methods.some(m=>m.endsWith("All")))warnings.push("“全收”是模拟接受所有首选位置后导出的结果。实际使用时，仍需核对改写和重复段落。");
   if(failed)warnings.push("有 "+failed+" 条明确目标所在的整份全收副本导出失败，原记录保留。自动副本单独补测。");
@@ -418,6 +425,17 @@ function render(){
   $("slipExample").hidden=!r.joined.count;
   $("example").hidden=!["reports","blind","external","journal","overall","referees","follow","retest"].includes(set);
   reviewInfo(visible,methods);
+  const assist=["distance","repair"].includes(set);
+  $("humanReview").hidden=!assist;
+  if(assist){
+    const take=newest.assisted.filter(([k])=>visible.some(p=>p.key===k));
+    const tally=action=>take.filter(([,,kind])=>kind===action).length;
+    $("humanIntro").textContent="如果全选首选位置，仍有 "+take.length+" 条需要改。";
+    $("humanScope").textContent="已知目标后，在手机和电脑布局中分别重做。"+
+      [["second","改选第二处"],["query","重新查找旧选区"],["band","手动核对同页范围"]].
+        filter(([k])=>tally(k)).map(([k,t])=>tally(k)+" 条"+t).join("，")+
+      "。导出后均逐字对齐。这只检验手动操作，未计入上方成绩。";
+  }
   $("breakSection").hidden=set!=="breaks";
   if(set==="breaks")showWords();
   $("toolA").textContent=names[a];$("toolB").textContent=names[b];
@@ -430,6 +448,7 @@ function checked(fn){
 async function start(){
   if(location.protocol==="file:"){
     for(const link of document.querySelectorAll("header a"))link.href="PageFerry-Folio.html";
+    $("humanReview").querySelector("a").href="PageFerry-Folio.html#reply";
     $("example").querySelector("a").href="PageFerry-Folio.html#reply";
     $("jointReview").querySelector("a").href="PageFerry-Folio.html#together";
     $("slipExample").querySelector("a").href="PageFerry-Folio.html#slips";
