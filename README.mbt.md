@@ -10,6 +10,10 @@ standard library. [Try the PDF reader](https://pageferry.100elephants.top/)
 for a browser application that uses this library with PDF.js and pdf-lib.
 The package itself does not parse or write PDFs.
 
+The four examples below use the imports of a separate application.
+The repository tests them together in a clean consumer project on
+JavaScript and Wasm GC with `python tools/check_module.py`.
+
 ## Inspect an excerpt
 
 Run these commands from the module source directory. The first command
@@ -35,7 +39,8 @@ command-line arguments. Use the in-process API for confidential material.
 Import `"ElephantLikeCode/page_ferry/plaintext"` in the consuming
 `moon.pkg`. For one quotation, call `compare` directly.
 
-```moonbit
+```moonbit nocheck
+///|
 fn check_value() -> String? {
   let before = ["At the inlet, the median error was 3.2 mm."]
   let after = ["Introduction.", "At the inlet, the median error was 5.2 mm."]
@@ -76,7 +81,8 @@ the input, including the dash, line break and indentation. For example,
 the following function returns `Some("calibra-\ntion")` (with a real line
 break) when called on `"Local calibra-\ntion changed."`.
 
-```moonbit
+```moonbit nocheck
+///|
 fn inspect_cut(page : String) -> String? {
   guard @proofread.find_on_page(page, "calibration") is Ok(found) else {
     return None
@@ -102,7 +108,8 @@ A line contains three glyphs. The writer intended to mark all three,
 but the right edge of the saved rectangle cuts through the third centre.
 This example reports one missing glyph.
 
-```moonbit
+```moonbit nocheck
+///|
 fn missing_on_readback() -> Int32? {
   let boxes : FixedArray[Double] = [0, 0, 2, 1, 2, 0, 4, 1, 4, 0, 6, 1]
   guard @glyphs.GlyphSheet::new([3], boxes) is Some(page) else { return None }
@@ -144,8 +151,13 @@ Add the package to a consumer's `moon.pkg` import block as
 `"ElephantLikeCode/page_ferry" @ferry`. See
 [the full program](https://github.com/ElephantLikeCode/PageFerry/blob/main/cmd/walkthrough/main.mbt).
 
-```moonbit
-fn inspect_revision(before : @ferry.Book, after : @ferry.Book, mark : @ferry.Span) -> @ferry.Verdict? {
+```moonbit nocheck
+///|
+fn inspect_revision(
+  before : @ferry.Book,
+  after : @ferry.Book,
+  mark : @ferry.Span,
+) -> @ferry.Verdict? {
   if !before.check() || !after.check() || !before.valid(mark) {
     return None
   }

@@ -15,7 +15,8 @@ def moon(cwd, *args):
 
 def check_consumer(work, target, version):
     """Compile the public examples as a dependent module, without the repo."""
-    samples = re.findall(r"^```moonbit\n(.+?)^```", (target / "README.mbt.md").read_text("utf-8"),
+    # These functions import the library from the consumer package below.
+    samples = re.findall(r"^```moonbit(?: nocheck)?\n(.+?)^```", (target / "README.mbt.md").read_text("utf-8"),
                          re.MULTILINE | re.DOTALL)
     if len(samples) != 4:
         raise ValueError("Expected all four library examples in the package README")
