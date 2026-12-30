@@ -131,7 +131,7 @@ def run(method):
     api=None
     used=0
     for key, lock in sources():
-        assert re.fullmatch(r"(?:f[abc]\d{2,3}|f[defghijklm]\d{2}|p[cdelmxyz]\d{3})",key)
+        assert re.fullmatch(r"(?:f[abc]\d{2,3}|f[defghijklmnop]\d{2}|p[cdelmxyz]\d{3})",key)
         folder=base/"pairs"/key
         assert sha(folder/"lock.json")==lock
         item=read(folder/"lock.json")

@@ -2,7 +2,7 @@ import fs from "node:fs";
 import assert from "node:assert/strict";
 import {chromium} from "playwright";
 import {fileURLToPath} from "node:url";
-import {audit,digest} from "../tools/folio-transfer.mjs";
+import {audit,digest} from "../tools/folio-ink.mjs";
 import {createHash} from "node:crypto";
 
 const report=audit();
@@ -36,12 +36,38 @@ try{
     await rendered();
     const initial=await $("numbers").innerText();
     assert.equal(createHash("sha256").update(await $("records").textContent()).digest("hex"),digest);
-    assert(initial.includes("1,977 / 2,385"));
-    assert(initial.includes("1,961 / 2,385"));
-    assert.equal(await $("set").inputValue(),"independent");
-    assert.match(await $("paired").innerText(),/多写准 16 条/);
+    for(const field of ["base","anchor"]){
+      const value=report.combined[field].right.primary;
+      assert.equal(value.count,12181);
+      assert(initial.includes(value.exact.toLocaleString("en-US")+" / 12,181"),field);
+    }
+    assert.equal(await $("set").inputValue(),"combined");
+    assert.match(await $("paired").innerText(),/与申报时相比/);
     await page.screenshot({path:dir+width+".png"});
-    await page.locator("nav a[href='#complete']").click();
+    await page.locator("nav a[href='#next']").click();
+    await page.waitForFunction(()=>document.getElementById("scope").innerText.includes("1,667"));
+    await rendered();
+    assert.equal(await $("mode").inputValue(),"gamma");
+    assert.match(await $("numbers").innerText(),/1,432 \/ 1,667/);
+    assert.match(await $("numbers").innerText(),/1,606 \/ 1,667/);
+    assert.match(await $("boundary").innerText(),/50 条只少了/);
+    await page.locator("nav a[href='#ink']").click();
+    await page.waitForFunction(()=>document.getElementById("mode").value==="update");
+    await rendered();
+    assert.match(await $("numbers").innerText(),/128 \/ 252/);
+    assert.match(await $("numbers").innerText(),/108 \/ 252/);
+    await $("mode").selectOption("amendment");
+    await page.waitForFunction(()=>document.getElementById("numbers").innerText.includes("123 / 252"));
+    await $("paper").selectOption("pm333");
+    assert.match(await $("notes").innerText(),/0001.*逐字对齐.*少覆盖/);
+    await rendered();
+    await page.screenshot({path:dir+"operators-"+width+".png"});
+    await $("set").selectOption("independent");
+    await page.waitForFunction(()=>document.getElementById("scope").innerText.includes("2,385"));
+    await $("mode").selectOption("archive");
+    await page.waitForFunction(()=>document.getElementById("numbers").innerText.includes("1,977 / 2,385"));
+    assert.match(await $("paired").innerText(),/多写准 16 条/);
+    await $("set").selectOption("complete");
     await page.waitForFunction(()=>document.getElementById("scope").innerText.includes("9,084"));
     await rendered();
     assert((await $("boundary").innerText()).includes(report.complete.notes.dashes+" 条只少了"));
@@ -67,7 +93,7 @@ try{
     assert.equal(await $("notes").locator("tbody tr").count(),1);
     assert.match(await $("notes").innerText(),/0016.*逐字对齐（沿用原框）.*少覆盖/);
     await rendered();
-    await page.locator("nav a[href='#transfer']").click();
+    await $("set").selectOption("transfer");
     const total=report.transfer.lift.right.primary.count.toLocaleString("en-US");
     await page.waitForFunction(n=>document.getElementById("scope").innerText.includes(n+" 条"),total);
     assert.equal(await $("mode").inputValue(),"geometry");
@@ -82,7 +108,7 @@ try{
     await rendered();
     await $("set").selectOption("joined");
     await page.waitForFunction(()=>document.getElementById("scope").textContent.startsWith("276 条"));
-    assert.match(await $("numbers").innerText(),/38 \/ 276/);
+    assert.match(await $("numbers").innerText(),/41 \/ 276/);
     await rendered();
     await $("set").selectOption("older");
     await page.waitForFunction(()=>document.getElementById("scope").innerText.includes("2,553"));
@@ -133,7 +159,12 @@ try{
           await page.evaluate(hash=>{location.hash=hash},group+"/"+m);
           await page.waitForFunction(m=>document.getElementById("mode").value===m,m);
           await rendered();
-          assert((await $("notes").locator("tbody tr").count())>0,group+" "+m);
+          if(await $("paper").isEnabled()){
+            assert((await $("notes").locator("tbody tr").count())>0,group+" "+m);
+          }else{
+            assert.equal(await $("notes").locator("tbody tr").count(),0);
+            assert(await $("empty").isVisible());
+          }
           if(group!=="breaks"){
             const n=report[group].lift.right.primary.count.toLocaleString("en-US");
             assert((await $("scope").innerText()).includes(n+" 条"),group+" "+m);

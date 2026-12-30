@@ -20,10 +20,10 @@
   <h1>高亮迁到新版后，<wbr>位置还对吗？</h1>
   <p class="intro">用公开论文的两个版本模拟读者划线。重新打开导出的 PDF，逐字检查页码和高亮范围。<br class="wide">位置对了，引文的意思也可能变，改写过的段落单独统计。</p>
   <nav aria-label="选择实验">
-    <a href="#independent">复验</a>
+    <a href="#combined">总览</a>
+    <a href="#next">新论文</a>
     <a href="#breaks">九处断词</a>
-    <a href="#complete">前 270 对</a>
-    <a href="#transfer">边界复验</a>
+    <a href="#ink">公式与词</a>
     <a href="#checks">反例</a>
   </nav>
   <div class="controls">
@@ -31,6 +31,8 @@
     <label>对照方式<select id="mode" aria-label="对照方式">
       <option value="gamma">自动写入与 Gamma 默认导出</option>
       <option value="base">页渡自动写入与申报时对比</option>
+      <option value="update">页渡本轮与上轮对比</option>
+      <option value="amendment">页渡本轮与公式试验版对比</option>
       <option value="order">页渡调整首选位置前后</option>
       <option value="geometry">页渡调整高亮边界前后</option>
       <option value="forced">两款工具均接受全部首选位置</option>
@@ -38,6 +40,7 @@
       <option value="plain">自动写入与 Gamma 无提醒项</option>
       <option value="earlier">断词初版与申报时对比</option>
       <option value="priorAll">页渡与申报时均接受全部首选</option>
+      <option value="archive">页渡上轮与申报时对比</option>
     </select></label>
   </div>
   <p id="about" class="caption"></p>
@@ -75,7 +78,8 @@
 </main>
 <footer>
   <p>每次切换均在浏览器里用 MoonBit 重新统计。页面只含匿名结果、校验值和九处断词示例，无需上传文件。模拟批注不能代表真实用户的习惯或阅读耗时。</p>
-  <div><a href="https://github.com/ElephantLikeCode/PageFerry/blob/main/docs/folio/geometry.zh.md">研究方法与限制 ↗</a>
+  <div><a href="https://github.com/ElephantLikeCode/PageFerry/blob/main/docs/folio/ink.zh.md">研究方法与限制 ↗</a>
+    <a href="https://github.com/ElephantLikeCode/PageFerry/blob/main/docs/folio/ink.json">本轮记录 ↗</a>
     <a href="https://github.com/ElephantLikeCode/PageFerry/blob/main/docs/folio/reflow.json">首批记录 ↗</a>
     <a href="https://github.com/ElephantLikeCode/PageFerry/blob/main/docs/folio/followup.json">补充记录 ↗</a>
     <a href="https://github.com/ElephantLikeCode/PageFerry/blob/main/docs/folio/geometry.json">边界记录 ↗</a>

@@ -10,7 +10,7 @@ export function hyphenPapers(papers,name){
     if(!index.length)continue;
     const item={key:p.key,set:p.set,index};
     for(const [field,s]of Object.entries(p)){
-      if(field==="kinds"||/^(?:base|final|rank|lift|reader|gamma)(?:Plain|Top|All)?$/.test(field)){
+      if(field==="kinds"||/^(?:base|final|rank|lift|reader|gamma|anchor|draft)(?:Plain|Top|All)?$/.test(field)){
         item[field]=index.map(i=>s[i]).join("");
       }
     }
@@ -19,7 +19,32 @@ export function hyphenPapers(papers,name){
       if(p[key])item[key]=p[key].map(map).filter(n=>n>0);
     }
     if(p.moved)item.moved=p.moved.map(([n,v])=>[map(n),v]).filter(([n])=>n>0);
+    if(p.effect)item.effect=p.effect.map(([n,v])=>[map(n),v]).filter(([n])=>n>0);
     output.push(item);
   }
   return output;
+}
+
+// Typesetting challenges use the original paper again with new marks.
+// The U-only witness string is indexed differently from placement results.
+export const inkArms={raised:"R",kept:"K",scale:"S",inside:"I"};
+export function inkPapers(papers,name){
+  if(!Object.hasOwn(inkArms,name))throw Error("Unknown typesetting stratum");
+  const out=[];
+  for(const p of papers){
+    const index=Array.from(p.strata,(_,i)=>i).filter(i=>p.strata[i]===inkArms[name]);
+    if(!index.length)continue;
+    const item={key:p.key,parent:p.parent,set:p.set,index};
+    for(const [field,s]of Object.entries(p)){
+      if(field==="kinds"||field==="strata"||/^(?:lift|draft|anchor|gamma)(?:Plain|Top|All)?$/.test(field)){
+        item[field]=index.map(i=>s[i]).join("");
+      }
+    }
+    const unknown=Array.from(p.kinds,(_,i)=>i).filter(i=>p.kinds[i]==="U");
+    const slots=unknown.map((_,j)=>j).filter(j=>index.includes(unknown[j]));
+    item.witness=Object.fromEntries(Object.entries(p.witness).map(([key,v])=>[key,slots.map(i=>v[i]).join("")]));
+    if(p.effect)item.effect=p.effect.map(([n,v])=>[index.indexOf(n-1)+1,v]).filter(([n])=>n>0);
+    out.push(item);
+  }
+  return out;
 }

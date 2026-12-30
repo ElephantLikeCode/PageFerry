@@ -11,12 +11,14 @@ const dir = process.env.PF_LAB;
 assert(dir && path.isAbsolute(dir), "Set PF_LAB to an absolute experiment directory.");
 const args = process.argv.slice(2);
 const pdf = args.includes("--pdf");
-const reflow = args.includes("--reflow");
-const names = args.filter(s => s !== "--pdf" && s !== "--reflow");
+const ink = args.includes("--ink");
+const reflow = ink || args.includes("--reflow");
+const names = args.filter(s => !["--pdf","--reflow","--ink"].includes(s));
 assert(names.length <= 1);
-const method = names[0] ?? (reflow ? "pflift" : "pfreadback");
+const method = names[0] ?? (ink ? "pfanchor8" : reflow ? "pflift" : "pfreadback");
 const jobs = [];
 const profiles = new Map(reflow ? [
+  ...(ink ? [["pfanchor7","draft"],["pfanchor8","anchor"]] : []),
   ["pfreadback", "base"], ["pfpara", "reader"], ["pfleaf", "final"], ["pfrank","rank"], ["pflift","lift"], ["gamma", "gamma"],
 ] : [
   ["pfreadback", "reader"], ["pfproofread", "interim"],
@@ -24,9 +26,10 @@ const profiles = new Map(reflow ? [
 ]);
 const profile = profiles.get(method);
 assert(profile, "Choose a method from " + [...profiles.keys()].join(", "));
-const packet = reflow ? (await import("./folio-transfer.mjs")).data :
+const packet = ink ? (await import("./folio-ink.mjs")).data :
+  reflow ? (await import("./folio-transfer.mjs")).data :
   JSON.parse(fs.readFileSync(new URL("../docs/folio/marks.json", import.meta.url), "utf8"));
-assert.equal(packet.format, reflow ? "pageferry-transfer-1" : "pageferry-recount-1");
+assert.equal(packet.format, ink ? "pageferry-ink-1" : reflow ? "pageferry-transfer-1" : "pageferry-recount-1");
 const papers = new Map(packet.papers.map(p => [p.key, p]));
 assert.equal(papers.size, packet.papers.length);
 const sha = data => createHash("sha256").update(data).digest("hex");
@@ -42,7 +45,7 @@ const choices = controls ? manifest : recovery ? manifest.pairs : manifest.choic
 
 let runs = 0, marks = 0, skipped = 0, fragments = 0, unavailable = 0, unavailableMarks = 0;
 for (const [key, choice] of Object.entries(choices)) {
-  assert.match(key, /^(?:f[abcdefghijkl]\d{2}|p[cdelxyz]\d{3})$/);
+  assert.match(key, /^(?:f[abcdefghijklmnop]\d{2}|p[cdelmxyz]\d{3})$/);
   const p = papers.get(key);
   const prep = controls ? choice : read("prepared", key + ".json");
   if (reflow && !p && Object.hasOwn(packet.excluded, key)) {
