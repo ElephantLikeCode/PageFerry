@@ -117,6 +117,8 @@ function showFolioEvidence(container){
     r&&originalCandidate(r)&&["retained_hyphen","symbol_boundary","parallel_quote"].includes(r.reason)?folioEvidence(r):
     r&&pageNumberClue(r)?
     "两版各有连续三页的首行数字与页码一致。请核对下划线处的上下文。":
+    reading==="lines"?
+    "两页都有原句。第一处连同附近的换行也与旧版相同，请核对它属于哪段文字。":
     reading==="edge"?
     "第一处保留原选区，另一处会连同行末的连接号一起选中。请按引用范围选择。":
     reading==="flanks"?
@@ -130,9 +132,11 @@ function showFolioEvidence(container){
     (r.changedHeading?"断行位置变了，附近标题也有改动。请核对标题。":
      r.status==="same"?"两版都有完整拼写，已核对选区及前后文。":
      "断行位置变了。请结合前后文确认这处选区。") : folioEvidence(r);
-  if(!msg)return;
+  const grouped=pageReviewLink(r);
+  if(!msg&&!grouped)return;
   const p=document.createElement("p");
-  p.className="folioNote";p.textContent=msg;
+  p.className="folioNote";p.textContent=msg||(grouped?"请核对下面的页首或标题变化。":"");
+  if(grouped)p.append("　",grouped);
   if(other>=0){
     const here=chosen(r).page+1,there=r.choices[other].to.page+1;
     const link=document.createElement("button");

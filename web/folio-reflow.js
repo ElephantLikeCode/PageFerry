@@ -5,6 +5,7 @@ const wrapBooks=new WeakMap();
 const suggestionBooks=new WeakMap();
 const relatedBooks=new WeakMap();
 const offsetBooks=new WeakMap();
+const islandBooks=new WeakMap();
 function wrapBook(book,cache){
   let entry=cache.get(book);
   if(!entry){
@@ -80,6 +81,24 @@ function wrapOwner(a,x,b,y){
   const label=wrapSection(a,x);
   return !!label&&label===wrapSection(b,y);
 }
+// The oldest line in the look-back window may be a running number,
+// caption or prose before this section. Require an unambiguous numbered
+// heading as the most recent signal in both documents and verify the
+// entire passage from the heading. A different first line, a competing
+// candidate or a linked outline blocks this path.
+const titleBooks=new WeakMap();
+function withinTitle(a,x,b,y){
+  if(x.page!==y.page||ownerAt(a,x)||ownerAt(b,y))return false;
+  const p=a.pages[x.page],q=b.pages[y.page];
+  const title=nearSection(a,x)[0];
+  if(!title||title!==nearSection(b,y)[0]||
+     !/^[1-9]\d?(?:\.\d+){0,3}\.? [A-Z][A-Za-z ,()–-]{14,80}$/u.test(title)||
+     !pageLabel(p,0)||pageLabel(p,0)!==pageLabel(q,0)||!equalView(p,q)||
+     uncertainAt(p,{start:0,end:Math.min(p.text.length,x.end+128)})||
+     uncertainAt(q,{start:0,end:Math.min(q.text.length,y.end+128)}))return false;
+  return citation.sameTitleRun(wrapPage(a,x.page,titleBooks),x.start,x.end,
+    wrapPage(b,y.page,titleBooks),y.start,y.end,title);
+}
 function wrapAlert(a,row,b,y){
   return headingConflict(a,row.from,b,y)||editionHazard(a,row,b,y)||structuredChange(a,row,b,y);
 }
@@ -92,10 +111,14 @@ async function wrapEvidence(a,row,b,y,reviewOnly=false){
      row.sameQuadKey||row.transformedQuad||
      uncertainAt(p,{start:Math.max(0,x.start-144),end:Math.min(p.text.length,x.end+144)})||
      uncertainAt(q,{start:Math.max(0,y.start-144),end:Math.min(q.text.length,y.end+144)})||
-     (!nearbyDash(p,x)&&!nearbyDash(q,y))||!wrapOwner(a,x,b,y)||
+     (!nearbyDash(p,x)&&!nearbyDash(q,y))||
      (!reviewOnly&&wrapAlert(a,row,b,y)))return 0;
+  const byTitle=!wrapOwner(a,x,b,y);
+  if(byTitle&&(reviewOnly||row.choices.length!==1||!withinTitle(a,x,b,y)))return 0;
   const g=await a.grid(x.page),h=await b.grid(y.page);
   if(!a.core.reversible(g,x.start,x.end)||!b.core.reversible(h,y.start,y.end))return 0;
+  if(byTitle)return citation.compareWrap(wrapPage(a,x.page,titleBooks),x.start,x.end,
+    wrapPage(b,y.page,titleBooks),y.start,y.end,g,h)===2?2:0;
   const proof=citation.compareWrap(wrapPage(a,x.page),x.start,x.end,
     wrapPage(b,y.page),y.start,y.end,g,h);
   if(!reviewOnly&&proof!==2&&x.page===y.page&&row.choices.length===1&&
@@ -184,19 +207,28 @@ async function suggestPassage(a,row,b){
     row.risks.includes("revision")&&row.risks.every(k=>["scope","revision"].includes(k));
   if(!(lost||revised)||row.choices.length>4||!wrapSource(a,row,b))return;
   const x=row.from,p=a.pages[x.page];
-  const u=wrapPage(a,x.page,suggestionBooks);
-  const page=citation.suggestWrapPage(u,x.start,x.end,wrapBook(b,suggestionBooks).spelling);
+  let cache=suggestionBooks,fit=citation.suggestWrap;
+  let u=wrapPage(a,x.page,cache);
+  let page=citation.suggestWrapPage(u,x.start,x.end,wrapBook(b,cache).spelling);
+  // For a long missing quote only, allow one space *outside* the
+  // highlighted passage to change. Keep this search on its own budget.
+  if(page<0&&lost&&x.end-x.start>=56){
+    cache=islandBooks;
+    u=wrapPage(a,x.page,cache);
+    page=citation.islandPage(u,x.start,x.end,wrapBook(b,cache).spelling);
+    fit=citation.fitIsland;
+  }
   if(page<0||b.inkStamps.has(page))return;
   const q=b.pages[page];
   if(!q?.offsets||q.rotation||q.dynamic)return;
-  const v=wrapPage(b,page,suggestionBooks);
-  const [start,end]=citation.suggestWrap(u,x.start,x.end,v);
+  const v=wrapPage(b,page,cache);
+  const [start,end]=fit(u,x.start,x.end,v);
   if(start==null)return;
   const to={page,start,end};
   if(!validTarget(b,row,to)||uncertainAt(q,to)||
      !nearbyDash(p,x)&&!nearbyDash(q,to)||
      row.choices[0]&&spanKey(row.choices[0].to)===spanKey(to))return;
-  const [i,j]=citation.suggestWrap(v,start,end,u);
+  const [i,j]=fit(v,start,end,u);
   if(i!==x.start||j!==x.end||
      !a.core.reversible(await a.grid(x.page),i,j)||
      !b.core.reversible(await b.grid(page),start,end))return;

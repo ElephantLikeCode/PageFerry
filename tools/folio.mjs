@@ -3,6 +3,7 @@
 import {gzipSync} from "node:zlib";
 import {spawnSync} from "node:child_process";
 import {tidePaper} from "./folio-paper.mjs";
+import {registerExample} from "./folio-register.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import {fileURLToPath} from "node:url";
@@ -11,7 +12,7 @@ import assert from "node:assert/strict";
 const root=fileURLToPath(new URL("../",import.meta.url));
 const sha=v=>createHash("sha256").update(v).digest("hex");
 const read=f=>fs.readFileSync(path.join(root,f),"utf8").replace(/\r\n/g,"\n");
-const js=["folio","folio-guards","folio-edges","folio-reprint","folio-lines","folio-reflow","folio-targets","folio-running","folio-copies"].map(f=>read("web/"+f+".js")).join("\n");
+const js=["folio","folio-guards","folio-edges","folio-reprint","folio-lines","folio-reflow","folio-targets","folio-running","folio-copies","folio-group","folio-lineage"].map(f=>read("web/"+f+".js")).join("\n");
 const bridge=read("_build/js/release/build/bridge/folio/folio.js");
 assert(bridge.includes("pageSeries")&&bridge.includes("concordance")&&!bridge.includes("</script")&&!js.includes("</script"));
 const encoded=gzipSync(bridge,{level:9}).toString("base64");
@@ -97,7 +98,7 @@ for(const [dir,src,pin] of [
   const invalid='Error("这段文字的坐标无效，请改选清楚的文字。")';
   one(invalid,'Object.assign('+invalid+',{code:"folio_invalid_quad"})');
   const fields="  await findEditedFields(a,b,rows,signal);";
-  one(fields,fields+"\n  await checkPrintableTargets(b,rows,signal);\n  await orderForReading(a,rows,b,signal);");
+  one(fields,fields+"\n  await checkPrintableTargets(b,rows,signal);\n  await orderForReading(a,rows,b,signal);\n  await oldLineEndings(a,b,rows,signal);\n  await commonReviews(a,b,rows,signal);");
   const begin=s.indexOf("const DATA = {"),end=s.indexOf("  return {a,b,rows,names};",begin);
   assert(begin>0&&end>begin);
   engines.push(sha(s.slice(begin,end)));
@@ -118,7 +119,7 @@ for(const [dir,src,pin] of [
     const audit=read("_build/js/release/build/bridge/inspection/inspection.js");
     assert(audit.includes("newInspection")&&!audit.includes("</script"));
     const inspector=read("web/folio-inspect.js").replace("__INSPECTION_GZIP__",gzipSync(audit,{level:9}).toString("base64"));
-    const ui=[read("web/folio-numbers.js"),read("web/folio-ui.js"),inspector].join("\n");
+    const ui=[read("web/folio-numbers.js"),read("web/folio-ui.js"),read("web/folio-shared.js"),inspector].join("\n");
     const retract='<button class="textLink" id="retractAuto"';
     one(retract,'<button class="textLink" id="sampleCheck" hidden>随机抽样</button>'+retract);
     one('  hide("retractAuto",!auto||!preview);','  sampleButton(preview,rows);\n  hide("retractAuto",!auto||!preview);');
@@ -127,6 +128,22 @@ for(const [dir,src,pin] of [
     one(s.slice(left,right),plate);
     const proofs=await Promise.all([false,true].map(tidePaper));
     const source=proofs.map(x=>x.toString("base64"));
+    const register=await Promise.all([false,true].map(registerExample));
+    const sources=register.map(x=>x.toString("base64"));
+    const target='listen("batchDemo",async()=>{';
+    one(target,[
+      'async function openPageExample(){',
+      '  if(readingOnly||abort||project||files.A||files.B||$("demo").disabled)return;',
+      '  $("demo").disabled=true;',
+      '  try{',
+      '    const [a,b]='+JSON.stringify(sources)+'.map((s,i)=>new File([from64(s)],i?"码头调查 · 南站.pdf":"码头调查 · 北站.pdf",{type:"application/pdf"}));',
+      '    await begin(a,b,true);',
+      '  }catch(e){formError(reportError(e))}finally{$("demo").disabled=false}',
+      '}',
+      'if(location.hash==="#together")window.addEventListener("load",openPageExample,{once:true});',
+      'window.addEventListener("hashchange",()=>{if(location.hash==="#together")openPageExample()});',
+      target
+    ].join("\n"));
     const button='listen("batchDemo",async()=>{';
     one(button,[
       'listen("paperDemo",async()=>{',
@@ -179,7 +196,7 @@ for(const [dir,src,pin] of [
       '  if(contextualRow(r)!==r)return "下划线内是选区，旁边的文字仅供核对。";',
       '  if(originalCandidate(r)&&r.status==="same"&&["split_witness","family_witness"].includes(reason))return "在“整页”里查看高亮是否覆盖原词。";'
     ].join("\n"));
-    one('const type=c.evidence==="edited_box"', 'const type=c.readingChoice==="edge"?"原范围":c.readingChoice==="flanks"?"两侧相符":c.evidence==="edited_box"');
+    one('const type=c.evidence==="edited_box"', 'const type=c.readingChoice==="lines"?"分行相同":c.readingChoice==="edge"?"原范围":c.readingChoice==="flanks"?"两侧相符":c.evidence==="edited_box"');
     one('function annotatedDiff(r){','function annotatedDiff(r,reading=false){\n  const sourceRow=r;r=reading?quotationReading(r):contextualRow(r);');
     one('const [was,now,signals]=annotatedDiff(row);\n  const explanation=',
         'const [was,now,signals]=annotatedDiff(row,true);\n  const explanation=');
@@ -205,6 +222,9 @@ for(const [dir,src,pin] of [
     one('shown.slice(start,start+perPage).map(({r,group})=>','shown.slice(start,start+perPage).map(({r,group,clue,words})=>');
     one("'+compareExcerpt(r)+'","'+(current==='wrap'?'<span class=\"indexBreak\" dir=\"ltr\">'+esc(words[0])+' → '+esc(words[1])+'</span>':clue&&current===clue.kind?'<span class=\"indexCue\">'+esc(clue.text)+'</span>':'')+compareExcerpt(r)+'");
     one('c.evidence==="field"?"前后文有变"','c.evidence==="field"?"有改动"');
+  }
+  if(dir==="qa"){
+    one("window.testing={typeTitleLines","window.testing={reviewTogether,typeTitleLines");
   }
   // All the local scripts share a single module scope. Catch duplicate
   // declarations and other syntax errors before replacing either file.

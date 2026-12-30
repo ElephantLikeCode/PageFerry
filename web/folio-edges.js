@@ -236,7 +236,7 @@ async function keepTranslatedEdges(a,b,rows,signal){
 // match and the normal batch checks. The rest of the line is unmodified.
 async function keepFinalOperators(a,b,rows,signal){
   const large=t=>t&&"∑∏∐⋂⋃⋀⋁⨀⨁⨂⨄⨆∫∬∭∮".includes(t);
-  let budget=2800000,paint=24;
+  let budget=2800000,paint=24,overlays=4;
   for(const row of rows){
     const x=row.from,y=chosen(row);
     if(!x||!y||!row.batch||!row.preselect||row.chosen!==0||row.choices.length!==1||
@@ -260,10 +260,12 @@ async function keepFinalOperators(a,b,rows,signal){
     budget-=cost;
     signal?.throwIfAborted();
     const g=await a.grid(x.page),h=await b.grid(y.page);
-    if(Math.abs(g[x.start*8]-row.quad[0])*p.unit>0.06)continue;
+    const composite=Math.abs(g[x.start*8]-row.quad[0])*p.unit>0.06;
+    if(composite&&(!included||!citation.accentedOrigin(g,h,x.start,y.start,
+      p.text.slice(x.start,x.start+2),q.text.slice(y.start,y.start+2),row.quad[0],p.unit)))continue;
     const saved=new Float64Array(row.quad);
-    if(!paint||Math.abs(g[i*8+2]-row.quad[2])*p.unit>0.035)continue;
-    paint--;
+    if(!(composite?overlays:paint)||Math.abs(g[i*8+2]-row.quad[2])*p.unit>0.035)continue;
+    if(composite)overlays--;else paint--;
     let oldInk,newInk;
     try{
       oldInk=await printedOperator(a,x.page,g,i,signal);

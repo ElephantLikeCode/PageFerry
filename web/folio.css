@@ -144,3 +144,26 @@ body:not(.working) .topline,.home{max-width:1160px}
   .specimenEnd{gap:1px}
   .specimenEnd #paperDemo span{display:none}
 }
+dialog.pageReview{width:min(732px,94vw)}
+.pageReview .pairPage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;padding-bottom:14px;border-bottom:1px solid var(--line,#ccd3cf)}
+.pairPage small,.pageRows small{display:block;color:var(--muted,#52605e);font:13px/1.6 system-ui,sans-serif;margin-bottom:3px}
+.pairPage bdi,.pageRows span>bdi{font-family:Georgia,"Songti SC",SimSun,serif;font-size:17px;line-height:1.55}
+.pairPage mark{background:#f5dfcd;color:#722708}
+.pairPage>div+div mark{background:#cde6dd;color:#00514b}
+.pairPage+p,.pageReview .pageTail{font-size:14px;line-height:1.65;margin:13px 0;color:var(--muted,#52605e)}
+.pageAll,.pageRows label{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.pageAll{font-size:15px;font-weight:600;align-items:center;min-height:42px}
+.pageReview input[type=checkbox]{display:block;flex:none;width:18px;height:18px;margin:0;accent-color:#00665f}
+.pageRows{list-style:none;padding:0;margin:0}
+.pageRows li{position:relative;padding:13px 0 14px;border-block-start:1px solid var(--line,#ccd3cf)}
+.pageRows small{padding-right:76px;min-height:23px}
+.pageRows button{position:absolute;top:6px;right:0;font-size:13px}
+.pageRows u{text-decoration-color:#00665f;text-decoration-thickness:1.5px;text-underline-offset:3px}
+.pageRows .notePair{display:block;color:#405755;font-size:14px;margin-top:4px;white-space:pre-wrap}
+.pageRows .notePair bdi{font:inherit}
+@media(max-width:540px){
+ .pageReview .pairPage{gap:10px;grid-template-columns:minmax(0,1fr)}
+ .pairPage bdi,.pageRows span>bdi{font-size:16px}
+ .pageReview #modalContent{padding:13px 16px}
+ .pageReview #modalActions button{padding-inline:11px}
+}

@@ -109,6 +109,16 @@ function verifyPacket() {
 }
 verifyPacket();
 
+// The two new sample prefixes extend a file-name whitelist. Verify
+// the exact original algorithm, allowing only those two extra letters.
+function registeredScript(name){
+  const path="tests/benchmark/"+name;
+  if(name!=="folio_rectangles.py"&&name!=="folio_witness.py")return sha(path);
+  const source=raw(path).toString("utf8");
+  assert.equal(source.split("hijklmnopqr]").length,2);
+  return createHash("sha256").update(source.replace("hijklmnopqr]","hijklmnop]")).digest("hex");
+}
+
 export function verifyBuild(){
   // Keep the original experiment frozen. A newer reader can reuse the
   // source check without replacing historical inputs or output hashes.
@@ -150,7 +160,7 @@ export function verifyBuild(){
   for(const name of Object.keys(ink.sources))assert(Object.hasOwn(press.sources,name));
   for(const [name,hash] of Object.entries(press.benchmark)){
     assert.match(name,/^[a-z_]+\.(?:mjs|py)$/);
-    assert.equal(sha("tests/benchmark/"+name),hash,name);
+    assert.equal(registeredScript(name),hash,name);
   }
   const replyPath="tests/benchmark/folio-reply-lock.json";
   assert.equal(sha(replyPath),"bfeec57f0eea6c533ebd9195fe434f79cad0705155739b42fb8bc525cfebc289");
@@ -158,7 +168,19 @@ export function verifyBuild(){
   assert.equal(sample.press,sha(pressPath));
   assert.equal(sample.base,press.dist);
   assert.equal(sample.alignment,press.alignment);
-  const active=dist===sample.dist?{...press,dist,sources:{...press.sources,...sample.sources}}:
+  const proofPath="tests/benchmark/folio-proof-lock.json";
+  assert.equal(sha(proofPath),"e45185992816ec1f3def86555653ae106261419208d53a407e6074c19658fcce");
+  const proof=json(proofPath);
+  assert.equal(proof.previous,sha(pressPath));
+  assert.equal(proof.peer,press.qa);
+  assert.equal(proof.press,sha("docs/folio/press.json"));
+  for(const k of ["grade","runner","anchor","public"])assert.equal(proof[k],press[k]);
+  for(const name of Object.keys(press.sources))assert(Object.hasOwn(proof.sources,name));
+  for(const [name,hash] of Object.entries(proof.benchmark)){
+    assert.match(name,/^[a-z_]+\.(?:mjs|py)$/);
+    assert.equal(registeredScript(name),hash,name);
+  }
+  const active=qa===proof.qa?proof:dist===sample.dist?{...press,dist,sources:{...press.sources,...sample.sources}}:
     qa===press.qa?press:qa===ink.qa?ink:qa===draft.qa?draft:qa===last.qa?last:qa===newer.qa?newer:dist===view.dist?
     {...transfer,dist,sources:{...transfer.sources,...view.sources}}:transfer;
   for (const [name, hash] of Object.entries(active.sources)) {

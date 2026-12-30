@@ -12,11 +12,16 @@ const file=path=>new URL(path,root);
 const sha=v=>createHash("sha256").update(v).digest("hex");
 const base=file("tests/benchmark/folio-press-lock.json");
 assert.equal(sha(fs.readFileSync(base)),"2e46afa1faf0adbb9333cd1ff8f98f80e56349d5523823fcb2f9e485739abba4");
-const registered=JSON.parse(fs.readFileSync(base,"utf8"));
+const previous=JSON.parse(fs.readFileSync(base,"utf8"));
+const current={
+  dist:"8419431684cfccce15ffd0f03eb6f1554423b3724b5ccd1ed957ab6a6bf60e64",
+  alignment:"610bbb8b5f5d9724c39852325c0ea9369f5c6a044fba037f5e1baaed0f4093e0"
+};
 const reader=file("dist/PageFerry-Folio.html");
 const source=fs.readFileSync(reader,"utf8");
 assert.equal(fs.realpathSync(reader),fileURLToPath(reader));
 const original=sha(source);
+const registered=original===previous.dist||original==="d2e5b6d189445671088ebd3804a6266dc829477fbd27aca702a31167bf47d332"?previous:current;
 function verify(text) {
   const i=text.indexOf("const DATA = {"),j=text.indexOf("  return {a,b,rows,names};",i);
   assert(i>0&&j>i&&!text.includes("window.testing"));
