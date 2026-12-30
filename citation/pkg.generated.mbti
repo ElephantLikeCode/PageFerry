@@ -100,6 +100,10 @@ pub struct AbstractSite {
   heading : String
 }
 
+type CounterRun
+pub fn CounterRun::explains_difference(Self, FixedArray[String], Self, FixedArray[String]) -> Bool
+pub fn CounterRun::from_pages(Int32, PageCounter, PageCounter, PageCounter) -> Self?
+
 #derive(Eq, @debug.Debug, @json.ToJson)
 pub(all) enum Cue {
   Negation
@@ -249,6 +253,8 @@ pub(all) enum Occurrence {
   Unverified
 }
 
+type PageCounter
+
 type PageSeries
 pub fn PageSeries::append(Self, Int32, String, FixedArray[Int32], FixedArray[Double], FixedArray[Double], Double) -> Bool
 pub fn PageSeries::append_at_foot(Self, Int32, Int32, PrintedPage, FixedArray[Double], FixedArray[Double], Double) -> Bool
@@ -292,7 +298,9 @@ pub(all) enum PrintPlan {
 type PrintedPage
 pub fn PrintedPage::edge(Self, Int32) -> Bool
 pub fn PrintedPage::from_layout(String, String, FixedArray[Int32], FixedArray[Int32]) -> Self?
+pub fn PrintedPage::page_counter(Self, Int32, Int32, FixedArray[Double], FixedArray[Double], Double) -> PageCounter?
 pub fn PrintedPage::passage(Self, Int32, Int32) -> Passage?
+pub fn PrintedPage::same_display_titles(Self, Int32, Self, Int32, FixedArray[Double], FixedArray[Double]) -> Bool
 pub fn PrintedPage::selection(Self, Int32, Int32) -> String?
 
 #derive(Eq, @debug.Debug)
@@ -333,6 +341,7 @@ pub fn ReflowPage::display_frame(Self, Int32, Int32, Self, Int32, Int32) -> Bool
 pub fn ReflowPage::family_wrap(Self, Int32, Int32, Self, Int32, Int32, FixedArray[Double], FixedArray[Double]) -> Bool
 pub fn ReflowPage::fit_island(Self, Int32, Int32, Self) -> (Int32, Int32)?
 pub fn ReflowPage::island_page(Self, Int32, Int32, SpellingBook) -> Int32?
+pub fn ReflowPage::literal_compound(Self, Int32, Int32, Self, Int32, Int32, FixedArray[Double], FixedArray[Double]) -> Bool
 pub fn ReflowPage::nearby_change(Self, Int32, Int32, Self, Int32, Int32) -> (Int32, Int32, Int32, Int32)?
 pub fn ReflowPage::offset_wrap(Self, Int32, Int32, Self, Int32, Int32, FixedArray[Double], FixedArray[Double]) -> Bool
 pub fn ReflowPage::paired_margins(Self, Int32, Int32, Self, Int32, Int32, FixedArray[Double], FixedArray[Double]) -> Bool
@@ -344,6 +353,7 @@ pub fn ReflowPage::suggest(Self, Int32, Int32, Self) -> (Int32, Int32)?
 pub fn ReflowPage::suggest_page(Self, Int32, Int32, SpellingBook) -> Int32?
 pub fn ReflowPage::supported_quotation(Self, Int32, Int32, Self, Int32, Int32) -> Bool
 pub fn ReflowPage::unchanged_interval(Self, Int32, Int32, Self, Int32, Int32, FixedArray[Double], FixedArray[Double]) -> Bool
+pub fn ReflowPage::whole_compound(Self, Int32, Int32, Self, Int32, Int32, FixedArray[Double], FixedArray[Double]) -> Bool
 
 type RunningHeads
 pub fn RunningHeads::append(Self, Int32, PrintedPage, FixedArray[Double], FixedArray[Double], Double) -> Bool
