@@ -1,6 +1,6 @@
 # 一条高亮里，两种横线
 
-[在网页中对照两座栈桥](https://pageferry.100elephants.top/#piers)　[试用说明](README.md)　[最初的九条](revisions.zh.md)　[MoonBit 接口](../../proofread/README.md)
+[在网页中对照两座栈桥](https://pageferry.100elephants.top/#piers)　[试用说明](README.md)　[最初的九条](revisions.zh.md)　[MoonBit 接口](../../proofread/README.md)　[只划一个词的测试](terms.zh.md)
 
 旧稿写的是 *long-term drift in the tide gauge after recalibration*。笔记只提到东栈桥。新版有两处看似相同的文字。
 

@@ -37,6 +37,47 @@ def readers():
     return [("pfreader13", base), ("pfterm01", dest)]
 
 
+def reference(task):
+    """Use the same offline service and adapter as the other paper batches."""
+    from folio_compare import trial
+    import gamma_local
+    from gamma_review import Client
+    assert __debug__ and not OUT.is_relative_to(ROOT)
+    assert gamma_local.SERVER == "http://127.0.0.1:19041"
+    ready = (OUT / "ready.json").read_bytes()
+    assert sha(ready) == READY[task]
+    client, used = None, 0
+    for key, item in json.loads(ready)["records"].items():
+        folder = OUT / "pairs" / key
+        data = (folder / "lock.json").read_bytes()
+        lock = json.loads(data)
+        assert sha(data) == item["lock"] and lock["personal"] is False
+        paths = [folder / f for f in ("old.pdf", "new.pdf")]
+        assert [sha(p.read_bytes()) for p in paths] == lock["input_sha256"]
+        dest = OUT / "outputs" / "gamma" / key
+        report = dest / "run.json"
+        assert dest.resolve() == dest
+        if report.exists():
+            row = json.loads(report.read_bytes())
+            assert row["ok"] and row["input_sha256"] == lock["input_sha256"]
+            assert row["tool"] == "gamma" and row["key"] == key
+            assert all(sha((dest / name).read_bytes()) == h for name, h in row["out"].items())
+            continue
+        size = sum(p.stat().st_size for p in paths)
+        assert 0 < size <= 75_000_000
+        if client is None or used + size > 75_000_000:
+            client = Client()
+            used = 0
+        used += size
+        dest.mkdir(parents=True, exist_ok=True)
+        assert not list(dest.iterdir()), "Preserve unfinished exports in a separate directory"
+        trial("gamma", paths, dest, client)
+        files = {p.name: sha(p.read_bytes()) for p in dest.iterdir()}
+        pin(report, dict(ok=True, tool="gamma", key=key, dataset=task,
+                         input_sha256=lock["input_sha256"], out=files))
+        print(task, key, "gamma", sorted(files), flush=True)
+
+
 def run(task, builds):
     raw = (OUT / "ready.json").read_bytes()
     assert sha(raw) == READY[task]
@@ -69,8 +110,13 @@ def run(task, builds):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--run", choices=list(READY))
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--run", choices=list(READY))
+    group.add_argument("--gamma", choices=list(READY), help="use local Gamma 0.5.7 only")
     args = parser.parse_args()
+    if args.gamma:
+        reference(args.gamma)
+        raise SystemExit(0)
     builds = readers()
     for name, path in builds:
         print(name, sha(path.read_bytes()))
