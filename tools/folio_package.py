@@ -246,6 +246,10 @@ def pack():
     reader = folio_lens.guarded(reader)
     if digest(reader) != "fb421f5cbee696193ffc1c978e55873ce714b9a848cdce283f86d44ac24ca460":
         raise ValueError("Recheck the comparison of the two rendered PDF excerpts")
+    import folio_origins_ui
+    reader = folio_origins_ui.guarded(reader)
+    if digest(reader) != "e918592cea71053222336c3205940a6faf0ab231852f70fb37e774c88a26524e":
+        raise ValueError("Recheck the source and measurement comparisons")
     print(digest(reader), " index.html")
     files["PageFerry-Folio.html"] = reader
     for name, source in NOTICES.items():
