@@ -20,6 +20,8 @@ pub fn new_study() -> Study
 
 pub fn pack_rows(String, String, String) -> String
 
+pub fn source_report(String, String) -> String
+
 pub fn summary(Study) -> String
 
 // Errors
