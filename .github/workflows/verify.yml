@@ -62,3 +62,4 @@ jobs:
           python3 tests/benchmark/folio_origins.py
           python3 tests/benchmark/folio_liststudy.py
           python3 tests/benchmark/folio_rolestudy.py
+          python3 tests/benchmark/folio_chapterstudy.py
