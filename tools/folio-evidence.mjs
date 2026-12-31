@@ -38,8 +38,44 @@ const book=JSON.parse(register);
 assert.equal(book.format,"pageferry-print-1");
 const printData=JSON.stringify(Object.fromEntries(["meetings","journal","sky","shelf"].map(k=>[k,book.cohorts[k]])));
 assert(!/[<>&]/.test(printData));
+function verified(name,program,constant,format){
+  const raw=source("docs/folio/"+name+".json");
+  const pattern=new RegExp('^'+constant+' = "([a-f0-9]{64})"$','m');
+  const pin=source("tests/benchmark/"+program+".py").match(pattern);
+  assert(pin&&pin[1]===asHash(raw),name);
+  const record=JSON.parse(raw);
+  assert.equal(record.format,format);
+  return record;
+}
+const leaves=verified("leaves","folio_leafstudy","TABLE","pageferry-leaves-1");
+const headings=verified("sections","folio_sections","PIN","pageferry-sections-1");
+const paint=verified("appearance","folio_appearance_study","PIN","pageferry-appearance-1");
+assert.equal(leaves.control,asHash(register));
+assert.deepEqual(headings.tasks,leaves.stamps.fresh);
+assert.equal(paint.words,headings.tasks.words);
+assert.deepEqual(paint.scales,[3,5]);
+// Publish the two complete-page readings separately. The isolated-ink
+// check, including unavailable crops, is available in appearance.json.
+const viewers={};
+for(const [k,t]of Object.entries(paint.values)){
+  const summary={};
+  for(const field of ["page","viewer"]){
+    assert.equal(paint.fields[field][5],"spill");
+    summary[field]={};
+    for(const [m,marks]of Object.entries(t[field])){
+      assert.equal(marks.length,leaves.cohorts.fresh.words[k].kind.length);
+      summary[field][m]=marks.map(pair=>!pair?".":pair.some(v=>!Array.isArray(v))?"?":
+        pair.every(v=>v[5]>0)?"+":"-").join("");
+    }
+  }
+  viewers[k]=summary;
+}
+const leafData=JSON.stringify({fresh:leaves.cohorts.fresh,roles:headings.roles,viewers});
+assert(!/[<>&]/.test(leafData));
 const clip=name=>fs.readFileSync(file("docs/folio/edge-"+name+".png")).toString("base64");
 const text=source("web/evidence.html")
+  .replace("%%LEAF_DIGEST%%",()=>asHash(leafData))
+  .replace("%%LEAF_DATA%%",()=>leafData)
   .replace("%%PRINT_DIGEST%%",()=>asHash(printData))
   .replace("%%PRINT_DATA%%",()=>printData)
   .replace("%%EDGE_OLD%%",()=>clip("earlier"))

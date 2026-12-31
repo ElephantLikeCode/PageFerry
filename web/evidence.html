@@ -20,8 +20,8 @@
   <h1><span>高亮迁到新版后，</span><wbr><span>位置还对吗？</span></h1>
   <p class="intro">用公开论文模拟划线，导出 PDF 后重新核对页码和范围。改写的段落另计。</p>
   <nav aria-label="选择实验">
-    <a href="#shelf">普通批注</a>
-    <a href="#shelfWords">单词</a>
+    <a href="#leaf">普通高亮</a>
+    <a href="#leafWords">单词</a>
     <a href="#breaks">九处断词</a>
     <a href="#current">旧总览</a>
     <a href="#ink">公式</a>
@@ -94,7 +94,22 @@
         <thead><tr><th scope="col">印法</th><th scope="col">页渡</th><th scope="col">Gamma</th></tr></thead>
         <tbody id="byDirection"></tbody>
       </table>
-      <p class="caption"><a href="#shelfWords/forced">所有 835 条都接受首选</a>　<a href="#shelfWords/renew">回到这组单词的改动前后</a></p>
+      <p class="caption"><a id="takeWords" href="#leafWords/forced">所有单词都接受首选</a>　<a id="reviewWords" href="#leafWords/renew">回到这组单词的改动前后</a></p>
+    </section>
+    <section id="route" aria-labelledby="routeTitle" hidden>
+      <h2 id="routeTitle">相同的句子，还在原来的章节吗？</h2>
+      <p id="crossings" class="caption"></p>
+      <p id="anotherPlace" class="caption"></p>
+    </section>
+    <section id="colourProof" aria-labelledby="colourTitle" hidden>
+      <h2 id="colourTitle">同一份高亮，换个阅读器看</h2>
+      <p id="comparePaint" class="caption"></p>
+      <table id="paintTable">
+        <thead><tr><th scope="col">阅读器</th><th scope="col">页渡</th><th scope="col">Gamma</th></tr></thead>
+        <tbody id="paintRows"></tbody>
+      </table>
+      <p class="caption">分别放大 3 倍和 5 倍，显示、隐藏批注各一次。两档都让相邻字格至少四分之一的浅色背景变色才记一条。只测这个子集的显示效果，位置评分不变。</p>
+      <p class="caption"><a id="otherPaint" href="#leafWords/forced">换成两边接受全部首选</a>　<a href="https://github.com/ElephantLikeCode/PageFerry/blob/main/docs/folio/leaves.zh.md">查看方法和限制 ↗</a></p>
     </section>
     <section id="ffProof" aria-labelledby="ffHeading" hidden>
       <h2 id="ffHeading">一个字形里有两个字母</h2>
@@ -160,11 +175,13 @@
 </main>
 <footer>
   <p>每次切换均在浏览器里用 MoonBit 重新统计。页面只含匿名结果、校验值、断词示例和自制插图，无需上传文件。模拟批注不能代表真实用户的习惯或阅读耗时。</p>
-  <div><a href="https://github.com/ElephantLikeCode/PageFerry/blob/main/docs/folio/print.zh.md">新论文与断词实测 ↗</a>
-    <a href="https://github.com/ElephantLikeCode/PageFerry/blob/main/docs/folio/print.json">新论文记录 ↗</a>
+  <div><a href="https://github.com/ElephantLikeCode/PageFerry/blob/main/docs/folio/leaves.zh.md">新一轮论文实测 ↗</a>
+    <a href="https://github.com/ElephantLikeCode/PageFerry/blob/main/docs/folio/leaves.json">新一轮匿名记录 ↗</a>
+    <a href="https://github.com/ElephantLikeCode/PageFerry/blob/main/docs/folio/print.zh.md">arXiv 断词实测 ↗</a>
+    <a href="https://github.com/ElephantLikeCode/PageFerry/blob/main/docs/folio/print.json">arXiv 记录 ↗</a>
     <a href="https://github.com/ElephantLikeCode/PageFerry/blob/main/docs/folio/reports.zh.md">审稿意见与回复 ↗</a>
     <a href="https://github.com/ElephantLikeCode/PageFerry/blob/main/docs/folio/counters.zh.md">前一次独立测试 ↗</a>
-    <a href="https://github.com/ElephantLikeCode/PageFerry/blob/main/docs/folio/counters.json">本轮匿名记录 ↗</a>
+    <a href="https://github.com/ElephantLikeCode/PageFerry/blob/main/docs/folio/counters.json">页码核对记录 ↗</a>
     <a href="https://github.com/ElephantLikeCode/PageFerry/blob/main/docs/folio/revisions.zh.md">早先的跨版研究 ↗</a>
     <a href="https://github.com/ElephantLikeCode/PageFerry/blob/main/docs/folio/splits.json">逐条断词复查 ↗</a>
     <a href="https://github.com/ElephantLikeCode/PageFerry/blob/main/docs/folio/revisions.json">新增记录 ↗</a>
@@ -181,10 +198,12 @@
     <a href="https://github.com/ElephantLikeCode/PageFerry/blob/main/docs/folio/geometry.json">边界记录 ↗</a>
     <a href="https://github.com/ElephantLikeCode/PageFerry/blob/main/docs/folio/hyphens.json">连字符分组 ↗</a>
     <a href="https://github.com/ElephantLikeCode/PageFerry/tree/main/study">MoonBit 复算代码 ↗</a></div>
-  <small>本页新数据 SHA-256　<code>%%PRINT_DIGEST%%</code></small>
+  <small>新一轮数据 SHA-256　<code>%%LEAF_DIGEST%%</code></small>
+  <small>上一轮数据 SHA-256　<code>%%PRINT_DIGEST%%</code></small>
   <small>前次独立测试数据 SHA-256　<code>%%TEST_DIGEST%%</code></small>
   <small>历史数据 SHA-256　<code>%%DIGEST%%</code></small>
 </footer>
+<script type="application/json" id="leafData">%%LEAF_DATA%%</script>
 <script type="application/json" id="printData">%%PRINT_DATA%%</script>
 <script type="application/json" id="imprints">%%IMPRINTS%%</script>
 <script type="application/json" id="records">%%RECORDS%%</script>

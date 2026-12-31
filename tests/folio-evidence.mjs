@@ -10,7 +10,11 @@ import {createHash} from "node:crypto";
 const test=JSON.parse(fs.readFileSync(new URL("../docs/folio/counters.json",import.meta.url))).cohorts.test;
 const filter={ordinary:null,single:"SDRAMK",inline:"D",wrapped:"K",changedBreak:"RAM",sameBreak:"S"};
 const press=JSON.parse(fs.readFileSync(new URL("../docs/folio/print.json",import.meta.url))).cohorts;
-const regions={shelf:["shelf"],shelfWords:["shelf","single"],shelfInline:["shelf","inline"],shelfWrapped:["shelf","wrapped"],
+const leaves=JSON.parse(fs.readFileSync(new URL("../docs/folio/leaves.json",import.meta.url))).cohorts.fresh;
+const headings=JSON.parse(fs.readFileSync(new URL("../docs/folio/sections.json",import.meta.url))).roles;
+const regions={leaf:["leaf"],leafWords:["leaf","single"],leafInline:["leaf","inline"],leafWrapped:["leaf","wrapped"],
+  leafSame:["leaf","sameBreak"],leafChanges:["leaf","changedBreak"],
+  shelf:["shelf"],shelfWords:["shelf","single"],shelfInline:["shelf","inline"],shelfWrapped:["shelf","wrapped"],
   shelfSame:["shelf","sameBreak"],shelfChanges:["shelf","changedBreak"],
   sky:["sky"],skyWords:["sky","single"],venues:["meetings"],venueWords:["meetings","single"],
   volume:["journal"],volumeWords:["journal","single"]};
@@ -18,7 +22,7 @@ const arms={plain:["trial","gammaPlain"],gamma:["trial","gamma"],forced:["trialA
   renew:["trial","base"],renewAll:["trialAll","baseAll"]};
 function testCounts(group,m){
   const [book,name]=regions[group]||[null,group];
-  const rows=book?press[book]:test;
+  const rows=book==="leaf"?leaves:book?press[book]:test;
   const tag=filter[name||"ordinary"];
   let total=0,aligned=0,errors=0,held=0,unknown=0,edits=0;
   for(const row of Object.values(tag?rows.words:rows.ordinary)){
@@ -75,7 +79,13 @@ try{
       assert.equal(await $("reviewProof").isVisible(),printed&&!ordinary);
       assert.equal(await $("sheetLinks").isVisible(),printed);
       assert.equal(await $("written").isVisible(),printed);
-      assert.equal(await $("directions").isVisible(),printed&&group.startsWith("shelf")&&!ordinary);
+      assert.equal(await $("directions").isVisible(),printed&&/^(shelf|leaf)/.test(group)&&!ordinary);
+      assert.equal(await $("route").isVisible(),group.startsWith("leaf"));
+      assert.equal(await $("colourProof").isVisible(),group==="leafWords");
+      if(group==="leafWords"){
+        assert.deepEqual(await $("paintRows").locator("td").allTextContents(),
+          m==="forced"?["0 / 486","46 / 486","0 / 486","0 / 486"]:["0 / 340","30 / 340","0 / 340","0 / 340"]);
+      }
       assert.match(await $("reviewProof").locator("a").getAttribute("href"),/PageFerry-Folio\.html#proofs$/);
       assert.match(await $("replyProof").locator("a").getAttribute("href"),/PageFerry-Folio\.html#letters$/);
       assert.match(await $("logbook").locator("a").getAttribute("href"),/PageFerry-Folio\.html#logbook$/);
@@ -102,10 +112,44 @@ try{
     assert.deepEqual(JSON.parse(await $("imprints").textContent()),test);
     const printJson=await $("printData").textContent();
     assert.deepEqual(JSON.parse(printJson),Object.fromEntries(["meetings","journal","sky","shelf"].map(k=>[k,press[k]])));
-    assert.equal(createHash("sha256").update(printJson).digest("hex"),await page.locator("footer code").first().innerText());
+    assert.equal(createHash("sha256").update(printJson).digest("hex"),await page.locator("footer code").nth(1).innerText());
+    const leafJSON=await $("leafData").textContent(),payload=JSON.parse(leafJSON);
+    assert.equal(createHash("sha256").update(leafJSON).digest("hex"),await page.locator("footer code").first().innerText());
+    assert.deepEqual(payload.fresh,leaves);assert.deepEqual(payload.roles,headings);
+    await checkedStudy("leaf","gamma");
+    assert.match(await $("crossings").innerText(),/有 54 条会.*自动迁移时有 0 条.*首选时有 54 条/);
+    await page.screenshot({path:dir+"journal-"+width+".png"});
+    await page.locator("nav a[href='#leafWords']").click();
+    await $("colourProof").waitFor();
+    await checkedStudy("leafWords","renew");
+    const tabs=await $("byDirection").locator("td").allTextContents();
+    assert.deepEqual(tabs,["leafInline","leafWrapped","leafChanges","leafSame"].flatMap(name=>
+      ["trial","gamma"].map(tool=>{
+        const {aligned,errors,held}=testCounts(name,tool);
+        return [aligned,errors,held].map(commas).join(" / ");
+      })));
+    assert.match(await $("crossings").innerText(),/有 17 条会.*自动迁移时有 0 条.*首选时有 16 条/);
+    assert.equal(await $("takeWords").getAttribute("href"),"#leafWords/forced");
+    await $("colourProof").scrollIntoViewIfNeeded();
+    await page.screenshot({path:dir+"colour-"+width+".png"});
+    await $("otherPaint").click();
+    await page.waitForFunction(()=>document.querySelector("#mode").value==="forced");
+    await checkedStudy("leafWords","forced");
+    const fetchCopy=page.waitForEvent("download");
+    await $("save").click();
+    const copyPath=dir+"leaves-"+width+".csv";
+    await(await fetchCopy).saveAs(copyPath);
+    const dataset=fs.readFileSync(copyPath,"utf8").trim().split(/\r?\n/);
+    assert.equal(dataset.length,670);
+    assert.match(dataset[0],/旧稿所在区,对照目标区/);
+    assert.equal(dataset.filter(s=>s.endsWith(",2")).length,2);
+    assert.equal(dataset.filter(s=>s.includes(",审稿意见,作者回复,")).length,17);
+    await $("set").selectOption("shelf");
+    await page.waitForFunction(()=>document.querySelector("#mode").value==="gamma"&&
+      document.getElementById("route").hidden);
     await checkedStudy("shelf","gamma");
     await page.screenshot({path:dir+"shelf-"+width+".png"});
-    await page.locator("nav a[href='#shelfWords']").click();
+    await $("set").selectOption("shelfWords");
     await page.waitForFunction(()=>!document.getElementById("directions").hidden);
     await checkedStudy("shelfWords","renew");
     const table=await $("byDirection").locator("td").allTextContents();

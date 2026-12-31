@@ -311,7 +311,9 @@ function showNotes(){
     const extra=perspective(paper,i),alert=gammaAlerts[paper.alerts?.[i]];
     const tr=make("tr");
     const type=extra?extra.type+(extra.remark==="另有落点"?"（参照有分歧）":""):marks[kind];
-    tr.append(make("td",number),make("td",type));
+    const origin=sectionRecord(paper,i);
+    const crossing=origin?.from==="R"&&origin.to==="A"&&"PJ".includes(kind);
+    tr.append(make("td",number),make("td",type+(crossing?"（文字参照在回复里）":"")));
     for(const [i,x] of [a,b].entries()){
       const good=x==="="&&kind!=="E",problem=!"=.?+".includes(x);
       const text=methods[i]==="gamma"&&alert&&alert!=="无提醒"?label[x]+"（"+alert+"）":
@@ -352,12 +354,16 @@ function download(){
   const lines=[["编号","批注","类型",...methods.map(modeText),"Gamma 默认仅少行末连字符","页渡新首选的原序号","页渡沿用原框","符号初版变化","复用论文编号","上轮变化","断词与公式变化","同页核对组","上版首选调整","段落与下沿调整","断词与落点调整","断词细分","保留连字符的独立复查"]];
   const recent=visible[0]?.imprint;
   if(recent)lines[0].push("Gamma 初始提示");
+  if(Object.hasOwn(journalNames,$("set").value))lines[0].push("旧稿所在区","对照目标区","页渡自动所在区","页渡全收所在区","对照位置在候选中的序号");
   for(const p of visible)for(const [i,x] of rowsOf(p).entries()){
     const extra=perspective(p,i);
     lines.push([p.key,x.number,marks[x.kind],label[x.a],label[x.b],
     x.endDash?"是":"",x.moved??"",x.paint?"是":"",effects[x.effect]??"",p.parent??"",upgrades[x.upgrade]??"",changesSince[x.change]??"",x.shared||"",reposition[x.adjusted]??"",marginReasons[x.revised]??"",edits[x.latest]??"",
       extra?.type??"",extra?.remark??""]);
     if(recent)lines.at(-1).push(gammaAlerts[p.alerts[i]]);
+    const info=sectionRecord(p,i);
+    if(info)lines.at(-1).push(...[info.from,info.to,info.saved,info.first].map(t=>sections[t]),
+      info.rank==="."?"":info.rank==="0"?"未命中":info.rank);
   }
   const csv=lines.map(r=>r.join(",")).join("\r\n");
   const file=URL.createObjectURL(new Blob(["\ufeff",csv],{type:"text/csv;charset=utf-8"}));
@@ -391,10 +397,10 @@ function reviewInfo(papers,methods){
 function render(){
   inspect=undefined;
   const [requested,method]=location.hash.slice(1).split("/");
-  const set=Object.hasOwn(sets,requested)?requested:"shelf";
+  const set=Object.hasOwn(sets,requested)?requested:"leaf";
   const latest=Object.hasOwn(imprints,set);
   $("set").value=set;visible=subset(set);assert(visible.length>0);
-  const topic=Object.hasOwn(printSetNames,set)?printNav.has(set)?"shelf":"shelfWords":set;
+  const topic=Object.hasOwn(printSetNames,set)?printNav.has(set)?"leaf":"leafWords":set;
   for(const link of document.querySelectorAll("nav a")){
     if(link.hash==="#"+topic)link.setAttribute("aria-current","page");else link.removeAttribute("aria-current");
   }
@@ -402,7 +408,7 @@ function render(){
     option.hidden=option.disabled=!visible.every(p=>modes[option.value].every(k=>typeof p[k]==="string"));
   }
   const permitted=Array.from($("mode").options).filter(o=>!o.disabled).map(o=>o.value);
-  const renew=["shelfWords","skyWords","venueWords","volumeWords","single","inline","wrapped","changedBreak","sameBreak"];
+  const renew=["leafWords","shelfWords","skyWords","venueWords","volumeWords","single","inline","wrapped","changedBreak","sameBreak"];
   const natural=renew.includes(set)?"renew":["breaks","fifth","checks","history","priorChecks","combined"].includes(set)?"base":
     set==="ink"||Object.hasOwn(inkArms,set)?"published":
     set==="next"||set==="journal"?"edition":
@@ -518,14 +524,14 @@ async function start(){
   const href=URL.createObjectURL(new Blob([module],{type:"text/javascript"}));
   try{api=await import(href)}finally{URL.revokeObjectURL(href)}
   const group=name=>{const row=make("optgroup");row.label=name;return row};
-  const independent=group("新论文 · 独立测试"),study=group("开发复测");
+  const independent=group("本轮 · eLife 独立测试"),arxiv=group("上一轮 · arXiv 独立测试"),study=group("开发复测");
   const recent=group("前一次独立测试"),archive=group("历史复验与反例");
   for(const [id,[title]]of Object.entries(sets)){
-    const options=id.startsWith("shelf")?independent:Object.hasOwn(printSetNames,id)?study:
+    const options=id.startsWith("leaf")?independent:id.startsWith("shelf")?arxiv:Object.hasOwn(printSetNames,id)?study:
       Object.hasOwn(imprints,id)?recent:archive;
     options.append(new Option(title,id));
   }
-  $("set").append(independent,study,recent,archive);
+  $("set").append(independent,arxiv,study,recent,archive);
   $("set").onchange=()=>{location.hash=$("set").value};
   $("mode").onchange=()=>{location.hash=$("set").value+"/"+$("mode").value};
   $("paper").onchange=checked(showNotes);
