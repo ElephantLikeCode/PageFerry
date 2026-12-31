@@ -1,0 +1,13 @@
+// Generated file, DON'T EDIT IT
+package "ElephantLikeCode/page_ferry/bridge/context"
+
+// Values
+pub fn quoted_context(FixedArray[String]) -> FixedArray[Int32]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

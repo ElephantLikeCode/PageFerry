@@ -1,0 +1,25 @@
+// Generated file, DON'T EDIT IT
+package "ElephantLikeCode/page_ferry/proofread/quotation"
+
+import {
+  "ElephantLikeCode/page_ferry/proofread",
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn quoted_context(@proofread.Neighbourhood, @proofread.Neighbourhood, @proofread.Neighbourhood) -> QuotedContext?
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub struct QuotedContext {
+  first_before : Int32
+  first_after : Int32
+  second_before : Int32
+  second_after : Int32
+}
+
+// Type aliases
+
+// Traits

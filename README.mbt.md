@@ -10,7 +10,7 @@ standard library. [Try the PDF reader](https://pageferry.100elephants.top/)
 for a browser application that uses this library with PDF.js and pdf-lib.
 The package itself does not parse or write PDFs.
 
-The six examples below use the imports of a separate application.
+The seven examples below use the imports of a separate application.
 The repository tests them together in a clean consumer project on
 JavaScript and Wasm GC with `python tools/check_module.py`.
 
@@ -149,6 +149,47 @@ establish a safe match. The outline may be incomplete. `None` means that
 an outline or address could not be checked. The
 [proofreading examples](https://github.com/ElephantLikeCode/PageFerry/blob/main/proofread/README.md)
 also show how to find the printed title that led to a decision.
+
+## Compare three passages around the same note
+
+In the [field note example](https://pageferry.100elephants.top/#tidelog),
+a reader highlights *north-facing*. The revised measurement is in the
+next sentence. The author also quotes the old sentence in a response.
+Import `"ElephantLikeCode/page_ferry/proofread"`,
+`"ElephantLikeCode/page_ferry/proofread/quotation"` and
+`"ElephantLikeCode/page_ferry/citation/measurement"`.
+
+```moonbit nocheck
+///|
+fn changed_reading() -> (String, String)? {
+  let source : @proofread.Neighbourhood = {
+    before: "At dawn we recorded the water level at the ",
+    selected: "north-facing",
+    after: " wall. The difference was 12 cm between the two gauges.",
+  }
+  let revised = {
+    ..source,
+    after: " wall. The difference was 18 cm between the two gauges.",
+  }
+  let quote = { ..source, selected: "north-\nfacing" }
+  guard @quotation.quoted_context(source, revised, quote) is Some(runs) else {
+    return None
+  }
+  guard runs.second_after > runs.first_after else { return None }
+  guard @measurement.following_measure(source.after, revised.after) is Some(m) else {
+    return None
+  }
+  Some((m.before, m.after))
+}
+```
+
+The quotation preserves more of the old words, but the value a reader
+needs to check is in the revised passage. The example returns
+`Some(("12 cm", "18 cm"))`. The count comparison illustrates this
+case only. It cannot choose a destination. Each tail is limited to 512
+UTF-16 units and the value check covers one substitution with matching
+units and surrounding text. It does not generalise to every unit or
+sentence boundary.
 
 ## Verify a saved highlight
 

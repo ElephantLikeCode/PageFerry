@@ -18,8 +18,8 @@ def check_consumer(work, target, version):
     # These functions import the library from the consumer package below.
     samples = re.findall(r"^```moonbit(?: nocheck)?\n(.+?)^```", (target / "README.mbt.md").read_text("utf-8"),
                          re.MULTILINE | re.DOTALL)
-    if len(samples) != 6:
-        raise ValueError("Expected all six library examples in the package README")
+    if len(samples) != 7:
+        raise ValueError("Expected all seven library examples in the package README")
     readme = (target / "proofread" / "README.md").read_text("utf-8")
     demos = re.findall(r"^```moonbit\n(.+?)^```", readme, re.MULTILINE | re.DOTALL)
     if len(demos) != 6:
@@ -42,6 +42,8 @@ def check_consumer(work, target, version):
         '"ElephantLikeCode/page_ferry/plaintext", "ElephantLikeCode/page_ferry/inspection", '
         '"ElephantLikeCode/page_ferry/glyphs", "ElephantLikeCode/page_ferry/citation", '
         '"ElephantLikeCode/page_ferry/inspection/sheet", "ElephantLikeCode/page_ferry/inspection/lens", '
+        '"ElephantLikeCode/page_ferry/citation/measurement", '
+        '"ElephantLikeCode/page_ferry/proofread/quotation", '
         '"ElephantLikeCode/page_ferry/proofread", } for "test"\n', encoding="utf-8")
     probe = """
 test "library usage in the package README" {
@@ -61,6 +63,17 @@ test "library usage in the package README" {
   assert_eq(missing_on_readback(), Some(1))
   assert_eq(@citation.number_caption("x 1%", "x 2%"), "1% → 2%")
   assert_eq(@citation.cue_caption("x 3 mm", "x 3 cm"), "单位有变　mm → cm")
+  assert_eq(changed_reading(), Some(("12 cm", "18 cm")))
+  let tail = @measurement.following_measure(" wall. Depth was 12 cm.", " wall. Depth was 18 cm.").unwrap()
+  assert_eq(tail.after, "18 cm")
+  let entry : @proofread.Neighbourhood = {
+    before: "At dawn we measured the water level at the ",
+    selected: "north-facing",
+    after: " wall. The difference was 12 cm between the two gauges.",
+  }
+  let revised = { ..entry, after: " wall. The difference was 18 cm between the two gauges." }
+  let runs = @quotation.quoted_context(entry, revised, entry).unwrap()
+  assert_true(runs.first_after < runs.second_after)
   let crop = line_edge().unwrap()
   assert_true(crop.left < 502.0 && crop.left + crop.width > 502.0)
   assert_true(crop.top < 90.0 && crop.top + crop.height > 102.0)
@@ -98,7 +111,7 @@ def main():
     archive = ROOT / "_build" / "publish" / f"ElephantLikeCode-page_ferry-{version}.zip"
     moon(ROOT, "package")
     required = {"moon.mod", "README.mbt.md", "LICENSE"}
-    for package_dir in (".", "citation", "glyphs", "inspection", "inspection/sheet", "inspection/lens", "plaintext", "proofread", "cmd/walkthrough", "cmd/quote"):
+    for package_dir in (".", "citation", "citation/measurement", "glyphs", "inspection", "inspection/sheet", "inspection/lens", "plaintext", "proofread", "proofread/quotation", "cmd/walkthrough", "cmd/quote"):
         base = ROOT / package_dir
         files = [base / "moon.pkg", base / "pkg.generated.mbti", *base.glob("*.mbt")]
         if package_dir != ".":

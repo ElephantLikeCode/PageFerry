@@ -1,0 +1,24 @@
+// Generated file, DON'T EDIT IT
+package "ElephantLikeCode/page_ferry/citation/measurement"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn following_measure(String, String) -> FollowingMeasure?
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub struct FollowingMeasure {
+  previous : String
+  revised : String
+  before : String
+  after : String
+}
+
+// Type aliases
+
+// Traits

@@ -20,6 +20,12 @@
 !/citation/README.md
 !/citation/*.mbt
 !/citation/pkg.generated.mbti
+!/citation/measurement/
+/citation/measurement/*
+!/citation/measurement/moon.pkg
+!/citation/measurement/README.md
+!/citation/measurement/*.mbt
+!/citation/measurement/pkg.generated.mbti
 !/glyphs/
 /glyphs/*
 !/glyphs/moon.pkg
@@ -62,3 +68,9 @@
 !/proofread/README.md
 !/proofread/*.mbt
 !/proofread/pkg.generated.mbti
+!/proofread/quotation/
+/proofread/quotation/*
+!/proofread/quotation/moon.pkg
+!/proofread/quotation/README.md
+!/proofread/quotation/*.mbt
+!/proofread/quotation/pkg.generated.mbti

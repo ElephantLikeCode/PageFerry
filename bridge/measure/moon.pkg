@@ -1,0 +1,9 @@
+import {
+  "ElephantLikeCode/page_ferry/citation/measurement" @measurement,
+}
+
+pkgtype(kind: "foreign_library")
+
+options(
+  link: { "js": { "format": "esm" } },
+)
