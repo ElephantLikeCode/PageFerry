@@ -1,0 +1,13 @@
+// Generated file, DON'T EDIT IT
+package "ElephantLikeCode/page_ferry/bridge/contrast"
+
+// Values
+pub fn difference(FixedArray[Byte], FixedArray[Byte], FixedArray[Byte]) -> Int32
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

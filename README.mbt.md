@@ -191,6 +191,8 @@ The development tree also has two small packages with no PDF dependency.
 * [inspection/lens](https://github.com/ElephantLikeCode/PageFerry/tree/main/inspection/lens)
   fits a verified annotation into a page viewport. Render both PDFs with
   annotation painting enabled to check line endings at reading size.
+  Compare two opaque RGBA strips of the revised page before and after
+  writing to inspect visible changes in a high-contrast view.
 
 See each package's README for a compiled example. Check which packages
 your installed version contains before importing either one.

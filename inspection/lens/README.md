@@ -36,3 +36,30 @@ The result is a camera position. It says nothing about the correctness
 of a placement. In PageFerry the second set of points is read back from
 the saved PDF after the export audit. Neither the suggested text nor
 a drawn overlay is used as evidence of the final appearance.
+
+## Compare visible changes
+
+Render the revised page **before and after writing** with the same page
+box, transform, annotation flags and background. Pass equal-sized strips
+in opaque RGBA order. The next example has a yellow patch next to an
+unchanged black letter.
+
+```moonbit
+fn yellow_patch() -> Int? {
+  let paper : FixedArray[Byte] = [255, 255, 255, 255, 0, 0, 0, 255]
+  let proof : FixedArray[Byte] = [255, 225, 70, 255, 0, 0, 0, 255]
+  let view : FixedArray[Byte] = FixedArray::make(8, 0)
+  @lens.contrast(paper, proof, view, 32)
+}
+```
+
+Here the result is `Some(1)`. The first pixel turns dark blue in
+`view`, the second pale grey. The images passed in as `paper` and
+`proof` stay unchanged. Use a separate output. At least one colour
+channel must change by the specified amount (1 to 255). Smaller changes
+are suppressed. Up to 1,048,576 pixels are accepted per strip. A
+malformed strip or translucent pixel yields `None` with no output writes.
+
+This view is for inspection only. Changes may include nearby marks or
+renderer differences. A transparent or perfectly overlapping mark might
+produce no visible difference. Always offer the original renderings.

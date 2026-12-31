@@ -29,8 +29,8 @@ def check_consumer(work, target, version):
     example, = re.findall(r"^```moonbit\n(.+?)^```", sheet, re.MULTILINE | re.DOTALL)
     samples.append(example)
     lens = (target / "inspection/lens/README.md").read_text("utf-8")
-    view, = re.findall(r"^```moonbit\n(.+?)^```", lens, re.MULTILINE | re.DOTALL)
-    samples.append(view)
+    view, yellow = re.findall(r"^```moonbit\n(.+?)^```", lens, re.MULTILINE | re.DOTALL)
+    samples.extend([view, yellow])
     consumer = work / "consumer"
     consumer.mkdir()
     (work / "moon.work").write_text('members = ["library", "consumer"]\n', encoding="utf-8")
@@ -45,6 +45,7 @@ def check_consumer(work, target, version):
         '"ElephantLikeCode/page_ferry/proofread", } for "test"\n', encoding="utf-8")
     probe = """
 test "library usage in the package README" {
+  assert_eq(yellow_patch(), Some(1))
   assert_eq(check_value(), Some("3.2 → 5.2"))
   assert_eq(inspect_cut("Local calibra-\\ntion changed."), Some("calibra-\\ntion"))
   assert_eq(inspect_cut("Calibration and calibration."), None)
