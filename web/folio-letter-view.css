@@ -1,0 +1,17 @@
+.letterSource{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;align-items:baseline;gap:5px 20px;margin:0 0 1em;color:var(--muted);font:14px/1.65 var(--ui);overflow-wrap:anywhere}
+.letterSource bdi{font:600 1.06em var(--print);color:var(--ink)}
+.letterSource .textLink,.letterSheets .textLink{justify-self:start;font-size:14px;min-height:34px}
+.letterDialog{width:min(970px,96vw);max-height:92dvh}
+.letterSheets{display:grid;align-items:start;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.letterSheets h3{font:600 16px/1.5 var(--ui);margin:0 0 6px}
+.letterSheets p{font:14px/1.6 var(--ui);margin:0 0 8px;color:var(--muted)}
+.letterSheets bdi{font:1.08em var(--print);color:var(--ink)}
+.letterPage{width:100%;margin:8px 0 3px;box-sizing:border-box}
+.letterPage canvas{display:block;width:100%;height:auto;outline:1px solid var(--rule)}
+@media(max-width:730px){
+ .letterSource,.letterSheets{grid-template-columns:minmax(0,1fr)}
+ .letterSource{gap:1px;font-size:13px;margin-bottom:10px}
+ .letterSource .textLink{padding-block:5px;min-height:38px}
+ .letterSheets{gap:16px}
+ .letterDialog{max-height:94dvh}
+}

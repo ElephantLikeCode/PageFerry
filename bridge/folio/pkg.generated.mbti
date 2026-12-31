@@ -4,12 +4,15 @@ package "ElephantLikeCode/page_ferry/bridge/folio"
 import {
   "ElephantLikeCode/page_ferry/citation",
   "ElephantLikeCode/page_ferry/inspection",
+  "ElephantLikeCode/page_ferry/proofread",
 }
 
 // Values
 pub fn accented_origin(FixedArray[Double], FixedArray[Double], Int32, Int32, String, String, Double, Double) -> Bool
 
 pub fn adjacent_wrap(@citation.Passage?, @citation.Passage?) -> Bool
+
+pub fn anchored_compound(@citation.ReflowPage?, Int32, Int32, @citation.ReflowPage?, Int32, Int32, FixedArray[Double], FixedArray[Double]) -> Bool
 
 pub fn append(@citation.PageSeries, Int32, String, FixedArray[Int32], FixedArray[Double], FixedArray[Double], Double) -> Bool
 
@@ -71,9 +74,17 @@ pub fn explain(String, Bool, Bool) -> String
 
 pub fn family_wrap(@citation.ReflowPage?, Int32, Int32, @citation.ReflowPage?, Int32, Int32, FixedArray[Double], FixedArray[Double]) -> Bool
 
+pub fn figure_break(@citation.ReflowPage?, Int32, Int32, @citation.ReflowPage?, Int32, Int32, FixedArray[Double], FixedArray[Double]) -> Int32
+
+pub fn figure_compound(@citation.ReflowPage?, Int32, Int32, @citation.ReflowPage?, Int32, Int32, FixedArray[Double], FixedArray[Double]) -> Int32
+
+pub fn figure_passage(@citation.ReflowPage?, Int32, Int32, @citation.ReflowPage?, Int32, Int32, FixedArray[Double], FixedArray[Double]) -> Int32
+
 pub fn first(@citation.PageSeries) -> Int32
 
 pub fn fit_island(@citation.ReflowPage?, Int32, Int32, @citation.ReflowPage?) -> FixedArray[Int32]
+
+pub fn folio_heading(@citation.PrintedPage?, Int32, Double, FixedArray[Double], FixedArray[String], Int32, Int32, Bool, Bool) -> FixedArray[String]
 
 pub fn heading(String, String, Int32, Int32, Int32, Int32) -> Bool
 
@@ -155,7 +166,15 @@ pub fn retain(@inspection.ExportAudit, Int32) -> Bool
 
 pub fn retained_compound(@citation.Passage?, @citation.Passage?, @citation.SpellingBook?, @citation.SpellingBook?, FixedArray[Double], FixedArray[Double]) -> Bool
 
+pub fn review_change(@proofread.ReviewOutline?, Int32, Int32, @proofread.ReviewOutline?, Int32, Int32) -> String
+
+pub fn review_labels(@proofread.ReviewOutline?, Int32, Int32) -> String
+
+pub fn review_outline(FixedArray[FixedArray[String]]) -> @proofread.ReviewOutline?
+
 pub fn review_quote(@citation.ReflowPage?, Int32, Int32, @citation.ReflowPage?, Int32, Int32) -> Bool
+
+pub fn review_section(@proofread.ReviewOutline?, Int32, Int32) -> String
 
 pub fn running_header(@citation.Passage?, @citation.Passage?, Int32, Int32, @citation.RunningHeads, @citation.RunningHeads, @citation.PassageIndex, @citation.PassageIndex) -> Bool
 
@@ -164,6 +183,8 @@ pub fn running_heads(Int32) -> @citation.RunningHeads
 pub fn same_boundary(FixedArray[Double], Int32, Int32, FixedArray[Double], Int32, Int32, String, String) -> Bool
 
 pub fn same_display_titles(@citation.PrintedPage?, Int32, @citation.PrintedPage?, Int32, FixedArray[Double], FixedArray[Double]) -> Bool
+
+pub fn same_lineage(FixedArray[@citation.TitleSheet?], FixedArray[@citation.TitleSheet?], String) -> Bool
 
 pub fn same_lines(@citation.ReflowPage?, Int32, Int32, @citation.ReflowPage?, Int32, Int32) -> Bool
 
@@ -197,6 +218,8 @@ pub fn supported_quotation(@citation.ReflowPage?, Int32, Int32, @citation.Reflow
 
 pub fn terminal_operator(FixedArray[Double], FixedArray[Double], Int32, Int32, FixedArray[Double], Double, FixedArray[Int32], FixedArray[Int32]) -> FixedArray[Double]
 
+pub fn title_sheet(@citation.PrintedPage?, Double, FixedArray[Double], Int32, Int32, Bool) -> @citation.TitleSheet?
+
 pub fn translate_highlight(FixedArray[Double], FixedArray[Double], Int32, Int32, Int32, FixedArray[Double], FixedArray[Double], Double) -> FixedArray[Double]
 
 pub fn type_frame(@citation.Passage?, @citation.Passage?, @citation.PassageIndex, @citation.PassageIndex) -> Bool
@@ -206,6 +229,8 @@ pub fn unchanged_interval(@citation.ReflowPage?, Int32, Int32, @citation.ReflowP
 pub fn unique(@citation.PassageIndex, String) -> Bool
 
 pub fn unique_frame(@citation.Passage?, @citation.Passage?, @citation.PassageIndex, @citation.PassageIndex) -> Bool
+
+pub fn unique_heading(@citation.SpellingBook?, String) -> Bool
 
 pub fn unlisted_sign(FixedArray[Int32], FixedArray[Int32], Int32, Int32, Int32) -> Bool
 

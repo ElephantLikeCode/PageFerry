@@ -218,6 +218,10 @@ def pack():
     reader = folio_counters.compound_view(reader)
     if digest(reader) != "4aa36c7043079a6b7580a82ebf50e0191760a5041181e5d6d9797edd745f4751":
         raise ValueError("Verify the compound selection and prefix preview")
+    import folio_reports
+    reader = folio_reports.guarded(reader)
+    if digest(reader) != "742995fe256c365ec7af4cccde29ea6f1f5d7bc1a86e38de361b7f74f45d7ef0":
+        raise ValueError("Verify the printed section comparison and letter example")
     print(digest(reader), " index.html")
     files["PageFerry-Folio.html"] = reader
     for name, source in NOTICES.items():

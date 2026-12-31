@@ -28,9 +28,9 @@ if(folio){
   // The offline replay keeps the original matcher. The public reader
   // and the page inside its downloadable ZIP share the later matcher.
   const measurement=publicPage?{
-    reader:"qa/PageFerry-Counters.html",
-    qa:"5185b1972c82fdf05487264e10b03cc6b14c2ffe65fb359f7268eefb151010ab",
-    alignment:"be85cdbafee58831fdeb9cb6fc7f61b06b8ba531fa3479e33f9431a5ea875184"
+    reader:"qa/PageFerry-Reports.html",
+    qa:"1552311fea6d0057ee12c8472fd0891164e6e1c76de893b7056aeed3d4f1f190",
+    alignment:"a10a8bfb62cae4f73ab0acb8c9886ebd110fc0e85e6042263e0a842b7400e7e3"
   }:sha(dist)===frozen.dist?{...frozen,reader:"qa/PageFerry-Marks.html"}:null;
   const ref=measurement?.reader??"qa/PageFerry-Folio.html";
   if(measurement){

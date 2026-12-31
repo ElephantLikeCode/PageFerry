@@ -1,6 +1,7 @@
 import {
   "ElephantLikeCode/page_ferry/citation",
   "ElephantLikeCode/page_ferry/inspection",
+  "ElephantLikeCode/page_ferry/proofread",
   "moonbitlang/core/json",
 }
 

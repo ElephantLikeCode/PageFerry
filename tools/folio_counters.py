@@ -35,7 +35,8 @@ def replace_once(page, changes):
 
 def extend(page):
     logic = (ROOT / "web/folio-counters.js").read_text("utf-8")
-    module = (ROOT / "_build/js/release/build/bridge/folio/folio.js").read_bytes()
+    from folio_previous import counter_module
+    module = counter_module(ROOT, MACHINE)
     if digest(module) != MACHINE:
         raise ValueError("Check MoonBit version and Folio adapter")
     compressed = bytearray(gzip.compress(module, mtime=0, compresslevel=9))
