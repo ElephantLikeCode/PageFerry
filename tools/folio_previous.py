@@ -21,6 +21,63 @@ PRINT = frozenset({
 })
 
 
+# Subsequent sources cannot be assigned to a registered experiment.
+# MoonBit's generated private symbols and dependency order can change even
+# when a new public function is unused in that particular entry point.
+POST_PRINT = frozenset({"shared_line.mbt"})
+
+
+def print_module(root: Path, expected: str) -> bytes:
+    return rebuild(root, expected, skip=frozenset(), reports=True)
+
+
+def marked_reader(root: Path) -> None:
+    """Replay the old overhang bridge under its original caller and lock."""
+    import json
+    from shutil import copyfile
+
+    def node(*args, cwd=root):
+        subprocess.run(["node", *args], cwd=cwd, check=True)
+
+    node("--input-type=module", "-e",
+         'import {reference} from "./tools/folio-reference.mjs"; reference()')
+    lock = json.loads((root / "tests/benchmark/folio-reader-lock.json").read_bytes())
+    assert lock["format"] == "pageferry-reader-1"
+    qa = root / "qa"
+    with tempfile.TemporaryDirectory(prefix="marks-", dir=qa) as td:
+        work = Path(td)
+        if qa.is_symlink() or work.resolve().parent != qa.resolve():
+            raise ValueError("Unexpected replay directory")
+        names = ["moon.mod", "README.mbt.md", "qa/PageFerry-Folio.html",
+                 "dist/PageFerry-Folio.html", "tests/benchmark/folio-slips-lock.json",
+                 "tools/folio-marks.mjs"]
+        for rel in ("", "citation", "bridge/overhang"):
+            folder = root / rel
+            names.append((folder / "moon.pkg").relative_to(root))
+            names.extend(p.relative_to(root) for p in folder.glob("*.mbt")
+                         if not p.name.endswith("test.mbt") and p.name not in POST_PRINT | PRINT)
+        names.extend(p.relative_to(root) for p in (root / "web").glob("folio-*.js"))
+        for name in names:
+            src, dst = root / name, work / name
+            if src.is_symlink() or not src.resolve().is_relative_to(root.resolve()):
+                raise ValueError(f"Unexpected file: {name}")
+            dst.parent.mkdir(exist_ok=True, parents=True)
+            copyfile(src, dst)
+        subprocess.run(["moon", "build", "bridge/overhang", "--target", "js", "--release"],
+                       cwd=work, check=True, stdout=subprocess.DEVNULL)
+        node("tools/folio-marks.mjs", cwd=work)
+        node("tools/folio-marks.mjs", "--check", cwd=work)
+        for directory, pin in (("qa", "qa"), ("dist", "base")):
+            name = directory + "/PageFerry-Marks.html"
+            data = (work / name).read_bytes()
+            dest = root / name
+            if dest.is_symlink() or dest.parent.is_symlink() or sha256(data).hexdigest() != lock[pin]:
+                raise ValueError(f"Unexpected output: {name}")
+            dest.write_bytes(data)
+    node("tools/folio-places.mjs")
+    node("tools/folio-reader.mjs", "--check")
+
+
 def chapters_module(root: Path, expected: str) -> bytes:
     return rebuild(root, expected, skip=PRINT, reports=True)
 
@@ -37,8 +94,9 @@ def words_module(root: Path, expected: str) -> bytes:
     return rebuild(root, expected, skip=CHAPTERS | PRINT, reports=True)
 
 
-@lru_cache(maxsize=4)
+@lru_cache(maxsize=5)
 def rebuild(root: Path, expected: str, *, skip: frozenset, reports: bool) -> bytes:
+    skip = skip | POST_PRINT
     packs = ["", "citation", "inspection", "bridge/folio"]
     if reports:
         packs.append("proofread")

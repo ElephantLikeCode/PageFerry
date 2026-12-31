@@ -10,7 +10,8 @@ ALIGNMENT = "40176f1e90ec5d227dbef0edcf9b2ad195e60eeeccdce996778a23e63aa73ea8"
 
 
 def insertions(page):
-    module = (ROOT / "_build/js/release/build/bridge/folio/folio.js").read_bytes()
+    from folio_previous import print_module
+    module = print_module(ROOT, MACHINE)
     glyph = "async function carryLigatures(a,b,rows,signal){"
     draw = "  await carryLigatures(a,b,rows,signal);"
     heading = "// Whole heading lines are the only input to the review outline."

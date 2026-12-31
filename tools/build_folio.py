@@ -13,6 +13,7 @@ sys.dont_write_bytecode = True
 
 import build_offline
 import folio_package
+from folio_previous import marked_reader
 
 
 def run(*args):
@@ -26,7 +27,8 @@ def build():
     build_offline.build()
     build_offline.bundle()
     run("moon", "build", "--target", "js", "--release")
-    for layer in ("reader", "passages", "window"):
+    marked_reader(build_offline.ROOT)
+    for layer in ("passages", "window"):
         script = f"tools/folio-{layer}.mjs"
         run("node", script)
         run("node", script, "--check")
@@ -48,7 +50,7 @@ def main():
     if args.test:
         tests = (
             "start", "window", "evidence", "mixed", "compounds", "piers",
-            "reviews", "counters", "prefix", "reports", "print", "sheet",
+            "reviews", "counters", "prefix", "reports", "print", "sheet", "line",
         )
         for test in tests:
             run("node", f"tests/folio-{test}.mjs")

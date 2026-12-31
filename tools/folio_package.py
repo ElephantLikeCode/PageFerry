@@ -234,6 +234,10 @@ def pack():
     reader = folio_sheet.guarded(reader)
     if digest(reader) != "e03ef2533e6ae8275348178dbc9f14aeee19cd51c054ff2158928064979e2795":
         raise ValueError("Recheck the continuous review window")
+    import folio_line
+    reader = folio_line.guarded(reader)
+    if digest(reader) != "daea0c408f9bfdc1a41b6601f70255c3fbf199ce611cb8695b7aa95b7d6c927f":
+        raise ValueError("Verify the shared-glyph projection")
     print(digest(reader), " index.html")
     files["PageFerry-Folio.html"] = reader
     for name, source in NOTICES.items():
