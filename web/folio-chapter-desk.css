@@ -1,0 +1,45 @@
+#chapterInvite:not([hidden]),.chapterLine,.chapterLead,.chapterTools,#chapterPages{
+  display:flex;flex-wrap:wrap;align-items:center;gap:0 16px
+}
+#chapterInvite{padding:10px 0 4px;font:14px/1.7 var(--ui);color:var(--muted)}
+#chapterInvite .textLink,.chapterLine .textLink,.chapterTools .textLink{font-size:14px;min-height:36px}
+.chapterDesk{width:min(820px,96vw);max-height:92dvh}
+.chapterIntro{font:17px/1.7 var(--print);margin:0 0 .5em;max-width:42em}
+.chapterLine,.chapterLead,.chapterTools,.chapterFoot,.chapterDetail small{
+  font:14px/1.65 var(--ui);color:var(--muted)
+}
+.chapterLine{justify-content:space-between;padding-bottom:8px}
+.chapterLine span,.chapterLead span{font-variant-numeric:tabular-nums}
+.chapterItem{border-top:1px solid var(--rule);padding:17px 0 10px;overflow-wrap:anywhere}
+.chapterLead{gap:4px 10px}
+.chapterLead input{width:19px;height:19px;margin:0;accent-color:#00675f}
+.chapterLead input:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.chapterLead b{color:var(--blue);font-size:15px;font-weight:650}
+.chapterLead span,.chapterTools span{margin-inline-start:auto}
+.chapterText{font:19px/1.48 var(--print);margin:9px 0 1px}
+.chapterMemo{margin:4px 0;font:15px/1.75 var(--ui)}
+.chapterMemo::before{content:"笔记";margin-inline-end:12px;color:var(--muted);font-size:13px}
+.chapterTools{gap:0 20px}
+.chapterTools span{order:3}
+.chapterDetail:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;padding:8px 0 14px}
+.chapterDetail section{min-width:0}
+.chapterDetail h4{margin:0;font:650 15px/1.7 var(--ui)}
+.chapterDetail small{display:block;font-size:13px}
+.chapterDetail p{margin:6px 0 0;font:16px/1.65 var(--print)}
+.chapterDetail mark{background:#f5df88;color:#1c2822}
+.chapterDetail section+section mark{background:#c7e6df}
+.chapterFoot{margin:0;border-top:1px solid var(--rule);padding-top:12px}
+#chapterPages{justify-content:space-between}
+#chapterPages:not(:empty){padding:8px 0 16px}
+@media(max-width:610px){
+  .chapterIntro{font-size:16px}
+  .chapterLead span{width:100%;margin:0}
+  .chapterText{font-size:17px}
+  .chapterTools span{width:100%;font-size:13px}
+  .chapterLine,.chapterTools{gap:0 10px}
+  .chapterTools .textLink,.chapterLine .textLink,#chapterInvite .textLink{min-height:40px}
+  .chapterDetail:not([hidden]){grid-template-columns:minmax(0,1fr);gap:14px}
+  .chapterFoot{font-size:13px}
+  .chapterDesk #modalActions{flex-wrap:wrap;gap:6px}
+  .chapterDesk #modalActions button{padding:7px 9px;min-height:40px;font-size:14px}
+}

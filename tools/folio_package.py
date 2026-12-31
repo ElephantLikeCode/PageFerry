@@ -258,6 +258,12 @@ def pack():
     reader = folio_unpicked.guarded(reader)
     if digest(reader) != "33ae1283352bdbecb7903780a3bc7af0e7f880485ce50e40dc62558a3566c4fe":
         raise ValueError("Recheck the unselected positions and bracketed numbers")
+    import folio_chapters
+    reader = folio_chapters.guarded(reader)
+    import folio_chapter_desk
+    reader = folio_chapter_desk.extend(reader)
+    if digest(reader) != "864637c533fe60a8c906680b51acce8069c5c0a466149b0b9be9b060997accbb":
+        raise ValueError("Recheck the role-preserving review sheet")
     print(digest(reader), " index.html")
     files["PageFerry-Folio.html"] = reader
     for name, source in NOTICES.items():

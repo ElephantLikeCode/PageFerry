@@ -11,7 +11,7 @@ import {readList} from "./folio-open-list.mjs";
 
 const base=fileURLToPath(new URL("../../",import.meta.url));
 const root=path.resolve(process.env.PF_LAB);
-const site=path.join(base,"dist/index.html");
+const site=path.join(base,"qa/PageFerry-Voices.html");
 const lab=path.join(base,"qa/PageFerry-Margins.html");
 const hash=f=>createHash("sha256").update(fs.readFileSync(f)).digest("hex");
 const read=f=>JSON.parse(fs.readFileSync(f,"utf8"));
