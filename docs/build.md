@@ -129,7 +129,9 @@ python tests/benchmark/folio_windowread.py
 
 公式原框测试的入口为 `dist/reader/PageFerry-Folio.html`。从它加上[首页示例目录](../web/folio-examples.html)，核对定位段和整页摘要后生成 `dist/PageFerry-Paired.html`，保留这份自动迁移复验的网页。再加入[混合断词手动查找](folio/lineends.zh.md)、横线解释和练习，生成 `dist/PageFerry-Piers.html`。加上[审稿与回复](folio/terms.zh.md)后保留 `dist/PageFerry-Reviews.html`。最终阶段同时构建 `qa/PageFerry-Counters.html` 与发给读者的 `dist/index.html`，并逐字节比较定位代码。测试页有专用测试接口，不会进入分发包。保留计分基准 `dist/PageFerry-Folio.html` 和图注对读版 `dist/current/PageFerry-Folio.html`。[图注构建](../tools/folio-passages.mjs)和[公式预览构建](../tools/folio-window.mjs)分别还原上一份文件，并检查自动定位代码相同。打包文件 `dist/PageFerry-Folio.zip` 还包含 `evidence.html`、使用说明与第三方许可。单独运行 `tools/folio.mjs` 只能生成历史起点。请使用 [folio-reader.mjs](../tools/folio-reader.mjs) 顺序构建，它在临时目录用固定来源重现旧接口，再添加新的候选对读和选区查找。独立运行的测试见[阅读器复验](folio/README.md#复验)。
 
-[新一轮独立测试](folio/counters.zh.md)可以用 `python tests/benchmark/folio_counterresults.py` 复算全部匿名记录，也可打开 `dist/evidence.html` 查看单词和普通取样的对照。只有从 PDF 回读才需要额外的研究依赖。
+[章节归属测试](folio/chapters.zh.md)可用 `python tests/benchmark/folio_chapterstudy.py` 重算。`dist/evidence.html#source` 里的四种筛选由 MoonBit 独立计数。核对脚本会同时检查屏幕上的计数和下载的逐条 CSV。
+
+[此前的独立测试](folio/counters.zh.md)可以用 `python tests/benchmark/folio_counterresults.py` 复算全部匿名记录，也可打开 `dist/evidence.html` 查看单词和普通取样的对照。只有从 PDF 回读才需要额外的研究依赖。
 
 复算历史匿名逐条记录时，无需 PDF、Python、浏览器或第三方 npm 包。下列命令会在本机使用 MoonBit 和 Node.js 打印结果。原有数据及局限见[跨稿复查](folio/revisions.zh.md)，原方法见[复验报告](folio/validation.zh.md)。
 

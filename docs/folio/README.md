@@ -1,6 +1,6 @@
 # 页渡 · 引文校勘实验版
 
-[当前离线版](https://pageferry.100elephants.top/PageFerry-Folio.zip)　[试用说明](START-HERE.txt)　[72 对新论文与外观复查](leaves.zh.md)　[换行断词](print.zh.md)　[审稿与答复](reports.zh.md)　[页码测试](counters.zh.md)　[两种横线](lineends.zh.md)　[单词与重复引文](terms.zh.md)　[重复图注与最新结果](revisions.zh.md)　[第一稿到第三稿](reader.zh.md)　[断词与早期 165 对论文](reflow.zh.md)　[早期反例](validation.zh.md)　[早期 48 篇](study.zh.md)　[MoonBit 移植复验](citation-port.zh.md)　[构建基础阅读器](../build.md)　[回到项目](../../README.md)
+[当前离线版](https://pageferry.100elephants.top/PageFerry-Folio.zip)　[试用说明](START-HERE.txt)　[批注归属与成组确认](chapters.zh.md)　[72 对新论文与外观复查](leaves.zh.md)　[换行断词](print.zh.md)　[审稿与答复](reports.zh.md)　[页码测试](counters.zh.md)　[两种横线](lineends.zh.md)　[单词与重复引文](terms.zh.md)　[重复图注与最新结果](revisions.zh.md)　[第一稿到第三稿](reader.zh.md)　[断词与早期 165 对论文](reflow.zh.md)　[早期反例](validation.zh.md)　[早期 48 篇](study.zh.md)　[MoonBit 移植复验](citation-port.zh.md)　[构建基础阅读器](../build.md)　[回到项目](../../README.md)
 
 [在线打开](https://pageferry.100elephants.top/)后可直接在文件选择区下方点「断词校对」「重复图注」「短公式」或「找原话」。已有文件时会隐藏这些入口。回到「换文件」并移除所选文件，再试其他示例。
 
@@ -172,9 +172,12 @@ python tests/benchmark/folio_xmlwindow_test.py
 python tests/benchmark/folio_origins.py
 python tests/benchmark/folio_liststudy.py
 python tests/benchmark/folio_rolestudy.py
+python tests/benchmark/folio_chapterstudy.py
 ```
 
-`dist/index.html` 用于分发，`dist/evidence.html` 可以独立重算位置计数。离线 ZIP 包含二者、使用说明、许可证和校验文件。基准程序 `qa/PageFerry-Print.html` 和 `qa/PageFerry-Margins.html` 分别用于改动前后的测试。后者与分发版共享同一定位代码。它们的完整文件摘要不同。匹配阶段之外的界面、标记预览和测试接口会单独校验。公开版不含测试接口。
+`dist/index.html` 用于分发，`dist/evidence.html` 可以独立重算位置计数。离线 ZIP 包含二者、使用说明、许可证和校验文件。基准程序 `qa/PageFerry-Print.html` 和 `qa/PageFerry-Margins.html` 分别用于改动前后的测试。二者保留当时的定位逻辑。后来加上的章节检查另用 `qa/PageFerry-Voices.html` 和分发版做[独立对照](chapters.zh.md)。匹配阶段之外的界面、标记预览和测试接口会单独校验。公开版不含测试接口。
+
+`tests/folio-chapters.mjs` 核对原栏目、整批撤回、跨页选择和两份实际导出的批注。`tests/folio-source.mjs` 将实测页的四种筛选结果和下载的 CSV 逐格核对。
 
 `tests/folio-lens.mjs` 检查逐条对读和变化图。测试在 320、375、768 与 1,360 像素宽度下分别打开实际 PDF，对照每个像素的预期颜色，切换画面，再下载并重读副本。可重现的论文数据和新增依赖见[最新报告](leaves.zh.md#复算)。
 

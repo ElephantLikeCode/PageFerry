@@ -4,7 +4,7 @@
 
 页渡在浏览器里把旧版的高亮、笔记和回复带到新版副本。可以批量迁移、抽查和撤回。遇到重排、断词或重复段落时，先把两版并排放在一起，看看批注还属于哪里。
 
-**[在线试读](https://pageferry.100elephants.top/)**　[离线 ZIP](https://pageferry.100elephants.top/PageFerry-Folio.zip)　[图解](docs/folio/README.md)　[九处断词](https://pageferry.100elephants.top/evidence.html#breaks)　[论文实测](https://pageferry.100elephants.top/evidence.html#leaf)　[English](docs/english.md)
+**[在线试读](https://pageferry.100elephants.top/)**　[离线 ZIP](https://pageferry.100elephants.top/PageFerry-Folio.zip)　[图解](docs/folio/README.md)　[九处断词](https://pageferry.100elephants.top/evidence.html#breaks)　[重复引文](https://pageferry.100elephants.top/evidence.html#source)　[论文实测](https://pageferry.100elephants.top/evidence.html#leaf)　[English](docs/english.md)
 
 不用登录或上传文档。没有 PDF 也能试。[打开《港湾来信》](https://pageferry.100elephants.top/#chapters)，给同一句话上的两条笔记分别找回原来的位置。一条跟着审稿意见，一条留在作者回信里。
 
@@ -38,7 +38,20 @@
 
 ## 实测时看到了什么
 
-[新抽取的 72 篇 eLife 论文](docs/folio/leaves.zh.md)各取两个版本。程序固定后才抽样。旧版高亮按规则生成，两款工具保存副本后逐项回读。同一批 PDF 做了两套任务，请分开看。
+### 意见和回复里都写着这句话
+
+[独立抽取 72 对论文](docs/folio/chapters.zh.md)，66 对符合条件。按原栏目和字形核对导出的 360 条模拟高亮。可以在[逐条记录](https://pageferry.100elephants.top/evidence.html#source)里换一篇论文，或下载 CSV。
+
+| 新版仍有原位置 | 页渡自动写对 | 页渡成组确认后写对 | Gamma 默认写对 |
+| --- | ---: | ---: | ---: |
+| 意见和回复都有原话，150 条 | 26 | 122 | 103 |
+| 只有原栏目保留原话，94 条 | 37 | 68 | 93 |
+
+成组确认模拟勾选所有可以成组的建议。包含原有的 63 条，合计写对 190 条，54 条未写。Gamma 默认写对 196 条，47 条跨栏，另有 1 条偏差。模拟逐条接受 Gamma 的建议后分类相同。另 116 条只有对方还留着原话，页渡未写入，Gamma 写到了另一方 115 条，另有 1 条偏差。**未写入的条目不算写对。**
+
+### 普通高亮与单独划词
+
+在[另一批 72 篇 eLife 论文](docs/folio/leaves.zh.md)上，先固定程序，再抽取每篇的两个版本。旧版高亮按规则生成，两款工具保存副本后逐项回读。同一批 PDF 做了两套任务，请分开看。
 
 | 有明确目标的高亮 | 页渡自动 | Gamma PDF 默认 | 页渡接受全部首选 |
 | --- | ---: | ---: | ---: |
@@ -51,7 +64,7 @@
 
 [再用出版方的 144 份 XML 核对出处](docs/folio/origins.zh.md)。在 54 条从意见指向回复的普通高亮里，52 条的新版参照片段只在回复引文中找到。读者可以在「改动总览」里选「核对出处」，查看相关标题和原页。页面只读你选的 PDF，无需 XML。
 
-[把批注留在原来那一方](docs/folio/voices.zh.md)是另一组测试。在 65 篇新论文里，原栏目保留原话的 229 条，Gamma 写对 184 条，页渡当时自动写对 72 条。原话只留在另一方的 105 条，Gamma 写入 105 条，页渡写入 1 条。报告保留了两处页渡自动贴错栏目的反例。
+[修正前的跨栏错例](docs/folio/voices.zh.md)来自另一组测试。在 65 篇新论文里，原栏目保留原话的 229 条，Gamma 写对 184 条，页渡当时自动写对 72 条。原话只留在另一方的 105 条，Gamma 写入 105 条，页渡写入 1 条。报告保留了两处页渡自动贴错栏目的反例。
 
 [两款阅读器的显示效果](docs/folio/leaves.zh.md#同一个高亮在不同阅读器里的外观) · [上一轮 arXiv 测试](docs/folio/print.zh.md) · [审稿意见与作者回复](docs/folio/reports.zh.md) · [此前一组 72 篇论文](docs/folio/counters.zh.md)
 
@@ -102,7 +115,7 @@
 
 ## 独立运行 MoonBit 核心库
 
-Mooncakes 已发布 **0.10.0**。主分支和在线阅读器使用 **0.11.0 开发版**，其中的断词检索、图注对读、原框预览、抽查和导出检查接口尚未发布到 Mooncakes。
+Mooncakes 已发布 **0.10.0**。主分支和在线阅读器使用 **0.11.0 开发版**，其中的断词检索、[章节与审稿编号核对](proofread/chapters/README.md)、图注对读、原框预览、抽查和导出检查接口尚未发布到 Mooncakes。
 
 [ElephantLikeCode/page_ferry](README.mbt.md) 包含定位、引文校勘和纯文本接口。在仓库根目录运行下面的命令，第一条会显示两段原文、实际页序和 `3.2 → 5.2`。第二条 `--breaks` 复现两座栈桥的两处候选，标明哪些横线要留，哪些词要拼回。第三条展示另一种陷阱。新版第一页保留了旧句，业务窗口却不同。第二页把「需要」改成「无需」，前后两行与旧版一致，程序把它列为第一候选。
 
