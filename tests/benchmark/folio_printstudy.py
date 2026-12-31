@@ -64,8 +64,8 @@ def compare_existing(name, task, key, entry, previous, groups):
             assert before.get(old+suffix) == entry.get(new+suffix), (name, task, key, new, suffix)
 
 
-def recount(name, task, rows):
-    prefix, size = GROUPS[name]
+def recount(name, task, rows, *, roster=None):
+    prefix, size = GROUPS[name] if roster is None else roster
     group = registration(name)
     assert sorted(rows) == [f"{prefix}{i:02d}" for i in range(1, size + 1)]
     exemptions = EXCEPTIONS.get(group, {})
