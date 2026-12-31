@@ -1,0 +1,34 @@
+// Generated file, DON'T EDIT IT
+package "ElephantLikeCode/page_ferry/inspection/sheet"
+
+// Values
+pub fn compare(String, String, Region) -> (Passage, Passage)?
+
+// Errors
+
+// Types and methods
+pub struct Passage {
+  start : Int32
+  end : Int32
+  changes : Array[(Int32, Int32)]
+  anchored : Bool
+}
+
+type ProofSheet
+pub fn ProofSheet::back(Self) -> Bool
+pub fn ProofSheet::choice(Self, Int32) -> Bool?
+pub fn ProofSheet::choose(Self, Int32, Bool) -> Bool
+pub fn ProofSheet::count(Self) -> Int32
+pub fn ProofSheet::current(Self) -> Int32?
+pub fn ProofSheet::finish(Self, FixedArray[Int32]) -> FixedArray[Int32]?
+pub fn ProofSheet::new(FixedArray[Int32]) -> Self?
+
+pub(all) enum Region {
+  Before
+  Selected
+  After
+}
+
+// Type aliases
+
+// Traits

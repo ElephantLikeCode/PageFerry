@@ -32,6 +32,12 @@
 !/inspection/README.md
 !/inspection/*.mbt
 !/inspection/pkg.generated.mbti
+!/inspection/sheet/
+/inspection/sheet/*
+!/inspection/sheet/moon.pkg
+!/inspection/sheet/README.md
+!/inspection/sheet/*.mbt
+!/inspection/sheet/pkg.generated.mbti
 !/plaintext/
 /plaintext/*
 !/plaintext/moon.pkg

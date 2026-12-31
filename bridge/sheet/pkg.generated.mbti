@@ -1,0 +1,27 @@
+// Generated file, DON'T EDIT IT
+package "ElephantLikeCode/page_ferry/bridge/sheet"
+
+// Values
+pub fn back(@ElephantLikeCode/page_ferry/inspection/sheet.ProofSheet?) -> Bool
+
+pub fn choice(@ElephantLikeCode/page_ferry/inspection/sheet.ProofSheet?, Int32) -> Int32
+
+pub fn count(@ElephantLikeCode/page_ferry/inspection/sheet.ProofSheet?) -> Int32
+
+pub fn create(FixedArray[Int32]) -> @ElephantLikeCode/page_ferry/inspection/sheet.ProofSheet?
+
+pub fn current(@ElephantLikeCode/page_ferry/inspection/sheet.ProofSheet?) -> Int32
+
+pub fn finish(@ElephantLikeCode/page_ferry/inspection/sheet.ProofSheet?, FixedArray[Int32]) -> FixedArray[Int32]
+
+pub fn mark(@ElephantLikeCode/page_ferry/inspection/sheet.ProofSheet?, Int32, Bool) -> Bool
+
+pub fn passages(String, String, Int32) -> FixedArray[FixedArray[Int32]]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits
