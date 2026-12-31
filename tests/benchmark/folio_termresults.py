@@ -102,7 +102,8 @@ def isolated_check(grade, pair, files, truth, row, doc):
                 assert source[i] != "!" and text[i] != "!"
 
 
-def compare(folder, key, item, readers, task, *, labels=LABELS, trial=None, base=None):
+def compare(folder, key, item, readers, task, *, labels=LABELS, trial=None, base=None,
+            word_check=isolated_check):
     import fitz
     import grade
     pair = folder / "pairs" / key
@@ -140,7 +141,7 @@ def compare(folder, key, item, readers, task, *, labels=LABELS, trial=None, base
                 if extra:
                     row[mode + "Tails"] = extra
         if task == "words":
-            isolated_check(grade, pair, files, truth, row, doc)
+            word_check(grade, pair, files, truth, row, doc)
     for suffix in ("", "All"):
         diff = [i for i, (x, y) in enumerate(zip(loc["base"+suffix], loc["trial"+suffix]), 1) if x != y]
         if diff:

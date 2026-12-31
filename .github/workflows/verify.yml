@@ -52,3 +52,6 @@ jobs:
           python3 tests/benchmark/edition.py 0.5.8
           python3 tests/benchmark/folio_termresults.py
           python3 tests/benchmark/folio_counterresults.py
+          python3 tests/benchmark/folio_reportstudy.py
+          python3 tests/benchmark/folio_printset.py
+          python3 tests/benchmark/folio_printstudy.py

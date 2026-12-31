@@ -37,7 +37,18 @@ def readers():
     return [("pfreader13", base), ("pfterm01", dest)]
 
 
-def reference(task, stamps=READY):
+def omitted(task, key, item, exceptions):
+    if item["status"] == "ok":
+        return False
+    assert not item.get("n")
+    if item["status"] == "empty":
+        assert task == "words"
+    else:
+        assert exceptions and exceptions.get(key) == item["status"]
+    return True
+
+
+def reference(task, stamps=READY, *, exceptions=None):
     """Use the same offline service and adapter as the other paper batches."""
     from folio_compare import trial
     import gamma_local
@@ -48,8 +59,7 @@ def reference(task, stamps=READY):
     assert sha(ready) == stamps[task]
     client, used = None, 0
     for key, item in json.loads(ready)["records"].items():
-        if item["status"] != "ok":
-            assert task == "words" and item["status"] == "empty"
+        if omitted(task, key, item, exceptions):
             continue
         folder = OUT / "pairs" / key
         data = (folder / "lock.json").read_bytes()
@@ -81,14 +91,13 @@ def reference(task, stamps=READY):
         print(task, key, "gamma", sorted(files), flush=True)
 
 
-def run(task, builds, stamps=READY):
+def run(task, builds, stamps=READY, *, exceptions=None):
     assert __debug__ and not OUT.is_relative_to(ROOT)
     raw = (OUT / "ready.json").read_bytes()
     assert sha(raw) == stamps[task]
     jobs = json.loads(raw)["records"]
     for key, item in jobs.items():
-        if item["status"] != "ok":
-            assert task == "words" and item["status"] == "empty"
+        if omitted(task, key, item, exceptions):
             continue
         pair = OUT / "pairs" / key
         data = (pair / "lock.json").read_bytes()
