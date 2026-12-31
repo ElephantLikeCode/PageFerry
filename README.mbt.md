@@ -10,7 +10,7 @@ standard library. [Try the PDF reader](https://pageferry.100elephants.top/)
 for a browser application that uses this library with PDF.js and pdf-lib.
 The package itself does not parse or write PDFs.
 
-The five examples below use the imports of a separate application.
+The six examples below use the imports of a separate application.
 The repository tests them together in a clean consumer project on
 JavaScript and Wasm GC with `python tools/check_module.py`.
 
@@ -123,6 +123,32 @@ and common endpoint in the PDF. See [the reading API](https://github.com/Elephan
 for exact limits. For page totals such as `4 of 12`, the
 [layout API](https://github.com/ElephantLikeCode/PageFerry/blob/main/citation/README.md)
 requires a run of three adjacent measured footers.
+
+## Check which section contains a quotation
+
+When a reply quotes a review, both passages can have the same words and
+reviewer number. Import `"ElephantLikeCode/page_ferry/proofread"` and
+pass the extracted lines for each physical page. This example compares
+the first marked line on each side. Each page and line index starts at zero.
+
+```moonbit nocheck
+///|
+fn entered_reply(
+  first : FixedArray[FixedArray[String]],
+  second : FixedArray[FixedArray[String]],
+) -> Bool? {
+  guard @proofread.review_outline(first) is Some(left) else { return None }
+  guard @proofread.review_outline(second) is Some(right) else { return None }
+  guard left.change(0, 1, right, 2, 0) is Some(change) else { return None }
+  Some(change == @proofread.EnteredResponse)
+}
+```
+
+`Some(true)` is a reason to check the citation. `Some(false)` does not
+establish a safe match. The outline may be incomplete. `None` means that
+an outline or address could not be checked. The
+[proofreading examples](https://github.com/ElephantLikeCode/PageFerry/blob/main/proofread/README.md)
+also show how to find the printed title that led to a decision.
 
 ## Verify a saved highlight
 

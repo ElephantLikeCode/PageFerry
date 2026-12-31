@@ -186,6 +186,41 @@ does not prove authorship or visual reading order, particularly on a
 multi-column page. The comparison never assigns scores, selects a
 location or changes the annotation.
 
+## Track a repeated review across pages
+
+A reply can introduce itself several pages before it quotes a review.
+Pass the physical lines of the entire document once, in reading order.
+Keep the same zero-based page and line indices when asking about the
+first marked line. A repeated reviewer number can appear in both sections.
+
+```moonbit
+test "same quotation and reviewer number in two different sections" {
+  let old = @proofread.review_outline([
+    ["Reviewer #1", "How wide is the channel?"],
+  ]).unwrap()
+  let new_book = @proofread.review_outline([
+    ["Author response:"],
+    ["Reviewer #1"],
+    ["How wide is the channel?"],
+  ]).unwrap()
+  assert_eq(old.section(0, 1), Some(@proofread.ReportText))
+  assert_eq(new_book.section(2, 0), Some(@proofread.ReplyText))
+  assert_eq(old.change(0, 1, new_book, 2, 0), Some(@proofread.EnteredResponse))
+  let chain = new_book.headings(2, 0)
+  assert_eq(chain[0].literal, "Author response:")
+  assert_eq(chain[1].page, 1)
+  assert_eq(old.change(0, 1, new_book, 2, 1), None)
+}
+```
+
+An empty page ends the previous section. To omit the content of a body
+line without removing its address, use an empty string for that line.
+An empty book or a book exceeding 4,096 pages, 200,000 lines or 4,096
+events returns `None`. Use a change as a reason to ask for review.
+`NoChange` can also mean no title was recognized. A changed number can
+simply reflect a new report inserted earlier. Display titles as plain text
+and let the reader see the printed pages.
+
 ## Preview a single original rectangle
 
 Use `preview_frame` for short selections on the same page. Supply the
