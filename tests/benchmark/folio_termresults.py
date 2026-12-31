@@ -102,7 +102,7 @@ def isolated_check(grade, pair, files, truth, row, doc):
                 assert source[i] != "!" and text[i] != "!"
 
 
-def compare(folder, key, item, readers, task, *, labels=LABELS, trial=None):
+def compare(folder, key, item, readers, task, *, labels=LABELS, trial=None, base=None):
     import fitz
     import grade
     pair = folder / "pairs" / key
@@ -117,6 +117,8 @@ def compare(folder, key, item, readers, task, *, labels=LABELS, trial=None):
         row["flags"] = item["flags"]
     loc, cache = {}, {}
     files = {label: folder / "outputs" / tool / key for label, tool in labels.items()}
+    if base is not None:
+        files["base"] = base / key
     if trial is not None:
         files["trial"] = trial / key
     with fitz.open(pair / "new.pdf") as doc:
