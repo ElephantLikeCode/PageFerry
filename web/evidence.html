@@ -20,8 +20,8 @@
   <h1><span>高亮迁到新版后，</span><wbr><span>位置还对吗？</span></h1>
   <p class="intro">用公开论文模拟划线，导出 PDF 后重新核对页码和范围。改写的段落另计。</p>
   <nav aria-label="选择实验">
-    <a href="#ordinary">普通批注</a>
-    <a href="#single">单词</a>
+    <a href="#shelf">普通批注</a>
+    <a href="#shelfWords">单词</a>
     <a href="#breaks">九处断词</a>
     <a href="#current">旧总览</a>
     <a href="#ink">公式</a>
@@ -37,8 +37,8 @@
       <option value="forced">两款工具均接受全部首选位置</option>
       </optgroup>
       <optgroup label="页渡的改动">
-      <option value="renew">连字符与页码调整前后 · 自动</option>
-      <option value="renewAll">连字符与页码调整前后 · 全收</option>
+      <option value="renew">页渡调整前后 · 自动</option>
+      <option value="renewAll">页渡调整前后 · 全收</option>
       <option value="placement">断词与落点调整前后 · 自动</option>
       <option value="selection">断词与落点调整前后 · 全收</option>
       <option value="paragraph">段落与下沿调整前后 · 自动</option>
@@ -70,6 +70,11 @@
       <p id="scope" class="scope" aria-live="polite"></p>
       <div id="numbers"></div>
       <p id="paired"></p>
+      <p id="written" class="caption" hidden></p>
+      <div id="sheetLinks" hidden>
+        <p id="printCaption"></p>
+        <div id="quickCompare" role="group" aria-label="快速切换对照"></div>
+      </div>
       <div id="passage" hidden>
         <b>如果只用来找回原段落呢？</b>
         <p id="proximity"></p>
@@ -82,6 +87,31 @@
       <p id="warning" hidden></p>
     </section>
     <section id="other" aria-labelledby="otherTitle"><h2 id="otherTitle">另看改写和无法判定的位置</h2><div id="extras"></div></section>
+    <section id="directions" aria-labelledby="dirHeading" hidden>
+      <h2 id="dirHeading">横线往哪边移，会影响结果吗？</h2>
+      <p class="caption">下表始终比较两边的默认写入。每格依次为写准、有偏差、未写入。点第一列查看该组。</p>
+      <table id="directionTable">
+        <thead><tr><th scope="col">印法</th><th scope="col">页渡</th><th scope="col">Gamma</th></tr></thead>
+        <tbody id="byDirection"></tbody>
+      </table>
+      <p class="caption"><a href="#shelfWords/forced">所有 835 条都接受首选</a>　<a href="#shelfWords/renew">回到这组单词的改动前后</a></p>
+    </section>
+    <section id="ffProof" aria-labelledby="ffHeading" hidden>
+      <h2 id="ffHeading">一个字形里有两个字母</h2>
+      <p class="caption">先导组 gs29 的第 16 条中，MuPDF 和 PDFium 对旧版是否完整覆盖最后一个 f 判断不同。修复后按旧稿的实际宽度平移高亮，两款阅读器都读到了完整的词。下图使用自制 PDF 重现这一问题。</p>
+      <div class="pressClips">
+        <figure><img src="data:image/png;base64,%%EDGE_OLD%%" alt="旧版的高亮停在最后一个 f 的中间"><figcaption>先前的边界</figcaption></figure>
+        <figure><img src="data:image/png;base64,%%EDGE_NEW%%" alt="高亮盖住两个 f，未触碰后面的 date"><figcaption>核对相邻字形后</figcaption></figure>
+      </div>
+    </section>
+    <aside id="replyProof" hidden>
+      <span>原话出现在作者的回复里，原笔记还应该跟过去吗？</span>
+      <a href="https://pageferry.100elephants.top/#letters">试读《灯塔来信》 →</a>
+    </aside>
+    <aside id="reviewProof" hidden>
+      <span>哪些高亮只换了行，哪一句删掉了举例的提示？</span>
+      <a href="https://pageferry.100elephants.top/#proofs">试着连续对读三条 →</a>
+    </aside>
     <aside id="logbook" hidden>
       <span>两条批注都遇到了换行，为什么只有一条可以照搬？</span>
       <a href="https://pageferry.100elephants.top/#logbook">用值班日志试一次 →</a>
@@ -111,6 +141,7 @@
     <section id="breakSection" aria-labelledby="breakTitle" hidden>
       <h2 id="breakTitle">原先待核对的九处断词</h2>
       <p class="caption">4 条的选区本身出现断词差异，自动写准 2 条。另 5 条的选文相同，自动写准 4 条。↵ 只标出相关单词的换行，原高亮可能只覆盖部分文字。</p>
+      <p class="caption">另外 3 条有标题、举例或比较措辞变化。在已经知道正确位置的条件下，用连续对读逐条确认，重新打开 PDF 后 3 条的选区都对齐了。这项操作检查不计入自动写入。</p>
       <div id="wordList"></div>
     </section>
     <section aria-labelledby="paperTitle">
@@ -128,8 +159,11 @@
   </div>
 </main>
 <footer>
-  <p>每次切换均在浏览器里用 MoonBit 重新统计。页面只含匿名结果、校验值和九处断词示例，无需上传文件。模拟批注不能代表真实用户的习惯或阅读耗时。</p>
-  <div><a href="https://github.com/ElephantLikeCode/PageFerry/blob/main/docs/folio/counters.zh.md">单词和普通批注的独立测试 ↗</a>
+  <p>每次切换均在浏览器里用 MoonBit 重新统计。页面只含匿名结果、校验值、断词示例和自制插图，无需上传文件。模拟批注不能代表真实用户的习惯或阅读耗时。</p>
+  <div><a href="https://github.com/ElephantLikeCode/PageFerry/blob/main/docs/folio/print.zh.md">新论文与断词实测 ↗</a>
+    <a href="https://github.com/ElephantLikeCode/PageFerry/blob/main/docs/folio/print.json">新论文记录 ↗</a>
+    <a href="https://github.com/ElephantLikeCode/PageFerry/blob/main/docs/folio/reports.zh.md">审稿意见与回复 ↗</a>
+    <a href="https://github.com/ElephantLikeCode/PageFerry/blob/main/docs/folio/counters.zh.md">前一次独立测试 ↗</a>
     <a href="https://github.com/ElephantLikeCode/PageFerry/blob/main/docs/folio/counters.json">本轮匿名记录 ↗</a>
     <a href="https://github.com/ElephantLikeCode/PageFerry/blob/main/docs/folio/revisions.zh.md">早先的跨版研究 ↗</a>
     <a href="https://github.com/ElephantLikeCode/PageFerry/blob/main/docs/folio/splits.json">逐条断词复查 ↗</a>
@@ -147,9 +181,11 @@
     <a href="https://github.com/ElephantLikeCode/PageFerry/blob/main/docs/folio/geometry.json">边界记录 ↗</a>
     <a href="https://github.com/ElephantLikeCode/PageFerry/blob/main/docs/folio/hyphens.json">连字符分组 ↗</a>
     <a href="https://github.com/ElephantLikeCode/PageFerry/tree/main/study">MoonBit 复算代码 ↗</a></div>
-  <small>独立测试数据 SHA-256　<code>%%TEST_DIGEST%%</code></small>
+  <small>本页新数据 SHA-256　<code>%%PRINT_DIGEST%%</code></small>
+  <small>前次独立测试数据 SHA-256　<code>%%TEST_DIGEST%%</code></small>
   <small>历史数据 SHA-256　<code>%%DIGEST%%</code></small>
 </footer>
+<script type="application/json" id="printData">%%PRINT_DATA%%</script>
 <script type="application/json" id="imprints">%%IMPRINTS%%</script>
 <script type="application/json" id="records">%%RECORDS%%</script>
 <script type="module">/*EVIDENCE_SCRIPT*/</script>

@@ -12,7 +12,7 @@ export function imprintGroups(test){
   const series=(table,tag)=>{
     const rows=[];
     for(const [key,v]of Object.entries(table)){
-      if(v.empty)continue;
+      if(v.empty||v.unavailable)continue;
       const index=Array.from(v.kind,(_,i)=>i).filter(i=>!tag||tag.includes(v.flags[i]));
       if(!index.length)continue;
       const pick=str=>index.map(i=>str[i]).join("");

@@ -9,13 +9,20 @@ import {createHash} from "node:crypto";
 // web grouping function or the compiled scorer.
 const test=JSON.parse(fs.readFileSync(new URL("../docs/folio/counters.json",import.meta.url))).cohorts.test;
 const filter={ordinary:null,single:"SDRAMK",inline:"D",wrapped:"K",changedBreak:"RAM",sameBreak:"S"};
+const press=JSON.parse(fs.readFileSync(new URL("../docs/folio/print.json",import.meta.url))).cohorts;
+const regions={shelf:["shelf"],shelfWords:["shelf","single"],shelfInline:["shelf","inline"],shelfWrapped:["shelf","wrapped"],
+  shelfSame:["shelf","sameBreak"],shelfChanges:["shelf","changedBreak"],
+  sky:["sky"],skyWords:["sky","single"],venues:["meetings"],venueWords:["meetings","single"],
+  volume:["journal"],volumeWords:["journal","single"]};
 const arms={plain:["trial","gammaPlain"],gamma:["trial","gamma"],forced:["trialAll","gammaAll"],within:["trial","trialAll"],
   renew:["trial","base"],renewAll:["trialAll","baseAll"]};
 function testCounts(group,m){
-  const tag=filter[group];
+  const [book,name]=regions[group]||[null,group];
+  const rows=book?press[book]:test;
+  const tag=filter[name||"ordinary"];
   let total=0,aligned=0,errors=0,held=0,unknown=0,edits=0;
-  for(const row of Object.values(tag?test.words:test.ordinary)){
-    if(row.empty)continue;
+  for(const row of Object.values(tag?rows.words:rows.ordinary)){
+    if(row.empty||row.unavailable)continue;
     for(const [i,k] of Array.from(row.kind).entries()){
       if(tag&&!tag.includes(row.flags[i]))continue;
       const char=m==="gammaPlain"?(row.gammaFlags[i]==="P"?row.gamma[i]:"."):row[m][i];
@@ -61,7 +68,16 @@ try{
     const checkedStudy=async(group,m)=>{
       assert.equal(await $("set").inputValue(),group);
       assert.equal(await $("mode").inputValue(),m);
-      assert(await $("logbook").isVisible());
+      const printed=Object.hasOwn(regions,group);
+      const ordinary=printed?!regions[group][1]:group==="ordinary";
+      assert.equal(await $("logbook").isVisible(),!printed);
+      assert.equal(await $("replyProof").isVisible(),printed&&ordinary);
+      assert.equal(await $("reviewProof").isVisible(),printed&&!ordinary);
+      assert.equal(await $("sheetLinks").isVisible(),printed);
+      assert.equal(await $("written").isVisible(),printed);
+      assert.equal(await $("directions").isVisible(),printed&&group.startsWith("shelf")&&!ordinary);
+      assert.match(await $("reviewProof").locator("a").getAttribute("href"),/PageFerry-Folio\.html#proofs$/);
+      assert.match(await $("replyProof").locator("a").getAttribute("href"),/PageFerry-Folio\.html#letters$/);
       assert.match(await $("logbook").locator("a").getAttribute("href"),/PageFerry-Folio\.html#logbook$/);
       assert.equal(await $("mode").locator("option:enabled").count(),6);
       for(const [i,field] of arms[m].entries()){
@@ -69,7 +85,12 @@ try{
         assert.equal(await page.locator(".ratio").nth(i).innerText(),commas(aligned)+" / "+commas(total)+" 条");
         const actual=await page.locator(".counts").nth(i).locator("b").allTextContents();
         assert.deepEqual(actual,[aligned,errors,held].map(commas));
-        if(group==="ordinary"){
+        if(printed){
+          const wording=await $("written").innerText();
+          const n=aligned+errors;
+          assert(wording.includes(n?"写入 "+commas(n)+" 条，其中 "+commas(errors)+" 条有偏差（"+(100*errors/n).toFixed(2)+"%）":"没有写入"));
+        }
+        if(ordinary){
           const p=await $("extras").locator("p").nth(i+1).innerText();
           assert(p.includes("改写处写入 "+commas(edits)+" / "));
           assert(p.includes("目标未知处写入 "+commas(unknown)+" / "));
@@ -79,9 +100,41 @@ try{
     await page.goto(file);
     await rendered();
     assert.deepEqual(JSON.parse(await $("imprints").textContent()),test);
+    const printJson=await $("printData").textContent();
+    assert.deepEqual(JSON.parse(printJson),Object.fromEntries(["meetings","journal","sky","shelf"].map(k=>[k,press[k]])));
+    assert.equal(createHash("sha256").update(printJson).digest("hex"),await page.locator("footer code").first().innerText());
+    await checkedStudy("shelf","gamma");
+    await page.screenshot({path:dir+"shelf-"+width+".png"});
+    await page.locator("nav a[href='#shelfWords']").click();
+    await page.waitForFunction(()=>!document.getElementById("directions").hidden);
+    await checkedStudy("shelfWords","renew");
+    const table=await $("byDirection").locator("td").allTextContents();
+    assert.deepEqual(table,["shelfInline","shelfWrapped","shelfChanges","shelfSame"].flatMap(name=>
+      ["trial","gamma"].map(tool=>{
+        const {aligned,errors,held}=testCounts(name,tool);
+        return [aligned,errors,held].map(commas).join(" / ");
+      })));
+    await rendered();
+    await $("directions").scrollIntoViewIfNeeded();
+    await page.screenshot({path:dir+"directions-"+width+".png"});
+    await $("byDirection").locator("a").first().click();
+    await page.waitForFunction(()=>document.getElementById("set").value==="shelfInline");
+    await checkedStudy("shelfInline","gamma");
+    await $("quickCompare").locator("a[href='#shelfInline/forced']").click();
+    await page.waitForFunction(()=>document.getElementById("mode").value==="forced");
+    await checkedStudy("shelfInline","forced");
+    await $("set").selectOption("skyWords");
+    await page.waitForFunction(()=>!document.getElementById("ffProof").hidden);
+    await checkedStudy("skyWords","renew");
+    assert(await $("ffProof").locator("img").evaluateAll(els=>els.length===2&&els.every(e=>e.complete&&e.naturalWidth>20)));
+    await $("ffProof").scrollIntoViewIfNeeded();
+    await page.screenshot({path:dir+"ligature-"+width+".png"});
+    await page.goto(file+"#ordinary");
+    await page.waitForFunction(()=>document.getElementById("set").value==="ordinary"&&document.getElementById("mode").value==="gamma");
+    await rendered();
     await checkedStudy("ordinary","gamma");
     await page.screenshot({path:dir+"ordinary-"+width+".png"});
-    await page.locator("nav a[href='#single']").click();
+    await $("set").selectOption("single");
     await page.waitForFunction(()=>document.querySelector("#mode").value==="renew");
     await checkedStudy("single","renew");
     await rendered();
@@ -368,6 +421,7 @@ try{
     assert.equal(await page.locator(".word b").filter({hasText:"选区断词"}).count(),4);
     assert.equal(await page.locator(".word b.warn").filter({hasText:"选文相同"}).count(),1);
     assert.equal(await page.locator(".word b:not(.warn)").count(),6);
+    assert(await $("reviewProof").isVisible());
     assert.match(await $("numbers").innerText(),/6 \/ 9/);
     await $("diff").check();
     assert.equal(await $("paper").locator("option").count(),5);
@@ -416,7 +470,7 @@ try{
             assert.equal(await $("notes").locator("tbody tr").count(),0);
             assert(await $("empty").isVisible());
           }
-          if(Object.hasOwn(filter,group)){
+          if(Object.hasOwn(filter,group)||Object.hasOwn(regions,group)){
             await checkedStudy(group,m);
           }else if(group!=="breaks"){
             const n=report[group].column.right.primary.count.toLocaleString("en-US");

@@ -2,7 +2,7 @@
 // computed from the anonymous packet by the compiled MoonBit study.
 const $ = id => document.getElementById(id);
 const packet=JSON.parse($("records").textContent);
-const imprints=imprintGroups(JSON.parse($("imprints").textContent));
+const imprints={...printPapers,...imprintGroups(JSON.parse($("imprints").textContent))};
 const size=group=>packet.papers.filter(p=>p.set===group).length;
 const fresh=size("external")+size("late"),more=size("referees")+size("findings");
 const retest=397+size("journal")+fresh,priorCount=retest+more,conference=size("proceedings"),exposed=priorCount+conference;
@@ -11,7 +11,8 @@ const newest=packet.latest;
 const extraStudies=readerGroups(archivePapers("overall"),newest,packet.revision,packet.splits);
 const missing=Object.keys(packet.revision.arms.fw.missing).length;
 const sets={
-  ordinary:["普通批注 · 新论文 72 对","在 72 篇未参与这次开发的 eLife 论文上，分别取第一至第三版、第二至第三版和第一至第二版各 24 对。选区由程序生成，和单词任务分开统计。"],
+  ...printSetNames,
+  ordinary:["普通批注 · 早期 72 对","上一次独立测试在 72 篇 eLife 论文上，分别取第一至第三版、第二至第三版和第一至第二版各 24 对。选区由程序生成，和单词任务分开统计。"],
   single:["单独划词 · 800 条","同批 72 篇论文中，71 篇有合适的单词。只划词本身，不向两边扩选。各类印法分层取样。下列四组都来自这 800 条。"],
   inline:["单词 · 横线移到行内","旧版的连字符在行末，新版移到行内。两版都印有横线。只划这个词，少圈一个字形也算偏差。"],
   wrapped:["单词 · 横线移到行末","旧版写在一行，新版在连字符后换行。两版都印有横线。和上一组的换行方向相反。"],
@@ -390,17 +391,19 @@ function reviewInfo(papers,methods){
 function render(){
   inspect=undefined;
   const [requested,method]=location.hash.slice(1).split("/");
-  const set=Object.hasOwn(sets,requested)?requested:"ordinary";
+  const set=Object.hasOwn(sets,requested)?requested:"shelf";
   const latest=Object.hasOwn(imprints,set);
   $("set").value=set;visible=subset(set);assert(visible.length>0);
+  const topic=Object.hasOwn(printSetNames,set)?printNav.has(set)?"shelf":"shelfWords":set;
   for(const link of document.querySelectorAll("nav a")){
-    if(link.hash==="#"+set||(latest&&set!=="ordinary"&&link.hash==="#single"))link.setAttribute("aria-current","page");else link.removeAttribute("aria-current");
+    if(link.hash==="#"+topic)link.setAttribute("aria-current","page");else link.removeAttribute("aria-current");
   }
   for(const option of $("mode").options){
     option.hidden=option.disabled=!visible.every(p=>modes[option.value].every(k=>typeof p[k]==="string"));
   }
   const permitted=Array.from($("mode").options).filter(o=>!o.disabled).map(o=>o.value);
-  const natural=latest&&set!=="ordinary"?"renew":["breaks","fifth","checks","history","priorChecks","combined"].includes(set)?"base":
+  const renew=["shelfWords","skyWords","venueWords","volumeWords","single","inline","wrapped","changedBreak","sameBreak"];
+  const natural=renew.includes(set)?"renew":["breaks","fifth","checks","history","priorChecks","combined"].includes(set)?"base":
     set==="ink"||Object.hasOwn(inkArms,set)?"published":
     set==="next"||set==="journal"?"edition":
     set==="exposedWords"||set==="conferenceWords"||set==="allWords"||set==="priorWords"?"within":
@@ -460,7 +463,7 @@ function render(){
     "与申报时相比，多写准 "+fmt(d.gained)+" 条，原先写准而现在未对齐的有 "+fmt(d.lost)+" 条。":
     ["renew","renewAll","geometry","order","update","amendment","edition","published","change","accepted","choices","paragraph","adjustment","placement","selection"].includes(mode)?
     "调整后有 "+fmt(d.gained)+" 条新对齐，"+fmt(d.lost)+" 条失去对齐。":
-    "仅"+modeText(a)+"对齐 "+fmt(d.gained)+" 条，仅"+modeText(b)+"对齐 "+fmt(d.lost)+" 条。";
+    "仅 "+modeText(a)+" 对齐 "+fmt(d.gained)+" 条，仅 "+modeText(b)+" 对齐 "+fmt(d.lost)+" 条。";
   const warnings=[];
   if(["current","currentWords","insideWords","contextWords"].includes(set))warnings.push("总览包含开发用例。查看在未见论文上的表现，可选 2026 年修订、第一稿到第三稿或第一稿到第四稿。");
   if((mode==="choices"||methods.includes("pagesAll"))&&["referees","follow","followWords","retestWords","allWords","overall"].includes(set))warnings.push("本组含调整首选时见过的样例。新排序另用 Findings 验证。");
@@ -474,8 +477,8 @@ function render(){
     perspective(p,i)?.remark==="另有落点"?p.key+"/"+serial(p.index?.[i]??i):"").filter(Boolean));
   $("otherPlace").hidden=!contested.length;
   $("otherCases").textContent=contested.join("、")+" 有另一处也吻合。保留连字符的独立复查与原参照选了不同位置。表中仍按原参照计分。";
-  $("logbook").hidden=!latest;
-  $("slipExample").hidden=latest||!r.joined.count||!!contested.length;
+  displayPrinted(set,mode,data);
+  $("slipExample").hidden=latest||set==="breaks"||!r.joined.count||!!contested.length;
   $("example").hidden=!!contested.length||!["reports","blind","external","journal","overall","referees","follow","retest","current","later"].includes(set);
   reviewInfo(visible,methods);
   const assist=["distance","repair"].includes(set);
@@ -505,6 +508,8 @@ async function start(){
     $("example").querySelector("a").href="PageFerry-Folio.html#reply";
     $("jointReview").querySelector("a").href="PageFerry-Folio.html#together";
     $("otherPlace").querySelector("a").href="PageFerry-Folio.html#panels";
+    $("reviewProof").querySelector("a").href="PageFerry-Folio.html#proofs";
+    $("replyProof").querySelector("a").href="PageFerry-Folio.html#letters";
     $("logbook").querySelector("a").href="PageFerry-Folio.html#logbook";
     $("slipExample").querySelector("a").href="PageFerry-Folio.html#slips";
   }
@@ -512,12 +517,15 @@ async function start(){
   const module=await new Response(new Blob([code]).stream().pipeThrough(new DecompressionStream("gzip"))).text();
   const href=URL.createObjectURL(new Blob([module],{type:"text/javascript"}));
   try{api=await import(href)}finally{URL.revokeObjectURL(href)}
-  const recent=make("optgroup"),archive=make("optgroup");
-  recent.label="本轮独立测试";archive.label="历史复验与反例";
+  const group=name=>{const row=make("optgroup");row.label=name;return row};
+  const independent=group("新论文 · 独立测试"),study=group("开发复测");
+  const recent=group("前一次独立测试"),archive=group("历史复验与反例");
   for(const [id,[title]]of Object.entries(sets)){
-    (Object.hasOwn(imprints,id)?recent:archive).append(new Option(title,id));
+    const options=id.startsWith("shelf")?independent:Object.hasOwn(printSetNames,id)?study:
+      Object.hasOwn(imprints,id)?recent:archive;
+    options.append(new Option(title,id));
   }
-  $("set").append(recent,archive);
+  $("set").append(independent,study,recent,archive);
   $("set").onchange=()=>{location.hash=$("set").value};
   $("mode").onchange=()=>{location.hash=$("set").value+"/"+$("mode").value};
   $("paper").onchange=checked(showNotes);

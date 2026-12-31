@@ -15,7 +15,7 @@ const source=s=>fs.readFileSync(file(s),"utf8").replace(/\r\n/g,"\n");
 const study=source("_build/js/release/build/study/study.js");
 assert(study.includes("comparisonReport")&&study.includes("comparePaper"));
 const code=gzipSync(study,{level:9}).toString("base64");
-const script=source("web/folio-strata.js")+"\n"+source("web/folio-imprints.js")+"\n"+source("web/evidence.js").replace("%%MOONBIT%%",()=>code);
+const script=source("web/folio-strata.js")+"\n"+source("web/folio-imprints.js")+"\n"+source("web/folio-studies.js")+"\n"+source("web/evidence.js").replace("%%MOONBIT%%",()=>code);
 assert(!script.includes("</script")&&!script.includes("%%MOONBIT%%"));
 const syntax=spawnSync(process.execPath,["--input-type=module","--check"],{
   input:script,encoding:"utf8",windowsHide:true
@@ -31,7 +31,19 @@ const sample=JSON.parse(saved);
 assert.equal(sample.format,"pageferry-counters-1");
 const studyData=JSON.stringify(sample.cohorts.test);
 assert(!/[<>&]/.test(studyData));
+const register=source("docs/folio/print.json");
+const expected=source("tests/benchmark/folio_printstudy.py").match(/^TABLE = "([a-f0-9]{64})"$/m);
+assert(expected&&expected[1]===asHash(register));
+const book=JSON.parse(register);
+assert.equal(book.format,"pageferry-print-1");
+const printData=JSON.stringify(Object.fromEntries(["meetings","journal","sky","shelf"].map(k=>[k,book.cohorts[k]])));
+assert(!/[<>&]/.test(printData));
+const clip=name=>fs.readFileSync(file("docs/folio/edge-"+name+".png")).toString("base64");
 const text=source("web/evidence.html")
+  .replace("%%PRINT_DIGEST%%",()=>asHash(printData))
+  .replace("%%PRINT_DATA%%",()=>printData)
+  .replace("%%EDGE_OLD%%",()=>clip("earlier"))
+  .replace("%%EDGE_NEW%%",()=>clip("corrected"))
   .replace("%%TEST_DIGEST%%",()=>asHash(studyData))
   .replace("%%IMPRINTS%%",()=>studyData)
   .replace("/*EVIDENCE_STYLE*/",()=>source("web/evidence.css"))
