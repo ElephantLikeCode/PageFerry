@@ -48,7 +48,7 @@ def main():
     if args.test:
         tests = (
             "start", "window", "evidence", "mixed", "compounds", "piers",
-            "reviews", "counters", "prefix", "reports", "print",
+            "reviews", "counters", "prefix", "reports", "print", "sheet",
         )
         for test in tests:
             run("node", f"tests/folio-{test}.mjs")

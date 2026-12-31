@@ -230,6 +230,10 @@ def pack():
     reader = folio_print.guarded(reader)
     if digest(reader) != "52881856db561543753bcb761c33b2905b6c6459560172b7bcbcfdb9efff20cb":
         raise ValueError("Check the complete-word, ligature and reply comparison")
+    import folio_sheet
+    reader = folio_sheet.guarded(reader)
+    if digest(reader) != "e03ef2533e6ae8275348178dbc9f14aeee19cd51c054ff2158928064979e2795":
+        raise ValueError("Recheck the continuous review window")
     print(digest(reader), " index.html")
     files["PageFerry-Folio.html"] = reader
     for name, source in NOTICES.items():
