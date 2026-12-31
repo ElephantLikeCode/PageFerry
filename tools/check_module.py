@@ -28,6 +28,9 @@ def check_consumer(work, target, version):
     sheet = (target / "inspection/sheet/README.md").read_text("utf-8")
     example, = re.findall(r"^```moonbit\n(.+?)^```", sheet, re.MULTILINE | re.DOTALL)
     samples.append(example)
+    lens = (target / "inspection/lens/README.md").read_text("utf-8")
+    view, = re.findall(r"^```moonbit\n(.+?)^```", lens, re.MULTILINE | re.DOTALL)
+    samples.append(view)
     consumer = work / "consumer"
     consumer.mkdir()
     (work / "moon.work").write_text('members = ["library", "consumer"]\n', encoding="utf-8")
@@ -38,7 +41,7 @@ def check_consumer(work, target, version):
         'import { "ElephantLikeCode/page_ferry" @ferry, '
         '"ElephantLikeCode/page_ferry/plaintext", "ElephantLikeCode/page_ferry/inspection", '
         '"ElephantLikeCode/page_ferry/glyphs", "ElephantLikeCode/page_ferry/citation", '
-        '"ElephantLikeCode/page_ferry/inspection/sheet", '
+        '"ElephantLikeCode/page_ferry/inspection/sheet", "ElephantLikeCode/page_ferry/inspection/lens", '
         '"ElephantLikeCode/page_ferry/proofread", } for "test"\n', encoding="utf-8")
     probe = """
 test "library usage in the package README" {
@@ -57,6 +60,9 @@ test "library usage in the package README" {
   assert_eq(missing_on_readback(), Some(1))
   assert_eq(@citation.number_caption("x 1%", "x 2%"), "1% → 2%")
   assert_eq(@citation.cue_caption("x 3 mm", "x 3 cm"), "单位有变　mm → cm")
+  let crop = line_edge().unwrap()
+  assert_true(crop.left < 502.0 && crop.left + crop.width > 502.0)
+  assert_true(crop.top < 90.0 && crop.top + crop.height > 102.0)
   let picks = proof_example().unwrap()
   assert_eq(picks.length(), 2)
   assert_eq(picks[0], 2)
@@ -91,7 +97,7 @@ def main():
     archive = ROOT / "_build" / "publish" / f"ElephantLikeCode-page_ferry-{version}.zip"
     moon(ROOT, "package")
     required = {"moon.mod", "README.mbt.md", "LICENSE"}
-    for package_dir in (".", "citation", "glyphs", "inspection", "inspection/sheet", "plaintext", "proofread", "cmd/walkthrough", "cmd/quote"):
+    for package_dir in (".", "citation", "glyphs", "inspection", "inspection/sheet", "inspection/lens", "plaintext", "proofread", "cmd/walkthrough", "cmd/quote"):
         base = ROOT / package_dir
         files = [base / "moon.pkg", base / "pkg.generated.mbti", *base.glob("*.mbt")]
         if package_dir != ".":

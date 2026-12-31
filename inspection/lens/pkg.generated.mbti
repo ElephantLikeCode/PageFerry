@@ -1,0 +1,32 @@
+// Generated file, DON'T EDIT IT
+package "ElephantLikeCode/page_ferry/inspection/lens"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn window(Double, Double, FixedArray[Double], Focus, Bool) -> Window?
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum Focus {
+  Whole
+  FirstLeft
+  FirstRight
+  LastRight
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Window {
+  left : Double
+  top : Double
+  width : Double
+  height : Double
+}
+
+// Type aliases
+
+// Traits

@@ -38,6 +38,12 @@
 !/inspection/sheet/README.md
 !/inspection/sheet/*.mbt
 !/inspection/sheet/pkg.generated.mbti
+!/inspection/lens/
+/inspection/lens/*
+!/inspection/lens/moon.pkg
+!/inspection/lens/README.md
+!/inspection/lens/*.mbt
+!/inspection/lens/pkg.generated.mbti
 !/plaintext/
 /plaintext/*
 !/plaintext/moon.pkg

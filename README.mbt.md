@@ -181,6 +181,20 @@ page identity separately. Both selections must use the same extractor
 and whitespace policy. A precise location alone cannot establish that
 a revised sentence still supports the reader's original interpretation.
 
+## Review and compare two editions
+
+The development tree also has two small packages with no PDF dependency.
+
+* [inspection/sheet](https://github.com/ElephantLikeCode/PageFerry/tree/main/inspection/sheet)
+  records a separate user decision for each quotation. Check the original
+  row IDs before applying a group of decisions.
+* [inspection/lens](https://github.com/ElephantLikeCode/PageFerry/tree/main/inspection/lens)
+  fits a verified annotation into a page viewport. Render both PDFs with
+  annotation painting enabled to check line endings at reading size.
+
+See each package's README for a compiled example. Check which packages
+your installed version contains before importing either one.
+
 ## Run the alignment walkthrough
 
 From the source tree, run
