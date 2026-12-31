@@ -66,6 +66,10 @@ test "library usage in the package README" {
   assert_eq(changed_reading(), Some(("12 cm", "18 cm")))
   let tail = @measurement.following_measure(" wall. Depth was 12 cm.", " wall. Depth was 18 cm.").unwrap()
   assert_eq(tail.after, "18 cm")
+  let pairs = @measurement.printed_pairs([
+    " in the first [0, 4] minutes.", " in the first [15, 24] minutes.", " in the first [0, 4] minutes.",
+  ]).unwrap()
+  assert_eq(pairs, ["[0, 4]", "[15, 24]", "[0, 4]"])
   let entry : @proofread.Neighbourhood = {
     before: "At dawn we measured the water level at the ",
     selected: "north-facing",

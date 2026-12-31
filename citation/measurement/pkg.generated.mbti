@@ -8,6 +8,8 @@ import {
 // Values
 pub fn following_measure(String, String) -> FollowingMeasure?
 
+pub fn printed_pairs(Array[String]) -> Array[String]?
+
 // Errors
 
 // Types and methods
