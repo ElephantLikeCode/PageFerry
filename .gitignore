@@ -24,6 +24,7 @@ Thumbs.db
 !docs/proofs/new.pdf
 !docs/proofs/maforn.pdf
 !docs/proofs/pageferry.pdf
+!docs/review-0.12.5/brief.pdf
 
 # Keep reader exports, local experiments and user settings off GitHub.
 *.xfdf

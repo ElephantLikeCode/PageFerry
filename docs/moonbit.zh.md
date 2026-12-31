@@ -47,7 +47,7 @@ moon run cmd/quote --target wasm-gc -- --before "North gate: 14 days. South gate
 
 ## 找回断在两行的词
 
-开发版增加了 [proofread](../proofread/README.md)。在 `moon.pkg` 中导入 `"ElephantLikeCode/page_ferry/proofread"`，把带真实换行的单页原文传给 `@proofread.find_on_page`。这个接口不需要预先生成 PDF 字形坐标。
+0.12.5 提供 [proofread](../proofread/README.md)。在 `moon.pkg` 中导入 `"ElephantLikeCode/page_ferry/proofread"`，把带真实换行的单页原文传给 `@proofread.find_on_page`。这个接口不需要预先生成 PDF 字形坐标。
 
 ```moonbit
 test "保留原文坐标" {
@@ -92,7 +92,7 @@ moon run cmd/quote --target js -- --breaks --json
 | 不读取原始分数，复核已导出的 PDF | [MoonBit 回读](../study/readback.mbt)及 [PDF 提取](../tests/benchmark/folio_rectangles.py) | [核验方法](folio/validation.zh.md#用新导出的副本复验) |
 | 构造样例、历史实验、独立回读 | [Python 和 JavaScript 复验程序](../tests/benchmark/) | [复验说明](folio/README.md) |
 
-主分支的抽样、导出核对、字形范围和扩展引文检查使用 0.11.0 开发版。已发布的 [0.10.0](https://mooncakes.io/docs/ElephantLikeCode/page_ferry@0.10.0) 对应[首次发布时的源码](https://github.com/ElephantLikeCode/PageFerry/tree/1226d3995ef48b626163a61dbf6e0ecb16890f56)。复算器在研究目录独立构建，不随核心包发布。
+使用 `moon add ElephantLikeCode/page_ferry@0.12.5` 安装带抽样、导出核对、字形范围和[选区分组](../inspection/sheet/README.md)的库。早期的 [0.10.0](https://mooncakes.io/docs/ElephantLikeCode/page_ferry@0.10.0) 对应[首次发布时的源码](https://github.com/ElephantLikeCode/PageFerry/tree/1226d3995ef48b626163a61dbf6e0ecb16890f56)。复算器在研究目录独立构建，不随核心包发布。
 
 ## 看两幅图共用的句子
 

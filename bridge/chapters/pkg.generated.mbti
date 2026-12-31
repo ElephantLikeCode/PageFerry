@@ -6,6 +6,8 @@ pub fn build_index(FixedArray[FixedArray[String]]) -> @ElephantLikeCode/page_fer
 
 pub fn compare(@ElephantLikeCode/page_ferry/proofread/chapters.Chapters?, @ElephantLikeCode/page_ferry/proofread/chapters.Chapters?, FixedArray[FixedArray[Int32]], FixedArray[FixedArray[String]]) -> FixedArray[Int32]
 
+pub fn compare_lists(@ElephantLikeCode/page_ferry/proofread/chapters.Chapters?, Int32, Int32, @ElephantLikeCode/page_ferry/proofread/chapters.Chapters?, Int32, Int32) -> String
+
 pub fn interrupted_move(@ElephantLikeCode/page_ferry/proofread/chapters.Chapters?, Int32, Int32, @ElephantLikeCode/page_ferry/proofread/chapters.Chapters?, Int32, Int32) -> Int32
 
 pub fn overlaps(FixedArray[FixedArray[Int32]]) -> FixedArray[Int32]

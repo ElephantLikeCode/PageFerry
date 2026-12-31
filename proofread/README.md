@@ -3,8 +3,7 @@
 Import `"ElephantLikeCode/page_ferry/proofread"` in your MoonBit module. This
 package reads strings or arrays supplied by the application. It does not
 open PDF files, choose a candidate for the user or write an annotation.
-It is available in the development sources. The previously published
-0.10.0 package predates this API.
+Install the library with `moon add ElephantLikeCode/page_ferry@0.12.5`.
 
 ## One extracted page
 

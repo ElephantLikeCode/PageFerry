@@ -5,6 +5,7 @@
   "type": "module",
   "description": "Local web shell for the PageFerry MoonBit library",
   "scripts": {
+    "build:reader": "python tools/reader_kit.py",
     "build": "moon build --target js --release && node tools/pack.mjs",
     "test": "moon test --target js && moon test --target wasm-gc && moon build --target js --release && node tests/scenarios.mjs --assert && node tests/context.mjs && node tests/reassignment.mjs --assert",
     "test:ui": "npm run build && node tools/pack.mjs --qa && node tests/ui.mjs && node tests/notes.mjs && node tests/reflow.mjs && node tests/field.mjs && node tests/limits.mjs && node tests/partial.mjs && node tests/desk.mjs && node tests/inventory.mjs && node tests/workbench.mjs && node tests/touch.mjs && node tests/overview.mjs",

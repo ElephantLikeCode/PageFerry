@@ -1,0 +1,18 @@
+/* Editorial proof marks. Let each group wrap as a unit on small screens. */
+#slipLaunch .splitProofs{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 1.1em}
+#slipLaunch .splitProofs span{color:var(--muted);font:13px/1.55 var(--ui)}
+#slipLaunch .splitProofs button{font-variant-numeric:tabular-nums;margin:0;min-height:40px;text-decoration-thickness:1px}
+#slipLaunch .splitProofs #proofKind2,.proofDesk .proofDelta[data-delta="2"]{color:var(--ink);font-weight:600}
+.proofDesk .proofDelta{font-weight:600}
+.proofDesk .proofFull .proofText{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink)}
+.proofDesk .proofFull .proofText bdi{white-space:pre-wrap}
+.proofDesk .proofReceipt li span:last-child em{display:block;font-style:normal;font-size:13px;color:var(--ink)}
+.proofDesk #proofBackToText{margin-right:auto}
+@media(max-width:640px){
+  #slipLaunch .splitProofs{gap:0 .9em}
+  #slipLaunch .splitProofs span{display:none}
+  .proofDesk #modalActions{gap:.3rem .45rem}
+  .proofDesk #proofReview,.proofDesk #proofBackToText{white-space:normal}
+  .proofDesk #modalActions button{padding-inline:.68em;min-height:40px}
+  .proofDesk #proofPage,.proofDesk #proofBackToText{padding-inline:.12em}
+}

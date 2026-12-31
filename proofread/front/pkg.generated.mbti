@@ -1,0 +1,89 @@
+// Generated file, DON'T EDIT IT
+package "ElephantLikeCode/page_ferry/proofread/front"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/json",
+}
+
+// Values
+pub fn caution(Cover, Cover, new_copy? : Bool) -> Caution?
+
+pub fn check(Cover, Cover) -> Context?
+
+pub fn excerpt_change(String, String, Bool) -> ExcerptPair?
+
+pub fn review_edits(Cover, Cover, unique~ : Bool) -> LocalEdits?
+
+pub fn review_title(Cover, Cover, unique~ : Bool) -> TitleReview?
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum Caution {
+  Record
+  Title
+  Nearby
+  Repeated
+}
+
+#derive(Eq, @debug.Debug)
+pub struct Context {
+  before : Int32
+  after : Int32
+}
+
+#derive(@json.FromJson)
+pub(all) struct Cover {
+  raw : String
+  rows : Array[Row]
+  foot : Array[String]
+  start : Int32
+  end : Int32
+}
+
+#derive(Eq, @debug.Debug, @json.ToJson)
+pub struct ExcerptPair {
+  original : ExcerptPiece
+  revised : ExcerptPiece
+}
+
+#derive(Eq, @debug.Debug, @json.ToJson)
+pub struct ExcerptPiece {
+  lead : String
+  marked : String
+  tail : String
+}
+
+#derive(Eq, @debug.Debug, @json.ToJson)
+pub struct LocalEdits {
+  earlier : ExcerptPair?
+  later : ExcerptPair?
+  title : ExcerptPair?
+  quote : String
+}
+
+#derive(@debug.Debug, @json.FromJson)
+pub(all) struct Row {
+  first : Int32
+  left : Double
+  base : Double
+  size : Double
+  right : Double
+  clean : Bool
+}
+
+#derive(Eq, @debug.Debug, @json.ToJson)
+pub struct TitleReview {
+  original : String
+  revised : String
+  source : String
+  target : String
+  before : Int32
+  after : Int32
+}
+
+// Type aliases
+
+// Traits

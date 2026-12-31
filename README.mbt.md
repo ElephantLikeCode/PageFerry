@@ -1,9 +1,25 @@
 # PageFerry
 
-Find an annotation again after a document changes. The selected words can
-still be present even though a number, a condition or a negation next to
-them has changed. PageFerry returns candidate locations and the evidence
-for a human review.
+Move PDF annotations between editions, with evidence for the reader.
+A passage can still be present while a nearby number, condition or
+negation has changed. PageFerry locates candidates and exposes the
+differences for review. The host supplies text and page geometry.
+
+```sh
+moon add ElephantLikeCode/page_ferry@0.12.5
+```
+
+**0.12.5** adds a selection comparison for a review queue. Import
+`"ElephantLikeCode/page_ferry/inspection/sheet"` in your `moon.pkg`.
+For example, `@sheet.selection_delta("inven-\ntory", "inventory")` returns
+`BreakSpelling`. A change from `18` to `81` returns `InspectText`.
+Even `SamePrint` says nothing about a sentence outside the selection.
+Use this signal to decide what to display, never to approve a transfer.
+
+[Try all three cases in the browser](https://pageferry.100elephants.top/#maps)
+· [Selection and review API](https://github.com/ElephantLikeCode/PageFerry/tree/main/inspection/sheet)
+· [Context edits](https://github.com/ElephantLikeCode/PageFerry/tree/main/proofread/front)
+· [Figure captions](https://github.com/ElephantLikeCode/PageFerry/tree/main/citation)
 
 The library and its two command-line examples use only MoonBit and its
 standard library. [Try the PDF reader](https://pageferry.100elephants.top/)
@@ -13,6 +29,12 @@ The package itself does not parse or write PDFs.
 The seven examples below use the imports of a separate application.
 The repository tests them together in a clean consumer project on
 JavaScript and Wasm GC with `python tools/check_module.py`.
+
+## Check a compound across editions
+
+See `proofread/anchors/README.md` for a separate example with two
+editions of a catalogue. This module assesses matching passages before
+and after a retained hyphen. Its result is a prompt for human review.
 
 ## Inspect an excerpt
 
@@ -171,7 +193,7 @@ fn changed_reading() -> (String, String)? {
     ..source,
     after: " wall. The difference was 18 cm between the two gauges.",
   }
-  let quote = { ..source, selected: "north-\nfacing" }
+  let quote = { ..source, selected: "north-\nfacing", }
   guard @quotation.quoted_context(source, revised, quote) is Some(runs) else {
     return None
   }
@@ -224,7 +246,7 @@ a revised sentence still supports the reader's original interpretation.
 
 ## Review and compare two editions
 
-The development tree also has two small packages with no PDF dependency.
+Two packages help an application present a review without a PDF dependency.
 
 * [inspection/sheet](https://github.com/ElephantLikeCode/PageFerry/tree/main/inspection/sheet)
   records a separate user decision for each quotation. Check the original
@@ -235,8 +257,7 @@ The development tree also has two small packages with no PDF dependency.
   Compare two opaque RGBA strips of the revised page before and after
   writing to inspect visible changes in a high-contrast view.
 
-See each package's README for a compiled example. Check which packages
-your installed version contains before importing either one.
+See each package's README for a compiled example.
 
 ## Run the alignment walkthrough
 

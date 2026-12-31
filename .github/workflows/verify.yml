@@ -47,6 +47,8 @@ jobs:
           node tests/desk.mjs
           test -s qa/desk-approved.pdf
           test -s qa/desk-report.html
+      - name: Recount the 0.12.5 selection study
+        run: python3 -I -B tools/check_review.py
       - name: Check the recorded study inputs
         run: |
           python3 tests/benchmark/edition.py 0.5.8

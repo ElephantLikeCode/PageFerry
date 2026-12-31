@@ -128,6 +128,7 @@ pub struct ReviewHeading {
 type ReviewOutline
 pub fn ReviewOutline::change(Self, Int32, Int32, Self, Int32, Int32) -> ReviewChange?
 pub fn ReviewOutline::headings(Self, Int32, Int32) -> Array[ReviewHeading]
+pub fn ReviewOutline::reviewer_list(Self, Int32, Int32) -> Array[ReviewHeading]
 pub fn ReviewOutline::section(Self, Int32, Int32) -> ReviewSection?
 
 #derive(Eq, @debug.Debug)

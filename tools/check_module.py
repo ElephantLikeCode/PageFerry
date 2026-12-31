@@ -25,6 +25,15 @@ def check_consumer(work, target, version):
     if len(demos) != 6:
         raise ValueError("Expected all six proofread examples")
     samples.extend(demos)
+    anchor_doc = (target / "proofread/anchors/README.md").read_text("utf-8")
+    anchor_test, = re.findall(r"^```moonbit\n(.+?)^```", anchor_doc, re.MULTILINE | re.DOTALL)
+    samples.append(anchor_test)
+    front_doc = (target / "proofread/front/README.md").read_text("utf-8")
+    front_test, = re.findall(r"^```moonbit\n(.+?)^```", front_doc, re.MULTILINE | re.DOTALL)
+    samples.append(front_test)
+    chapter_doc = (target / "proofread/chapters/README.md").read_text("utf-8")
+    ledger_test, = re.findall(r"^```moonbit\n(.+?)^```", chapter_doc, re.MULTILINE | re.DOTALL)
+    samples.append(ledger_test)
     sheet = (target / "inspection/sheet/README.md").read_text("utf-8")
     example, = re.findall(r"^```moonbit\n(.+?)^```", sheet, re.MULTILINE | re.DOTALL)
     samples.append(example)
@@ -45,9 +54,22 @@ def check_consumer(work, target, version):
         '"ElephantLikeCode/page_ferry/citation/measurement", '
         '"ElephantLikeCode/page_ferry/proofread/quotation", '
         '"ElephantLikeCode/page_ferry/proofread/chapters", '
+        '"ElephantLikeCode/page_ferry/proofread/anchors", '
+        '"ElephantLikeCode/page_ferry/proofread/front", '
         '"ElephantLikeCode/page_ferry/proofread", } for "test"\n', encoding="utf-8")
     probe = """
 test "library usage in the package README" {
+  let reading = @front.excerpt_change(
+    "within 2.05 days of being released.", "within -2.06 days of being released.", false,
+  ).unwrap()
+  assert_eq(reading.original.marked, "2.05")
+  assert_eq(reading.revised.marked, "-2.06")
+  let printed = "Note. Measured within -2.06 days of return."
+  let (lo, hi) = @sheet.locate_edit(
+    printed, 0, 5, "Measured within ", "-2.06", " days of return.", After,
+  ).unwrap()
+  assert_eq(printed[lo:hi].to_owned(), "-2.06")
+  assert_eq(@sheet.locate_edit(printed, 0, 5, "Measured within ", "2.06", " days of return.", After), None)
   assert_eq(yellow_patch(), Some(1))
   assert_eq(check_value(), Some("3.2 → 5.2"))
   assert_eq(inspect_cut("Local calibra-\\ntion changed."), Some("calibra-\\ntion"))
@@ -124,7 +146,7 @@ def main():
     archive = ROOT / "_build" / "publish" / f"ElephantLikeCode-page_ferry-{version}.zip"
     moon(ROOT, "package")
     required = {"moon.mod", "README.mbt.md", "LICENSE"}
-    for package_dir in (".", "citation", "citation/measurement", "glyphs", "inspection", "inspection/sheet", "inspection/lens", "plaintext", "proofread", "proofread/quotation", "proofread/chapters", "cmd/walkthrough", "cmd/quote"):
+    for package_dir in (".", "citation", "citation/measurement", "glyphs", "inspection", "inspection/sheet", "inspection/lens", "plaintext", "proofread", "proofread/quotation", "proofread/chapters", "proofread/anchors", "proofread/front", "cmd/walkthrough", "cmd/quote"):
         base = ROOT / package_dir
         files = [base / "moon.pkg", base / "pkg.generated.mbti", *base.glob("*.mbt")]
         if package_dir != ".":

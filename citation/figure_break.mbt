@@ -69,6 +69,7 @@ fn ReflowPage::caption_start(
   first : Int32,
   last : Int32,
   grid : FixedArray[Double],
+  display_only~ : Bool = false,
 ) -> (Int32, Int32)? {
   let p = self.page
   if !p.contains(first, last) || grid.length() != 8 * p.text.length() {
@@ -121,7 +122,10 @@ fn ReflowPage::caption_start(
       } else {
         body
       }
-      if !(distance >= 0.8 * body && distance <= 3.2 * line_height) {
+      // A large gap after the label can help explain a suggestion. It never
+      // authorises a transfer. common_caption always uses the strict path.
+      let limit = if display_only && k == top + 1 { 4.5 } else { 3.2 }
+      if !(distance >= 0.8 * body && distance <= limit * line_height) {
         return None
       }
     }

@@ -1,8 +1,16 @@
 // Generated file, DON'T EDIT IT
 package "ElephantLikeCode/page_ferry/inspection/sheet"
 
+import {
+  "moonbitlang/core/debug",
+}
+
 // Values
 pub fn compare(String, String, Region) -> (Passage, Passage)?
+
+pub fn locate_edit(String, Int32, Int32, String, String, String, Region) -> (Int32, Int32)?
+
+pub fn selection_delta(String, String) -> SelectionDelta
 
 // Errors
 
@@ -27,6 +35,13 @@ pub(all) enum Region {
   Before
   Selected
   After
+}
+
+#derive(Eq, @debug.Debug)
+pub enum SelectionDelta {
+  SamePrint
+  BreakSpelling
+  InspectText
 }
 
 // Type aliases

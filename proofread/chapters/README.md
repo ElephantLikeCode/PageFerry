@@ -36,3 +36,34 @@ ranges plus earlier commitments. Exclude *both* sides of conflicts before
 offering grouped review. A change of reading, a missing printed anchor or
 insufficient surrounding text can still require individual review. Obtain
 the reader's choice before writing. Keep the action reversible.
+
+## References embedded in a report
+
+Two bibliography entries can have identical words and even the same reviewer
+number. If the revised bibliography is inside an author response, the owner
+of a note may still want it to stay with the original report. Test
+`compare_lists` before applying an automatic decision.
+
+```moonbit
+test "carry a note only after checking the enclosing reply" {
+  let report = @chapters.chapters([
+    ["Reviewer #2 (Public Review):", "References:", "Tide tables"],
+  ]).unwrap()
+  let letter = @chapters.chapters([
+    ["Author response:", "Reviewer #2 (Public Review):"],
+    ["References:", "Tide tables"],
+  ]).unwrap()
+  let warning = report.compare_lists(0, 2, letter, 1, 1).unwrap()
+  assert_true(warning.entering_reply)
+  assert_eq(warning.before[0].literal, "Reviewer #2 (Public Review):")
+  assert_eq(warning.after[0].literal, "Author response:")
+  assert_eq(report.place(0, 2), None)
+}
+```
+
+Both report headings must be numbered and the two lists need printed
+headings. The empty result carries no assurance about placement or meaning.
+A new heading or an unreadable page can interrupt the evidence. Repeated
+entries in ordinary paper bibliographies remain outside this check.
+The stored page and line numbers index the caller's own input. Render each
+title as plain text and offer a way back to the page.

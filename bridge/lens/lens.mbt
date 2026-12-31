@@ -14,6 +14,8 @@ pub fn view(
     3 => LastRight
     _ => return []
   }
-  guard @region.window(w, h, points, focus, compact) is Some(v) else { return [] }
+  guard @region.window(w, h, points, focus, compact) is Some(v) else {
+    return []
+  }
   [v.left, v.top, v.width, v.height]
 }

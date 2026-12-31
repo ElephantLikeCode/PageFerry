@@ -19,6 +19,7 @@ pub fn needs_check(Place, Place) -> Bool
 
 // Types and methods
 type Chapters
+pub fn Chapters::compare_lists(Self, Int32, Int32, Self, Int32, Int32) -> ListChange?
 pub fn Chapters::place(Self, Int32, Int32) -> Place?
 
 #derive(Eq, @debug.Debug)
@@ -27,6 +28,12 @@ pub struct Comparison {
   before : Int32
   after : Int32
   together : Bool
+}
+
+pub struct ListChange {
+  entering_reply : Bool
+  before : Array[@proofread.ReviewHeading]
+  after : Array[@proofread.ReviewHeading]
 }
 
 #derive(Eq, @debug.Debug)

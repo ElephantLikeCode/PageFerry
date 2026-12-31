@@ -1,5 +1,22 @@
 # Check the context of a quotation
 
+## A split word in a figure caption
+
+Build a `SpellingBook` from each edition and call `reflow_page` on
+the measured pages. `ReflowPage::caption_note` takes the two half-open
+selections and their geometry. A returned `CaptionCheck` can explain
+a wrap even when `verified` is false. A heading such as Figure S2
+does not identify Figure 2. Evidence for a reading can come from an
+intact spelling elsewhere in both editions. A different lead-in or
+uncertain continuation calls for review.
+
+A caption check applies to its words. It does not compare the pixels,
+measurements, plots or interpretation. The PDF host must also check that
+the location is unique, reversible, unoccupied and writable. The library
+itself makes no changes to a PDF.
+
+## Context cues
+
 Import `"ElephantLikeCode/page_ferry/citation"` in `moon.pkg`.
 An unchanged highlight can still need review when the neighbouring
 number, unit or wording changes. For instance,
@@ -72,3 +89,31 @@ The [letter and glyph checks](https://github.com/ElephantLikeCode/PageFerry/blob
 exercise both directions. The [caption checks](https://github.com/ElephantLikeCode/PageFerry/blob/main/citation/figure_break_test.mbt)
 include changes to the figure number, panel letter and a value printed
 well before the quotation.
+
+## Preserved hyphens and visible words in long captions
+
+`ReflowPage::retained_phrase` asks whether a full old two-line selection
+has become a literal quotation in a new layout. The old line ends with
+a printed hyphen. That same character must still occur in the new word.
+The coordinates supplied to this call are half-open page text intervals,
+with eight measured coordinates per UTF-16 unit. Negative results include
+incomplete or repeated context, variations in the compound, or a failed
+budget or geometry check. A caller that offers automatic migration still
+has to check the edition, the original annotation, competing positions
+and warnings. See `retained_phrase_test.mbt` and `web/folio-transcript.js`.
+
+`ReflowPage::phrase_context` returns four bounded text fragments for
+comparison, ordered as the two leading fragments followed by the two
+trailing ones. Each extends to nearby punctuation or the page edge,
+within 64 to 320 UTF-16 units of the quotation. No cross-page inference
+is made. A mismatch can prompt review even when the surrounding change
+is a single short word. Neither a value nor a missing value grants
+permission to place the note. Use the full decision routine.
+
+`ReflowPage::caption_ink` takes an existing selection and a full
+verified margin either before or after it. The last three strings specify
+the visible lead, changed words and tail of the excerpt. The optional
+result is a half-open UTF-16 range in the original physical text.
+Render only that range, after checking it against the page glyphs and
+round-tripping its quads. A missing or ambiguous range should leave the
+canvas unmarked. This preview never changes a migration decision.

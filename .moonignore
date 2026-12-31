@@ -80,3 +80,15 @@
 !/proofread/chapters/README.md
 !/proofread/chapters/*.mbt
 !/proofread/chapters/pkg.generated.mbti
+!/proofread/anchors/
+/proofread/anchors/*
+!/proofread/anchors/moon.pkg
+!/proofread/anchors/README.md
+!/proofread/anchors/*.mbt
+!/proofread/anchors/pkg.generated.mbti
+!/proofread/front/
+/proofread/front/*
+!/proofread/front/moon.pkg
+!/proofread/front/README.md
+!/proofread/front/*.mbt
+!/proofread/front/pkg.generated.mbti

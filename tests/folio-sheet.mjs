@@ -4,10 +4,13 @@ import {chromium} from "playwright";
 import {PDFDocument,PDFName,PDFHexString} from "pdf-lib";
 import {fieldNotes} from "../tools/folio-field-notes.mjs";
 import assert from "node:assert/strict";
-import {fileURLToPath} from "node:url";
+import {fileURLToPath,pathToFileURL} from "node:url";
+import path from "node:path";
 import fs from "node:fs";
 const root=new URL("../",import.meta.url);
-const save=fileURLToPath(new URL("qa/folio-sheets/",root));
+const tag=process.argv[3]||"folio-sheets";
+assert(/^[a-zA-Z0-9-]{1,55}$/.test(tag));
+const save=fileURLToPath(new URL("qa/"+tag+"/",root));
 fs.mkdirSync(save,{recursive:true});
 const browser=await chromium.launch({headless:true,channel:process.env.PAGEFERRY_BROWSER||"chrome"});
 const errors=[];
@@ -17,7 +20,7 @@ async function open(width,fragment){
   page.on("request",r=>{if(/^https?:/.test(r.url()))errors.push(r.url().slice(0,48))});
   page.on("pageerror",e=>errors.push(e.message));
   page.setDefaultTimeout(22000);
-  await page.goto(new URL("dist/index.html"+fragment,root).href);
+  await page.goto(pathToFileURL(path.resolve(process.argv[2]||"dist/index.html")).href+fragment);
   const count=async n=>assert.equal(await $("trackN").textContent(),String(n));
   const frame=async id=>{
     await page.evaluate(()=>document.fonts.ready);

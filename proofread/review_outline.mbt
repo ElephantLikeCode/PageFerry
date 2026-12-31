@@ -23,6 +23,7 @@ priv struct ReadingPart {
 /// boundary, not a test of who wrote a particular sentence.
 struct ReviewOutline {
   events : Array[(Int32, Int32, ReadingPart)]
+  lists : Map[Int32, ReviewHeading]
   counts : Array[Int32]
 }
 
@@ -259,6 +260,7 @@ pub fn review_outline(pages : FixedArray[FixedArray[String]]) -> ReviewOutline? 
     return None
   }
   let events = []
+  let lists : Map[Int32, ReviewHeading] = Map([])
   let counts = []
   let mut previous = no_part()
   let mut budget = 200000
@@ -279,8 +281,15 @@ pub fn review_outline(pages : FixedArray[FixedArray[String]]) -> ReviewOutline? 
       if !review_title(literal) {
         continue
       }
-      if previous.next({ page, line, literal: literal.trim().to_owned(), })
-        is Some(part) {
+      let title = { page, line, literal: literal.trim().to_owned(), }
+      if previous.next(title) is Some(part) {
+        // A reference list still ends this section for matching. Its outer
+        // reviewer is only evidence for deferring a proposed transfer.
+        match heading_key(title.literal) {
+          "references" | "bibliography" | "参考文献" =>
+            lists[events.length()] = title
+          _ => ()
+        }
         previous = part
         events.push((page, line, part))
         if events.length() > 4096 {
@@ -292,15 +301,15 @@ pub fn review_outline(pages : FixedArray[FixedArray[String]]) -> ReviewOutline? 
   if events.length() > 4096 {
     return None
   }
-  Some({ events, counts, })
+  Some({ events, counts, lists, })
 }
 
 ///|
-fn ReviewOutline::context(
+fn ReviewOutline::event_at(
   self : ReviewOutline,
   page : Int32,
   line : Int32,
-) -> ReadingPart? {
+) -> Int32? {
   if page < 0 ||
     page >= self.counts.length() ||
     line < 0 ||
@@ -318,11 +327,46 @@ fn ReviewOutline::context(
       high = mid
     }
   }
-  if low == 0 {
+  Some(low - 1)
+}
+
+///|
+fn ReviewOutline::context(
+  self : ReviewOutline,
+  page : Int32,
+  line : Int32,
+) -> ReadingPart? {
+  guard self.event_at(page, line) is Some(i) else { return None }
+  if i < 0 {
     return Some(no_part())
   }
-  let (_, _, part) = self.events[low - 1]
+  let (_, _, part) = self.events[i]
   Some(part)
+}
+
+///|
+/// Locate a bibliography directly under a printed, numbered reviewer.
+/// Its contents can be quoted in an author response. These two labels
+/// are context only. They never establish an eligible reading section.
+pub fn ReviewOutline::reviewer_list(
+  self : ReviewOutline,
+  page : Int32,
+  line : Int32,
+) -> Array[ReviewHeading] {
+  guard self.event_at(page, line) is Some(i) && i > 0 else { return [] }
+  let (p, l, _) = self.events[i]
+  guard self.lists.get(i) is Some(list) else { return [] }
+  if page == p && line == l {
+    return []
+  }
+  let (_, _, parent) = self.events[i - 1]
+  guard parent.reviewer is Some(reviewer) else { return [] }
+  if parent.advice is Some(_) ||
+    parent.reviewer == parent.response ||
+    parent.number.is_empty() {
+    return []
+  }
+  [reviewer, list]
 }
 
 ///|

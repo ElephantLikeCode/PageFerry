@@ -1,0 +1,11 @@
+import {
+  "ElephantLikeCode/page_ferry/proofread/front",
+  "moonbitlang/core/json",
+  "ElephantLikeCode/page_ferry/inspection/sheet" @manual,
+}
+
+pkgtype(kind: "foreign_library")
+
+options(
+  link: { "js": { "format": "esm" } },
+)

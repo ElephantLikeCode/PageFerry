@@ -1,24 +1,54 @@
 # 页渡 · PageFerry
 
-**换了新版 PDF，旧版上划过的那句话还成立吗？**
+把旧 PDF 的高亮、笔记和回复带到修订稿。**高亮里的字没变，前一句却多了一个 *not*。这条笔记还要带过去吗？** 页渡把两版原文放在一起，标出改动。你决定哪些笔记写进新副本。
 
-页渡在浏览器里把旧版的高亮、笔记和回复带到新版副本。可以批量迁移、抽查和撤回。遇到重排、断词或重复段落时，先把两版并排放在一起，看看批注还属于哪里。
+**[试读《地图抽屉》](https://pageferry.100elephants.top/#maps)**　[用自己的 PDF](https://pageferry.100elephants.top/)　[34 秒演示](https://pageferry.100elephants.top/demo.mp4)　[下载离线版](https://pageferry.100elephants.top/PageFerry-Folio.zip)　[English](docs/english.md)
 
-**[在线试读](https://pageferry.100elephants.top/)**　[离线 ZIP](https://pageferry.100elephants.top/PageFerry-Folio.zip)　[图解](docs/folio/README.md)　[九处断词](https://pageferry.100elephants.top/evidence.html#breaks)　[重复引文](https://pageferry.100elephants.top/evidence.html#source)　[论文实测](https://pageferry.100elephants.top/evidence.html#leaf)　[English](docs/english.md)
+无需账号。两份 PDF 在浏览器里处理，原文件保持不变。建议先用电脑上的 Chrome 试读，离线包解压后打开 `index.html`。需要保留的批注请在关页前导出。
 
-不用登录或上传文档。没有 PDF 也能试。[打开《港湾来信》](https://pageferry.100elephants.top/#chapters)，给同一句话上的两条笔记分别找回原来的位置。一条跟着审稿意见，一条留在作者回信里。
+## 0.12.5　试着只留下第二条笔记
 
-**[Mooncakes 安装与接口](https://mooncakes.io/docs/ElephantLikeCode/page_ferry)**　用 `moon add ElephantLikeCode/page_ferry@0.10.0` 安装[已发布的版本](https://github.com/ElephantLikeCode/PageFerry/tree/1226d3995ef48b626163a61dbf6e0ecb16890f56)。[0.10.0 使用说明和示例](https://github.com/ElephantLikeCode/PageFerry/blob/1226d3995ef48b626163a61dbf6e0ecb16890f56/README.moon.md)介绍如何在自己的项目里检查引文并定位候选。
+1. 打开[三条批注](https://pageferry.100elephants.top/#maps)。第一条的高亮相同，前文却从同意借展变成了没有批准。点「稍后」。
+2. 第二条的 *inven-* 和下一行的 *tory* 在新版排成了一个词。点「选入」。
+3. 第三条的数量从 18 改成 81。点「核对差异」读完两段，选「稍后」。确认本组，再点「导出副本」。打开[预期结果](https://pageferry.100elephants.top/示例/地图抽屉-仅保留第2条.pdf)，第二段的黄色高亮上有一条中文笔记。
 
-**[独立运行 MoonBit 核心库](#独立运行-moonbit-核心库)**　在源码目录用 `moon run cmd/quote --target wasm-gc` 看一句引文换页后，旁边的数值如何改变。也能换成自己的文字，无需 PDF、浏览器或 npm。
+![同一段高亮的上文出现 did not approve，两版原文并排显示](docs/review-0.12.5/loan.png)
 
-**[下载 Desk 稳定版 ZIP](https://github.com/ElephantLikeCode/PageFerry/releases/download/desk-0.9.9/PageFerry-Desk.zip)**　[三分钟上手](docs/quickstart.zh.md)　[MoonBit 库](README.mbt.md)　[实测与反例](docs/review05.zh.md)
+批注多时可以[先看分组](https://pageferry.100elephants.top/#maps-index)。从「改动总览」打开一组，每轮最多 8 条，逐条选入后统一确认。只有主动勾选自动迁移，符合条件的批注才会先选中。**「原字相同」只描述划线部分**，仍要核对上下文、原页和笔记的含义。
 
-[Try PageFerry online](https://pageferry.100elephants.top/) or use the offline reader. Both use the same MoonBit library to move highlights, comments and ink between PDF editions. The interface is in Chinese.
+## 在 227 对论文上，少选 416 次会漏掉什么？
 
-## 在 Folio 中校读论文
+[交互实测报告](https://pageferry.100elephants.top/evidence.html)　[一页 PDF](https://pageferry.100elephants.top/brief.pdf)　[方法与局限](docs/review-0.12.5/)　[逐条 CSV](docs/review-0.12.5/marks.csv)　[复算脚本](tools/check_review.py)
 
-打开[网页版](https://pageferry.100elephants.top/)或解压后的 **PageFerry-Folio.html**，点「试读这篇论文」。注意第 3 条的 *median error*。划线的字没变，测量结果却从 3.2 mm 变成 5.2 mm。再看第 4 条，新版多了一个 *not*。点「导出副本」，还能单独下载一份不附笔记的 [Markdown 引文对照](docs/folio/concordance.md)。
+144 对期刊论文的断词样本和 83 对会议论文共 5,979 条模拟批注。4,666 条有明确目标，1,186 条参考未定，127 条取自改写处。三种操作使用相同的自动结果。
+
+| 操作 | 逐条选入 | 有明确参考且对齐 | 新增写入、参考未定 | 新增写入、原文已改写 |
+| --- | ---: | ---: | ---: | ---: |
+| 只跑自动 | 0 | 4,343 | 0 | 0 |
+| 确认前两组 | 295 | 4,532 | 106 | 0 |
+| 接受全部建议 | 711 | 4,586 | 342 | 126 |
+
+只确认「原字相同」和「断词写法不同」，比自动多找回 189 条。比全选少选 416 次，其中有 54 条能放准、236 条参考未定、126 条原文已改写。自动步骤另写入 407 条参考未定，表中只列增量。操作由程序模拟，没有测量真人耗时。分组没有改变自动匹配算法。
+
+另对同一批期刊做全文抽样。在 3,390 个明确目标中，自动对齐 2,753 条，确认两组后对齐 2,996 条。两处[审稿原话](https://pageferry.100elephants.top/核对记录/实测对照.html#at/whole/gv72/45/auto/all)和[回信引文](https://pageferry.100elephants.top/核对记录/实测对照.html#at/skwhole/sk51/51/auto/all)的定位分歧仍计入偏差。全文抽样与上表有重叠，两组结果分开报告。
+
+## 安装或复验
+
+[Mooncakes 0.12.5](https://mooncakes.io/docs/ElephantLikeCode/page_ferry)　[MoonBit 接口与示例](README.mbt.md)　[浏览器构建与导出检查](START-HARBOUR.md)　[独立运行核心库](#独立运行-moonbit-核心库)
+
+```sh
+moon add ElephantLikeCode/page_ferry@0.12.5
+```
+
+MoonBit 库接收文本和几何信息，供其他项目定位候选、检查改动和核对选区。浏览器另外用 PDF.js 读文件、pdf-lib 写副本。要复算上表，从仓库根目录执行 `python tools/check_review.py`，不需要原始论文。要重建网页，先按[工具链说明](docs/build.md)安装依赖，再运行 `npm run build:reader`。
+
+## 其他试读和历史对照
+
+[港湾来信](https://pageferry.100elephants.top/#chapters)　[图解](docs/folio/README.md)　[九处断词](https://pageferry.100elephants.top/evidence-0.11.html#breaks)　[重复引文](https://pageferry.100elephants.top/evidence-0.11.html#source)　[论文实测](https://pageferry.100elephants.top/evidence-0.11.html#leaf)　[Desk 0.9.9](https://github.com/ElephantLikeCode/PageFerry/releases/download/desk-0.9.9/PageFerry-Desk.zip)
+
+### 在 Folio 中校读论文
+
+打开[网页版](https://pageferry.100elephants.top/)或解压后的 **index.html**，点「试读这篇论文」。注意第 3 条的 *median error*。划线的字没变，测量结果却从 3.2 mm 变成 5.2 mm。再看第 4 条，新版多了一个 *not*。点「导出副本」，还能单独下载一份不附笔记的 [Markdown 引文对照](docs/folio/concordance.md)。
 
 ![新版插入了一页，测量值也变了，页渡并排列出原句、修订句与原页位置](docs/folio/comparison.png)
 
@@ -36,11 +66,11 @@
 | 公式里的符号读不全 | [短公式](https://pageferry.100elephants.top/#formula)按旧框比较两版笔画。看看上下标和原页，再判断旧笔记是否适用。必须手动确认。 |
 | 几百条批注从哪看起 | 首页点「试迁移 360 条」，在「抽查」里选「随机抽样」。可以退回一条已自动迁移的文字，保留其他决定。 |
 
-## 实测时看到了什么
+## 历史实测与工具对照
 
 ### 意见和回复里都写着这句话
 
-[独立抽取 72 对论文](docs/folio/chapters.zh.md)，66 对符合条件。按原栏目和字形核对导出的 360 条模拟高亮。可以在[逐条记录](https://pageferry.100elephants.top/evidence.html#source)里换一篇论文，或下载 CSV。
+[独立抽取 72 对论文](docs/folio/chapters.zh.md)，66 对符合条件。按原栏目和字形核对导出的 360 条模拟高亮。可以在[逐条记录](https://pageferry.100elephants.top/evidence-0.11.html#source)里换一篇论文，或下载 CSV。
 
 | 新版仍有原位置 | 页渡自动写对 | 页渡成组确认后写对 | Gamma 默认写对 |
 | --- | ---: | ---: | ---: |
@@ -55,8 +85,8 @@
 
 | 有明确目标的高亮 | 页渡自动 | Gamma PDF 默认 | 页渡接受全部首选 |
 | --- | ---: | ---: | ---: |
-| [单独划词](https://pageferry.100elephants.top/evidence.html#leafWords) 669 条 | 391 / 0 / 278 | 542 / 126 / 1 | 667 / 2 / 0 |
-| [普通高亮](https://pageferry.100elephants.top/evidence.html#leaf) 1,494 条 | 1234 / 0 / 260 | 1476 / 18 / 0 | 1493 / 1 / 0 |
+| [单独划词](https://pageferry.100elephants.top/evidence-0.11.html#leafWords) 669 条 | 391 / 0 / 278 | 542 / 126 / 1 | 667 / 2 / 0 |
+| [普通高亮](https://pageferry.100elephants.top/evidence-0.11.html#leaf) 1,494 条 | 1234 / 0 / 260 | 1476 / 18 / 0 | 1493 / 1 / 0 |
 
 三项依次为**逐字对齐 / 有偏差 / 未写入**。Gamma 默认能带走更多正确标记。页渡把较多条目留给读者确认。单词自动写准从 385 增到 391。普通任务另有 279 条已改写和 2,060 条目标未知，页渡自动写入 0 条改写和 312 条未知，无法确认的写入未计入正确数。
 
@@ -70,7 +100,7 @@
 
 ### 历次试验
 
-早先 32 对论文的 1,485 个明确目标里，自动写准从 1,455 条升到 1,461 条。原先需要核对的 [9 条断词](https://pageferry.100elephants.top/evidence.html#breaks)已有 6 条能自动写准。另外 3 条的标题或上下文有变化。按参照模拟确认这 3 条后，两个阅读器都读到正确位置，原先导出的 97 条保持原位。模拟确认不算自动成绩。
+早先 32 对论文的 1,485 个明确目标里，自动写准从 1,455 条升到 1,461 条。原先需要核对的 [9 条断词](https://pageferry.100elephants.top/evidence-0.11.html#breaks)已有 6 条能自动写准。另外 3 条的标题或上下文有变化。按参照模拟确认这 3 条后，两个阅读器都读到正确位置，原先导出的 97 条保持原位。模拟确认不算自动成绩。
 
 当时另取 116 对未参与那一版定位程序开发的论文，生成 6,247 条模拟批注。实际导出并重新打开 PDF 后，逐一核对页码与边界。以下只列能确定原文位置的 4,794 条。
 
@@ -87,7 +117,7 @@
 
 [另用 60 篇论文只划一个词](docs/folio/terms.zh.md)，当时页渡自动写准 416 条，没写入 219 条。模拟接受所有首选能写准 630 条，仍会写偏 5 条。同一批论文的普通取样里，有一段审稿意见在作者回复里出现了第二次。这促成了「对读」里的同页标题提示。
 
-[两款工具均接受首选时的表现、未确定位置的条目和两处有争议的参照](docs/folio/revisions.zh.md) · [1,130 对论文的累计记录](https://pageferry.100elephants.top/evidence.html#current) · [四类标记](docs/folio/markup.zh.md) · [早期排版复查](docs/folio/geometry.zh.md)
+[两款工具均接受首选时的表现、未确定位置的条目和两处有争议的参照](docs/folio/revisions.zh.md) · [1,130 对论文的累计记录](https://pageferry.100elephants.top/evidence-0.11.html#current) · [四类标记](docs/folio/markup.zh.md) · [早期排版复查](docs/folio/geometry.zh.md)
 
 ## 在 Desk 稳定版试迁移 360 条
 
@@ -115,7 +145,7 @@
 
 ## 独立运行 MoonBit 核心库
 
-Mooncakes 已发布 **0.10.0**。主分支和在线阅读器使用 **0.11.0 开发版**，其中的断词检索、[章节与审稿编号核对](proofread/chapters/README.md)、图注对读、原框预览、抽查和导出检查接口尚未发布到 Mooncakes。
+[0.12.5](https://mooncakes.io/docs/ElephantLikeCode/page_ferry) 提供断词检索、[章节与审稿编号核对](proofread/chapters/README.md)、[选区分组与连续对读](inspection/sheet/README.md)、图注对读、原框预览、抽查和导出检查接口。
 
 [ElephantLikeCode/page_ferry](README.mbt.md) 包含定位、引文校勘和纯文本接口。在仓库根目录运行下面的命令，第一条会显示两段原文、实际页序和 `3.2 → 5.2`。第二条 `--breaks` 复现两座栈桥的两处候选，标明哪些横线要留，哪些词要拼回。第三条展示另一种陷阱。新版第一页保留了旧句，业务窗口却不同。第二页把「需要」改成「无需」，前后两行与旧版一致，程序把它列为第一候选。
 
@@ -145,7 +175,7 @@ moon test --target wasm-gc
 
 阅读器通过 [MoonBit 桥接层](bridge/api.mbt) 调用同一个 `locate` 函数。要复验库能否独立运行，可执行 `python tools/check_module.py`。它运行 `moon package`，在临时目录只解开核心库、示例及配套文件，分别测试 JavaScript 和 Wasm GC 两个编译目标，再用两种目标实测命令行输出。仓库另含浏览器、研究脚本和历史复验资料，这些均不随 MoonBit 模块发布。
 
-[算法说明](docs/architecture.md) · [一次构建网页和离线包](docs/build.md#一次构建当前网页和离线包) · [构建与验证](docs/build.md) · [持续集成](https://github.com/ElephantLikeCode/PageFerry/actions/workflows/verify.yml) · [贡献指南](CONTRIBUTING.md)
+[算法说明](docs/architecture.md) · [构建阅读器](START-HARBOUR.md) · [构建与验证](docs/build.md) · [持续集成](https://github.com/ElephantLikeCode/PageFerry/actions/workflows/verify.yml) · [贡献指南](CONTRIBUTING.md)
 
 ## 使用边界
 

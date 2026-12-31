@@ -1,0 +1,19 @@
+#modal.editionDialog{width:min(810px,calc(100vw - 28px))}
+.editionDialog #modalContent{overflow-y:auto;overscroll-behavior:contain;overflow-wrap:anywhere}
+#readingPairs section+section{border-top:1px solid var(--rule);margin-top:21px;padding-top:19px}
+#readingPairs h3{font:600 15px/1.55 var(--ui);margin:0 0 8px}
+.editionColumns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.editionColumns small{font:13px/1.6 var(--ui);color:var(--muted);letter-spacing:.02em}
+.editionColumns p,.readingQuote{font:18px/1.55 var(--print);margin:5px 0 0;white-space:pre-line}
+.editionColumns p{unicode-bidi:plaintext}
+.editionColumns mark{background:#fbe5b6;color:#382919;text-decoration:underline;text-decoration-color:#876534;text-underline-offset:3px}
+.editionColumns div+div mark{background:#d6eee7;color:#133933;text-decoration-color:#26776b}
+.editionColumns mark.absent{background:transparent;color:var(--muted);font:13px/1.7 var(--ui);text-decoration:none}
+#readingLimit{border-top:1px solid var(--rule);padding-top:15px;margin:21px 0 0;color:var(--muted);font:14px/1.65 var(--ui)}
+#readComparison{font-weight:600;min-height:36px}
+@media(max-width:630px){
+ .editionColumns{grid-template-columns:1fr;gap:13px}
+ .editionColumns p,.readingQuote{font-size:17px;margin:1px 0 0}
+ #readingPairs section+section{margin-top:15px;padding-top:14px}
+ #modal.editionDialog{width:calc(100vw - 18px)}
+}

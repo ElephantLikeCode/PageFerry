@@ -1,0 +1,32 @@
+// Generated file, DON'T EDIT IT
+package "ElephantLikeCode/page_ferry/proofread/anchors"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn check(Book, Range, Book, Range) -> Witness?
+
+// Errors
+
+// Types and methods
+type Book
+pub fn Book::new(FixedArray[String], budget? : Int32) -> Self?
+
+pub(all) struct Range {
+  page : Int32
+  start : Int32
+  end : Int32
+}
+
+#derive(Eq, @debug.Debug)
+pub struct Witness {
+  before : Int32
+  after : Int32
+  also_inline : Bool
+}
+
+// Type aliases
+
+// Traits

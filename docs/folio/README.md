@@ -1,6 +1,6 @@
 # 页渡 · 引文校勘实验版
 
-[当前离线版](https://pageferry.100elephants.top/PageFerry-Folio.zip)　[试用说明](START-HERE.txt)　[批注归属与成组确认](chapters.zh.md)　[72 对新论文与外观复查](leaves.zh.md)　[换行断词](print.zh.md)　[审稿与答复](reports.zh.md)　[页码测试](counters.zh.md)　[两种横线](lineends.zh.md)　[单词与重复引文](terms.zh.md)　[重复图注与最新结果](revisions.zh.md)　[第一稿到第三稿](reader.zh.md)　[断词与早期 165 对论文](reflow.zh.md)　[早期反例](validation.zh.md)　[早期 48 篇](study.zh.md)　[MoonBit 移植复验](citation-port.zh.md)　[构建基础阅读器](../build.md)　[回到项目](../../README.md)
+[0.12.5 新版指南](../../START-HARBOUR.md)　[历史离线版](https://pageferry.100elephants.top/PageFerry-Folio-0.11.zip)　[试用说明](START-HERE.txt)　[批注归属与成组确认](chapters.zh.md)　[72 对新论文与外观复查](leaves.zh.md)　[换行断词](print.zh.md)　[审稿与答复](reports.zh.md)　[页码测试](counters.zh.md)　[两种横线](lineends.zh.md)　[单词与重复引文](terms.zh.md)　[重复图注与最新结果](revisions.zh.md)　[第一稿到第三稿](reader.zh.md)　[断词与早期 165 对论文](reflow.zh.md)　[早期反例](validation.zh.md)　[早期 48 篇](study.zh.md)　[MoonBit 移植复验](citation-port.zh.md)　[构建基础阅读器](../build.md)　[回到项目](../../README.md)
 
 [在线打开](https://pageferry.100elephants.top/)后可直接在文件选择区下方点「断词校对」「重复图注」「短公式」或「找原话」。已有文件时会隐藏这些入口。回到「换文件」并移除所选文件，再试其他示例。
 

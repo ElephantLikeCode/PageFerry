@@ -1,5 +1,45 @@
 # Review one sheet of candidate locations
 
+## Classify a selection before collecting a vote
+
+Call `@sheet.selection_delta(old, next)` on the two raw selected strings.
+The result can change the reading order and the interface. It must never
+be used on its own to infer an annotation's location or approve a transfer.
+
+* `SamePrint` keeps punctuation, digits and letter case. It coalesces
+  adjacent ASCII space, tab, CR and LF, ignores outer whitespace, and can
+  keep a printed hyphen at a line break between two pairs of lowercase
+  English letters.
+* `BreakSpelling` allows a single such line-end hyphen to disappear on
+  one side. A real compound can also have this form. Review both readings.
+* `InspectText` includes other discrepancies, unsupported whitespace,
+  invalid UTF-16, invisible formatting characters, an empty selection or
+  more than 320 UTF-16 units. Show the whole of both selections if possible.
+
+The method does not inspect the surrounding sentence. A negative word
+outside the highlight may completely change a note's meaning.
+
+## Trace a change back to the page
+
+Use `locate_edit` to underline an edit near, and strictly outside, a
+known selection. Pass the raw page, the selection's half-open UTF-16
+range, and the unescaped lead, changed words and tail of an excerpt.
+Use `Before` for a preceding passage or `After` for a following one.
+`Selected` is deliberately unsupported here. The returned pair indexes
+the original page, even across newlines or surrogate pairs.
+
+The function collapses spacing and preserves case, signs and printed
+hyphens. It requires a unique full excerpt, ten or more context units,
+a non-empty edit and a local window of at most 2,800 UTF-16 units.
+An ellipsis within the marked run, bidirectional controls, a repeated
+occurrence or an incomplete English word can suppress the trace.
+Do not map these offsets directly to coordinates without checking the
+host's glyph map. The browser independently verifies the literal text,
+geometry and the currently chosen candidate before drawing. An underline
+is a local display aid. It never becomes an annotation in the exported PDF.
+
+## Review a group of candidates
+
 Use `ElephantLikeCode/page_ferry/inspection/sheet` for a short **manual**
 review. Use `inspection.Inspection` instead for a random audit of existing
 automatic decisions.
@@ -21,6 +61,7 @@ must detect content changes even when the row number hasn't changed.
 
 ```moonbit
 fn proof_example() -> FixedArray[Int]? {
+  guard @sheet.selection_delta("inven-\ntory", "inventory") is BreakSpelling else { return None }
   let ids : FixedArray[Int] = [2, 5, 8]
   let page = @sheet.ProofSheet::new(ids).unwrap()
   // The caller shows each row before collecting the reader's decision.

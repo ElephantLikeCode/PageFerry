@@ -19,9 +19,27 @@ python tools/check_module.py
 
 MoonBit 库从 0.10.0 开始独立版本管理。保留 Desk 0.9.9 的 npm 版本和归档构建记录。模块的 [API 说明](../README.mbt.md) 与浏览器入口分开。打包范围由 [发布过滤文件](../.moonignore) 和 [独立检查](../tools/check_module.py) 共同约束。包内有核心库、白盒测试、示例、接口、说明和许可证。仓库另有浏览器桥接测试，所以完整工程和模块包的测试数量不同。
 
-0.10.0 归档内的 [README.moon.md](https://github.com/ElephantLikeCode/PageFerry/blob/1226d3995ef48b626163a61dbf6e0ecb16890f56/README.moon.md) 可以直接阅读。该文件名在 `moon.mod` 中指定，仍未进入文档生成器的首页字段。开发版改用 `README.mbt.md` 和各子包的 `README.md`。打包后从临时目录运行 `moon doc`，逐一比较生成的 `resource.json` 中的 `readme_content` 和 8 份原文。生成结果为空或不完整会让检查失败。
+0.10.0 归档内的 [README.moon.md](https://github.com/ElephantLikeCode/PageFerry/blob/1226d3995ef48b626163a61dbf6e0ecb16890f56/README.moon.md) 可以直接阅读。该文件名在 `moon.mod` 中指定，仍未进入文档生成器的首页字段。0.12.5 改用 `README.mbt.md` 和各子包的 `README.md`。打包后从临时目录运行 `moon doc`，逐一比较生成的 `resource.json` 中的 `readme_content` 和 15 份原文。生成结果为空或不完整会让检查失败。
 
-## 一次构建当前网页和离线包
+## 构建 0.12.5 阅读器
+
+复现发布文件使用 Windows 上的 moon 0.1.20261218、moonc 1.0.0-rc3+59b6157b9、Node 22.11.0 和 Python 3.12。保留 Git 的 LF 行尾，开启 Python 断言。使用代码库根目录里的 `package-lock.json`。这里的 npm 版本号仍属于早期基础阅读器。
+
+```sh
+npm ci --ignore-scripts --no-audit --no-fund
+npm run build:reader
+python tools/check_review.py
+```
+
+打开 `dist/PageFerry-Check.html#maps` 可复现三条笔记的例子。在文件管理器里可以先打开 HTML，再点「更多示例」。阅读器文件的 SHA-256 为 `293237f0b2adaa23ba1928279e9bc7840ec8025172eb0d2944999540268dcaee`。网站将它按原字节部署为 `index.html`。
+
+构建从[固定的 0.11 网页](../tools/reader/)出发，重新编译八个 MoonBit 桥接模块，核对每一页的中间产物。它不会读取先前的 `dist/index.html`，也不需要下载论文。遇到编译器输出差异时会中止，请先核对版本和工作目录。若旧产物与目标不同，请用新的检出目录构建。编译网页不生成实测附件，完整阅读器、报告和复算回执可从[离线包](https://pageferry.100elephants.top/PageFerry-Folio.zip)获取。
+
+部署前用 Chrome、PyMuPDF 1.26.5、pypdfium2 5.14.0 做导出复验。完成上述依赖准备后运行 `python tools/reader_kit.py --run first`。重跑时换一个未用过的目录前缀。[分步说明](../START-HARBOUR.md)列出各样例和预期结果。[数据复算](review-0.12.5/)只使用标准库，和重新抽样、运行浏览器是两个独立检查。
+
+## 历史 Folio 构建
+
+下文的 Folio、Desk 等命令记录各自版本的流程。需要复刻历史版时请在[对应的旧仓库快照](https://github.com/ElephantLikeCode/PageFerry/tree/77ffcacb6e5ef6bf60945b20f36fd5829a103620)中操作。
 
 使用下文的 Windows 工具链，在仓库根目录执行。安装依赖之后不需要联网。加上 `--test` 可在本机 Chrome 上离线检查开始页、短公式、两座栈桥、审稿与回复、值班日志和论文实测页，还会对混合断词做穷举对照。
 
@@ -30,7 +48,7 @@ npm ci --ignore-scripts --omit=optional --no-audit --no-fund
 python tools/build_folio.py --test
 ```
 
-[构建脚本](../tools/build_folio.py)按顺序重建基础版、校样、读回统计和分发包。公开网页是 `dist/index.html` 和 `dist/evidence.html`。离线包是 `dist/PageFerry-Folio.zip`。包里的 `PageFerry-Folio.html` 与 `dist/index.html` 相同。已经生成的网页在其他平台上无需重新编译。
+[构建脚本](../tools/build_folio.py)按顺序重建基础版、校样、读回统计和分发包。这套旧构建的网页是 `dist/index.html` 和 `dist/evidence.html`。离线包是 `dist/PageFerry-Folio.zip`。包里的 `PageFerry-Folio.html` 与 `dist/index.html` 相同。已经生成的网页在其他平台上无需重新编译。
 
 ## 基础阅读器
 

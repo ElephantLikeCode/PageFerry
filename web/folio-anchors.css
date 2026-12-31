@@ -1,0 +1,11 @@
+.variant .jarTerm{white-space:nowrap}
+/* Place an uncertain heading next to the actual excerpt it belongs to. */
+.proofSpread .anchorTitle{display:grid;gap:.08rem;margin:.3rem 0 .8rem;
+  font:500 16px/1.48 Georgia,"Songti SC",serif;overflow-wrap:anywhere}
+.proofSpread .anchorTitle span,.slipBody .anchorPlace{font:13px/1.65 var(--ui);color:var(--muted)}
+.slipBody .anchorConflict p,.slipBody .anchorPlace{margin:.25rem 0}
+.slipBody .anchorConflict p{font:15px/1.6 Georgia,"Songti SC",serif}
+@media(max-width:640px){
+  .proofSpread .anchorTitle{font-size:15px;margin:.25rem 0 .55rem}
+  .proofDesk #proofChoose{white-space:normal}
+}

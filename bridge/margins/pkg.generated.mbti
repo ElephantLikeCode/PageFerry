@@ -1,0 +1,13 @@
+// Generated file, DON'T EDIT IT
+package "ElephantLikeCode/page_ferry/bridge/margins"
+
+// Values
+pub fn ink(String, String, FixedArray[Int32], FixedArray[Int32], Int32, Int32, Int32, String, String, String, String) -> FixedArray[Int32]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

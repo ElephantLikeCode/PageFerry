@@ -1,0 +1,71 @@
+<!doctype html><html lang="zh-Hans"><head><meta charset="utf-8"><title>页渡 PageFerry　批注迁移与分组对读实测</title>
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+:root{--ink:#143438;--blue:#006361;--brown:#923a20;--gray:#4b605e;--line:#becac1;--paper:#fffef9}
+body,header,h1,h2,p,ol,ul,li,section,figure,figcaption{margin:0;padding:0}
+body{color:var(--ink);background:var(--paper);font:14px/1.64 "Microsoft YaHei","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+main{width:210mm;height:297mm;padding:13.5mm 15mm 10mm;position:relative;margin:auto}
+header,.headline,.chartTitle,.legend,footer{display:flex;align-items:baseline;justify-content:space-between}
+header{padding-bottom:13px;border-bottom:1.5px solid var(--ink);align-items:center}
+.brand{font:700 25px/1 Georgia,"SimSun",serif;display:flex;align-items:center;gap:8px}
+.brand svg{width:29px;height:29px}
+i{font:italic 18px/1.25 Georgia;color:var(--blue)}
+.flag{font-size:13px;color:var(--brown);letter-spacing:1px}
+h1,h2,h3{font-family:Georgia,"Songti SC","SimSun",serif;font-weight:700}
+h1{font-size:35px;line-height:1.4;letter-spacing:-1.2px;white-space:nowrap}
+.headline{margin:25px 0 11px}
+.intro{font-size:15px;line-height:1.85}
+.note{color:var(--gray);font-size:12.7px;line-height:1.65}
+h2{font-size:21px;line-height:1.45}
+h2 i{color:var(--brown);margin-right:12px;font-size:21px}
+section{margin-top:24px}
+.example{display:grid;grid-template-columns:1.2fr 1fr;gap:6%;padding:13px 0;border-block:1px solid var(--line);margin-top:17px}
+.example div{font:17px/1.7 Georgia}
+.example span{font:13px "Microsoft YaHei";margin-right:10px;color:var(--gray)}
+.example p{line-height:1.75}
+ins{background:#f8dec9;text-decoration:none;color:#833418}
+u{color:var(--blue);text-underline-offset:4px}
+b{color:var(--blue)}
+.row{display:grid;grid-template-columns:78px 1fr 97px;gap:13px;align-items:center;margin-top:9px}
+.row .track{background:#e2e6dd;height:22px;display:flex}
+.row em{display:block}
+.row .num{text-align:right;font:18px Georgia}
+.s{background:var(--blue)}
+.q{background:repeating-linear-gradient(130deg,#b0945b 0 3px,#ebdbb7 3px 7px)}
+.r{background:#a4492b}
+.w{background:#e2e6dd}
+.legend{gap:18px;justify-content:flex-start;margin:7px 0 11px 91px;font-size:12px}
+.legend em{display:inline-block;width:10px;height:10px;margin-right:6px}
+.summary{margin-top:10px}
+table{border-collapse:collapse;width:100%;margin:11px 0;font-size:14px}
+th,td{padding:6px 0 6px 9px;border-bottom:1px solid var(--line);text-align:right}
+td:first-child,th:first-child{padding-left:0;text-align:left}
+th{border-top:1px solid var(--ink);font-weight:500;font-size:13px;color:var(--gray)}
+.two{display:grid;grid-template-columns:1fr 1fr;column-gap:29px;margin-top:21px}
+.two p{margin-top:8px}
+.two h2{border-top:1px solid var(--ink);padding-top:13px}
+footer{position:absolute;bottom:12mm;left:15mm;right:15mm;align-items:center;border-top:1px solid var(--line);padding-top:10px;font-size:12px;color:var(--gray)}
+a{color:var(--blue);text-decoration:none}
+</style></head>
+<body><main>
+<header><div class="brand"><svg viewBox="0 0 36 34" fill="none"><path d="M2 22q9-3 16 1 7-4 16-1l-5 6q-5-1-11 2-6-3-11-2Z" fill="#006461"/><path d="M17 1 5 19l12 1zm3 5v14l9-2z" fill="#135e5c"/><circle cx="27" cy="5" r="3.3" fill="#a44526"/><path d="M6 31q6-1 12 2 6-3 12-2" stroke="#135e5c" stroke-width="1.5"/></svg>页渡 <i>PageFerry</i></div><div class="flag">PDF 批注迁移　 /　 对读版 0.12.5</div></header>
+<div class="headline"><h1>高亮还在原句上，笔记还适用吗？</h1></div>
+<p class="intro">把带批注的旧稿和修订稿放进浏览器。页渡在本机定位原句，提示文字和上下文的变化。读者可以先处理排版变化，把可疑的批注留在待办，最后导出带高亮与笔记的新副本。</p>
+<div class="example"><div><span>旧</span>The library approved the loan.<br><span>新</span>The library <ins>did not approve</ins> the loan.</div>
+<p>下一句里的 <u>field-survey maps</u> 没变。现在借展没有获批，「送到展厅」这条笔记就值得再看一遍。</p></div>
+<section><div class="chartTitle"><h2><i>01</i>711 条候选，先读哪一批？</h2><span class="note">144 对期刊论文的断词样本与 83 对会议论文</span></div>
+<div class="row"><span>逐条全选</span><div class="track"><em class="s" style="width:34.1772%"></em><em class="q" style="width:48.1013%"></em><em class="r" style="width:17.7215%"></em></div><span class="num">711 / 711</span></div>
+<div class="row"><span>先看两组</span><div class="track"><em class="s" style="width:26.5823%"></em><em class="q" style="width:14.9086%"></em></div><span class="num">295 / 711</span></div>
+<div class="legend"><span><em class="s"></em>新增对齐</span><span><em class="q"></em>参考未定</span><span><em class="r"></em>原句改写</span><span><em class="w"></em>暂缓</span></div>
+<p>自动步骤完成后，模拟只确认「原字相同」和「断词写法不同」两组，逐条选择从 711 次降到 <b>295 次</b>。其中 189 条与参考位置一致，106 条参考未定。与全部接受相比，少找回 54 条可准确定位的批注，也把 126 条改写留给人单独查看。</p>
+<p class="note summary">程序模拟了两种操作。软件里仍需逐条选择、按组确认。没有测量真人节省的时间。</p></section>
+<section><div class="chartTitle"><h2><i>02</i>再看期刊全文</h2><span class="note">复用上述 144 对期刊论文，以下结果单列</span></div>
+<table><thead><tr><th>抽样</th><th>明确参考</th><th>自动对齐</th><th>选两组后对齐</th><th>仍有偏差</th></tr></thead>
+<tbody><tr><td>期刊 A　72 对</td><td>1,702</td><td>1,396</td><td>1,526</td><td>1</td></tr><tr><td>期刊 B　72 对</td><td>1,688</td><td>1,357</td><td>1,470</td><td>1</td></tr>
+<tr><td>合计</td><td>3,390</td><td>2,753</td><td><b>2,996</b></td><td>2</td></tr></tbody></table>
+<p>这一轮实际遍历全部建议。额外写入 597 条，243 条可核对且位置一致，354 条参考未定。559 处改写都没有写入。两处位置分歧涉及审稿原话和回信引文，保留主参考的原判。</p></section>
+<div class="two"><div><h2>实现与验证</h2><p>MoonBit 比较选区和前后文，区分保留连字符与疑似断词。JavaScript 和 Wasm-GC 各通过 466 项测试。两套 PDF 引擎复核导出的原生高亮。</p></div>
+<div><h2>适用边界</h2><p>测试使用真实论文的不同版本，批注由程序生成。人工复核的增益单独计量。原字相同仍需核对语境，扫描件与真实用户的操作效率有待测试。</p></div></div>
+<footer><a href="https://pageferry.100elephants.top/#maps">试读《地图抽屉》 ↗</a><a href="https://pageferry.100elephants.top/evidence.html">交互报告与逐条数据 ↗</a><a href="https://github.com/ElephantLikeCode/PageFerry">github.com/ElephantLikeCode/PageFerry</a></footer>
+</main></body></html>

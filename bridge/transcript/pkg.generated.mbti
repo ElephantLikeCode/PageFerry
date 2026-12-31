@@ -1,0 +1,23 @@
+// Generated file, DON'T EDIT IT
+package "ElephantLikeCode/page_ferry/bridge/transcript"
+
+import {
+  "ElephantLikeCode/page_ferry/citation",
+}
+
+// Values
+pub fn book(FixedArray[String]) -> @citation.SpellingBook?
+
+pub fn note(@citation.ReflowPage?, Int32, Int32, @citation.ReflowPage?, Int32, Int32, FixedArray[Double], FixedArray[Double]) -> Bool
+
+pub fn page(@citation.SpellingBook?, Int32, String, String, FixedArray[Int32], FixedArray[Int32]) -> @citation.ReflowPage?
+
+pub fn surrounding(@citation.ReflowPage?, Int32, Int32, @citation.ReflowPage?, Int32, Int32) -> FixedArray[String]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

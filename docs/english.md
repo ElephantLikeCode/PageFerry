@@ -4,8 +4,30 @@
 
 PageFerry brings embedded PDF highlights, comments and replies into a new edition. The interface is in Chinese. An offline version is also available.
 
-For the current ZIP and site, install the locked dependencies and run
-`python tools/build_folio.py --test` on the [recorded Windows toolchain](build.md).
+## Review three notes in 0.12.5
+
+[Open the map drawer](https://pageferry.100elephants.top/#maps). A loan is
+now refused, *inventory* has merely reflowed, and 18 has changed to 81.
+Try 稍后, 选入, then 核对差异 → 稍后. Confirm the list and export a copy.
+Only the second highlight should remain. [Inspect the groups](https://pageferry.100elephants.top/#maps-index)
+to see why matching words do not establish that a note still applies.
+
+[Study and individual records](https://pageferry.100elephants.top/evidence.html)
+· [Methods](review-0.12.5/) · [CSV](review-0.12.5/marks.csv)
+
+For 5,979 synthetic annotations on 227 real revision pairs, a scripted
+review of two groups selected 295 of 711 suggestions. Of these 295,
+189 matched the reference and 106 lacked a definitive reference.
+The 416 deferred suggestions included 54 correct matches and 126
+changed quotations. No human timing was measured. The automatic output
+is unchanged from 0.12.4. Full-text sampling reuses the same journals.
+
+In a checkout use the [recorded toolchain](build.md), install the locked
+npm dependencies and run `npm run build:reader`. Open
+`dist/PageFerry-Check.html`. To recount the records with Python alone,
+run `python tools/check_review.py`. The downloadable reader opens as
+`index.html` after extraction.
+
 The PDF pairs behind the example buttons are synthetic. For a real
 document, select both files and check the order before starting.
 
@@ -54,8 +76,8 @@ entry. Its heading changed from *Checking the dates* to *Checking the
 readings*. The original note concerns dates only. Without confirmation
 the exported copy contains just the highlight on page two.
 
-On an earlier set of 72 eLife papers, testing [single marked words](https://pageferry.100elephants.top/evidence.html#single)
-and [ordinary highlights](https://pageferry.100elephants.top/evidence.html#ordinary)
+On an earlier set of 72 eLife papers, testing [single marked words](https://pageferry.100elephants.top/evidence-0.11.html#single)
+and [ordinary highlights](https://pageferry.100elephants.top/evidence-0.11.html#ordinary)
 separately lets you check the trade-off between writing fewer marks and
 placing more of them incorrectly. The source papers are real revisions.
 The annotations are simulated. [Protocol and limitations](folio/counters.zh.md)
@@ -63,8 +85,8 @@ cover both tasks, including results when every first suggestion is used.
 
 The [next independent eLife sample](folio/leaves.zh.md) uses 72
 different papers. Both readers were frozen before selection. On the
-[669 marked words](https://pageferry.100elephants.top/evidence.html#leafWords),
-the current reader aligned 391 automatically and held 278 for review.
+[669 marked words](https://pageferry.100elephants.top/evidence-0.11.html#leafWords),
+that reader aligned 391 automatically and held 278 for review.
 Gamma PDF placed more words exactly (542), with 126 offsets and one
 omission. Accepting all first choices in PageFerry produced 667 exact
 placements and two offsets. It also moved 16 marks from reviews into
@@ -75,13 +97,13 @@ author responses. Matching the text can miss a change in speaker.
 [Compare two occurrences of the same quote](https://pageferry.100elephants.top/#reply)
 or [review three line breaks](https://pageferry.100elephants.top/#slips). Both use fictional papers.
 The [offline Folio ZIP](https://pageferry.100elephants.top/PageFerry-Folio.zip) includes
-the reader and an independent results browser. Open PageFerry-Folio.html after extracting it.
+the reader and an independent results browser. Open index.html after extracting it.
 [Reopened PDFs](folio/reader.zh.md) separate exact placements, partial or shifted highlights,
 deferred notes and assisted recovery. Measurements use generated annotations in real papers.
 
 In a downstream MoonBit application, the new [proofread package](../proofread/README.md)
-can map a line-broken quotation back to the original UTF-16 range. Use the development tree
-for this interface. The published 0.10.0 package predates it.
+can map a line-broken quotation back to the original UTF-16 range. Install it with
+`moon add ElephantLikeCode/page_ferry@0.12.5`.
 
 [Compare two figure captions](https://pageferry.100elephants.top/#panels).
 Choose 改动总览 → 段落重复, open the result and click 对读 2 处.
@@ -89,7 +111,7 @@ Both captions say *tide line*. The original note belongs to the east pier
 (A). The MoonBit function `repeated_passages` shows how much text matches
 on each side and preserves the order of the alternatives. Viewing an
 automatic transfer leaves it in place. Click 退回这条 to review it again.
-The [new results](folio/revisions.zh.md) and [explorer](https://pageferry.100elephants.top/evidence.html#current)
+The [new results](folio/revisions.zh.md) and [explorer](https://pageferry.100elephants.top/evidence-0.11.html#current)
 include disagreements between independent location rules. A confirmed
 location still needs a reader to verify the meaning of the annotation.
 
@@ -160,7 +182,7 @@ On the same 32 actual revisions, both tools reached 32 exact placements after re
 
 On 256 unchanged excerpts across eight pairs of manuals, Gamma PDF's default export matched all 256, while PageFerry allowed 255 correct batch writes and asked for one separate confirmation. In a purpose-built example where a sentence was reassigned to another group, PageFerry proposed the revision in all twelve cases and required confirmation on each. The example was used during development. Its result is a regression check, not a general accuracy estimate.
 
-## Build and verify
+## Historical Desk builds and tests
 
 Install MoonBit and Node.js. Run the following from the repository root. No external training data or model is required.
 

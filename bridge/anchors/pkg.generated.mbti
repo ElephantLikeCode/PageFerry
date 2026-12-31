@@ -1,0 +1,15 @@
+// Generated file, DON'T EDIT IT
+package "ElephantLikeCode/page_ferry/bridge/anchors"
+
+// Values
+pub fn compare(@ElephantLikeCode/page_ferry/proofread/anchors.Book?, FixedArray[Int32], @ElephantLikeCode/page_ferry/proofread/anchors.Book?, FixedArray[Int32]) -> FixedArray[Int32]
+
+pub fn create(FixedArray[String]) -> @ElephantLikeCode/page_ferry/proofread/anchors.Book?
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits
