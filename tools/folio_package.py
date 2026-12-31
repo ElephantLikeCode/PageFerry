@@ -220,12 +220,16 @@ def pack():
         raise ValueError("Verify the compound selection and prefix preview")
     import folio_reports
     reader = folio_reports.guarded(reader)
-    if digest(reader) != "742995fe256c365ec7af4cccde29ea6f1f5d7bc1a86e38de361b7f74f45d7ef0":
+    if digest(reader) != "a5989cc6b7bc352c1260747fd8c4f919674ba7902be448b2b3f0c00e30c89664":
         raise ValueError("Verify the printed section comparison and letter example")
     import folio_tokens
     reader = folio_tokens.guarded(reader)
-    if digest(reader) != "f202f12190f6eaa31e25932b59d7247064921d0a577d179fb42917ae84bac466":
+    if digest(reader) != "e8142b4410674cd10050e1b0fab4263948576653ea2cafb7ca7b3f4fe43d8df8":
         raise ValueError("Check the word, chapter and response plate comparisons")
+    import folio_print
+    reader = folio_print.guarded(reader)
+    if digest(reader) != "52881856db561543753bcb761c33b2905b6c6459560172b7bcbcfdb9efff20cb":
+        raise ValueError("Check the complete-word, ligature and reply comparison")
     print(digest(reader), " index.html")
     files["PageFerry-Folio.html"] = reader
     for name, source in NOTICES.items():

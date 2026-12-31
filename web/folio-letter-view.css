@@ -15,3 +15,15 @@
  .letterSheets{gap:16px}
  .letterDialog{max-height:94dvh}
 }
+.letterRoute{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px}
+.letterRoute button{display:inline;max-width:100%;background:none;color:var(--muted);text-align:left;
+  border:0;border-radius:0;font:inherit;line-height:1.45;min-height:36px;padding:4px 0;
+  white-space:normal;overflow-wrap:anywhere;text-decoration:underline;text-decoration-color:var(--rule);
+  text-underline-offset:4px}
+.letterRoute button[aria-pressed=true]{font-weight:700;color:var(--ink);text-decoration-color:currentColor}
+.letterRoute button:hover,.letterRoute button:focus-visible{text-decoration-thickness:2px}
+.letterRoute button[aria-pressed=true] bdi{font-weight:700}
+@media(max-width:730px){
+ .letterRoute{column-gap:12px}
+ .letterRoute button{min-height:40px}
+}
