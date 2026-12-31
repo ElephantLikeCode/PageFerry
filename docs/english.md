@@ -28,6 +28,22 @@ In the [lighthouse letters](https://pageferry.100elephants.top/#letters),
 select 对照标题原页. The identical passage on page four appears under a
 different heading on page two. A reply can quote the whole review.
 
+## When the quotation keeps the old reading
+
+[Compare a field note and an author response](https://pageferry.100elephants.top/#tidelog).
+The old selection *north-facing* appears twice in the revision. The next sentence
+on page one now says **18 cm**. The quotation on page two still says **12 cm**.
+The three excerpts highlight the selection in yellow and underline the nearest
+differences on either side. Close the panel and choose **看后一句** to inspect the
+two readings. **改动总览 → 核对出处** lists possible changes in the surrounding
+headings. Opening a comparison will not accept a candidate or modify a note.
+
+In a [separate check against the publisher's XML](folio/origins.zh.md), we found
+52 of the 54 revised text references that crossed from a public review into a
+response only within quotations in the response. The other two also appeared in
+the review. These are section labels, not evidence of what the reader intended.
+The web app processes PDFs locally and does not fetch XML.
+
 ## Two line breaks, two decisions
 
 Open the [logbook](https://pageferry.100elephants.top/#logbook).

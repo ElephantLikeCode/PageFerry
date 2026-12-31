@@ -28,6 +28,7 @@
 | 连字符是不是换行造成的 | [断词校对](https://pageferry.100elephants.top/#slips)把印刷原样、拼合后的字和笔记放在一起。勾选看过的两条，留下前文有改动的第三条。 |
 | 一句里有的横线该留，有的只是换行 | 打开[两座栈桥](https://pageferry.100elephants.top/#piers)，试着找出原笔记所指的水位计。留意 *long-term* 和 *recalibration* 的印法。 |
 | 哪一项真改了标题 | [值班日志](https://pageferry.100elephants.top/#logbook)里有两处 *field-survey*。第 2 页只是页数变了，第 3 页的「核对日期」改成了「核对读数」。点「抽查」比较两条批注的去向。 |
+| 原句没改，后一句的读数却变了 | 在[潮位校样](https://pageferry.100elephants.top/#tidelog)里对读原笔记、修订后的观测值和作者回复里的旧引文。 |
 | 同一句话属于审稿人还是作者 | 读[灯塔来信](https://pageferry.100elephants.top/#letters)。先看旧版的标题，再到新版作者回复中找出引用。 |
 | 一段审稿意见在回复里被引用 | 试读[审稿与回复](https://pageferry.100elephants.top/#reviews)。两段都以 Summary 开头，看看审稿人和作者各自的标题。 |
 | 段落相同，图号却不同 | 首页点「重复图注」，看 (A)、(B) 及原笔记。自己的文件也能在「改动总览」里找「段落重复」。 |
@@ -46,6 +47,8 @@
 三项依次为**逐字对齐 / 有偏差 / 未写入**。Gamma 默认能带走更多正确标记。页渡把较多条目留给读者确认。单词自动写准从 385 增到 391。普通任务另有 279 条已改写和 2,060 条目标未知，页渡自动写入 0 条改写和 312 条未知，无法确认的写入未计入正确数。
 
 一个容易忽略的问题是笔记还属于谁。试着[把审稿意见移到新版](https://pageferry.100elephants.top/#letters)。原句被作者逐字引用时，接受首选也可能把笔记贴进回复。在这 669 个词中，全部接受会让 16 条从审稿意见移入作者回复。自动模式中未观察到这种跨区。参照本身也有类似情况，逐字对齐无法检验批注的含义。
+
+[再用出版方的 144 份 XML 核对出处](docs/folio/origins.zh.md)。在 54 条从意见指向回复的普通高亮里，52 条的新版参照片段只在回复引文中找到。读者可以在「改动总览」里选「核对出处」，查看相关标题和原页。页面只读你选的 PDF，无需 XML。
 
 [两款阅读器的显示效果](docs/folio/leaves.zh.md#同一个高亮在不同阅读器里的外观) · [上一轮 arXiv 测试](docs/folio/print.zh.md) · [审稿意见与作者回复](docs/folio/reports.zh.md) · [此前一组 72 篇论文](docs/folio/counters.zh.md)
 
@@ -116,6 +119,7 @@ moon test --target wasm-gc
 | [几何](geometry.mbt) · [归属](page_ownership.mbt) · [复核](review.mbt) | 生成选区、处理冲突、分配复核任务 |
 | [纯文本](plaintext/) · [引文检查](citation/) · [命令行](cmd/quote/) | 找回原文偏移，区分选区变化和上下文变化，检查印刷页码与出版行，生成引文对照 |
 | [校读](proofread/) · [使用示例](proofread/README.md) | 映射跨行引文的原始偏移，对照多个近似段落，检查短公式的原框和笔画 |
+| [三处对读](proofread/quotation/) · [相邻读数](citation/measurement/) | 在两处候选旁标出与旧版相同的片段，提取后一句中变动的同单位数值。只提示读者，不代替选择。 |
 | [抽样](inspection/sampling.mbt) · [导出核对](inspection/export.mbt) | 在写入前抽查选区，写入后检查遗漏和重复 |
 | [字形范围](glyphs/) · [复验工具](study/) | 根据保存的高亮框找回有序字形，检查漏字和多选。[独立示例](README.mbt.md#verify-a-saved-highlight)不用打开 PDF |
 | [接口](pkg.generated.mbti) · [独立示例](cmd/walkthrough/main.mbt) · [桥接](bridge/api.mbt) | 供 MoonBit 应用和浏览器调用 |
