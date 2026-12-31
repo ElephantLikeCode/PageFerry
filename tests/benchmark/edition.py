@@ -24,10 +24,10 @@ def materialize(ver,start=None):
     for k,v in records[order[0]]['sources'].items():
         f=(start/k).resolve()
         require(start in f.parents,k)
-        # The online package now points to the public repository and a
-        # library-specific README. Reconstruct the recorded manifest verbatim.
-        if k=='moon.mod' and start==root:
-            f=folder/'fixtures'/'moon.mod.0.9.9.txt'
+        # Reproduce the two original manifests, including the historical
+        # npm scripts. Keep checking both against their recorded hashes.
+        if start == root and k in {'moon.mod', 'package.json'}:
+            f = folder / 'fixtures' / (k + '.0.9.9.txt')
         val=f.read_bytes().replace(b'\r\n',b'\n')
         require(digest(val)==v,k)
         data[k]=val
