@@ -238,6 +238,10 @@ def pack():
     reader = folio_line.guarded(reader)
     if digest(reader) != "daea0c408f9bfdc1a41b6601f70255c3fbf199ce611cb8695b7aa95b7d6c927f":
         raise ValueError("Verify the shared-glyph projection")
+    import folio_margins
+    reader = folio_margins.guarded(reader)
+    if digest(reader) != "93c63c4dc1af79bd2cff5562432674430fdf0f76fb0eb9a535945e5ac63cca25":
+        raise ValueError("Recheck the confirmed hyphen and manuscript support")
     print(digest(reader), " index.html")
     files["PageFerry-Folio.html"] = reader
     for name, source in NOTICES.items():
