@@ -166,10 +166,16 @@ def main():
     cli.add_argument("mode",choices=("pf","gamma"))
     cli.add_argument("--pilot",action="store_true")
     cli.add_argument("--available",action="store_true")
+    cli.add_argument("--chapters",action="store_true")
     args=cli.parse_args()
     assert __debug__ and fitz.VersionBind=="1.26.5"
     info=read(OUT/"ready.json")
-    assert info["plan"]==(PILOT if args.pilot else PLAN)
+    if args.chapters:
+        from folio_chapterset import PLAN as expected
+        assert not args.pilot and args.mode=="gamma"
+    else:
+        expected=PILOT if args.pilot else PLAN
+    assert info["plan"]==expected
     results={}
     for k,row in sorted(info["records"].items()):
         if row["status"]!="ok":

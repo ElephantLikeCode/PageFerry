@@ -91,12 +91,17 @@ def stage(key, spec, raw, parts, folder, seed):
 def main():
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--available",action="store_true")
+    cli.add_argument("--chapters",action="store_true")
     cli.add_argument("--pilot",nargs=2,type=Path,metavar=("PAIRS","XML"))
     args=cli.parse_args()
     assert fitz.VersionBind=="1.26.5" and __debug__
     assert not OUT.is_relative_to(HERE.parents[1])
     src,xml = args.pilot if args.pilot else (OUT,OUT/"xml")
-    h = PILOT if args.pilot else PLAN
+    if args.chapters:
+        from folio_chapterset import PLAN as h
+        assert not args.pilot
+    else:
+        h = PILOT if args.pilot else PLAN
     manifest=src/"plan.json"
     assert sha(manifest.read_bytes())==h
     data=read(manifest)
@@ -106,7 +111,7 @@ def main():
         assert sha((HERE.parent/"shuffle.py").read_bytes())==data["layout"]
     result = {}
     for k, spec in sorted(data["choices"].items()):
-        assert re.fullmatch(r"(gu|hr)[0-9]{2}",k)
+        assert re.fullmatch(r"jc[0-9]{2}" if args.chapters else r"(gu|hr)[0-9]{2}",k)
         if (src/"exceptions"/(k+".json")).exists():
             result[k] = dict(status="missing")
             continue

@@ -3,7 +3,7 @@
 import assert from "node:assert/strict";
 import {pathToFileURL} from "node:url";
 
-export async function readList(browser,site,pdf,total,output){
+export async function readList(browser,site,pdf,total,output,visit=null){
   const errors=[];
   const page=await browser.newPage({offline:true,locale:"zh-CN",viewport:{width:1360,height:865}});
   page.on("pageerror",e=>errors.push(String(e)));
@@ -80,7 +80,8 @@ export async function readList(browser,site,pdf,total,output){
       await $("savePDF").click();
       await (await save).saveAs(output);
     }
+    const extra=visit?await visit(page,kept):null;
     assert.deepEqual(errors,[]);
-    return {codes:codes.join(""),kept};
+    return visit?{codes:codes.join(""),kept,extra}:{codes:codes.join(""),kept};
   }finally{await page.close()}
 }

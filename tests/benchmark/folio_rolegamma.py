@@ -18,17 +18,22 @@ HOST = "http://127.0.0.1:19041"
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--local", action="store_true", required=True)
-    cli.parse_args()
+    cli.add_argument("--chapters", action="store_true")
+    args = cli.parse_args()
+    if args.chapters:
+        from folio_chapterset import PLAN as expected
+    else:
+        expected = PLAN
     assert __debug__ and gamma_local.SERVER == HOST
-    assert sha((OUT/"plan.json").read_bytes())==PLAN
+    assert sha((OUT/"plan.json").read_bytes())==expected
     ready = read(OUT/"ready.json")
-    assert ready["plan"] == PLAN and len(ready["records"])==72
+    assert ready["plan"] == expected and len(ready["records"])==72
     client = None
     used = 0
     for key, row in sorted(ready["records"].items()):
         if row["status"]!="ok":
             continue
-        assert key.startswith("hr") and len(key)==4 and key[2:].isdigit()
+        assert key.startswith("jc" if args.chapters else "hr") and len(key)==4 and key[2:].isdigit()
         pair = OUT/"pairs"/key
         assert sha((pair/"lock.json").read_bytes()) == row["lock"]
         lock = read(pair/"lock.json")
