@@ -6,7 +6,7 @@
 
 **[在线试读](https://pageferry.100elephants.top/)**　[离线 ZIP](https://pageferry.100elephants.top/PageFerry-Folio.zip)　[图解](docs/folio/README.md)　[九处断词](https://pageferry.100elephants.top/evidence.html#breaks)　[论文实测](https://pageferry.100elephants.top/evidence.html#leaf)　[English](docs/english.md)
 
-不用登录或上传文档。没有 PDF 也能试。[对照两幅图](https://pageferry.100elephants.top/#panels)，点「对读 2 处」。两幅图的文字一样，笔记却只提到东栈桥。该把它放回哪幅图？
+不用登录或上传文档。没有 PDF 也能试。[打开《港湾来信》](https://pageferry.100elephants.top/#chapters)，给同一句话上的两条笔记分别找回原来的位置。一条跟着审稿意见，一条留在作者回信里。
 
 **[Mooncakes 安装与接口](https://mooncakes.io/docs/ElephantLikeCode/page_ferry)**　用 `moon add ElephantLikeCode/page_ferry@0.10.0` 安装[已发布的版本](https://github.com/ElephantLikeCode/PageFerry/tree/1226d3995ef48b626163a61dbf6e0ecb16890f56)。[0.10.0 使用说明和示例](https://github.com/ElephantLikeCode/PageFerry/blob/1226d3995ef48b626163a61dbf6e0ecb16890f56/README.moon.md)介绍如何在自己的项目里检查引文并定位候选。
 
@@ -24,6 +24,7 @@
 
 | 想检查什么 | 用内置的虚构样例试一遍 |
 | --- | --- |
+| 一批批注能否按原章节一起确认 | [港湾来信](https://pageferry.100elephants.top/#chapters)中点「选中本页 2 条」再确认。导出后，第 1 页和第 2 页各有一条。还有一条需要看标题原页。 |
 | 导出后的高亮会挤到旁边的字吗 | 在[港口藏品](https://pageferry.100elephants.top/#proofs)确认一条断词。点「导出副本」里的「预览写入后的 PDF」，选「逐条对读」再点「看变化」。 |
 | 连字符是不是换行造成的 | [断词校对](https://pageferry.100elephants.top/#slips)把印刷原样、拼合后的字和笔记放在一起。勾选看过的两条，留下前文有改动的第三条。 |
 | 一句里有的横线该留，有的只是换行 | 打开[两座栈桥](https://pageferry.100elephants.top/#piers)，试着找出原笔记所指的水位计。留意 *long-term* 和 *recalibration* 的印法。 |
@@ -122,6 +123,7 @@ moon test --target wasm-gc
 | [纯文本](plaintext/) · [引文检查](citation/) · [命令行](cmd/quote/) | 找回原文偏移，区分选区变化和上下文变化，检查印刷页码与出版行，生成引文对照 |
 | [校读](proofread/) · [使用示例](proofread/README.md) | 映射跨行引文的原始偏移，对照多个近似段落，检查短公式的原框和笔画 |
 | [三处对读](proofread/quotation/) · [相邻读数](citation/measurement/) | 在两处候选旁标出与旧版相同的片段，提取后一句中变动的同单位数值。只提示读者，不代替选择。 |
+| [按章节核对](proofread/chapters/) · [网页桥接](bridge/chapters/) | 在参考文献打断回复时保留上层标题。逐一检查审稿人编号、上下文和待写入的字形范围，找出互相重叠的两条笔记。 |
 | [抽样](inspection/sampling.mbt) · [导出核对](inspection/export.mbt) | 在写入前抽查选区，写入后检查遗漏和重复 |
 | [字形范围](glyphs/) · [复验工具](study/) | 根据保存的高亮框找回有序字形，检查漏字和多选。[独立示例](README.mbt.md#verify-a-saved-highlight)不用打开 PDF |
 | [接口](pkg.generated.mbti) · [独立示例](cmd/walkthrough/main.mbt) · [桥接](bridge/api.mbt) | 供 MoonBit 应用和浏览器调用 |
