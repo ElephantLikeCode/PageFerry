@@ -133,8 +133,8 @@ async function inspect(reader,files){
   return {out,buf:pdf?Buffer.from(pdf,"base64"):null};
 }
 
-async function controls(){
-  const page=await open(1030,"qa/PageFerry-Reports.html");
+async function controls(reader){
+  const page=await open(1030,reader);
   const previous=await open(1030,"qa/PageFerry-Counters.html");
   const similar=["stable","letter","typography","sentence","before","reset"];
   const review=["into","back","reviewer","advice","repeat","plural","abbreviated"];
@@ -175,8 +175,54 @@ async function controls(){
   await page.close();
 }
 
+// The same numbered reviewer can appear on either side of a reply.
+// A reference list in the reply is a valid reason to stop the ordinary
+// section walk. Require an independent record of the later quotation.
+async function interruptedLetter(revised,kind){
+  const src=await replies(revised,"into");
+  const doc=await PDFDocument.load(src,{updateMetadata:false});
+  const font=await doc.embedFont("Times-Roman");
+  const add=(index,text,y)=>doc.getPage(index).drawText(text,{x:40,y,size:14,font});
+  if(kind.startsWith("plate")){
+    add(2,"Appendix",268);
+    add(2,"Author response table 1.",233);
+    doc.insertPage(3,[494,580]);
+    if(kind==="plate-single")add(3,"Figure 2.",491);
+    if(kind==="plate")add(3,"Author response image 2.",491);
+    if(kind==="plate-repeat")add(3,"Author response table 1.",491);
+  }else{
+    if(kind!=="untitled")add(0,"Reviewer #2 (Public review):",145);
+    add(2,kind==="body"?"We updated our references.":"References:",240);
+    if(kind==="reset")add(2,"Editors",188);
+  }
+  return Buffer.from(await doc.save({useObjectStreams:false,updateFieldAppearances:false}));
+}
+
+async function checkBoundaries(){
+  const page=await open(1030,"qa/PageFerry-Print.html");
+  const earlier=await open(1030,"qa/PageFerry-Reports.html");
+  const modes=["references","untitled","reset","plate","plate-repeat","plate-single"];
+  for(const mode of modes){
+    const files=await Promise.all([false,true].map(revised=>interruptedLetter(revised,mode)));
+    const old=await inspect(earlier,files);
+    const {out,buf}=await inspect(page,files);
+    assert.equal(out.length,2);
+    const held=mode==="references"||mode==="plate";
+    assert.equal(old.out[1].status,"same",mode);
+    assert.equal(out[1].status,held?"review":"same",mode);
+    const marks=[[1,authorNotes[0]]];
+    if(held)assert.equal(out[1].reason,"review_context",mode);
+    else marks.push([mode.startsWith("plate")?5:4,authorNotes[1]]);
+    await checkPDF(buf,marks,mode.startsWith("plate")?5:4);
+  }
+  await earlier.close();
+  await page.close();
+  console.log("Checked",modes.length,"repeated headings and interrupted replies");
+}
+
 try{
   for(const w of [320,375,768,1360])await screens(w);
-  await controls();
+  await checkBoundaries();
+  for(const name of ["Reports","Print"])await controls("qa/PageFerry-"+name+".html");
   assert.deepEqual(failures,[]);
 }finally{await browser.close()}
