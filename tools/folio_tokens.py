@@ -5,7 +5,7 @@ import re
 
 from build_offline import ROOT, DIST, digest
 from folio_counters import core, replace_once
-from folio_previous import words_module
+from folio_previous import chapters_module, words_module
 from folio_reports import MEASURED as SOURCE, web
 
 MACHINE = "e5a96c61d148157c8935e25acc0b57da2feeff94552d479acfbd5d5b6370e2f1"
@@ -42,7 +42,7 @@ def words(page):
 
 
 def chapters(page):
-    module = (ROOT / "_build/js/release/build/bridge/folio/folio.js").read_bytes()
+    module = chapters_module(ROOT, FINAL_MODULE)
     cache = "const reportIndexes=new WeakMap();"
     index = "    index=citation.reviewOutline(titles);"
     tail = "\n  return {\n    change,\n    before:JSON.parse(citation.reviewLabels"

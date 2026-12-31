@@ -66,6 +66,8 @@ pub fn detached_closer(FixedArray[Double], FixedArray[Double], Int32, Int32, Int
 
 pub fn display_frame(@citation.ReflowPage?, Int32, Int32, @citation.ReflowPage?, Int32, Int32) -> Bool
 
+pub fn echo_headings(@proofread.RepeatedReview?, Int32, Int32) -> String
+
 pub fn ending(String, Int32, Int32) -> Bool
 
 pub fn expect_item(@inspection.ExportAudit, Int32, String) -> Bool
@@ -164,6 +166,8 @@ pub fn record_item(@inspection.ExportAudit, Int32, Bool) -> Bool
 
 pub fn reflow_page(@citation.SpellingBook?, Int32, @citation.PrintedPage?) -> @citation.ReflowPage?
 
+pub fn repeated_reviews(FixedArray[FixedArray[String]]) -> @proofread.RepeatedReview?
+
 pub fn report(String) -> String
 
 pub fn reprint_evidence(@citation.Passage?, @citation.Passage?, @citation.PassageIndex, @citation.PassageIndex, Int32, Int32, Int32, Int32, Int32, String, String) -> String
@@ -176,7 +180,11 @@ pub fn retained_compound(@citation.Passage?, @citation.Passage?, @citation.Spell
 
 pub fn review_change(@proofread.ReviewOutline?, Int32, Int32, @proofread.ReviewOutline?, Int32, Int32) -> String
 
+pub fn review_interval(@citation.ReflowPage?, Int32, Int32) -> FixedArray[Int32]
+
 pub fn review_labels(@proofread.ReviewOutline?, Int32, Int32) -> String
+
+pub fn review_location(@citation.ReflowPage?, Int32, Int32, @citation.SpellingBook?) -> FixedArray[Int32]
 
 pub fn review_outline(FixedArray[FixedArray[String]]) -> @proofread.ReviewOutline?
 
@@ -246,9 +254,13 @@ pub fn whole_compound(@citation.ReflowPage?, Int32, Int32, @citation.ReflowPage?
 
 pub fn word_page(@citation.ReflowPage?, Int32, Int32, @citation.SpellingBook?) -> Int32
 
+pub fn word_passage(@citation.ReflowPage?, Int32, Int32, @citation.ReflowPage?, Int32, Int32, Int32, Int32, FixedArray[Double], FixedArray[Double]) -> Bool
+
 pub fn word_span(@citation.ReflowPage?, Int32, Int32, @citation.ReflowPage?) -> FixedArray[Int32]
 
 pub fn wrap_example(@citation.ReflowPage?, Int32, Int32, @citation.ReflowPage?, Int32, Int32) -> FixedArray[String]
+
+pub fn wrapped_ligature(FixedArray[Double], FixedArray[Double], Int32, Int32, Int32, FixedArray[Double], FixedArray[Double], Double) -> FixedArray[Double]
 
 // Errors
 

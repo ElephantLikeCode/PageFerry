@@ -32,6 +32,8 @@ pub fn printed_line(FixedArray[Double], FixedArray[Double]) -> FixedArray[Int32]
 
 pub fn repeated_passages(Neighbourhood, Array[Neighbourhood]) -> RepeatedPassage?
 
+pub fn repeated_reviews(FixedArray[FixedArray[String]]) -> RepeatedReview?
+
 pub fn response_plates(FixedArray[FixedArray[String]]) -> ResponsePlates?
 
 pub fn review_outline(FixedArray[FixedArray[String]]) -> ReviewOutline?
@@ -100,6 +102,9 @@ pub struct RepeatedPassage {
   marker : String?
   alternatives : Array[PassageHint]
 }
+
+type RepeatedReview
+pub fn RepeatedReview::headings(Self, Int32, Int32) -> Array[ReviewHeading]
 
 type ResponsePlates
 pub fn ResponsePlates::headings(Self, Int32, Int32) -> Array[ReviewHeading]

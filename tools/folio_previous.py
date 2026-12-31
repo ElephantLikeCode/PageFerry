@@ -16,21 +16,28 @@ ADDED = frozenset({
 })
 WORDS = frozenset({"word_window.mbt", "paired_word.mbt"})
 CHAPTERS = frozenset({"common_chapter.mbt", "response_plates.mbt"})
+PRINT = frozenset({
+    "repeated_review.mbt", "review_location.mbt", "wrapped_ligature.mbt", "word_passage.mbt",
+})
+
+
+def chapters_module(root: Path, expected: str) -> bytes:
+    return rebuild(root, expected, skip=PRINT, reports=True)
 
 
 def counter_module(root: Path, expected: str) -> bytes:
-    return rebuild(root, expected, skip=ADDED | WORDS | CHAPTERS, reports=False)
+    return rebuild(root, expected, skip=ADDED | WORDS | CHAPTERS | PRINT, reports=False)
 
 
 def reports_module(root: Path, expected: str) -> bytes:
-    return rebuild(root, expected, skip=WORDS | CHAPTERS, reports=True)
+    return rebuild(root, expected, skip=WORDS | CHAPTERS | PRINT, reports=True)
 
 
 def words_module(root: Path, expected: str) -> bytes:
-    return rebuild(root, expected, skip=CHAPTERS, reports=True)
+    return rebuild(root, expected, skip=CHAPTERS | PRINT, reports=True)
 
 
-@lru_cache(maxsize=3)
+@lru_cache(maxsize=4)
 def rebuild(root: Path, expected: str, *, skip: frozenset, reports: bool) -> bytes:
     packs = ["", "citation", "inspection", "bridge/folio"]
     if reports:
