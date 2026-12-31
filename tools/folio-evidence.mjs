@@ -13,9 +13,9 @@ audit();
 const file=s=>fileURLToPath(new URL("../"+s,import.meta.url));
 const source=s=>fs.readFileSync(file(s),"utf8").replace(/\r\n/g,"\n");
 const study=source("_build/js/release/build/study/study.js");
-assert(study.includes("comparisonReport")&&study.includes("comparePaper"));
+assert(study.includes("comparisonReport")&&study.includes("comparePaper")&&study.includes("sourceReport"));
 const code=gzipSync(study,{level:9}).toString("base64");
-const script=source("web/folio-strata.js")+"\n"+source("web/folio-imprints.js")+"\n"+source("web/folio-studies.js")+"\n"+source("web/evidence.js").replace("%%MOONBIT%%",()=>code);
+const script=source("web/folio-strata.js")+"\n"+source("web/folio-imprints.js")+"\n"+source("web/folio-studies.js")+"\n"+source("web/folio-source-study.js")+"\n"+source("web/evidence.js").replace("%%MOONBIT%%",()=>code);
 assert(!script.includes("</script")&&!script.includes("%%MOONBIT%%"));
 const syntax=spawnSync(process.execPath,["--input-type=module","--check"],{
   input:script,encoding:"utf8",windowsHide:true
@@ -72,8 +72,33 @@ for(const [k,t]of Object.entries(paint.values)){
 }
 const leafData=JSON.stringify({fresh:leaves.cohorts.fresh,roles:headings.roles,viewers});
 assert(!/[<>&]/.test(leafData));
+const grouped=verified("chapters","folio_chapterstudy","DATA","pageferry-grouped-1");
+const sourcePlan=verified("chapter-plan","folio_chapterstudy","PLAN","pageferry-chapters-1");
+const sourceRows=[],sourceIds={};
+for(const [key,r]of Object.entries(grouped.jc)){
+  const other=grouped.gamma[key],pair=sourcePlan.choices[key];
+  assert(/^jc[0-9]{2}$/.test(key)&&/^[0-9]{4,7}$/.test(pair.article));
+  if(r.status){assert.equal(other.status,r.status);continue}
+  assert.deepEqual(r.classes,other.classes);
+  const versions=Object.keys(pair.blobs).sort().join("");
+  assert(["12","13","23"].includes(versions));
+  sourceIds[key]=[pair.article,versions];
+  for(const arm of [r.auto,r.group,other.auto,other.all]){
+    assert.equal(arm.raw,arm.pdfium);
+    assert.equal(arm.uncertain,0);
+    assert(!arm.notes.includes("!"));
+  }
+  sourceRows.push({key,roles:r.classes,auto:r.auto.raw,group:r.group.raw,
+    gamma:other.auto.raw,reviewed:other.all.raw,eligible:r.eligible,clicks:r.clicks});
+}
+assert.equal(sourceRows.length,66);
+assert.equal(sourceRows.reduce((n,row)=>n+row.roles.length,0),360);
+const sourceData=JSON.stringify({rows:sourceRows,papers:sourceIds});
+assert(!/[<>&]/.test(sourceData));
 const clip=name=>fs.readFileSync(file("docs/folio/edge-"+name+".png")).toString("base64");
 const text=source("web/evidence.html")
+  .replace("%%SOURCE_DIGEST%%",()=>asHash(sourceData))
+  .replace("%%SOURCE_DATA%%",()=>sourceData)
   .replace("%%LEAF_DIGEST%%",()=>asHash(leafData))
   .replace("%%LEAF_DATA%%",()=>leafData)
   .replace("%%PRINT_DIGEST%%",()=>asHash(printData))

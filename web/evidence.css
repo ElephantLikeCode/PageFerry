@@ -158,6 +158,39 @@ code{font-family:Consolas,ui-monospace,monospace}
  .pick{gap:0}
  .pick button{margin:0}
 }
+.sourceStart{display:grid;grid-template-columns:minmax(250px,34%) 1fr;gap:8px min(4vw,44px);align-items:end}
+.sourceStart label{color:var(--ink);font-size:15px}
+#sourceLead{margin:0 0 .35em;max-width:40em}
+#sourceTable,#sourceDetail{font-variant-numeric:tabular-nums}
+#sourceTable th:first-child,#sourceDetail th:first-child{width:28%}
+#sourceTable th:nth-child(2),#sourceDetail th:nth-child(2){width:18%}
+#sourceTable :is(th,td):not(:first-child),#sourceDetail :is(th,td):not(:first-child){text-align:center}
+#sourceTable tbody th,#sourceDetail tbody th{background:none;font-weight:400}
+#sourceTable tbody tr:nth-child(3) :is(th,td){border-top:1px solid var(--ink)}
+#sourceTable tbody tr:nth-child(2) :is(th,td){border-bottom:none}
+#sourceTable .bar{height:5px;margin-block:4px 0}
+#sourceTable td{font:19px/1.45 Georgia,serif}
+#sourceTable tbody th{font-size:15px;line-height:1.4}
+#sourceTable .okay{font-weight:bold}
+#sourcePair{margin-top:17px;font:600 18px/1.7 var(--serif);max-width:42em}
+#sourceKey{margin-top:14px}
+.sourceLinks{display:flex;flex-wrap:wrap;font-size:15px;gap:5px 23px;margin-top:16px}
+#sourceDetail :is(td,th){vertical-align:middle}
+#sourceDetail tbody th small{display:block;color:var(--quiet);font-size:13px}
+@media(max-width:675px){
+  .sourceStart{display:block}
+  #sourceLead{margin-top:12px}
+  #sourceTable tbody th{font-size:13px}
+  #sourceTable td{font-size:17px}
+  #sourceDetail thead th:not(:first-child){font-size:12px;letter-spacing:0;padding-inline:1px}
+  #sourceTable th:first-child{width:32%}
+  #sourceTable th:nth-child(2){width:17%}
+  #sourceDetail th:first-child{width:24%}
+  #sourceDetail th:nth-child(2){width:16%}
+  #sourceDetail :is(td,th){padding-inline:2px}
+  #sourcePair{font-size:16px}
+}
+@media(max-width:366px){#sourceDetail thead th:not(:first-child){font-size:11px}nav{gap:1px}}
 @media print{
  body{background:white;color:black;width:100%}
  nav,button,.go,.check,#quickCompare{display:none}

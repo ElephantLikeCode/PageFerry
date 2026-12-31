@@ -397,6 +397,16 @@ function reviewInfo(papers,methods){
 function render(){
   inspect=undefined;
   const [requested,method]=location.hash.slice(1).split("/");
+  const source=requested==="source";
+  $("generalControls").hidden=$("about").hidden=source;
+  $("sourceStudy").hidden=true;
+  if(source){
+    $("results").hidden=true;
+    for(const link of document.querySelectorAll("nav a")){
+      if(link.hash==="#source")link.setAttribute("aria-current","page");else link.removeAttribute("aria-current");
+    }
+    return sourceView(method);
+  }
   const set=Object.hasOwn(sets,requested)?requested:"leaf";
   const latest=Object.hasOwn(imprints,set);
   $("set").value=set;visible=subset(set);assert(visible.length>0);
@@ -505,11 +515,12 @@ function render(){
   $("results").hidden=false;
 }
 function checked(fn){
-  return ()=>{try{fn()}catch(error){$("results").hidden=true;$("error").hidden=false;throw error}};
+  return ()=>{try{fn()}catch(error){$("results").hidden=$("sourceStudy").hidden=true;$("error").hidden=false;throw error}};
 }
 async function start(){
   if(location.protocol==="file:"){
     for(const link of document.querySelectorAll("header a"))link.href="PageFerry-Folio.html";
+    $("sourceTry").href="PageFerry-Folio.html#chapters";
     $("humanReview").querySelector("a").href="PageFerry-Folio.html#reply";
     $("example").querySelector("a").href="PageFerry-Folio.html#reply";
     $("jointReview").querySelector("a").href="PageFerry-Folio.html#together";
@@ -545,4 +556,4 @@ async function start(){
   window.addEventListener("hashchange",checked(render));
   render();
 }
-start().catch(error=>{$("results").hidden=true;$("error").hidden=false;console.error(error)});
+start().catch(error=>{$("results").hidden=$("sourceStudy").hidden=true;$("error").hidden=false;console.error(error)});

@@ -22,12 +22,53 @@
   <nav aria-label="选择实验">
     <a href="#leaf">普通高亮</a>
     <a href="#leafWords">单词</a>
+    <a href="#source">出处</a>
     <a href="#breaks">九处断词</a>
     <a href="#current">旧总览</a>
     <a href="#ink">公式</a>
     <a href="#checks">反例</a>
   </nav>
-  <div class="controls">
+  <div id="sourceStudy" hidden>
+    <div class="sourceStart">
+      <label>新版里还找得到这句话吗？
+        <select id="sourceMode">
+          <option value="both">两边都有这句话</option>
+          <option value="same">只在原来的栏目</option>
+          <option value="other">只剩另一方的原话</option>
+          <option value="surviving">合计 · 原栏目还在</option>
+        </select>
+      </label>
+      <p id="sourceLead" class="caption"></p>
+    </div>
+    <section aria-labelledby="sourceTitle">
+      <h2 id="sourceTitle" aria-live="polite"></h2>
+      <p id="sourceScope" class="caption"></p>
+      <table id="sourceTable" aria-labelledby="sourceTitle">
+        <thead><tr><th scope="col">导出方式</th><th scope="col">写对</th><th scope="col">跨栏</th><th scope="col">偏差</th><th scope="col">未写</th></tr></thead>
+        <tbody id="sourceBody"></tbody>
+      </table>
+      <div id="sourceKey" class="key"><span class="good">同栏且字形相同</span><span class="off">跨栏或偏差</span><span class="held">未写入</span></div>
+      <p id="sourcePair"></p>
+      <p id="sourceCost" class="caption"></p>
+      <p class="caption">「成组确认」模拟勾选所有允许成组的建议。「Gamma 全收」模拟逐条接受全部建议。两者都没有人判断内容。</p>
+      <p class="sourceLinks"><a id="sourceTry" href="https://pageferry.100elephants.top/#chapters">用《港湾来信》试一次 →</a><a href="https://github.com/ElephantLikeCode/PageFerry/blob/main/docs/folio/chapters.zh.md">取样方法与限制 ↗</a></p>
+    </section>
+    <section aria-labelledby="sourceNotes">
+      <h2 id="sourceNotes">同一条批注的四种导出结果</h2>
+      <p class="caption">选一篇看每条批注的落点。论文编号与旧版的批注顺序都保留在表里。点击数按整篇统计。</p>
+      <div class="pick">
+        <label>论文<select id="sourcePaper"></select></label>
+        <button id="sourceCsv" type="button">下载本组逐条记录</button>
+      </div>
+      <p id="sourceId" class="caption"></p>
+      <table id="sourceDetail" aria-label="这篇论文的批注">
+        <thead><tr><th scope="col">批注与出处</th><th scope="col">页渡<br>自动</th><th scope="col">页渡<br>成组</th><th scope="col">Gamma<br>默认</th><th scope="col">Gamma<br>全收</th></tr></thead>
+        <tbody id="sourceItems"></tbody>
+      </table>
+      <p id="sourceLegend" class="caption"></p>
+    </section>
+  </div>
+  <div class="controls" id="generalControls">
     <label>样本<select id="set" aria-label="样本"></select></label>
     <label>对照方式<select id="mode" aria-label="对照方式">
       <optgroup label="实际使用">
@@ -175,7 +216,8 @@
 </main>
 <footer>
   <p>每次切换均在浏览器里用 MoonBit 重新统计。页面只含匿名结果、校验值、断词示例和自制插图，无需上传文件。模拟批注不能代表真实用户的习惯或阅读耗时。</p>
-  <div><a href="https://github.com/ElephantLikeCode/PageFerry/blob/main/docs/folio/leaves.zh.md">新一轮论文实测 ↗</a>
+  <div><a href="https://github.com/ElephantLikeCode/PageFerry/blob/main/docs/folio/chapters.zh.md">批注的出处 ↗</a>
+    <a href="https://github.com/ElephantLikeCode/PageFerry/blob/main/docs/folio/leaves.zh.md">新一轮论文实测 ↗</a>
     <a href="https://github.com/ElephantLikeCode/PageFerry/blob/main/docs/folio/leaves.json">新一轮匿名记录 ↗</a>
     <a href="https://github.com/ElephantLikeCode/PageFerry/blob/main/docs/folio/print.zh.md">arXiv 断词实测 ↗</a>
     <a href="https://github.com/ElephantLikeCode/PageFerry/blob/main/docs/folio/print.json">arXiv 记录 ↗</a>
@@ -198,11 +240,13 @@
     <a href="https://github.com/ElephantLikeCode/PageFerry/blob/main/docs/folio/geometry.json">边界记录 ↗</a>
     <a href="https://github.com/ElephantLikeCode/PageFerry/blob/main/docs/folio/hyphens.json">连字符分组 ↗</a>
     <a href="https://github.com/ElephantLikeCode/PageFerry/tree/main/study">MoonBit 复算代码 ↗</a></div>
+  <small>出处实验数据 SHA-256　<code>%%SOURCE_DIGEST%%</code></small>
   <small>新一轮数据 SHA-256　<code>%%LEAF_DIGEST%%</code></small>
   <small>上一轮数据 SHA-256　<code>%%PRINT_DIGEST%%</code></small>
   <small>前次独立测试数据 SHA-256　<code>%%TEST_DIGEST%%</code></small>
   <small>历史数据 SHA-256　<code>%%DIGEST%%</code></small>
 </footer>
+<script type="application/json" id="sourceData">%%SOURCE_DATA%%</script>
 <script type="application/json" id="leafData">%%LEAF_DATA%%</script>
 <script type="application/json" id="printData">%%PRINT_DATA%%</script>
 <script type="application/json" id="imprints">%%IMPRINTS%%</script>

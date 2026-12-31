@@ -112,9 +112,9 @@ try{
     assert.deepEqual(JSON.parse(await $("imprints").textContent()),test);
     const printJson=await $("printData").textContent();
     assert.deepEqual(JSON.parse(printJson),Object.fromEntries(["meetings","journal","sky","shelf"].map(k=>[k,press[k]])));
-    assert.equal(createHash("sha256").update(printJson).digest("hex"),await page.locator("footer code").nth(1).innerText());
+    assert.equal(createHash("sha256").update(printJson).digest("hex"),await page.locator("footer small").filter({hasText:"上一轮数据 SHA-256"}).locator("code").innerText());
     const leafJSON=await $("leafData").textContent(),payload=JSON.parse(leafJSON);
-    assert.equal(createHash("sha256").update(leafJSON).digest("hex"),await page.locator("footer code").first().innerText());
+    assert.equal(createHash("sha256").update(leafJSON).digest("hex"),await page.locator("footer small").filter({hasText:"新一轮数据 SHA-256"}).locator("code").innerText());
     assert.deepEqual(payload.fresh,leaves);assert.deepEqual(payload.roles,headings);
     await checkedStudy("leaf","gamma");
     assert.match(await $("crossings").innerText(),/有 54 条会.*自动迁移时有 0 条.*首选时有 54 条/);
