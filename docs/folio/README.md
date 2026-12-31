@@ -1,6 +1,6 @@
 # 页渡 · 引文校勘实验版
 
-[当前离线版](https://pageferry.100elephants.top/PageFerry-Folio.zip)　[试用说明](START-HERE.txt)　[新测 72 对论文](counters.zh.md)　[两种横线](lineends.zh.md)　[单词与重复引文](terms.zh.md)　[重复图注与最新结果](revisions.zh.md)　[第一稿到第三稿](reader.zh.md)　[断词与早期 165 对论文](reflow.zh.md)　[早期反例](validation.zh.md)　[早期 48 篇](study.zh.md)　[MoonBit 移植复验](citation-port.zh.md)　[构建基础阅读器](../build.md)　[回到项目](../../README.md)
+[当前离线版](https://pageferry.100elephants.top/PageFerry-Folio.zip)　[试用说明](START-HERE.txt)　[72 对新论文与外观复查](leaves.zh.md)　[换行断词](print.zh.md)　[审稿与答复](reports.zh.md)　[页码测试](counters.zh.md)　[两种横线](lineends.zh.md)　[单词与重复引文](terms.zh.md)　[重复图注与最新结果](revisions.zh.md)　[第一稿到第三稿](reader.zh.md)　[断词与早期 165 对论文](reflow.zh.md)　[早期反例](validation.zh.md)　[早期 48 篇](study.zh.md)　[MoonBit 移植复验](citation-port.zh.md)　[构建基础阅读器](../build.md)　[回到项目](../../README.md)
 
 [在线打开](https://pageferry.100elephants.top/)后可直接在文件选择区下方点「断词校对」「重复图注」「短公式」或「找原话」。已有文件时会隐藏这些入口。回到「换文件」并移除所选文件，再试其他示例。
 
@@ -18,6 +18,21 @@
 4. 回到首页，点「试迁移 360 条」。在「改动总览」点「数字有变」会筛出 5 条。这个筛选要求摘录中只有一处数字替换，也可能命中编号或年份。它不判断单位、统计含义或全文改动。
 
 [起始页](home.png)　[手机上找到新增的 not](wording.png)　[原页对照](narrow.png)　[按数字变化筛选](numbers.png)
+
+## 一条笔记，从确认到看见它写入的位置
+
+1. 打开[港口藏品的断词校样](https://pageferry.100elephants.top/#proofs)。在连续对读里选入前两条。第三条前文删了表示举例的提示，点「稍后」，核对清单再确认两条。
+2. 点「导出副本」→「预览写入后的 PDF」→「逐条对读」。对照旧稿的两行 *manu-* 和 *script*，新版的 *manuscript* 只占一行。点「首行右端」，查看旧稿的横线。
+3. 切换「写入前」和「写入后」，两次显示的是新版的同一位置。「看变化」把颜色明显改变的像素标成蓝色，原来的字形仍然可读。附近其他标记也可能出现。看清后切回「写入后」。若要修改，点「回到这条批注」。
+4. 另存副本。示意图不会写入文件。逐条对读支持能读回四角坐标的单页文字标记，跨页高亮、手绘和特殊导出请用整页预览。
+
+![查看导出前后颜色改变的地方，左边是旧稿，右边是新版的差异图](contrast.png)
+
+## 引用里的同一句话，属于谁
+
+[《灯塔来信》](https://pageferry.100elephants.top/#letters)第 4 页原句没变。打开「对照标题原页」，查看前面的第 2 页。原先是审稿意见，修订后却是作者回复。这个标题证据只帮助定位，打开它不会替你确认。若按初始决定保存，第 1 页的笔记会写进副本，第 4 页的意见暂时留在旧稿。[实际遇到的例子](leaves.zh.md#哪些文字参照需要人判断)
+
+![在两份文件的标题页查证引用出处](headings.png)
 
 ## 有两条换行，只搬一条
 
@@ -108,55 +123,24 @@
 
 ## 复验
 
-按照[构建说明](../build.md)准备固定版本的工具链并生成 Desk 和 QA 文件。下列命令在仓库根目录执行。构建器分别核对两份基础文件的 SHA-256，并检查实验阅读器和评测页中的匹配代码一致。公开 HTML 不带评测接口。复现预览版 1 时使用对应发布标签。主分支使用 0.11.0 开发版源码。[Mooncakes 0.10.0](https://mooncakes.io/docs/ElephantLikeCode/page_ferry@0.10.0) 仍可独立安装。复验新旧网页时同时核对完整文件的摘要和定位模块的摘要。
+先按[构建说明](../build.md)准备固定版本的编译工具和 npm 依赖。主分支使用 0.11.0 开发版源码。[Mooncakes 0.10.0](https://mooncakes.io/docs/ElephantLikeCode/page_ferry@0.10.0) 仍可独立安装。网页有额外功能，部署网页不会替换已经发布的库。
+
+在仓库根目录执行下面的命令。构建器会隔离早期的源文件，逐层核对文件摘要，再生成阅读器、实测页与离线包。加上 `--test` 会在临时浏览器上下文中测试选择、对照、确认、撤销和导出。只重算已公布的表可跳过第一行，无需 npm、浏览器或论文。
 
 ```sh
-python tools/build_offline.py
-moon build --target js --release
-node tools/folio-reader.mjs
-node tools/folio-reader.mjs --check
-node tools/folio-passages.mjs
-node tools/folio-passages.mjs --check
-node tools/folio-window.mjs
-node tools/folio-window.mjs --check
-node tools/folio-panel-counts.mjs
-node tools/folio-latest.mjs --bundles repair distance workshops annual later current currentWords insideWords contextWords
-node tools/folio-markup.mjs
-node tools/folio-reflow.mjs --bundles new replication checks
-node tools/folio-followup.mjs --bundles independent complete older
-node tools/folio-transfer.mjs --bundles transfer expanded joined retained
-node tools/folio-evidence.mjs
-node tests/folio-strata.mjs
-node tests/folio-evidence.mjs
-node tests/folio-targets.mjs
-node tests/folio-reply.mjs
-node tests/folio-places.mjs
-node tests/folio-panels.mjs
-node tests/folio-window.mjs
-node tests/folio-locate.mjs
-node tests/folio-recovery.mjs
-node tests/folio-together.mjs
-node tests/folio-slips.mjs
-node tests/folio-shortcuts.mjs
-node tests/folio-order.mjs
-node tests/folio-export.mjs
-node tests/folio-paper.mjs
-node tests/folio-pagination.mjs
-node tests/folio-inspection.mjs
-node tests/proof.mjs --folio --sample
-node tests/proof.mjs --folio
-python tests/inbox_check.py qa/folio-ui-sample/inbox1360.pdf qa/folio-ui-sample/inbox375.pdf
-python tools/folio_package.py
-node tests/folio-start.mjs
-node tests/folio-mixed.mjs
-node tests/folio-compounds.mjs
-node tests/folio-piers.mjs
-node tests/proof.mjs --folio --site --sample
-python tests/inbox_check.py qa/site-ui-sample/inbox1360.pdf qa/site-ui-sample/inbox375.pdf
-python tests/benchmark/folio_paired.py
+python tools/build_folio.py --test
+python tests/benchmark/folio_termresults.py
+python tests/benchmark/folio_counterresults.py
+python tests/benchmark/folio_reportstudy.py
+python tests/benchmark/folio_printstudy.py
+python tests/benchmark/folio_leafstudy.py
+python tests/benchmark/folio_sections.py
+python tests/benchmark/folio_appearance_study.py
 ```
 
-分发版 `dist/index.html` 将试用入口放在一起。`dist/reader/PageFerry-Folio.html` 保留原框实验的入口。`dist/PageFerry-Folio.html` 用于重复计分，`dist/current/PageFerry-Folio.html` 用于复现图注对读的独立测试。`dist/PageFerry-Paired.html` 是[自动对照](revisions.zh.md)使用的网页。五份的自动定位代码摘要须一致。`folio-start.mjs` 在分发版里测试四种窗口下的文件选择和示例。`folio-window.mjs` 专门测试原框预览、明确确认、撤销、进度恢复和导出。
+`dist/index.html` 用于分发，`dist/evidence.html` 可以独立重算位置计数。离线 ZIP 包含二者、使用说明、许可证和校验文件。基准程序 `qa/PageFerry-Print.html` 和 `qa/PageFerry-Margins.html` 分别用于改动前后的测试。后者与分发版共享同一定位代码。它们的完整文件摘要不同。匹配阶段之外的界面、标记预览和测试接口会单独校验。公开版不含测试接口。
+
+`tests/folio-lens.mjs` 检查逐条对读和变化图。测试在 320、375、768 与 1,360 像素宽度下分别打开实际 PDF，对照每个像素的预期颜色，切换画面，再下载并重读副本。可重现的论文数据和新增依赖见[最新报告](leaves.zh.md#复算)。
 
 测试在离线、临时 Chromium 上下文运行。举例用的两版论文由 [folio-paper.mjs](../../tools/folio-paper.mjs) 生成。独立的 [MoonBit 引文库](../../citation/)对不同的编译目标使用同一批测试。PDF 解析和写入分别用 PDF.js 和 pdf-lib。
 

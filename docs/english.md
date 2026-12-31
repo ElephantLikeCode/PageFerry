@@ -13,6 +13,21 @@ For text alone, run `moon run cmd/quote --target wasm-gc` from the repository ro
 
 **[Download Desk and Practice](https://github.com/ElephantLikeCode/PageFerry/releases/download/desk-0.9.9/PageFerry-Desk.zip)** · [MoonBit library](../README.mbt.md) · [Source and tests](../README.md)
 
+## Inspect the saved ink
+
+In the [three-word exercise](https://pageferry.100elephants.top/#proofs),
+pick 选入 for the first two and 稍后 for the last. Confirm your choices.
+Choose 导出副本 → 预览写入后的 PDF → 逐条对读. The first mark wraps after
+*manu-* in the old PDF and fits on a single line in the revised one.
+On the revised side, 写入前 and 写入后 show the same crop before and
+after writing. 看变化 highlights visible changes in blue, including
+any nearby marks. The comparison is local. Only the actual annotations
+are saved. Use the whole-page view for multi-page marks and drawings.
+
+In the [lighthouse letters](https://pageferry.100elephants.top/#letters),
+select 对照标题原页. The identical passage on page four appears under a
+different heading on page two. A reply can quote the whole review.
+
 ## Two line breaks, two decisions
 
 Open the [logbook](https://pageferry.100elephants.top/#logbook).
@@ -23,12 +38,21 @@ entry. Its heading changed from *Checking the dates* to *Checking the
 readings*. The original note concerns dates only. Without confirmation
 the exported copy contains just the highlight on page two.
 
-On a new set of 72 eLife papers, testing [single marked words](https://pageferry.100elephants.top/evidence.html#single)
+On an earlier set of 72 eLife papers, testing [single marked words](https://pageferry.100elephants.top/evidence.html#single)
 and [ordinary highlights](https://pageferry.100elephants.top/evidence.html#ordinary)
 separately lets you check the trade-off between writing fewer marks and
 placing more of them incorrectly. The source papers are real revisions.
 The annotations are simulated. [Protocol and limitations](folio/counters.zh.md)
 cover both tasks, including results when every first suggestion is used.
+
+The [next independent eLife sample](folio/leaves.zh.md) uses 72
+different papers. Both readers were frozen before selection. On the
+[669 marked words](https://pageferry.100elephants.top/evidence.html#leafWords),
+the current reader aligned 391 automatically and held 278 for review.
+Gamma PDF placed more words exactly (542), with 126 offsets and one
+omission. Accepting all first choices in PageFerry produced 667 exact
+placements and two offsets. It also moved 16 marks from reviews into
+author responses. Matching the text can miss a change in speaker.
 
 ## Review a revision with Folio
 
