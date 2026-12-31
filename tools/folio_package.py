@@ -242,6 +242,10 @@ def pack():
     reader = folio_margins.guarded(reader)
     if digest(reader) != "93c63c4dc1af79bd2cff5562432674430fdf0f76fb0eb9a535945e5ac63cca25":
         raise ValueError("Recheck the confirmed hyphen and manuscript support")
+    import folio_lens
+    reader = folio_lens.guarded(reader)
+    if digest(reader) != "4ac2765d9c0fd97d5462fe68b7226770956b122c727a59c2733d19a1c1d9533a":
+        raise ValueError("Recheck the comparison of the two rendered PDF excerpts")
     print(digest(reader), " index.html")
     files["PageFerry-Folio.html"] = reader
     for name, source in NOTICES.items():

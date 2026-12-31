@@ -1,0 +1,42 @@
+/* Compare the actual old and new pages on a plain printer's spread. */
+#lensBook{min-height:100%;background:var(--base);color:var(--ink)}
+.lensNav,.lensPager,.lensRuler{display:flex;align-items:center}
+.lensNav{gap:10px;justify-content:space-between;padding:10px 22px;border-bottom:1px solid var(--rule);font-size:14px;background:var(--page);position:sticky;top:0;z-index:2}
+.lensPager{min-width:0;flex:1;gap:4px;max-width:70%}
+.lensPager button{min-height:38px;width:35px;flex:none;font-size:25px}
+#lensMark{background:transparent;min-width:0;flex:1;border:none;color:var(--ink);padding:7px 2px;font:inherit;text-overflow:ellipsis;white-space:nowrap}
+#lensPage{flex:none;min-height:35px}
+.lensPrint{padding:14px 24px 24px;max-width:100%}
+.lensRuler{gap:24px;flex-wrap:wrap;margin:0 0 19px}
+.lensRuler button{font-size:14px;min-height:37px;color:var(--muted);text-decoration:none}
+.lensRuler [aria-pressed="true"]{color:var(--blue);font-weight:650;text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:2px}
+.lensPair{display:grid;align-items:start;grid-template-columns:1fr 1fr;gap:18px}
+.lensPair figure{min-width:0}
+.lensPair figcaption{font:600 16px/1.55 var(--print);padding-bottom:7px}
+.lensPair figure>div{overflow:hidden;min-height:45px;background:white;box-shadow:0 1px 4px #1b302716}
+.lensPair canvas{display:block;width:100%;height:auto;visibility:hidden}
+.lensPair canvas[data-ready="yes"]{visibility:visible}
+.lensMeta{display:flex;align-items:center;justify-content:space-between;gap:0 12px;flex-wrap:wrap;margin:9px 0}
+#lensStatus{font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+#lensEdit{font-size:13px;min-height:35px}
+#lensNote{margin-block:12px 20px;font:17px/1.65 var(--print);white-space:pre-wrap;overflow-wrap:anywhere}
+.lensHint{font-size:13px;line-height:1.7;color:var(--muted);max-width:47em}
+@media(max-width:710px){
+ .lensNav{padding:6px;gap:5px}
+ .lensPager{max-width:none;gap:0}
+ .lensPager button{width:30px}
+ .lensPrint{padding:5px 12px 16px}
+ .lensPair{grid-template-columns:100%;gap:13px}
+ .lensPair figcaption{font-size:14px;padding-bottom:4px}
+ .lensRuler{justify-content:flex-start;gap:0 17px;margin:0 0 10px}
+ .lensRuler button{font-size:13px;min-height:38px}
+ .lensHint,#lensStatus{font-size:12px}
+ #lensNote{font-size:16px}
+}
+@media(max-width:359px){
+ .lensNav,#lensMark,#lensEdit{font-size:13px}
+ .lensMeta{gap:0 4px}
+ .lensRuler{justify-content:space-between;gap:0 3px}
+ .lensRuler button{padding-inline:0}
+ .lensPrint{padding-inline:9px}
+}
