@@ -78,7 +78,9 @@ async function tide(width){
   const $=id=>page.locator("#"+id);
   if(width===375){
     await $("moreSamples").click();
-    assert.equal(await page.locator("#otherSamples button").count(),10);
+    const samples=page.locator("#otherSamples button");
+    assert.equal(await samples.count(),11);
+    assert.equal(await samples.filter({hasText:"港湾来信"}).count(),1);
     await page.locator("#otherSamples button").filter({hasText:"潮位校样"}).click();
   }
   const scope=page.locator(".originTexts");

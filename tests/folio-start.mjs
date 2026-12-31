@@ -61,7 +61,9 @@ try{
     }
     await $("removeA").click();
     await $("moreSamples").click();
-    assert.equal(await page.locator("#otherSamples button").count(),10);
+    const samples=page.locator("#otherSamples button");
+    assert.equal(await samples.count(),11);
+    assert.equal(await samples.filter({hasText:"港湾来信"}).count(),1);
     await snap("index");
     await page.keyboard.press("Escape");
     await $("modal").waitFor({state:"hidden"});
