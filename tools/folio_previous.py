@@ -14,22 +14,24 @@ ADDED = frozenset({
     "anchored_compound.mbt", "earlier_titles.mbt", "figure_break.mbt",
     "preceding_heading.mbt", "review_outline.mbt", "unique_heading.mbt",
 })
-
-
 WORDS = frozenset({"word_window.mbt", "paired_word.mbt"})
+CHAPTERS = frozenset({"common_chapter.mbt", "response_plates.mbt"})
 
 
 def counter_module(root: Path, expected: str) -> bytes:
-    return rebuild(root, expected, reports=False)
+    return rebuild(root, expected, skip=ADDED | WORDS | CHAPTERS, reports=False)
 
 
 def reports_module(root: Path, expected: str) -> bytes:
-    return rebuild(root, expected, reports=True)
+    return rebuild(root, expected, skip=WORDS | CHAPTERS, reports=True)
 
 
-@lru_cache(maxsize=2)
-def rebuild(root: Path, expected: str, *, reports: bool) -> bytes:
-    exclude = WORDS if reports else ADDED | WORDS
+def words_module(root: Path, expected: str) -> bytes:
+    return rebuild(root, expected, skip=CHAPTERS, reports=True)
+
+
+@lru_cache(maxsize=3)
+def rebuild(root: Path, expected: str, *, skip: frozenset, reports: bool) -> bytes:
     packs = ["", "citation", "inspection", "bridge/folio"]
     if reports:
         packs.append("proofread")
@@ -44,7 +46,7 @@ def rebuild(root: Path, expected: str, *, reports: bool) -> bytes:
                 files += [root / "moon.mod", root / "README.mbt.md"]
             files += [p for p in folder.glob("*.mbt")
                       if not p.name.endswith("test.mbt") and
-                      not (name in ("citation", "bridge/folio") and p.name in exclude)]
+                      not (name in ("citation", "bridge/folio", "proofread") and p.name in skip)]
             for path in files:
                 if path.is_symlink() or not path.is_file() or not path.resolve().is_relative_to(root.resolve()):
                     raise ValueError(f"Unexpected counter source {path.name}")

@@ -224,8 +224,8 @@ def pack():
         raise ValueError("Verify the printed section comparison and letter example")
     import folio_tokens
     reader = folio_tokens.guarded(reader)
-    if digest(reader) != "bad7df69fff8b0aa6857922bc5f6e893d7e4f1adb4067b6b3a08e0133e33b9bd":
-        raise ValueError("Check the complete word and reading order")
+    if digest(reader) != "f202f12190f6eaa31e25932b59d7247064921d0a577d179fb42917ae84bac466":
+        raise ValueError("Check the word, chapter and response plate comparisons")
     print(digest(reader), " index.html")
     files["PageFerry-Folio.html"] = reader
     for name, source in NOTICES.items():

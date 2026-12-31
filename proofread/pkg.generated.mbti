@@ -32,6 +32,8 @@ pub fn printed_line(FixedArray[Double], FixedArray[Double]) -> FixedArray[Int32]
 
 pub fn repeated_passages(Neighbourhood, Array[Neighbourhood]) -> RepeatedPassage?
 
+pub fn response_plates(FixedArray[FixedArray[String]]) -> ResponsePlates?
+
 pub fn review_outline(FixedArray[FixedArray[String]]) -> ReviewOutline?
 
 // Errors
@@ -98,6 +100,9 @@ pub struct RepeatedPassage {
   marker : String?
   alternatives : Array[PassageHint]
 }
+
+type ResponsePlates
+pub fn ResponsePlates::headings(Self, Int32, Int32) -> Array[ReviewHeading]
 
 #derive(Eq, @debug.Debug)
 pub(all) enum ReviewChange {

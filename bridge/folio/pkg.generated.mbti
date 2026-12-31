@@ -36,6 +36,8 @@ pub fn close_sheet(@inspection.ExportAudit) -> Bool
 
 pub fn coherent_ranges(FixedArray[Int32]) -> Bool
 
+pub fn common_chapter(@citation.SpellingBook?, FixedArray[@citation.TitleSheet?], @citation.SpellingBook?, FixedArray[@citation.TitleSheet?], String) -> String
+
 pub fn common_context(@citation.Passage?, @citation.Passage?, @citation.PassageIndex, @citation.PassageIndex) -> Bool
 
 pub fn compare_wrap(@citation.ReflowPage?, Int32, Int32, @citation.ReflowPage?, Int32, Int32, FixedArray[Double], FixedArray[Double]) -> Int32
@@ -144,6 +146,8 @@ pub fn pending_break(@citation.ReflowPage?, Int32, Int32, @citation.ReflowPage?,
 
 pub fn plan(String, String, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Bool) -> FixedArray[Int32]
 
+pub fn plate_headings(@proofread.ResponsePlates?, Int32, Int32) -> String
+
 pub fn print_breaks(String) -> String
 
 pub fn print_page(String, String, FixedArray[Int32], FixedArray[Int32]) -> @citation.PrintedPage?
@@ -163,6 +167,8 @@ pub fn reflow_page(@citation.SpellingBook?, Int32, @citation.PrintedPage?) -> @c
 pub fn report(String) -> String
 
 pub fn reprint_evidence(@citation.Passage?, @citation.Passage?, @citation.PassageIndex, @citation.PassageIndex, Int32, Int32, Int32, Int32, Int32, String, String) -> String
+
+pub fn response_plates(FixedArray[FixedArray[String]]) -> @proofread.ResponsePlates?
 
 pub fn retain(@inspection.ExportAudit, Int32) -> Bool
 

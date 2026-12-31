@@ -21,6 +21,8 @@ pub fn close_quad(FixedArray[Double], FixedArray[Double]) -> Bool
 
 pub fn coherent_ranges(FixedArray[Int32]) -> Bool
 
+pub fn common_chapter(SpellingBook, FixedArray[TitleSheet?], SpellingBook, FixedArray[TitleSheet?], String) -> String?
+
 pub fn concordance(Array[Entry]) -> String
 
 pub fn constant_set(FixedArray[Double], FixedArray[Double], Int32, Int32, Int32, Double, Bool) -> Bool
