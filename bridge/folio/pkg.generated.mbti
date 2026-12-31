@@ -136,6 +136,8 @@ pub fn paired_margins(@citation.ReflowPage?, Int32, Int32, @citation.ReflowPage?
 
 pub fn paired_passage(String, String, String, String, String, String) -> Bool
 
+pub fn paired_word(@citation.ReflowPage?, Int32, Int32, @citation.ReflowPage?, Int32, Int32, FixedArray[Double], FixedArray[Double]) -> Bool
+
 pub fn passage(String, String, String) -> String
 
 pub fn pending_break(@citation.ReflowPage?, Int32, Int32, @citation.ReflowPage?, Int32, Int32) -> FixedArray[String]
@@ -235,6 +237,10 @@ pub fn unique_heading(@citation.SpellingBook?, String) -> Bool
 pub fn unlisted_sign(FixedArray[Int32], FixedArray[Int32], Int32, Int32, Int32) -> Bool
 
 pub fn whole_compound(@citation.ReflowPage?, Int32, Int32, @citation.ReflowPage?, Int32, Int32, FixedArray[Double], FixedArray[Double]) -> Bool
+
+pub fn word_page(@citation.ReflowPage?, Int32, Int32, @citation.SpellingBook?) -> Int32
+
+pub fn word_span(@citation.ReflowPage?, Int32, Int32, @citation.ReflowPage?) -> FixedArray[Int32]
 
 pub fn wrap_example(@citation.ReflowPage?, Int32, Int32, @citation.ReflowPage?, Int32, Int32) -> FixedArray[String]
 

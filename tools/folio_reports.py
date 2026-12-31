@@ -17,7 +17,8 @@ def web(name):
 
 
 def extend(page):
-    module = (ROOT / "_build/js/release/build/bridge/folio/folio.js").read_bytes()
+    from folio_previous import reports_module
+    module = reports_module(ROOT, MACHINE)
     if digest(module) != MACHINE:
         raise ValueError("Recheck the measured MoonBit engine")
     packed = bytearray(gzip.compress(module, compresslevel=9, mtime=0))
