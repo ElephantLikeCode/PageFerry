@@ -74,3 +74,9 @@
 !/proofread/quotation/README.md
 !/proofread/quotation/*.mbt
 !/proofread/quotation/pkg.generated.mbti
+!/proofread/chapters/
+/proofread/chapters/*
+!/proofread/chapters/moon.pkg
+!/proofread/chapters/README.md
+!/proofread/chapters/*.mbt
+!/proofread/chapters/pkg.generated.mbti

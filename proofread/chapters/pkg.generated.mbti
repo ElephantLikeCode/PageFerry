@@ -1,0 +1,59 @@
+// Generated file, DON'T EDIT IT
+package "ElephantLikeCode/page_ferry/proofread/chapters"
+
+import {
+  "ElephantLikeCode/page_ferry/proofread",
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn chapters(FixedArray[FixedArray[String]]) -> Chapters?
+
+pub fn corresponding(Reading, Array[Reading]) -> Comparison?
+
+pub fn intersections(Array[Region]) -> FixedArray[Bool]?
+
+pub fn needs_check(Place, Place) -> Bool
+
+// Errors
+
+// Types and methods
+type Chapters
+pub fn Chapters::place(Self, Int32, Int32) -> Place?
+
+#derive(Eq, @debug.Debug)
+pub struct Comparison {
+  index : Int32
+  before : Int32
+  after : Int32
+  together : Bool
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Part {
+  Report
+  Reply
+  AfterReply
+}
+
+#derive(Eq, @debug.Debug)
+pub struct Place {
+  part : Part
+  reviewer : String
+  titles : Array[@proofread.ReviewHeading]
+}
+
+pub(all) struct Reading {
+  place : Place
+  words : @proofread.Neighbourhood
+}
+
+pub(all) struct Region {
+  page : Int32
+  start : Int32
+  end : Int32
+}
+
+// Type aliases
+
+// Traits

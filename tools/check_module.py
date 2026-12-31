@@ -44,6 +44,7 @@ def check_consumer(work, target, version):
         '"ElephantLikeCode/page_ferry/inspection/sheet", "ElephantLikeCode/page_ferry/inspection/lens", '
         '"ElephantLikeCode/page_ferry/citation/measurement", '
         '"ElephantLikeCode/page_ferry/proofread/quotation", '
+        '"ElephantLikeCode/page_ferry/proofread/chapters", '
         '"ElephantLikeCode/page_ferry/proofread", } for "test"\n', encoding="utf-8")
     probe = """
 test "library usage in the package README" {
@@ -70,6 +71,14 @@ test "library usage in the package README" {
     " in the first [0, 4] minutes.", " in the first [15, 24] minutes.", " in the first [0, 4] minutes.",
   ]).unwrap()
   assert_eq(pairs, ["[0, 4]", "[15, 24]", "[0, 4]"])
+  let letter = @chapters.chapters([
+    ["Reviewer #3:", "Comment"],
+    ["Author response:", "References", "Reviewer #3:", "Comment"],
+  ]).unwrap()
+  let a = letter.place(0,1).unwrap()
+  let b = letter.place(1,3).unwrap()
+  assert_eq(b.part,@chapters.AfterReply)
+  assert_true(@chapters.needs_check(a,b))
   let entry : @proofread.Neighbourhood = {
     before: "At dawn we measured the water level at the ",
     selected: "north-facing",
@@ -115,7 +124,7 @@ def main():
     archive = ROOT / "_build" / "publish" / f"ElephantLikeCode-page_ferry-{version}.zip"
     moon(ROOT, "package")
     required = {"moon.mod", "README.mbt.md", "LICENSE"}
-    for package_dir in (".", "citation", "citation/measurement", "glyphs", "inspection", "inspection/sheet", "inspection/lens", "plaintext", "proofread", "proofread/quotation", "cmd/walkthrough", "cmd/quote"):
+    for package_dir in (".", "citation", "citation/measurement", "glyphs", "inspection", "inspection/sheet", "inspection/lens", "plaintext", "proofread", "proofread/quotation", "proofread/chapters", "cmd/walkthrough", "cmd/quote"):
         base = ROOT / package_dir
         files = [base / "moon.pkg", base / "pkg.generated.mbti", *base.glob("*.mbt")]
         if package_dir != ".":
