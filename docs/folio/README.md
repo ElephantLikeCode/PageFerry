@@ -45,6 +45,12 @@
 
 这条提示只覆盖选区后有限范围里、其余文字未改的一次同单位读数变化。没有提示的文字也值得抽查。另见[为什么用论文原稿核对出处](origins.zh.md)。
 
+## 没有选定位置时，从哪里看起
+
+在「核对出处」里找到写有候选页码的一行。点「核对候选标题」能打开两份 PDF 的标题原页。此时还没有选定位置。看清原笔记说的是谁，再决定是否保留它。
+
+多处图注用了同样的句子，可以试试「数字有变」。例如原图写的是 `[0, 4] minutes`，另一张图写的是 `[15, 24] minutes`。待办里有多个逐字相同的选区，紧邻文字也相符时，对读页会列出每处的方括号数字。**位置编号按候选顺序排列，页码见各自的原页。** 数字可能是编号或文献引用，不会用到自动定位中。
+
 ## 有两条换行，只搬一条
 
 [值班日志](https://pageferry.100elephants.top/#logbook)里，*field-survey* 在初稿换行，新版回到一行。两版都印有连字符。
@@ -147,6 +153,9 @@ python tests/benchmark/folio_printstudy.py
 python tests/benchmark/folio_leafstudy.py
 python tests/benchmark/folio_sections.py
 python tests/benchmark/folio_appearance_study.py
+python tests/benchmark/folio_xmlwindow_test.py
+python tests/benchmark/folio_origins.py
+python tests/benchmark/folio_liststudy.py
 ```
 
 `dist/index.html` 用于分发，`dist/evidence.html` 可以独立重算位置计数。离线 ZIP 包含二者、使用说明、许可证和校验文件。基准程序 `qa/PageFerry-Print.html` 和 `qa/PageFerry-Margins.html` 分别用于改动前后的测试。后者与分发版共享同一定位代码。它们的完整文件摘要不同。匹配阶段之外的界面、标记预览和测试接口会单独校验。公开版不含测试接口。
