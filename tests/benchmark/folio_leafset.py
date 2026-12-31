@@ -10,11 +10,8 @@ from pathlib import Path
 from folio_counterset import TREE, inventory, sample
 from folio_holdout import OUT, pin, sha
 from folio_journals import fetch
-from folio_printreader import DIGESTS as PRINT
+from folio_leafreader import MATCHERS, STUDY
 
-STUDY = "ccf77cda6d94d510323c38095dafea1ae58de7a54d11a3ad70c362005fa2f736"
-MATCHERS = {"pffoot29": PRINT["pffoot29"],
-            "pffoot31": "24caf5b7e903950a34ad94a075a654efb808643299e2991c0d654c966c63c1c3"}
 RULES = (
     "No previous article or file, no substitutions. Equal strata v1-v3, v2-v3, v1-v2. "
     "Primary outcome: automatic exact single-word placements in paired PDFs, by article "

@@ -3,11 +3,20 @@
 import argparse
 from pathlib import Path
 
-from folio_holdout import OUT, sha
-from folio_leafset import MATCHERS, STUDY
-from folio_printreader import READY as PRINTED
 from folio_printset import EXCEPTIONS
-from folio_termreader import ROOT, reference, run
+from folio_printstudy import LEDGER, TABLE
+from folio_termresults import ROOT, read, sha
+
+# Recounting the checked-in records must work without a PDF workspace.
+# Reuse the pinned predecessor instead of importing its execution driver.
+assert __debug__ and sha(LEDGER) == TABLE
+_previous = read(LEDGER)
+PRINT = _previous["readers"]
+PRINTED = _previous["stamps"]
+STUDY = "ccf77cda6d94d510323c38095dafea1ae58de7a54d11a3ad70c362005fa2f736"
+MATCHERS = {"pffoot29": PRINT["pffoot29"],
+            "pffoot31": "24caf5b7e903950a34ad94a075a654efb808643299e2991c0d654c966c63c1c3"}
+del _previous
 
 READY = {
     **PRINTED,
@@ -21,7 +30,7 @@ def readers():
     apps = [(key, ROOT / "qa" / f"PageFerry-{name}.html")
             for key, name in (("pffoot29", "Print"), ("pffoot31", "Margins"))]
     for name, path in apps:
-        assert sha(path.read_bytes()) == MATCHERS[name]
+        assert sha(path) == MATCHERS[name]
     return apps
 
 
@@ -35,14 +44,19 @@ def main():
     mode.add_argument("--gamma", action="store_true")
     cli.add_argument("--check", action="store_true", help="verify all prepared inputs")
     args = cli.parse_args()
+    from folio_holdout import OUT
+    from folio_printreader import DIGESTS, READY as inputs
+    from folio_termreader import reference, run
+
     assert __debug__ and not OUT.is_relative_to(ROOT)
+    assert inputs == PRINTED and DIGESTS == PRINT
     stamps = READY[args.group]
     skip = EXCEPTIONS.get(args.group)
     if args.prepare:
         from folio_termcases import prepare
         assert args.group == "fresh"
         prepare(args.prepare.resolve(), args.task, args.check, registration=STUDY, size=72)
-        assert sha((OUT / "ready.json").read_bytes()) == stamps[args.task]
+        assert sha(OUT / "ready.json") == stamps[args.task]
         return
     assert not args.check
     if args.run:
