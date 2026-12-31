@@ -73,6 +73,8 @@ pub fn printed_words(String) -> String
 
 pub fn renumbered_range(Imprint, Imprint, Int32, Int32) -> Bool
 
+pub fn same_lineage(FixedArray[TitleSheet?], FixedArray[TitleSheet?], String) -> Bool
+
 pub fn scaled_label(FixedArray[Double], FixedArray[Double], Int32, Int32, Int32, FixedArray[Double], FixedArray[Double], Double) -> FixedArray[Double]
 
 pub fn shared_boundary(FixedArray[Double], Int32, Int32, FixedArray[Double], Int32, Int32, String, String) -> Bool
@@ -199,6 +201,13 @@ pub(all) struct Excerpt {
 }
 
 #derive(Eq, @debug.Debug)
+pub(all) enum HeadingScan {
+  Blocked
+  Continue
+  Heading(String, String)
+}
+
+#derive(Eq, @debug.Debug)
 pub(all) enum HeadingStep {
   NextLine
   Stop
@@ -300,8 +309,10 @@ pub fn PrintedPage::edge(Self, Int32) -> Bool
 pub fn PrintedPage::from_layout(String, String, FixedArray[Int32], FixedArray[Int32]) -> Self?
 pub fn PrintedPage::page_counter(Self, Int32, Int32, FixedArray[Double], FixedArray[Double], Double) -> PageCounter?
 pub fn PrintedPage::passage(Self, Int32, Int32) -> Passage?
+pub fn PrintedPage::preceding_heading(Self, Int32, Double, FixedArray[Double], FixedArray[String], Int32, Int32, Bool, Bool) -> HeadingScan
 pub fn PrintedPage::same_display_titles(Self, Int32, Self, Int32, FixedArray[Double], FixedArray[Double]) -> Bool
 pub fn PrintedPage::selection(Self, Int32, Int32) -> String?
+pub fn PrintedPage::title_sheet(Self, Double, FixedArray[Double], Int32, Int32, Bool) -> TitleSheet?
 
 #derive(Eq, @debug.Debug)
 pub(all) enum ProofKind {
@@ -330,6 +341,7 @@ pub(all) enum RawProof {
 }
 
 type ReflowPage
+pub fn ReflowPage::anchored_compound(Self, Int32, Int32, Self, Int32, Int32, FixedArray[Double], FixedArray[Double]) -> Bool
 pub fn ReflowPage::bracket_page(Self, Int32, Int32, SpellingBook) -> Int32?
 pub fn ReflowPage::bracket_range(Self, Int32, Int32, Self) -> (Int32, Int32)?
 pub fn ReflowPage::break_example(Self, Int32, Int32, Self, Int32, Int32) -> (String, String)?
@@ -339,6 +351,9 @@ pub fn ReflowPage::curly_page(Self, Int32, Int32, SpellingBook) -> Int32?
 pub fn ReflowPage::curly_range(Self, Int32, Int32, Self) -> (Int32, Int32)?
 pub fn ReflowPage::display_frame(Self, Int32, Int32, Self, Int32, Int32) -> Bool
 pub fn ReflowPage::family_wrap(Self, Int32, Int32, Self, Int32, Int32, FixedArray[Double], FixedArray[Double]) -> Bool
+pub fn ReflowPage::figure_break(Self, Int32, Int32, Self, Int32, Int32, FixedArray[Double], FixedArray[Double]) -> Int32?
+pub fn ReflowPage::figure_compound(Self, Int32, Int32, Self, Int32, Int32, FixedArray[Double], FixedArray[Double]) -> Int32?
+pub fn ReflowPage::figure_passage(Self, Int32, Int32, Self, Int32, Int32, FixedArray[Double], FixedArray[Double]) -> Int32?
 pub fn ReflowPage::fit_island(Self, Int32, Int32, Self) -> (Int32, Int32)?
 pub fn ReflowPage::island_page(Self, Int32, Int32, SpellingBook) -> Int32?
 pub fn ReflowPage::literal_compound(Self, Int32, Int32, Self, Int32, Int32, FixedArray[Double], FixedArray[Double]) -> Bool
@@ -363,6 +378,9 @@ type SpellingBook
 pub fn SpellingBook::attests(Self, String, String) -> Bool
 pub fn SpellingBook::new(FixedArray[String], budget? : Int32) -> Self?
 pub fn SpellingBook::reflow_page(Self, Int32, PrintedPage) -> ReflowPage?
+pub fn SpellingBook::unique_heading(Self, String) -> Bool
+
+type TitleSheet
 
 #derive(Eq, @debug.Debug)
 pub(all) enum WrapEvidence {

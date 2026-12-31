@@ -43,3 +43,32 @@ A slot with a different spelling, case or punctuation needs review.
 The [counter fixtures](https://github.com/ElephantLikeCode/PageFerry/blob/main/citation/page_counter_test.mbt)
 and [compound fixtures](https://github.com/ElephantLikeCode/PageFerry/blob/main/citation/literal_compound_test.mbt)
 show how the checks behave when evidence is missing.
+
+## Match the enclosing section
+
+For a token far below its heading, start with
+`PrintedPage::preceding_heading`. Preserve the difference between a
+page that can be searched further back and a page that could not be
+checked. Use `SpellingBook::unique_heading` for both editions. Build
+`TitleSheet` entries with `PrintedPage::title_sheet` and pass the heading
+sheet first, followed by earlier sheets in reverse order, to
+`same_lineage`. A chapter change can invalidate a matching subtitle.
+These calls use one-based sheet numbers and zero-based glyph positions.
+
+`ReflowPage::anchored_compound` checks the entire printed compound and
+its flanks. Supply independently verified section evidence in the host
+before using this path. The text check cannot see a changed chapter on
+an earlier page.
+
+## Check a quotation in a numbered caption
+
+Use `ReflowPage::figure_break` for one word rejoined after a line ending,
+`figure_compound` for a whole hyphenated word and `figure_passage` for
+a verbatim passage. Check the returned optional code for presence.
+Keep the printed heading for display. An accepted passage still says
+nothing about an arrow or a handwritten mark over the image.
+
+The [letter and glyph checks](https://github.com/ElephantLikeCode/PageFerry/blob/main/citation/anchored_compound_test.mbt)
+exercise both directions. The [caption checks](https://github.com/ElephantLikeCode/PageFerry/blob/main/citation/figure_break_test.mbt)
+include changes to the figure number, panel letter and a value printed
+well before the quotation.
