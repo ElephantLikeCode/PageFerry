@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>代码导读　页渡 0.12.5 · PageFerry</title><style>
+:root{color-scheme:light;--ink:#142d34;--green:#006663;--line:#c7d0c9}
+*{box-sizing:border-box}
+body{margin:0;background:#fffef9;color:var(--ink);font:17px/1.9 "Source Han Serif SC","Songti SC",SimSun,serif;text-wrap:pretty}
+header,main,footer{width:min(850px,92%);margin:auto}
+header,footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;font:14px/1.6 system-ui,sans-serif}
+header{border-bottom:1px solid var(--line);padding:24px 0 15px}
+header>a:first-child{font:bold 24px/1.2 Georgia,serif;text-decoration:none}
+a{color:var(--green);text-underline-offset:4px;text-decoration-thickness:1px;overflow-wrap:anywhere}
+a:hover{color:#953515}a:focus-visible{outline:3px solid #cb562a;outline-offset:.23em}
+h1,h2,h3{font-weight:600;text-wrap:balance;line-height:1.4}
+h1{font-size:clamp(30px,4.8vw,42px);margin:1.15em 0 .55em}
+h2{font-size:clamp(23px,3.8vw,27px);margin:1.8em 0 .55em}
+strong{font-family:system-ui,sans-serif}
+li+li{margin-top:.5em}
+code,pre{font:14px/1.7 ui-monospace,Consolas,monospace}
+pre{overflow-x:auto;padding:1em;background:#eff3ec}
+p,li,td{overflow-wrap:anywhere}ul,ol{padding-left:1.45em}
+.fig{overflow:auto;margin:1.5em 0}table{border-collapse:collapse;width:100%;min-width:560px;font:15px/1.65 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+th,td{padding:.68em .5em;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+th{border-top:2px solid var(--green);background:#f1f4ef}td:first-child{min-width:8em}
+footer{border-top:1px solid var(--line);margin:3em auto 0;padding:1.1em 0 3em}
+@media(max-width:540px){body{font-size:16px}header{padding-top:16px}header>a:first-child{font-size:20px}table{font-size:14px}}
+</style></head>
+<body><header><a href="index.html">页渡 <i>PageFerry</i></a><a href="index.html#maps">试读《地图抽屉》</a><a href="evidence.html">实测对照</a></header>
+<main><h1>代码导读　页渡 0.12.5</h1>
+<p><a href="先读我.html">返回试用指南</a>　·　<a href="PageFerry-Folio.zip">实验源码</a>　·　<a href="PageFerry-Folio.zip">对比实验基线</a></p>
+<p>下文按<a href="PageFerry-Folio.zip">完整离线包</a>的目录说明。实验源码和补丁在压缩包内。</p>
+<h2>先找入口</h2>
+<ul>
+<li>阅读器为本目录的 <a href="index.html">index.html</a>。它已经包含脚本与示例。用本地 Chrome 打开即可。</li>
+<li>源码解压后先看 <code>START-HARBOUR.md</code>。其中的 <code>dist/index.html</code> 固定为公开版 0.11 的构建输入，最终生成的是 <code>dist/PageFerry-Check.html</code>。所有中间文件都有摘要检查。本地实测页面可从随包目录复制到生成文件旁。</li>
+<li>归档内的源码与补丁原样保留实验时的说明和校验值。<a href="https://github.com/ElephantLikeCode/PageFerry">发布源码</a>另将旧网页固定为压缩输入，调整构建路径以便和基础阅读器并存。两种构建生成的 0.12.5 阅读器逐字节一致。库的安装和接口见 <a href="https://mooncakes.io/docs/ElephantLikeCode/page_ferry">Mooncakes</a>。</li>
+</ul>
+<h2>哪些判断由 MoonBit 负责</h2>
+<div class="fig" tabindex="0" role="region" aria-label="可横向滚动的数据表"><table>
+<thead>
+<tr>
+<th>路径</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>inspection/sheet/selection.mbt</code></td>
+<td>对比选区里的原始字符。保留大小写、数字、单位、正负号和词间隔。给出原字相同、断词写法不同、需要审阅三种结果。</td>
+</tr>
+<tr>
+<td><code>inspection/sheet/compare.mbt</code>、<code>locator.mbt</code></td>
+<td>分别对比选区内外的词，返回可在原始 UTF-16 字符串中标示的区间。有足够证据时，把改动词重新定位到原页。</td>
+</tr>
+<tr>
+<td><code>inspection/sheet/sheet.mbt</code></td>
+<td>接受一组有序的候选编号，支持上一步和逐条选择。提交本组前还会核对顺序。</td>
+</tr>
+<tr>
+<td><code>citation/retained_phrase.mbt</code></td>
+<td>检查两版保留连字符的长选区、两边上下文与页面几何。前后文不足、版本证据不足时不靠这条规则自动写入。</td>
+</tr>
+<tr>
+<td><code>bridge/review/export.mbt</code></td>
+<td>让浏览器直接调用编译为 JavaScript 的 MoonBit 分组函数。</td>
+</tr>
+<tr>
+<td><code>web/folio-checkpoint.js</code>、<code>web/folio-decision.js</code></td>
+<td>按 MoonBit 返回值分组，呈现完整选区，单独确认修改。这里不改写自动匹配结果。</td>
+</tr>
+<tr>
+<td><code>tools/folio_checkpoint.py</code></td>
+<td>从固定的 0.12.4 构建文件生成 0.12.5。反向去掉新增片段后，要求还原到同一份 0.12.4 文件。</td>
+</tr>
+<tr>
+<td><code>tests/folio-checkpoint.mjs</code>、<code>tests/verify_checkpoint.py</code></td>
+<td>使用离线 Chrome 的真实按钮和触控手势，输出 PDF，由 MuPDF 与 PDFium 分别检查。</td>
+</tr>
+</tbody>
+</table></div>
+<p>例如 <em>inven-</em> 和下一行的 <em>tory</em> 可能重新排成 <em>inventory</em>。<em>re-sign</em> 如果写成 <em>resign</em>，含义就变了。分组函数不会强行消掉所有横线。遇到过长选区、空白、隐藏控制符或无法明确处理的变化，界面要求再读两版完整选区。一个重要限制是，单纯比较选中文字不能判断句外否定、被删掉的例子或远处的条件。笔记是否仍适用由使用者决定。</p>
+<h2>干净目录构建</h2>
+<p>本次使用 moon 0.1.20261218、moonc 1.0.0-rc3+59b6157b9、Node 22.11.0、Python 3.12、Chrome、PyMuPDF 1.26.5 和 pypdfium2 5.14.0。源码锁定 npm 依赖。先在隔离的 Python 环境准备上述两个 PDF 库，并确保 <code>moon</code>、<code>node</code> 和 <code>python</code> 都在可执行路径中。在解压出的源码根目录执行以下命令。</p>
+<pre><code class="language-sh">npm ci --ignore-scripts --no-audit --no-fund
+python tools/reader_kit.py --run first
+</code></pre>
+<p>若机器已缓存 npm 包，可以在第一条命令中增加 <code>--offline</code>。只构建阅读器时使用 <code>python tools/reader_kit.py</code>。第二次运行完整检查请另选新的 <code>--run</code> 名称，防止把之前生成的样本当作新结果。</p>
+<ul>
+<li>从归档解压并重建后，阅读器 SHA-256 与本包 <code>index.html</code> 相同，为 <code>293237f0b2adaa23ba1928279e9bc7840ec8025172eb0d2944999540268dcaee</code>。</li>
+<li>整库在 JavaScript 和 Wasm-GC 目标各通过 466 项测试。另做的库归档和示例使用方检查与整库测试有重叠。数字不相加。</li>
+<li>《地图抽屉》覆盖 320、375、414、768、1024 和 1360 像素。使用 Chrome 桌面浏览器模拟视口与触摸，包含深色方案。触控测试将正常点击与第二次快速连点分开。12 组修改样例都进入额外复核。共读回 18 份导出，检查了文字、中文笔记和高亮。详见<a href="实测数据/界面/checks.json">界面结果</a>及<a href="实测数据/界面/verified.json">副本摘要</a>。这不能替代物理手机或 Safari 兼容性实测。</li>
+<li>演示短片由同一阅读器的操作截图和 PDF 局部读回画面剪辑而成。字幕与点击标记用于讲解，片长不代表真实操作耗时。<a href="示例/演示中另存的副本.pdf">片中副本</a>与<a href="示例/地图抽屉-仅保留第2条.pdf">测试副本</a>的创建时间不同，核对到的正文、位置与笔记相同。</li>
+</ul>
+<h2>与实验前的仓库比较</h2>
+<p>本轮实验的基准提交为 <code>77ffcacb6e5ef6bf60945b20f36fd5829a103620</code>。<a href="PageFerry-Folio.zip">变更文件</a>相对它新增 114 个文件、修改 21 个文件，没有移除跟踪文件。已运行 <code>git apply --check</code>，还在独立副本里应用补丁，按 LF 行尾逐项比较 135 个文件。可在<a href="实测数据/changes.json">文件清单</a>查每个路径的 Git 对象编号。补丁不含未受版本控制的 0.11 构建输入，请从完整源码包获取。源码包适合直接复现。</p>
+<h2>复核报告数据</h2>
+<p>在本包最外层用 Python 3.12 执行以下命令，不需安装第三方库。保留断言，解压后不要先修改数据文件。</p>
+<pre><code class="language-sh">python -I -B 实测数据/verify.py
+python -I -B 核对记录/实测数据/audit.py
+python -I -B 核对记录/实测数据/show_report.py
+python -I -B 核对记录/实测数据/meetings/report.py
+python -I -B 核对记录/实测数据/summarize.py whole abstract ends --external
+</code></pre>
+<p>这些检查使用归档里的匿名记录重算并比对计数、页面中的逐篇数据以及交付文件摘要，不会重新读取 227 对原论文。论文输入登记、重复抽样、参考位置分歧和指标解释见<a href="实验说明.html">实验说明</a>。</p>
+<h2>许可</h2>
+<p>源码使用 Apache License 2.0。随附<a href="许可/LICENSE">许可证</a>和<a href="许可/THIRD_PARTY_NOTICES.md">第三方说明</a>。PDF 运行库、字体等组件保留各自的许可。示例文档为虚构材料。Mooncakes 模块只包含可复用的库、命令行示例、测试、文档和许可证。</p></main><footer><a href="PageFerry-Folio.zip">离线包与原始回执 ↓</a><a href="代码导读.md">Markdown 原文</a><a href="https://github.com/ElephantLikeCode/PageFerry">GitHub ↗</a></footer></body></html>

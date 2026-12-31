@@ -1,0 +1,819 @@
+{
+  "changed": {
+    ".moonignore": {
+      "base": "66a46e2833c4c3b3ddbab361e3030278dd4bde4d",
+      "bytes": 2179,
+      "local": "64ff2e9b25b191718497d15260bf60cb575748ef",
+      "operation": "modify"
+    },
+    "README.mbt.md": {
+      "base": "d78cfaa70352a31ff10fa1b58a939921b2763d70",
+      "bytes": 13450,
+      "local": "9eaa4589822a5c91f3d201dc4b3f277ae9441ce7",
+      "operation": "modify"
+    },
+    "README.md": {
+      "base": "782445873eb5e84107cb080781d5fbb20737f21d",
+      "bytes": 18012,
+      "local": "4f260788be3b4cefcb84b609a5cf8c2237ffb5df",
+      "operation": "modify"
+    },
+    "START-ABSTRACT.md": {
+      "base": null,
+      "bytes": 2522,
+      "local": "fc22be6612ff31b47bb579d40c7b263f8fdcc721",
+      "operation": "add"
+    },
+    "START-HARBOUR.md": {
+      "base": null,
+      "bytes": 11478,
+      "local": "0222d1eea2f3f2062db93fd407e7f57fdf06da12",
+      "operation": "add"
+    },
+    "START-LISTS.md": {
+      "base": null,
+      "bytes": 3245,
+      "local": "cc10c2b6e75cf205d585afcadc5f7879c4fbf576",
+      "operation": "add"
+    },
+    "bridge/anchors/anchors.mbt": {
+      "base": null,
+      "bytes": 680,
+      "local": "c046a4ea37dadd2b94db878513b233e904e29ab8",
+      "operation": "add"
+    },
+    "bridge/anchors/moon.pkg": {
+      "base": null,
+      "bytes": 154,
+      "local": "edea7a5fa68b8f514a946f98fe8cec62a7aa575b",
+      "operation": "add"
+    },
+    "bridge/anchors/pkg.generated.mbti": {
+      "base": null,
+      "bytes": 431,
+      "local": "6231a20de6753c38e9764d0e3ea83c43ecec1bcd",
+      "operation": "add"
+    },
+    "bridge/bracketscan/moon.pkg": {
+      "base": "aa8773e518fa64f31078bc1b1d148f1aebe2e168",
+      "bytes": 150,
+      "local": "2ad8f151109dea7195e4b0f16472cf0f87aa0b07",
+      "operation": "modify"
+    },
+    "bridge/chapters/pkg.generated.mbti": {
+      "base": "6141673acb084d5b477cff4f9014129128da7a01",
+      "bytes": 1013,
+      "local": "fe959ae463dfca28bcc3edb2efde16806b3efaff",
+      "operation": "modify"
+    },
+    "bridge/chapters/references.mbt": {
+      "base": null,
+      "bytes": 564,
+      "local": "f6015e9006651227b0b125dba2b58dd7bc951a1b",
+      "operation": "add"
+    },
+    "bridge/context/moon.pkg": {
+      "base": "7ec7280b9cf8d43f5edf213e2cd969f1352f8f9d",
+      "bytes": 201,
+      "local": "28baf7f72289be85c59c259de41fc19376329715",
+      "operation": "modify"
+    },
+    "bridge/front/edition.mbt": {
+      "base": null,
+      "bytes": 488,
+      "local": "7ef013f92790dc8a45ed06d2ae93a696d3b9eb98",
+      "operation": "add"
+    },
+    "bridge/front/front.mbt": {
+      "base": null,
+      "bytes": 743,
+      "local": "516eb9681f9d9e4905170d1aba0a8d7d9edd0eb9",
+      "operation": "add"
+    },
+    "bridge/front/moon.pkg": {
+      "base": null,
+      "bytes": 179,
+      "local": "d8a828defcddc509725ba094376a83106e824d8f",
+      "operation": "add"
+    },
+    "bridge/front/pkg.generated.mbti": {
+      "base": null,
+      "bytes": 358,
+      "local": "61caf2403ec84173b08eb490507c3a2ce7dda187",
+      "operation": "add"
+    },
+    "bridge/front/reading.mbt": {
+      "base": null,
+      "bytes": 702,
+      "local": "7dca44e452f9f16576885c371c2f15effc5f04f2",
+      "operation": "add"
+    },
+    "bridge/lens/lens.mbt": {
+      "base": "e5677db69a60a5f6c5e49de4ea8fe568fefec184",
+      "bytes": 436,
+      "local": "26aec626aa0669742654ed43afca4c648444e84d",
+      "operation": "modify"
+    },
+    "bridge/margins/export.mbt": {
+      "base": null,
+      "bytes": 720,
+      "local": "168c0b3cfa4fb4aa4a7731e8b5de665a160fb85d",
+      "operation": "add"
+    },
+    "bridge/margins/moon.pkg": {
+      "base": null,
+      "bytes": 138,
+      "local": "642b922c43f0a731f5b3ec428395c264f0f27277",
+      "operation": "add"
+    },
+    "bridge/margins/pkg.generated.mbti": {
+      "base": null,
+      "bytes": 297,
+      "local": "e4474805c5e43d6409a6f4b65393603ae7466844",
+      "operation": "add"
+    },
+    "bridge/measure/moon.pkg": {
+      "base": "aa8773e518fa64f31078bc1b1d148f1aebe2e168",
+      "bytes": 150,
+      "local": "2ad8f151109dea7195e4b0f16472cf0f87aa0b07",
+      "operation": "modify"
+    },
+    "bridge/plates/export.mbt": {
+      "base": null,
+      "bytes": 1008,
+      "local": "4d9f05c9a6fb9e3ffc5a61d2f80c63d15a957d15",
+      "operation": "add"
+    },
+    "bridge/plates/moon.pkg": {
+      "base": null,
+      "bytes": 165,
+      "local": "ffb2e3d2445e6507dce2029ba0c888a339c89ab2",
+      "operation": "add"
+    },
+    "bridge/plates/pkg.generated.mbti": {
+      "base": null,
+      "bytes": 531,
+      "local": "fd04465d6e8ed136d986d4d8ce185d73f690ffbd",
+      "operation": "add"
+    },
+    "bridge/review/export.mbt": {
+      "base": null,
+      "bytes": 203,
+      "local": "23fbc82967a6d7459f60a50bae30463651742273",
+      "operation": "add"
+    },
+    "bridge/review/moon.pkg": {
+      "base": null,
+      "bytes": 154,
+      "local": "c82b7ca7277bc1e2bf49483b0d22ad86774de88e",
+      "operation": "add"
+    },
+    "bridge/review/pkg.generated.mbti": {
+      "base": null,
+      "bytes": 195,
+      "local": "0b3599bd42dacff865fbbcd43e2493d3acbb888f",
+      "operation": "add"
+    },
+    "bridge/spreads/export.mbt": {
+      "base": null,
+      "bytes": 763,
+      "local": "3aee062a3e8b84ee199d9eb1bd7946bbb9294bff",
+      "operation": "add"
+    },
+    "bridge/spreads/moon.pkg": {
+      "base": null,
+      "bytes": 230,
+      "local": "47ab9ee2b3099c2b4347dcb8e07a946c823447d6",
+      "operation": "add"
+    },
+    "bridge/spreads/pkg.generated.mbti": {
+      "base": null,
+      "bytes": 305,
+      "local": "c797dc3638601a0a1821110841636374d2cab378",
+      "operation": "add"
+    },
+    "bridge/transcript/export.mbt": {
+      "base": null,
+      "bytes": 1359,
+      "local": "7ebd303df4ae489fe8b88ebbbddb9e4c92bd0c0d",
+      "operation": "add"
+    },
+    "bridge/transcript/moon.pkg": {
+      "base": null,
+      "bytes": 138,
+      "local": "642b922c43f0a731f5b3ec428395c264f0f27277",
+      "operation": "add"
+    },
+    "bridge/transcript/pkg.generated.mbti": {
+      "base": null,
+      "bytes": 649,
+      "local": "f0978b83b60746feca9e321619b816bc6bf8b048",
+      "operation": "add"
+    },
+    "citation/README.md": {
+      "base": "282fb9101c67f83f696d3cf537e0153ce76d680e",
+      "bytes": 6280,
+      "local": "4a83ffdff905d7af53ce12b8f1b0f788d87e43db",
+      "operation": "modify"
+    },
+    "citation/figure_break.mbt": {
+      "base": "d36ca1f4c6f05f8e811892f37fe4948d499802a7",
+      "bytes": 9682,
+      "local": "9a14b33ba8ce00dbcf3f49ba5b868ee34efd0ff7",
+      "operation": "modify"
+    },
+    "citation/marked_margin_test.mbt": {
+      "base": null,
+      "bytes": 4848,
+      "local": "33e83c0400cf8c97d334bd405d4814111f3b1cd3",
+      "operation": "add"
+    },
+    "citation/measurement/moon.pkg": {
+      "base": "108cb9285793bc7a61f5e5512912b833701f988e",
+      "bytes": 53,
+      "local": "8477d36d933b0b70fbf44cc49a33d1892f00840c",
+      "operation": "modify"
+    },
+    "citation/pkg.generated.mbti": {
+      "base": "3903f7648aa13ad60904f749d8090e1e052f0397",
+      "bytes": 15442,
+      "local": "47e6f1b68926be62d001dd3729ddf526a9959c9f",
+      "operation": "modify"
+    },
+    "citation/plate_annotation.mbt": {
+      "base": null,
+      "bytes": 5734,
+      "local": "de153dc2359424b8fa349d8c56cdce71955d0b92",
+      "operation": "add"
+    },
+    "citation/plate_annotation_test.mbt": {
+      "base": null,
+      "bytes": 3245,
+      "local": "ca10268b43157ca3c5c6a4d8e9d0ddfed9066b4b",
+      "operation": "add"
+    },
+    "citation/retained_phrase.mbt": {
+      "base": null,
+      "bytes": 6621,
+      "local": "5bd71d05e1a4c81a81cd83e66ee2d0c4170744e1",
+      "operation": "add"
+    },
+    "citation/retained_phrase_test.mbt": {
+      "base": null,
+      "bytes": 5417,
+      "local": "0a70310f8a67ce43e0ce4a632346f22348c9312c",
+      "operation": "add"
+    },
+    "citation/zoom_margin.mbt": {
+      "base": null,
+      "bytes": 5045,
+      "local": "0a715e15fe3cf3b70b0e6d918b91b80139e3bdf4",
+      "operation": "add"
+    },
+    "inspection/sheet/README.md": {
+      "base": "b7b09cc8f679093d57804ba43d74bd24e47c46d2",
+      "bytes": 5077,
+      "local": "64e14d413567d0e68bbc1f6c0361cf7ab47b2452",
+      "operation": "modify"
+    },
+    "inspection/sheet/locator.mbt": {
+      "base": null,
+      "bytes": 3948,
+      "local": "98475dd5ed7ca9d54d9da0c377d0f435aaf40d94",
+      "operation": "add"
+    },
+    "inspection/sheet/locator_test.mbt": {
+      "base": null,
+      "bytes": 3651,
+      "local": "ee6ebbb45b742f87239f8aee7757bb10cff2052c",
+      "operation": "add"
+    },
+    "inspection/sheet/pkg.generated.mbti": {
+      "base": "538c401f28e3573190c873937666db4eb47b93f8",
+      "bytes": 1032,
+      "local": "2770184ec6a4c07caab143d9d06e417ec1bf5f50",
+      "operation": "modify"
+    },
+    "inspection/sheet/selection.mbt": {
+      "base": null,
+      "bytes": 2616,
+      "local": "cd9795637c3ebee199cbf1c7f466d32b845733ea",
+      "operation": "add"
+    },
+    "inspection/sheet/selection_test.mbt": {
+      "base": null,
+      "bytes": 2235,
+      "local": "40e0de0b8f554815580e443f1c9ccf08a9e40bd4",
+      "operation": "add"
+    },
+    "moon.mod": {
+      "base": "0ec2de1b491595322eacab40f58a6b1b399c942f",
+      "bytes": 369,
+      "local": "983844fd12051f7751461b7e88eb764673039d8f",
+      "operation": "modify"
+    },
+    "proofread/anchors/README.md": {
+      "base": null,
+      "bytes": 2879,
+      "local": "88b01bf7598c6965c40e0ccb1f173d517d736419",
+      "operation": "add"
+    },
+    "proofread/anchors/anchors.mbt": {
+      "base": null,
+      "bytes": 7683,
+      "local": "a0a6369002f66201029d94e93c59f9c3e5199081",
+      "operation": "add"
+    },
+    "proofread/anchors/anchors_test.mbt": {
+      "base": null,
+      "bytes": 6383,
+      "local": "27f943f93baa1d1a5aaf0dfdda5eec9d1c5f2f99",
+      "operation": "add"
+    },
+    "proofread/anchors/moon.pkg": {
+      "base": null,
+      "bytes": 105,
+      "local": "8a73bf8125ee732d8d357c47bf4abcae0fdc74fd",
+      "operation": "add"
+    },
+    "proofread/anchors/pkg.generated.mbti": {
+      "base": null,
+      "bytes": 501,
+      "local": "cd079adf86f17b198be7c3fde89f9cc838b714b8",
+      "operation": "add"
+    },
+    "proofread/chapters/README.md": {
+      "base": "230b78181f66aa0cac48c98409d457bbb27834cf",
+      "bytes": 3214,
+      "local": "5991f23602f57f86bbb08d5fdead14ca405a0d95",
+      "operation": "modify"
+    },
+    "proofread/chapters/pkg.generated.mbti": {
+      "base": "93c2006cf1f1da3278950ec948c50ddd90cc54b4",
+      "bytes": 1235,
+      "local": "bd37042726e19b3b09c2313a55e512a4a8024ca4",
+      "operation": "modify"
+    },
+    "proofread/chapters/references.mbt": {
+      "base": null,
+      "bytes": 1284,
+      "local": "81dc6c9e6c5a8e5e616c458c6d833fc2c110557b",
+      "operation": "add"
+    },
+    "proofread/chapters/references_test.mbt": {
+      "base": null,
+      "bytes": 3718,
+      "local": "09decee41352156f9480c91093531e727f93e57c",
+      "operation": "add"
+    },
+    "proofread/front/README.md": {
+      "base": null,
+      "bytes": 5007,
+      "local": "2eaf9e4a7e006c997f0487931a42abdd65555985",
+      "operation": "add"
+    },
+    "proofread/front/edition.mbt": {
+      "base": null,
+      "bytes": 2161,
+      "local": "cbf479d1b9234fa4810be5f76c26c439e4f980e4",
+      "operation": "add"
+    },
+    "proofread/front/edition_test.mbt": {
+      "base": null,
+      "bytes": 2953,
+      "local": "94b0488f184e192941386269308756fbc1b192f1",
+      "operation": "add"
+    },
+    "proofread/front/front.mbt": {
+      "base": null,
+      "bytes": 11759,
+      "local": "bd1090ba70941bf252f12a04a47d540e1544e8cf",
+      "operation": "add"
+    },
+    "proofread/front/front_test.mbt": {
+      "base": null,
+      "bytes": 6303,
+      "local": "66bcc8bf5fc2a0fc9d46c103d22fbc8e5a41f9ea",
+      "operation": "add"
+    },
+    "proofread/front/moon.pkg": {
+      "base": null,
+      "bytes": 1,
+      "local": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+      "operation": "add"
+    },
+    "proofread/front/pkg.generated.mbti": {
+      "base": null,
+      "bytes": 1558,
+      "local": "27847ff87605f4fccded85e5e634ebff00b9515c",
+      "operation": "add"
+    },
+    "proofread/front/reading_change.mbt": {
+      "base": null,
+      "bytes": 5278,
+      "local": "5d4ec961bb1d64aab0fa0ddf91312f2bb71e628a",
+      "operation": "add"
+    },
+    "proofread/front/reading_change_test.mbt": {
+      "base": null,
+      "bytes": 2753,
+      "local": "07653035ce4799f583030df7dba2ed5b488d1ac3",
+      "operation": "add"
+    },
+    "proofread/front/retained.mbt": {
+      "base": null,
+      "bytes": 1493,
+      "local": "6de040ce1bacaae264f4f16d7f71d4a5102ae427",
+      "operation": "add"
+    },
+    "proofread/front/retained_test.mbt": {
+      "base": null,
+      "bytes": 4642,
+      "local": "1791d4c8f90a171380401af007df3c8a7326ec30",
+      "operation": "add"
+    },
+    "proofread/pkg.generated.mbti": {
+      "base": "acbc415a11a191477c0cf26bc6c7dfc990f343db",
+      "bytes": 3631,
+      "local": "4bbe90b0c175bb878386a5da3f867ce8ce6fe01d",
+      "operation": "modify"
+    },
+    "proofread/review_outline.mbt": {
+      "base": "1aaec1c4660d17de6adfd45609de8b8a5f6b8371",
+      "bytes": 12332,
+      "local": "375b8d263b5ee2f1feea50d22548b844f1b79091",
+      "operation": "modify"
+    },
+    "tests/folio-anchors.mjs": {
+      "base": null,
+      "bytes": 7803,
+      "local": "3ed89a0e7b037d2c934c0a9de64883f22467ca3e",
+      "operation": "add"
+    },
+    "tests/folio-caption.mjs": {
+      "base": null,
+      "bytes": 4811,
+      "local": "5adc07b452a1d21fddcb64e2e991a0f781c01cde",
+      "operation": "add"
+    },
+    "tests/folio-checkpoint.mjs": {
+      "base": null,
+      "bytes": 7504,
+      "local": "ca5cf04ced3d4d09d0164ff17dbef04f35685431",
+      "operation": "add"
+    },
+    "tests/folio-example.mjs": {
+      "base": null,
+      "bytes": 4008,
+      "local": "9e6e1863b8091d29c4d424a1b157bd20d99edbd3",
+      "operation": "add"
+    },
+    "tests/folio-harbour.mjs": {
+      "base": null,
+      "bytes": 3745,
+      "local": "8245383de4afb5197b968519e7e6654f51a8c20b",
+      "operation": "add"
+    },
+    "tests/folio-ink.mjs": {
+      "base": null,
+      "bytes": 2926,
+      "local": "f9446896fe366a2dd79c079a6a0cffe3ee1995c6",
+      "operation": "add"
+    },
+    "tests/folio-outside.mjs": {
+      "base": null,
+      "bytes": 5013,
+      "local": "73d382647ddc9341b6fff108f41c7554af07924a",
+      "operation": "add"
+    },
+    "tests/folio-sheet.mjs": {
+      "base": "25bab3aebf8a974570cd68911d1099974d238aec",
+      "bytes": 6761,
+      "local": "2d3fd653a34bb43e9476039f4dd5eced35f70679",
+      "operation": "modify"
+    },
+    "tests/folio-sheets.mjs": {
+      "base": null,
+      "bytes": 7505,
+      "local": "c215165cc043361c1ed4cf9c8e4d51fd54d8a41b",
+      "operation": "add"
+    },
+    "tests/folio-shore.mjs": {
+      "base": null,
+      "bytes": 4183,
+      "local": "80bcbc4bd554c2bccb71b328b15f09cb62e1e6da",
+      "operation": "add"
+    },
+    "tests/folio-sources.mjs": {
+      "base": null,
+      "bytes": 4477,
+      "local": "bb328287ef2aa35b4dc9e5304ad1cbc4fcec6beb",
+      "operation": "add"
+    },
+    "tests/folio-titles.mjs": {
+      "base": null,
+      "bytes": 5138,
+      "local": "b4285903f221bf9f93f43f2142556205469a156c",
+      "operation": "add"
+    },
+    "tests/verify_captions.py": {
+      "base": null,
+      "bytes": 3391,
+      "local": "7be7140e1776b4d82589e928b515b8ae50854e27",
+      "operation": "add"
+    },
+    "tests/verify_checkpoint.py": {
+      "base": null,
+      "bytes": 4129,
+      "local": "7b0b3828b6fc673e66aa723dd48e0dc88838e8a4",
+      "operation": "add"
+    },
+    "tests/verify_jar.py": {
+      "base": null,
+      "bytes": 4346,
+      "local": "2e9cac7e5fdfb2329aa9af9df5c99b4aba02b4d4",
+      "operation": "add"
+    },
+    "tests/verify_sheets.py": {
+      "base": null,
+      "bytes": 1459,
+      "local": "c5481d6256171896bc114bdf9fbcb85dfcde693e",
+      "operation": "add"
+    },
+    "tests/verify_shore.py": {
+      "base": null,
+      "bytes": 4314,
+      "local": "2aefa403a0775ecf6c9a9f1c97c1f6ba29897d49",
+      "operation": "add"
+    },
+    "tests/verify_sources.py": {
+      "base": null,
+      "bytes": 4471,
+      "local": "3342fbe86e0e4833547a8dea778e0cc2cf1fd1d1",
+      "operation": "add"
+    },
+    "tests/verify_titles.py": {
+      "base": null,
+      "bytes": 3991,
+      "local": "17602369cb7aaf8d71fb361b184dd3fdc7bcb9e9",
+      "operation": "add"
+    },
+    "tools/bibliography-sample.mjs": {
+      "base": null,
+      "bytes": 4110,
+      "local": "7bf01026eb286d25756d56672992db4b0a68d8dd",
+      "operation": "add"
+    },
+    "tools/check_module.py": {
+      "base": "105f87cc48a34160a30958d63aa2c8745b54aee2",
+      "bytes": 11828,
+      "local": "3c4ea78aaa946688874f75e6c13f65a94ba76e44",
+      "operation": "modify"
+    },
+    "tools/folio-caption.mjs": {
+      "base": null,
+      "bytes": 6479,
+      "local": "e136b7765c9a7f53d6ebfa0f53530264064ff860",
+      "operation": "add"
+    },
+    "tools/folio-gallery.mjs": {
+      "base": null,
+      "bytes": 4648,
+      "local": "f9c9fb249eb661eb9a785dc39a8c58dd57f8bd7b",
+      "operation": "add"
+    },
+    "tools/folio-jar.mjs": {
+      "base": null,
+      "bytes": 5933,
+      "local": "bc702e9d0dfb7adeee0161ba7d1fff6ca25d9a27",
+      "operation": "add"
+    },
+    "tools/folio-shore.mjs": {
+      "base": null,
+      "bytes": 6233,
+      "local": "594ef7268891a30403222cd6feba9b09390a8c9a",
+      "operation": "add"
+    },
+    "tools/folio_anchors.py": {
+      "base": null,
+      "bytes": 9239,
+      "local": "317e24aaa5bdc29111b628b5fbd1ab77799aefec",
+      "operation": "add"
+    },
+    "tools/folio_checkpoint.py": {
+      "base": null,
+      "bytes": 5409,
+      "local": "8c45302b4d9e24aa9562793223f72f8a60835285",
+      "operation": "add"
+    },
+    "tools/folio_desk.py": {
+      "base": null,
+      "bytes": 1735,
+      "local": "2105877476bd15aee90cbf88ad50c3fd61439c56",
+      "operation": "add"
+    },
+    "tools/folio_exhibit.py": {
+      "base": null,
+      "bytes": 3891,
+      "local": "a1e795801f2fc897244a24b6f2f576f2df2ef667",
+      "operation": "add"
+    },
+    "tools/folio_fragments.py": {
+      "base": null,
+      "bytes": 2899,
+      "local": "1b953a9eb6ed0c21b94399abb6ba766629563855",
+      "operation": "add"
+    },
+    "tools/folio_front.py": {
+      "base": null,
+      "bytes": 3429,
+      "local": "0c0d9558978c367ef002520524f261c49bb17396",
+      "operation": "add"
+    },
+    "tools/folio_ink.py": {
+      "base": null,
+      "bytes": 2320,
+      "local": "d5cf8a37bc1b7e5ec2c3c5befaffe000df2a02eb",
+      "operation": "add"
+    },
+    "tools/folio_plates.py": {
+      "base": null,
+      "bytes": 6933,
+      "local": "2dcc08a8f373fd272d0b5ae07dd6477cdce9f5fb",
+      "operation": "add"
+    },
+    "tools/folio_reference_guard.py": {
+      "base": null,
+      "bytes": 3004,
+      "local": "1775d7fb5674a4e40d442d119a0500b611854719",
+      "operation": "add"
+    },
+    "tools/folio_spreads.py": {
+      "base": null,
+      "bytes": 3985,
+      "local": "3ca18af4220fd0437908d68210a7e1f92d083ed1",
+      "operation": "add"
+    },
+    "tools/folio_transcript.py": {
+      "base": null,
+      "bytes": 3387,
+      "local": "28edb20fb4d0136b38eff7affeeb78c3e6ce6a9e",
+      "operation": "add"
+    },
+    "tools/folio_verify_reader.py": {
+      "base": null,
+      "bytes": 1147,
+      "local": "072ec1c43a26bbb85a0e64909f4371e7d08a1260",
+      "operation": "add"
+    },
+    "tools/folios.mjs": {
+      "base": null,
+      "bytes": 8401,
+      "local": "10cc1de19e180f55efa42416f1e363389f215eef",
+      "operation": "add"
+    },
+    "tools/reader_kit.py": {
+      "base": null,
+      "bytes": 3782,
+      "local": "f8c67fea60ad8ec8dea830fbc9c698c8fe692c9e",
+      "operation": "add"
+    },
+    "web/folio-anchors.css": {
+      "base": null,
+      "bytes": 632,
+      "local": "600b159a36374ffc080c99c36c7b5802973d235a",
+      "operation": "add"
+    },
+    "web/folio-anchors.js": {
+      "base": null,
+      "bytes": 8558,
+      "local": "8801521552a9539f3d140998c026d46f1997513d",
+      "operation": "add"
+    },
+    "web/folio-checkpoint.css": {
+      "base": null,
+      "bytes": 1201,
+      "local": "ec46fb28d25f407f8e3276264c4e260a3dc7acd1",
+      "operation": "add"
+    },
+    "web/folio-checkpoint.js": {
+      "base": null,
+      "bytes": 3756,
+      "local": "46541ed0a51e4f9119e2a0121ee883029e60362f",
+      "operation": "add"
+    },
+    "web/folio-decision.js": {
+      "base": null,
+      "bytes": 1406,
+      "local": "605f22aabcd12869730029a6e1075edd5367a5a5",
+      "operation": "add"
+    },
+    "web/folio-fragment.js": {
+      "base": null,
+      "bytes": 947,
+      "local": "36343eaf0ea5cf527f4efa71254922a1e0879aac",
+      "operation": "add"
+    },
+    "web/folio-front.js": {
+      "base": null,
+      "bytes": 10181,
+      "local": "7cb71d7574a60e7b04292015bfc851ea80e5c673",
+      "operation": "add"
+    },
+    "web/folio-gallery.js": {
+      "base": null,
+      "bytes": 885,
+      "local": "f8ad588bd05085a50bc651196626884255a261b8",
+      "operation": "add"
+    },
+    "web/folio-ink-link.js": {
+      "base": null,
+      "bytes": 2313,
+      "local": "25595ac4bcacc60b91f2daf8f08a64db30576be3",
+      "operation": "add"
+    },
+    "web/folio-jar.js": {
+      "base": null,
+      "bytes": 875,
+      "local": "7f1814bb05245d98fc8eefa428b2d27352988631",
+      "operation": "add"
+    },
+    "web/folio-nearby.js": {
+      "base": null,
+      "bytes": 1403,
+      "local": "fc814d11776a485559f8a043b931304f6214f1cd",
+      "operation": "add"
+    },
+    "web/folio-paragraphs.css": {
+      "base": null,
+      "bytes": 997,
+      "local": "edd04bd3e85ddfa2f0e298210fc962db72986bb6",
+      "operation": "add"
+    },
+    "web/folio-plates.js": {
+      "base": null,
+      "bytes": 4636,
+      "local": "45df6b3671716bf76b808d07395e1ae2796cdb6f",
+      "operation": "add"
+    },
+    "web/folio-proof-sheets.css": {
+      "base": null,
+      "bytes": 5913,
+      "local": "aecdf85038b242bac6734b516f8d22ffe347ec88",
+      "operation": "add"
+    },
+    "web/folio-proof-sheets.js": {
+      "base": null,
+      "bytes": 17511,
+      "local": "8fd7b00e7ecbad93d39401230f2d6d18b3f4b125",
+      "operation": "add"
+    },
+    "web/folio-shore.js": {
+      "base": null,
+      "bytes": 1021,
+      "local": "6bc2d9f1e14028d37698c30a6c3907312ad0558d",
+      "operation": "add"
+    },
+    "web/folio-transcript.js": {
+      "base": null,
+      "bytes": 10163,
+      "local": "02a56a6c16c6ac824a1d86f9f69e2f69fdf244ed",
+      "operation": "add"
+    },
+    "web/harbour.js": {
+      "base": null,
+      "bytes": 975,
+      "local": "71e9e1816ee53714964b8eeba6dd38c75627f83f",
+      "operation": "add"
+    },
+    "web/reading-comparison.css": {
+      "base": null,
+      "bytes": 1402,
+      "local": "58e7f92cc496b77f53d34156e79ab789fa86fbf3",
+      "operation": "add"
+    },
+    "web/reading-comparison.js": {
+      "base": null,
+      "bytes": 7123,
+      "local": "d1f875803cf3fc29a4dc9c4812cb598b42fd753f",
+      "operation": "add"
+    },
+    "web/title-review.css": {
+      "base": null,
+      "bytes": 2021,
+      "local": "8c5fcb5ff10b4174630022441e5b136e142e2d41",
+      "operation": "add"
+    },
+    "web/title-review.js": {
+      "base": null,
+      "bytes": 6790,
+      "local": "7c63b0ff6b4c99c1c8ec8992a73fa3cae6284ed9",
+      "operation": "add"
+    }
+  },
+  "files": 1805,
+  "input": "864637c533fe60a8c906680b51acce8069c5c0a466149b0b9be9b060997accbb",
+  "patch": "c80bda095c0f9e04b06f49fcce6e34efe1a7ba479cf30f7b869eabf748c4f233",
+  "revision": "77ffcacb6e5ef6bf60945b20f36fd5829a103620",
+  "source": "afd2c1144d687e45a6a5c486192bd4d9746b1078c997688dfaf9ea96a25b6bfd"
+}

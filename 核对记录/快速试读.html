@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; media-src 'self' file:; img-src 'self' file: data:; base-uri 'none'; form-action 'none'">
+<title>页渡 PageFerry · 用一条批注试读</title>
+<style>
+:root{--paper:#faf9f4;--text:#192e2d;--soft:#536363;--green:#055f51;--red:#943924;--rule:#b5bbb1;--book:Georgia,"Songti SC","Noto Serif SC",SimSun,serif}
+*{box-sizing:border-box}
+html{background:var(--paper);color:var(--text);font:16px/1.75 "Segoe UI",system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+body{margin:0}main{max-width:1110px;margin:auto;padding:28px 44px 54px}
+a{color:var(--green);text-underline-offset:.26em;text-decoration-thickness:1px}
+a:hover{color:var(--red)}
+a:focus-visible,button:focus-visible,video:focus-visible{outline:3px solid #b45a17;outline-offset:4px}
+header,footer{display:flex;align-items:center;gap:14px 28px;flex-wrap:wrap}
+header{border-bottom:2px solid var(--text);padding-bottom:15px;font-size:15px}
+header a{text-decoration:none}
+.logo{margin-right:auto;color:var(--text);display:inline-flex;align-items:center;gap:9px;font:700 26px/1 var(--book)}
+.logo svg{width:40px;height:34px}
+.logo i{font-size:21px}
+h1,h2,h3{font-family:var(--book);margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,4.5vw,58px);line-height:1.32;margin:44px 0 10px}
+em{font-style:normal;background:linear-gradient(transparent 83%,#e1b457 83% 92%,transparent 92%)}
+p{margin:0}h2{font-size:27px;line-height:1.5}
+.intro{color:var(--soft);font-size:17px}
+#cases{display:flex;margin:30px 0 0;border-block:1px solid var(--text);flex-wrap:wrap;gap:0 32px}
+button{appearance:none;cursor:pointer;color:inherit;background:none;border:0;padding:12px 6px 10px;border-bottom:3px solid transparent;font:inherit;text-align:left;min-height:48px}
+button span{font:14px Consolas,monospace;color:var(--red);margin-right:9px}
+button[aria-pressed=true]{color:var(--green);border-color:var(--green);font-weight:700}
+button:hover{background:#eeeede}
+.compare,.part{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px}
+.compare{margin:28px 0 30px;background:#fffefa;border-block:1px solid var(--rule);padding:25px 30px}
+.page{min-width:0}
+.page+.page{position:relative}
+.page+.page:before{content:"";position:absolute;left:-22px;height:100%;border-left:1px solid var(--rule)}
+.small{font-size:14px;color:var(--soft);line-height:1.8}
+.page h3{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:15px;font-size:18px}
+.page h3 a{font:14px system-ui,"Microsoft YaHei",sans-serif}
+.passage{font:20px/1.6 Georgia,"Times New Roman",serif;color:#223332;text-wrap:pretty;overflow-wrap:anywhere}
+.passage p+p{margin-top:8px}
+mark{background:#fae69a;color:inherit;padding:.02em .06em}
+del,ins{font-weight:bold;text-decoration:none;padding:0 .08em}
+del{background:#f5dbcf;color:#852b13}ins{background:#ceeee4;color:#074d41}
+.note{font-family:var(--book);margin-top:18px;padding-top:13px;border-top:1px dotted var(--rule);font-size:17px}
+.note i{color:var(--green);margin-right:10px;font:italic 16px Georgia}
+.decision{margin:0 0 34px;display:grid;grid-template-columns:1fr auto;gap:19px 44px;align-items:center}
+.decision h2{font-size:26px}.decision p{max-width:44em;margin-top:4px}
+.action{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;background:var(--green);color:white;padding:11px 19px;min-height:48px;font-weight:600}
+.action:hover{background:#084d44;color:white}
+.part{border-top:1px solid var(--text);padding:30px 0 36px}
+.part p{margin:10px 0 12px}
+ol{list-style:none;margin:4px 0 12px;padding:0;counter-reset:steps}
+li{counter-increment:steps;display:grid;grid-template-columns:1.85em auto;line-height:1.65;padding:.45em 0}
+li:before{content:counter(steps,decimal-leading-zero);color:var(--red);font:italic 17px/1.55 Georgia}
+video{width:100%;display:block;background:#153c3d;aspect-ratio:16/9;margin:0 0 11px}
+.evidence{border-block:1px solid var(--text);padding:28px 0 22px}
+.evidence h2{margin:0 0 15px}
+.evidence a{display:grid;grid-template-columns:6.5em minmax(0,1fr) auto;gap:8px 16px;border-top:1px solid var(--rule);padding:14px 0;text-decoration:none;color:var(--text)}
+.evidence a b{color:var(--green);font:italic 19px/1.5 Georgia,var(--book)}
+.evidence a:hover span{text-decoration:underline;text-underline-offset:.25em}
+.evidence a i{font-style:normal;color:var(--green);font-size:18px}
+footer{margin-top:20px;justify-content:space-between;font-size:14px;color:var(--soft)}
+@media(max-width:860px){main{padding:22px 27px 40px}.compare{padding:21px}.part{gap:30px}#cases{gap:0 15px}.passage{font-size:18px}.decision{gap:14px 25px}}
+@media(max-width:720px){
+ main{padding:16px 16px 26px}header{gap:8px 14px;padding-bottom:12px;font-size:14px}.logo{font-size:21px}.logo svg{width:30px;height:28px}.logo i{font-size:16px}
+ h1{font-size:clamp(29px,6.3vw,38px);margin:27px 0 8px}.intro{font-size:15px}.compare,.part,.decision{grid-template-columns:minmax(0,1fr);gap:20px}
+ #cases{margin-top:22px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+ #cases button{text-align:center;font-size:14px;padding:9px 0 8px}#cases span{display:none}
+ .compare{margin:17px 0 21px;padding:15px 14px;gap:15px}
+ .page+.page:before{display:none}.page+.page{padding-top:12px;border-top:1px solid var(--rule)}
+ .page h3{margin-bottom:8px;font-size:17px}.passage{font-size:17px;line-height:1.48}.note{font-size:16px;margin-top:10px;padding-top:9px}.passage p+p{margin-top:6px}
+ .decision{gap:11px;margin-bottom:24px}.decision h2,h2{font-size:23px}
+ .part{padding:21px 0 26px}.evidence a{grid-template-columns:1fr auto;gap:4px 8px;padding:12px 0}.evidence a b{grid-column:1/3}.evidence a span{font-size:15px}.evidence a i{grid-column:2}
+}
+@media(max-width:410px){main{padding-inline:12px}.logo i{display:none}header{gap:7px 12px}.note{font-size:15px}#cases button{font-size:13px}}
+@media(max-width:720px){.lab{display:flex;flex-direction:column}.decision{order:-1;margin:20px 0 6px}.decision p{font-size:15px}.decision h2{font-size:22px}.page h3{margin-bottom:6px}.page .note{font-size:15px}}
+@media(max-width:450px){.page .note{font-size:14px;text-wrap:pretty}.note i{font-size:14px;margin-right:7px}.decision p{line-break:strict;text-wrap:pretty}}
+@media(max-width:368px){h1 em{display:block;width:fit-content}.note i{display:block;margin-bottom:5px}.logo{gap:5px}}
+@media print{header,footer,.action,video,#cases{display:none}.compare,.part{break-inside:avoid}.decision{grid-template-columns:1fr}mark,del,ins{print-color-adjust:exact}}
+</style>
+<main>
+<header><a href="index.html" class="logo" aria-label="打开页渡阅读器"><svg viewBox="0 0 54 42" aria-hidden="true"><circle cx="41" cy="9" r="5.7" fill="#ac3a26"/><path d="M27 3 4 26l17 2zm1 1-4 24 20-4zm-25 25 22 4 24-6-10 10-21 2z" fill="#096457"/><path d="M17 41h23" stroke="#096457"/></svg>页渡 <i>PageFerry</i></a><a href="实测对照.html">论文实测</a><a href="index.html">打开阅读器 ↗</a></header>
+<h1>高亮没变，<em>原意还在吗</em>？</h1>
+<p class="intro">同一条笔记，试试五种修订。先看黄色高亮，再读它的前后两句。</p>
+<nav id="cases" aria-label="选择一份合成修订稿">
+<button type="button" aria-pressed="false"><span>01</span>只换行</button>
+<button type="button" aria-pressed="true"><span>02</span>加否定</button>
+<button type="button" aria-pressed="false"><span>03</span>改时间</button>
+<button type="button" aria-pressed="false"><span>04</span>删否定</button>
+<button type="button" aria-pressed="false"><span>05</span>改两处</button>
+</nav>
+<div class="lab"><div class="compare">
+<div class="page"><h3>旧稿 · 第 4 页 <a href="./示例/海岸记录/00-旧稿.pdf">看旧稿 PDF ↗</a></h3>
+<div class="passage" lang="en"><p id="leadA"></p>
+<p><mark>A second copy of the map was kept in the weatherproof field-<br>survey kit by the west door of the coast station.</mark></p>
+<p id="tailA"></p></div>
+<p class="note"><i>Note</i>野外记录用了两种纸，雨天采用哪一种？</p>
+</div>
+<div class="page"><h3>修订稿 · 第 4 页 <a id="revised" href="./示例/海岸记录/02-前文新增否定.pdf">看修订 PDF ↗</a></h3>
+<div class="passage" lang="en"><p id="leadB"></p>
+<p><mark>A second copy of the map was kept in the weatherproof <br>field-survey kit by the west door of the coast station.</mark></p>
+<p id="tailB"></p></div>
+<p class="note small">黄色仅用于对照。修订稿原件没有这条批注。</p>
+</div></div>
+<div class="decision">
+<div aria-live="polite" aria-atomic="true"><h2 id="outcome"></h2><p id="reason"></p></div>
+<a class="action" id="trial" href="index.html#shore">在阅读器里核对 ↗</a></div></div>
+<section class="part">
+<div>
+<h2>自己跑一遍</h2>
+<ol>
+<li><span>在「示例 → 海岸记录」找到旧稿和对应的修订稿。打开<a href="./index.html">阅读器</a>，依次选择两份 PDF。</span></li>
+<li><span>勾选「自动迁移核对一致的批注」，开始核对。切换到「只换行」的文件时，预期迁移 1 条。其余四份均待核对。</span></li>
+<li><span>先核实原句，再导出副本。可打开<a href="./示例/海岸记录/演示中导出的修订稿.pdf">演示导出的文件</a>查看第 4 页的高亮和笔记。</span></li>
+</ol>
+<p class="small">《海岸记录》是虚构的样本。这里展示的是页渡的实测结果。点「在阅读器里核对」会直接打开内置样本，默认留给你确认，不会替你勾选自动迁移。</p>
+</div>
+<div><video controls playsinline preload="metadata" aria-label="页渡实际操作与导出核验" src="./页渡-同一句话两种处理.mp4"></video>
+<a href="./页渡-同一句话两种处理.mp4">看 44 秒演示</a>　<a href="./页渡-同一句话两种处理.srt" download>下载字幕</a>
+<p class="small">画面来自离线浏览器。副本中的高亮与笔记由两个 PDF 引擎回读核对。</p>
+</div>
+</section>
+<section class="evidence">
+<h2>从一条批注查到原始记录</h2>
+<a href="实测对照.html#older"><b>9 cases</b><span>最初漏掉的九条断词找回了六条。剩下三条为什么还要人看？</span><i>↗</i></a>
+<a href="实测对照.html#at/ends/gv33/6/auto/all"><b>GV33 · 6</b><span>图注有两处改字。新版能把它们标回原页，高亮本身还得单独核对。</span><i>↗</i></a>
+<a href="实测对照.html#at/skwhole/sk51/51/auto/all"><b>SK51 · 51</b><span>同一句话出现两次，评分选第 28 页，页渡选第 27 页。核对审稿原话和作者引文。</span><i>↗</i></a>
+<a href="实测对照.html#at/skends/sk60/1/auto/all"><b>SK60 · 1</b><span>一条原本暂缓的批注，这次自动对齐了。第二批 72 篇论文里增益还很小。</span><i>↗</i></a>
+<a href="会议论文.html"><b>ACL</b><span>换一类排版。查看 83 对会议论文里的自动迁移与 Gamma 建议确认结果。</span><i>↗</i></a>
+</section>
+<footer><a href="./实测对照.html">逐篇查看 144 对期刊论文</a><a href="./方法与局限.html">抽样与局限</a><a href="../PageFerry-Folio.zip" download>当前源码与复现步骤</a><span>页渡 0.12.4 · 离线试用</span></footer>
+</main>
+<script>
+"use strict";
+const field=k=>document.getElementById(k);
+const samples=[
+ ["shore-wrap","01-仅换行","自动迁移 1 条","field-survey 的连字符原本就在词里。它从行末移到了下一行，两侧的话都没变。"],
+ ["shore","02-前文新增否定","留待核对，前一句多了 not","记录员原来检查过西岸，新稿说没有检查。即使划线的字相同，这条笔记也值得再读一遍。"],
+ ["shore-time","03-记录时间更改","留待核对，七点改成八点","新版改了记录时间。核实相邻句的时刻后，再决定这条野外记录是否还适用。"],
+ ["shore-reverse","04-后文删去否定","留待核对，后一句少了 never","地图原本从未离开过观测站。删去 never 后，句子的意思反过来了。"],
+ ["shore-both","05-前后都有改动","留待核对，两头都变了","前面换了时间，后面删了否定。阅读器会把两处变化一起标出来。"]
+];
+function write(id,side,segments){
+ const p=field(id);p.replaceChildren();
+ for(const s of segments){
+  if(typeof s==="string"){p.append(s);continue}
+  const part=document.createElement(side?"ins":"del");part.textContent=s[+side];p.append(part);
+ }
+}
+function show(i){
+ const [target,pdf,title,fact]=samples[i];
+ [...field("cases").children].forEach((b,k)=>b.setAttribute("aria-pressed",String(i===k)));
+ field('revised').href="./示例/海岸记录/"+pdf+".pdf";
+ field('trial').href="./index.html#"+target;field("outcome").textContent=title;
+ field("reason").textContent=fact;
+ for(const side of [false,true]){
+  const suffix=side?'B':'A';
+  write('lead'+suffix,side,["The recorder ",i===1?["checked","did not check"]:"checked"," the western bank at ",(i===2||i===4)?["7","8"]:"7"," am and filed the signed return before noon."]);
+  write('tail'+suffix,side,["No other copies were taken out of the harbour. The map ",i>=3?["never left","left"]:"never left"," the station."]);
+ }
+}
+[...field("cases").children].forEach((b,i)=>{b.onclick=()=>show(i)});
+show(1);
+</script>
+</html>

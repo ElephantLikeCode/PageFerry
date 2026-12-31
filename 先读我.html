@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>页渡　把旧笔记带到修订稿 · PageFerry</title><style>
+:root{color-scheme:light;--ink:#142d34;--green:#006663;--line:#c7d0c9}
+*{box-sizing:border-box}
+body{margin:0;background:#fffef9;color:var(--ink);font:17px/1.9 "Source Han Serif SC","Songti SC",SimSun,serif;text-wrap:pretty}
+header,main,footer{width:min(850px,92%);margin:auto}
+header,footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;font:14px/1.6 system-ui,sans-serif}
+header{border-bottom:1px solid var(--line);padding:24px 0 15px}
+header>a:first-child{font:bold 24px/1.2 Georgia,serif;text-decoration:none}
+a{color:var(--green);text-underline-offset:4px;text-decoration-thickness:1px;overflow-wrap:anywhere}
+a:hover{color:#953515}a:focus-visible{outline:3px solid #cb562a;outline-offset:.23em}
+h1,h2,h3{font-weight:600;text-wrap:balance;line-height:1.4}
+h1{font-size:clamp(30px,4.8vw,42px);margin:1.15em 0 .55em}
+h2{font-size:clamp(23px,3.8vw,27px);margin:1.8em 0 .55em}
+strong{font-family:system-ui,sans-serif}
+li+li{margin-top:.5em}
+code,pre{font:14px/1.7 ui-monospace,Consolas,monospace}
+pre{overflow-x:auto;padding:1em;background:#eff3ec}
+p,li,td{overflow-wrap:anywhere}ul,ol{padding-left:1.45em}
+.fig{overflow:auto;margin:1.5em 0}table{border-collapse:collapse;width:100%;min-width:560px;font:15px/1.65 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+th,td{padding:.68em .5em;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+th{border-top:2px solid var(--green);background:#f1f4ef}td:first-child{min-width:8em}
+footer{border-top:1px solid var(--line);margin:3em auto 0;padding:1.1em 0 3em}
+@media(max-width:540px){body{font-size:16px}header{padding-top:16px}header>a:first-child{font-size:20px}table{font-size:14px}}
+</style></head>
+<body><header><a href="index.html">页渡 <i>PageFerry</i></a><a href="index.html#maps">试读《地图抽屉》</a><a href="evidence.html">实测对照</a></header>
+<main><h1>页渡　把旧笔记带到修订稿</h1>
+<p><strong>第一次试用</strong>　解压后用电脑上的 Chrome 打开 <a href="index.html#maps">《地图抽屉》</a>。如果文件管理器没有带上地址末尾的片段，请先打开 <a href="index.html">index.html</a>，点「更多示例」，选「地图抽屉」。也可以先看 <a href="地图抽屉.mp4">34 秒演示</a>。</p>
+<h2>三条批注，按你的判断处理</h2>
+<div class="fig" tabindex="0" role="region" aria-label="可横向滚动的数据表"><table>
+<thead>
+<tr>
+<th>笔记</th>
+<th>两版哪里变了</th>
+<th>可以试试</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>把这批地图送到展厅</td>
+<td>高亮没变，但前一句变成了没有批准借展</td>
+<td>选「稍后」</td>
+</tr>
+<tr>
+<td>补充索引中的馆藏编号</td>
+<td>inventory 原来在中间换行，后来排到了一行</td>
+<td>选「选入」</td>
+</tr>
+<tr>
+<td>按每张地图一支纸筒准备</td>
+<td>数量从 18 改成 81</td>
+<td>点「核对差异」，再选「稍后」</td>
+</tr>
+</tbody>
+</table></div>
+<p>到清单时，第二条应是唯一选入的批注。确认本组，再点「导出副本」。用能显示原生 PDF 批注的阅读器打开<a href="示例/地图抽屉-仅保留第2条.pdf">示例副本</a>，点第二段的黄色高亮能看到中文笔记。网页上的「稍后」只是本次暂缓，没有选入的笔记不会写入副本。关闭前请先导出。</p>
+<h2>换成自己的 PDF</h2>
+<ol>
+<li>在 <a href="index.html">阅读器</a> 选择有批注的旧稿和修订稿。尽量选可以复制文字的 PDF。保留原件，在本地生成新副本。</li>
+<li>勾选自动迁移后，满足条件的批注才会先被选中。要逐条把关可以保持不勾选。内置试读不会擅自接受候选。</li>
+<li>打开「改动总览」。如果有合适候选，可点「连续对读」，也可先看其中一组。<strong>原字相同只比较高亮内部</strong>。前后句、否定词、数字与单位都值得再看。需要返回原页时，先留意尚未确认的一组选择可能会被清空。</li>
+<li>每组最多 8 条。确认后可按组撤销。没有候选、选区复杂或已有批注有冲突时，请回到单条核对，不要一次接受全部建议。</li>
+<li>导出后在常用 PDF 阅读器里抽查位置和笔记。扫描页、页外改写和跨栏顺序还有不确定性。网页在本机处理文件，附录中的论文和公开仓库链接由你选择是否访问。</li>
+</ol>
+<h2>深入了解</h2>
+<ul>
+<li><a href="一页实测.pdf">一页实测</a>　用一个例子快速了解软件和证据。</li>
+<li><a href="实测对照.html">按操作条件切换实测结果</a>　可以查到具体论文的某一条批注。</li>
+<li><a href="实验说明.html">方法、取样与分歧</a>　了解哪些位置能判定，哪些不能。</li>
+<li><a href="代码导读.html">MoonBit 代码导读</a>　含可独立构建的<a href="PageFerry-Folio.zip">实测时源码</a>、测试步骤和<a href="PageFerry-Folio.zip">相对 0.11 的变更</a>。整合后的构建入口见<a href="https://github.com/ElephantLikeCode/PageFerry">公开仓库</a>。</li>
+<li><a href="核对记录/先读我.html">原实验档案</a>　保留 0.12.4 与更早版本的材料，包括旧九条、Gamma PDF 对照和作者回信中的重复引文。该目录中的阅读器用于复现旧结果。</li>
+</ul>
+<p>本包为页渡 0.12.5。无需登录、联网或安装开发工具即可试读。请在解压后保留子目录，便于打开报告中的附件。</p></main><footer><a href="PageFerry-Folio.zip">离线包与原始回执 ↓</a><a href="先读我.md">Markdown 原文</a><a href="https://github.com/ElephantLikeCode/PageFerry">GitHub ↗</a></footer></body></html>
