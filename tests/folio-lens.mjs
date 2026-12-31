@@ -43,7 +43,7 @@ async function run(width){
   const frame=async tag=>{
     await page.evaluate(()=>document.fonts.ready);
     const outside=await page.evaluate(()=>[document.documentElement,...document.querySelectorAll(
-      "#modal,#modalContent,#modalActions,.lensNav,.lensRuler,.lensMeta,.lensPair,.proofTools,.proofPager"
+      "#modal,#modalContent,#modalActions,.lensNav,.lensRuler,.lensMeta,.lensPair,.lensSwatches,.proofTools,.proofPager"
     )].filter(e=>e.clientWidth&&e.scrollWidth>e.clientWidth+2).map(e=>e.id||e.className));
     assert.deepEqual(outside,[],tag+" "+width);
     await page.screenshot({path:folder+tag+"-"+width+".png"});
@@ -63,7 +63,56 @@ async function run(width){
   assert.equal(await $("lensNew").locator("canvas").evaluate(bands),1);
   assert.match(await $("lensNote").innerText(),/水印/);
   await frame("open");
+  const variant=async mode=>{
+    await page.locator('[data-proof-shade="'+mode+'"]').click();
+    await page.locator('#lensNew canvas[data-view="'+mode+'"]').waitFor();
+    assert.equal(await page.locator('[data-proof-shade="'+mode+'"]').getAttribute('aria-pressed'),"true");
+  };
+  const keep=type=>page.evaluate(name=>{
+    const c=document.querySelector("#lensNew canvas");
+    window[name]=c.getContext("2d").getImageData(0,0,c.width,c.height);
+  },type);
+  await keep("savedView");
+  await variant("before");
+  assert.equal(await $("lensNew").locator("canvas").evaluate(bands),0);
+  assert.equal(await $("lensOld").locator("canvas").evaluate(bands),2);
+  assert.match(await $("lensNewTitle").innerText(),/原件/);
+  await keep("plainView");
+  await variant("contrast");
+  const verify=await page.evaluate(()=>{
+    const canvas=document.querySelector("#lensNew canvas");
+    const dest=canvas.getContext("2d").getImageData(0,0,canvas.width,canvas.height).data;
+    const a=window.plainView,b=window.savedView;
+    if([a,b].some(v=>v.width!==canvas.width||v.height!==canvas.height))throw Error("misaligned crop");
+    let n=0,bad=0,dark=0,pale=0;
+    for(let i=0;i<dest.length;i+=4){
+      const expected=Math.max(Math.abs(a.data[i]-b.data[i]),Math.abs(a.data[i+1]-b.data[i+1]),
+        Math.abs(a.data[i+2]-b.data[i+2]))>=32;
+      const l=Math.floor((77*a.data[i]+150*a.data[i+1]+29*a.data[i+2]+128)/256);
+      const blue=dest[i]===234-Math.floor((218*l+127)/255)&&
+        dest[i+1]===244-Math.floor((179*l+127)/255)&&dest[i+2]===255-Math.floor((143*l+127)/255);
+      if(expected&&l>220)dark++;
+      if(expected&&l<100)pale++;
+      const grey=dest[i]===dest[i+1]&&dest[i]===dest[i+2]&&dest[i]>=164;
+      if(expected)n++;
+      if((expected?!blue:!grey)||dest[i+3]!==255)bad++;
+    }
+    return {n,bad,dark,pale};
+  });
+  assert.equal(verify.bad,0);
+  assert(verify.n>120&&verify.dark>80&&verify.pale>32,JSON.stringify(verify));
+  assert.match(await $("lensDescription").innerText(),/相邻批注/);
+  await frame("contrast");
+  await variant("after");
+  assert.equal(await page.evaluate(()=>{
+    const c=document.querySelector("#lensNew canvas");
+    const data=c.getContext("2d").getImageData(0,0,c.width,c.height).data;
+    return data.every((v,i)=>v===window.savedView.data[i]);
+  }),true);
+  await variant("contrast");
   await click("lensNext");await wait();
+  assert.equal(await $("lensNew").locator("canvas").getAttribute("data-view"),"after");
+  assert.equal(await $("lensDescription").isVisible(),false);
   assert.match(await $("lensNote").innerText(),/照片/);
   for(const i of [2,3,1,0]){
     const region=page.locator('#lensBook [data-end="'+i+'"]');
@@ -90,6 +139,7 @@ async function run(width){
   // later selection or change the approved set.
   await page.evaluate(()=>{
     const move=id=>document.getElementById(id).click();
+    document.querySelector('[data-proof-shade="contrast"]').click();
     for(const key of ["lensNext","lensNext","lensPrev","lensPage","showLens"])move(key);
   });
   await wait();

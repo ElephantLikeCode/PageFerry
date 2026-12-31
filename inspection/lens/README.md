@@ -42,7 +42,8 @@ a drawn overlay is used as evidence of the final appearance.
 Render the revised page **before and after writing** with the same page
 box, transform, annotation flags and background. Pass equal-sized strips
 in opaque RGBA order. The next example has a yellow patch next to an
-unchanged black letter.
+unchanged black letter. Inside a changed area the colour scale runs
+from pale blue for dark ink to dark blue for white paper.
 
 ```moonbit
 fn yellow_patch() -> Int? {

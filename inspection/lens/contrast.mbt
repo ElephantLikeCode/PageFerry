@@ -4,7 +4,7 @@
 /// including identical transforms, raster dimensions and render flags.
 ///
 /// Changed pixels (at least one channel differing by `threshold` or
-/// more) become dark blue. The rest of the earlier image becomes a
+/// more) use the inverted blue scale. The rest of the image becomes a
 /// faint neutral reference. The return value counts changed pixels.
 /// An invalid buffer, non-opaque pixel or threshold outside 1..255
 /// gives None and leaves `out` alone.
@@ -38,17 +38,17 @@ pub fn contrast(
     let red = before[p].to_int()
     let green = before[p + 1].to_int()
     let blue = before[p + 2].to_int()
+    let light = (77 * red + 150 * green + 29 * blue + 128) / 256
     if (after[p].to_int() - red).abs() >= threshold ||
       (after[p + 1].to_int() - green).abs() >= threshold ||
       (after[p + 2].to_int() - blue).abs() >= threshold {
       changed += 1
-      out[p] = 16
-      out[p + 1] = 65
-      out[p + 2] = 112
+      // Keep the shapes of letters visible even when a highlight
+      // changes the colour of the entire glyph, including its ink.
+      out[p] = (234 - (218 * light + 127) / 255).to_byte()
+      out[p + 1] = (244 - (179 * light + 127) / 255).to_byte()
+      out[p + 2] = (255 - (143 * light + 127) / 255).to_byte()
     } else {
-      // Integer approximation to display luminance on a pale scale.
-      // Pure black maps to 164, white to 255.
-      let light = (77 * red + 150 * green + 29 * blue + 128) / 256
       let grey = (164 + (91 * light + 127) / 255).to_byte()
       out[p] = grey
       out[p + 1] = grey

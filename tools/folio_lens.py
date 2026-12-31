@@ -9,7 +9,8 @@ from folio_counters import core, replace_once
 from folio_line import single_export
 from folio_reports import web
 
-BRIDGE = "067f0c91f135814473838d1f41cd18aae73822fd337fb786ee345c1cf70a8f2f"
+CONTRAST = "c822b42156352d8baab50ba430e5a2609fa0715adb43a9a3a62df1a1434ce190"
+BRIDGE = "86205f3d8a21364252584a9e7c05e02ee9a3da010c384bd73563a95e23251168"
 BASE = "93c63c4dc1af79bd2cff5562432674430fdf0f76fb0eb9a535945e5ac63cca25"
 
 
@@ -17,6 +18,7 @@ def guarded(data):
     if digest(data) != BASE:
         raise ValueError("Unexpected input for the proof viewer")
     compiler = single_export("lens/lens.js", BRIDGE, "printedMarkWindow")
+    compiler += single_export("contrast/contrast.js", CONTRAST, "renderDifference")
     before = "async function writeCopy(session,progress,forZotero=false){"
     stamp = 'check.push({name:nm,p:s.page,body:r.body,author:r.author,kind:r.type,quads:pin?null:q'
     touch = '    const audit=citation.exportAudit(doc.numPages);'

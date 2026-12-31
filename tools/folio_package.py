@@ -244,7 +244,7 @@ def pack():
         raise ValueError("Recheck the confirmed hyphen and manuscript support")
     import folio_lens
     reader = folio_lens.guarded(reader)
-    if digest(reader) != "4ac2765d9c0fd97d5462fe68b7226770956b122c727a59c2733d19a1c1d9533a":
+    if digest(reader) != "fb421f5cbee696193ffc1c978e55873ce714b9a848cdce283f86d44ac24ca460":
         raise ValueError("Recheck the comparison of the two rendered PDF excerpts")
     print(digest(reader), " index.html")
     files["PageFerry-Folio.html"] = reader
