@@ -50,6 +50,8 @@
 
 [再用出版方的 144 份 XML 核对出处](docs/folio/origins.zh.md)。在 54 条从意见指向回复的普通高亮里，52 条的新版参照片段只在回复引文中找到。读者可以在「改动总览」里选「核对出处」，查看相关标题和原页。页面只读你选的 PDF，无需 XML。
 
+[把批注留在原来那一方](docs/folio/voices.zh.md)是另一组测试。在 65 篇新论文里，原栏目保留原话的 229 条，Gamma 写对 184 条，页渡当时自动写对 72 条。原话只留在另一方的 105 条，Gamma 写入 105 条，页渡写入 1 条。报告保留了两处页渡自动贴错栏目的反例。
+
 [两款阅读器的显示效果](docs/folio/leaves.zh.md#同一个高亮在不同阅读器里的外观) · [上一轮 arXiv 测试](docs/folio/print.zh.md) · [审稿意见与作者回复](docs/folio/reports.zh.md) · [此前一组 72 篇论文](docs/folio/counters.zh.md)
 
 ### 历次试验

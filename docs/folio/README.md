@@ -156,6 +156,7 @@ python tests/benchmark/folio_appearance_study.py
 python tests/benchmark/folio_xmlwindow_test.py
 python tests/benchmark/folio_origins.py
 python tests/benchmark/folio_liststudy.py
+python tests/benchmark/folio_rolestudy.py
 ```
 
 `dist/index.html` 用于分发，`dist/evidence.html` 可以独立重算位置计数。离线 ZIP 包含二者、使用说明、许可证和校验文件。基准程序 `qa/PageFerry-Print.html` 和 `qa/PageFerry-Margins.html` 分别用于改动前后的测试。后者与分发版共享同一定位代码。它们的完整文件摘要不同。匹配阶段之外的界面、标记预览和测试接口会单独校验。公开版不含测试接口。
