@@ -1,0 +1,2 @@
+.placeEntry .excerptPair{grid-column:1/-1;margin:0;min-width:0;overflow-wrap:anywhere;font:15px/1.55 var(--ui);color:var(--muted)}
+.excerptPair bdi{color:var(--ink);font-variant-numeric:tabular-nums;font-weight:650}

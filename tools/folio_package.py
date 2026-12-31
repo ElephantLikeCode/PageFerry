@@ -250,6 +250,14 @@ def pack():
     reader = folio_origins_ui.guarded(reader)
     if digest(reader) != "e918592cea71053222336c3205940a6faf0ab231852f70fb37e774c88a26524e":
         raise ValueError("Recheck the source and measurement comparisons")
+    origin_replay = ROOT / "qa" / "PageFerry-Origins.html"
+    if origin_replay.is_symlink() or origin_replay.parent.is_symlink():
+        raise ValueError("Refusing to follow a replay symlink")
+    origin_replay.write_bytes(reader)
+    import folio_unpicked
+    reader = folio_unpicked.guarded(reader)
+    if digest(reader) != "33ae1283352bdbecb7903780a3bc7af0e7f880485ce50e40dc62558a3566c4fe":
+        raise ValueError("Recheck the unselected positions and bracketed numbers")
     print(digest(reader), " index.html")
     files["PageFerry-Folio.html"] = reader
     for name, source in NOTICES.items():
