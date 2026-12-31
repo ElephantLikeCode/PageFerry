@@ -66,6 +66,8 @@ pub fn detached_closer(FixedArray[Double], FixedArray[Double], Int32, Int32, Int
 
 pub fn display_frame(@citation.ReflowPage?, Int32, Int32, @citation.ReflowPage?, Int32, Int32) -> Bool
 
+pub fn draft_front(@citation.Passage?, @citation.Passage?, String, String, @citation.PassageIndex, @citation.PassageIndex) -> Bool
+
 pub fn echo_headings(@proofread.RepeatedReview?, Int32, Int32) -> String
 
 pub fn ending(String, Int32, Int32) -> Bool
@@ -128,6 +130,8 @@ pub fn note_matches(String, String, String, String, String, String, Bool) -> Boo
 
 pub fn number_change(String, String) -> String
 
+pub fn numbered_body(@citation.Passage?, @citation.Passage?, Int32, Int32, String, String, @citation.RunningHeads, @citation.RunningHeads, @citation.PassageIndex, @citation.PassageIndex) -> Bool
+
 pub fn offset(@citation.AbstractSite?) -> Int32
 
 pub fn offset_wrap(@citation.ReflowPage?, Int32, Int32, @citation.ReflowPage?, Int32, Int32, FixedArray[Double], FixedArray[Double]) -> Bool
@@ -150,11 +154,15 @@ pub fn plan(String, String, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int
 
 pub fn plate_headings(@proofread.ResponsePlates?, Int32, Int32) -> String
 
+pub fn preserved_tail(FixedArray[Double], FixedArray[Double], FixedArray[Int32], FixedArray[Int32], Int32, Int32) -> Bool
+
 pub fn print_breaks(String) -> String
 
 pub fn print_page(String, String, FixedArray[Int32], FixedArray[Int32]) -> @citation.PrintedPage?
 
 pub fn print_span(@citation.PrintedPage?, Int32, Int32) -> @citation.Passage?
+
+pub fn printed_pair(@citation.ReflowPage?, Int32, Int32, @citation.ReflowPage?, Int32, Int32, Int32, Int32, FixedArray[Double], FixedArray[Double]) -> Bool
 
 pub fn proof(@citation.AbstractSite?, @citation.AbstractSite?, String, String, String, String) -> String
 

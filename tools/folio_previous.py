@@ -24,7 +24,7 @@ PRINT = frozenset({
 # Subsequent sources cannot be assigned to a registered experiment.
 # MoonBit's generated private symbols and dependency order can change even
 # when a new public function is unused in that particular entry point.
-POST_PRINT = frozenset({"shared_line.mbt"})
+POST_PRINT = frozenset({"shared_line.mbt", "manuscript.mbt", "ink_tail.mbt", "printed_pair.mbt"})
 
 
 def print_module(root: Path, expected: str) -> bytes:

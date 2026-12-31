@@ -69,6 +69,8 @@ pub fn paired_passage(String, String, String, String, String, String) -> Bool
 
 pub fn passage(String, String, String) -> String
 
+pub fn preserved_tail(FixedArray[Double], FixedArray[Double], FixedArray[Int32], FixedArray[Int32], Int32, Int32) -> Bool
+
 pub fn print_plan(String, String, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Int32, Bool) -> PrintPlan?
 
 pub fn printed_words(String) -> String
@@ -283,12 +285,14 @@ pub fn Passage::bound_leaf(Self, Self, PassageIndex, PassageIndex, Int32, Int32,
 pub fn Passage::common_context(Self, Self, PassageIndex, PassageIndex) -> Bool
 pub fn Passage::competing_copy(Self, Self, Self) -> Bool
 pub fn Passage::complete_imprint(Self, Self, PassageIndex, PassageIndex, Int32, Int32, Int32, Int32, Int32, Int32, FixedArray[Double], FixedArray[Double]) -> Bool
+pub fn Passage::draft_front(Self, Self, String, String, PassageIndex, PassageIndex) -> Bool
 pub fn Passage::edition_proof(Self, Self, PassageIndex, PassageIndex, Int32, Int32, Int32, Int32, Int32, String, String) -> EditionProof
 pub fn Passage::heading_step(Self, Self, Int32, Bool, Bool) -> HeadingStep
 pub fn Passage::heading_verdict(Self, Self, Int32) -> HeadingStep
 pub fn Passage::identical_body(Self, Self) -> Bool
 pub fn Passage::keeps_hyphen(Self, Self, PassageIndex, PassageIndex, SpellingBook, SpellingBook, FixedArray[Double], FixedArray[Double]) -> Bool
 pub fn Passage::line_witness(Self, Self, SpellingBook, SpellingBook, FixedArray[Double], FixedArray[Double]) -> Bool
+pub fn Passage::numbered_body(Self, Self, Int32, Int32, String, String, RunningHeads, RunningHeads, PassageIndex, PassageIndex) -> Bool
 pub fn Passage::printed(Self) -> String
 pub fn Passage::quotation_windows(Self, Self, Self) -> FixedArray[Int32]
 pub fn Passage::reset_type(Self, Self, PassageIndex, PassageIndex) -> Bool
@@ -368,6 +372,7 @@ pub fn ReflowPage::offset_wrap(Self, Int32, Int32, Self, Int32, Int32, FixedArra
 pub fn ReflowPage::paired_margins(Self, Int32, Int32, Self, Int32, Int32, FixedArray[Double], FixedArray[Double]) -> Bool
 pub fn ReflowPage::paired_word(Self, Int32, Int32, Self, Int32, Int32, FixedArray[Double], FixedArray[Double]) -> Bool
 pub fn ReflowPage::pending_break(Self, Int32, Int32, Self, Int32, Int32) -> (String, String)?
+pub fn ReflowPage::printed_pair(Self, Int32, Int32, Self, Int32, Int32, Int32, Int32, FixedArray[Double], FixedArray[Double]) -> Bool
 pub fn ReflowPage::review_interval(Self, Int32, Int32) -> (Int32, Int32)?
 pub fn ReflowPage::review_location(Self, Int32, Int32, SpellingBook) -> (Int32, Int32, Int32)?
 pub fn ReflowPage::review_quote(Self, Int32, Int32, Self, Int32, Int32) -> Bool
