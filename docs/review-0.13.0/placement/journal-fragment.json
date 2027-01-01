@@ -1,0 +1,38 @@
+{
+ "anchor": {
+  "contexts": 164,
+  "digest": "99f5bb17b94ed40b7c3561c57b9b844b6f39289824bf82f4eb4bb1639b10a4ff",
+  "end": 1879,
+  "indices": [
+   2181,
+   2182,
+   2183,
+   2184,
+   2185,
+   2186
+  ],
+  "page": 0,
+  "start": 1873,
+  "type": "unknown",
+  "why": "secondary"
+ },
+ "case": 2,
+ "document": "jh02",
+ "lock": "2ef3405c453ae14dc61ea61a8d810b07e75dfeeaf84be29c2d877bf1cf577476",
+ "methods": [
+  "8b6a39e23f899babb9c4fac2fc1488b8df4956e3680e4ceb2a35b006ba8eb479",
+  "e3f67ebd471ea0675506fd0d32b937b3120792942fce78c9aaa5c1b65d88719c"
+ ],
+ "wide": {
+  "digest": "99f5bb17b94ed40b7c3561c57b9b844b6f39289824bf82f4eb4bb1639b10a4ff",
+  "indices": [
+   2181,
+   2182,
+   2183,
+   2184,
+   2185,
+   2186
+  ],
+  "page": 0
+ }
+}

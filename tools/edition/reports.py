@@ -1,4 +1,5 @@
 """Build both field reports with an identical comparison calculator."""
+import json
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
@@ -21,6 +22,13 @@ def build_reports(out):
         return (HERE / name).read_text(encoding="utf-8").strip()
     css = read("study.css")
     js = read("study.js")
+    comparison = json.loads((STUDY / "placement" / "summary.json").read_bytes())
+    data = json.dumps(comparison, ensure_ascii=True, sort_keys=True, separators=(",", ":"))
+    # Embed frozen counters only. The downloadable evidence is separate.
+    placement = read("placement-report.js")
+    if placement.count("@PLACEMENT@") != 1 or "<" in data or ">" in data:
+        raise ValueError("Check placement data")
+    js += "\n" + placement.replace("@PLACEMENT@", data)
     proof = out / "proof"
     proof.mkdir(exist_ok=True, parents=True)
     for lang, name in (("zh", "compare.html"), ("en", "compare.en.html")):
@@ -30,6 +38,7 @@ def build_reports(out):
         page = raw.replace("@STYLE@", css).replace("@STUDY@", js)
         (proof / name).write_bytes((page + "\n").encode("utf-8"))
     collect(STUDY / "results", proof / "evidence.zip")
+    collect(STUDY / "placement", proof / "placement.zip")
     if (STUDY / "languages").is_dir():
         collect(STUDY / "languages", proof / "languages.zip")
 

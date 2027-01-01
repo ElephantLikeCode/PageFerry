@@ -72,7 +72,7 @@ def landing(pre):
     return pre
 
 
-def compile_page(pre,script,after,lang):
+def compile_page(pre,script,after,lang,bridge):
     pre = landing(pre)
     if lang == "en":
         from english import labels, messages, examples, wording
@@ -150,6 +150,8 @@ def compile_page(pre,script,after,lang):
         from counters import counts
         script = counts(script)
     script += "\n\n" + read("lesson.js")+read("companion.js")+read("decisions.js")+read("preview.js")
+    from placement import augment
+    script=augment(script,lang,bridge)
     return (pre+script+after).encode("utf-8"), text
 
 
@@ -159,8 +161,10 @@ def build(base, out, langs):
         raise ValueError("The measured reader changed. Check the build and refresh the regression tests.")
     pre, module = raw.decode().split(SCRIPT,1)
     script, after = module.rsplit('</script>',1)
+    from placement import make_bridge
+    bridge=make_bridge()
     for lang in langs:
-        data, notices = compile_page(pre+SCRIPT,script,'</script>'+after,lang)
+        data, notices = compile_page(pre+SCRIPT,script,'</script>'+after,lang,bridge)
         dst = (out / "en" if lang == "en" else out) / "index.html"
         dst.parent.mkdir(parents=True,exist_ok=True)
         dst.write_bytes(data)

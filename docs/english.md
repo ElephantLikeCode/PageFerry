@@ -2,7 +2,7 @@
 
 Move highlights, notes and replies from an annotated PDF to a revision. Both files stay in your browser. You save a separate copy.
 
-**[Open the English reader](https://pageferry.100elephants.top/en/)** · [Three-step walkthrough](https://pageferry.100elephants.top/en/#guide) · [Examples](https://pageferry.100elephants.top/en/#samples) · [Offline edition](https://pageferry.100elephants.top/PageFerry-0.13.0-reader1.zip) · [Study](https://pageferry.100elephants.top/proof/compare.en.html) · [中文](../README.md)
+**[Open the English reader](https://pageferry.100elephants.top/en/)** · [Three-step walkthrough](https://pageferry.100elephants.top/en/#guide) · [Examples](https://pageferry.100elephants.top/en/#samples) · [Offline edition](https://pageferry.100elephants.top/PageFerry-0.13.0-reader2.zip) · [Study](https://pageferry.100elephants.top/proof/compare.en.html) · [中文](../README.md)
 
 [![Original and revision file selectors, with a guided example beside them](review-0.13.0/home.en.png)](https://pageferry.100elephants.top/en/#guide)
 
@@ -16,7 +16,26 @@ Start with [one highlight](https://pageferry.100elephants.top/en/#guide). The wo
 
 Try [checking values](https://pageferry.100elephants.top/en/#citations), [distinguishing a review from the author’s quotation in Chinese](https://pageferry.100elephants.top/en/#river) or [checking three bylines after exporting](https://pageferry.100elephants.top/en/#reviewers). You can also open the English [annotated original](../examples/en/harbour-old.pdf) and [revision](../examples/en/harbour-new.pdf) yourself.
 
-## What we measured
+## What changed in Reader 2?
+
+[Explore the current comparison](https://pageferry.100elephants.top/proof/compare.en.html?v=0.13.0-r2#reader2) · [Records and recount instructions](review-0.13.0/placement/)
+
+We added 13,460 simulated annotations to 207 new pairs of public revisions. Only 6,628 had independent reference targets. PageFerry used opt-in automatic placement. Gamma used its local default export. Both PDF engines had to agree on the page and glyphs.
+
+| Export | Exact | Off | Held | Exact coverage |
+| --- | ---: | ---: | ---: | ---: |
+| Previous web reader R1 | 5,266 | 4 | 1,358 | 79.45% |
+| Original experiment | 5,288 | 4 | 1,336 | 79.78% |
+| **Current reader R2** | **5,297** | **2** | **1,329** | **79.92%** |
+| Gamma default | 6,300 | 328 | 0 | 95.05% |
+
+R2 recovered 29 held marks and corrected two punctuation boundaries. It kept every earlier exact match. Eight of those 31 gains came from the 104 pairs reserved until after the reader was frozen. All seven gains on the 19 Chinese papers were in one paper. Gamma placed 1,003 more marks exactly overall, with more deviations.
+
+R2 still differed at a repeated quotation and a comma. Another 6,250 marks had no reliable target. R2 wrote 998 of these. We count 582 editorial changes separately. **Automatic placement remains off by default.** Review quotations, names and similar headings.
+
+## Earlier measurements
+
+The following figures preserve the earlier study in sections 01–05. Keep the two sets separate.
 
 We added synthetic highlights to public documents. Only known targets appear in the table. An exact placement requires the expected page and glyphs. Held marks were left out of the automatic export.
 
@@ -27,7 +46,7 @@ We added synthetic highlights to public documents. Only known targets appear in 
 | 5 Chinese textbook pairs · PageFerry automatic | 1,121 | 1,035 | 0 | 86 |
 | 5 Chinese textbook pairs · Gamma default | 1,121 | 901 | 220 | 0 |
 
-Gamma placed 744 more marks correctly on eLife. PageFerry improved by 31 over its earlier reader and still missed two placements among those it wrote. The textbook set uses ten editions of **one book**. Gamma led on the last pair by four. Outside the 1,121 known targets, a further 222 lacked a reliable reference. PageFerry wrote 13 and Gamma wrote 222. These placements are unscored.
+Gamma placed 744 more marks correctly on eLife. The frozen measurement build of PageFerry missed two placements among those it wrote. The textbook set uses ten editions of **one book**. Gamma led on the last pair by four. Outside the 1,121 known targets, a further 222 lacked a reliable reference. PageFerry wrote 13 and Gamma wrote 222. These placements are unscored.
 
 A separate check used 751 simulated notes on 398 paper pairs. Of 158 notes citing a changed quantity, the measured reader flagged 120 and missed 38. No alerts were seen on 593 controls. Spelled-out units in 0.13.0 recovered 24 alerts in a separate, targeted set of 96 cases. We did not add those to the paper study. Check important numbers even when there is no alert.
 
@@ -35,9 +54,9 @@ A separate check used 751 simulated notes on 398 paper pairs. Of 158 notes citin
 
 ## Run locally
 
-The site and offline reader include the updated match preview. The Mooncakes library remains at 0.13.0. The earlier reader is in the [original release](https://github.com/ElephantLikeCode/PageFerry/releases/tag/v0.13.0).
+The site and offline bundle use Reader 2. The Mooncakes library remains at 0.13.0. The earlier reader is in the [original release](https://github.com/ElephantLikeCode/PageFerry/releases/tag/v0.13.0).
 
-Unzip the entire [offline edition](https://pageferry.100elephants.top/PageFerry-0.13.0-reader1.zip). Open `en/index.html` in desktop Chrome or Edge. No server or account is required.
+Unzip the entire [offline edition](https://pageferry.100elephants.top/PageFerry-0.13.0-reader2.zip). Open `en/index.html` in desktop Chrome or Edge. No server or account is required.
 
 The standalone [MoonBit library](https://mooncakes.io/docs/ElephantLikeCode/page_ferry) works on text and geometry supplied by a host. PDF.js reads documents in the browser and pdf-lib writes a copy. See the [MoonBit examples](../README.mbt.md) and [build instructions](../CITATION-REVIEW.md).
 

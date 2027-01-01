@@ -1,0 +1,4 @@
+document,case,kind,length,source,source_label,ref,ref_label,baseline,baseline_label,baseline_equal,experiment,experiment_label,experiment_equal,candidate,candidate_label,candidate_equal,gamma,gamma_label,gamma_equal
+jh23,48,followup,82,26,reviewer#2(publicreview)-body,29,reviewer#2(publicreview)-reply,27,reviewer#2(publicreview)-body,1,27,reviewer#2(publicreview)-body,1,27,reviewer#2(publicreview)-body,1,27,reviewer#2(publicreview)-body,1
+jh66,51,followup,7,31,reviewer#2(publicreview)-body,37,reviewer#2(publicreview)-reply,32,reviewer#2(publicreview)-body,1,32,reviewer#2(publicreview)-body,1,32,reviewer#2(publicreview)-body,1,32,reviewer#2(publicreview)-body,1
+jh36,50,primary,155,34,reviewer#3(publicreview)-body,45,reviewer#3(publicreview)-reply,41,reviewer#3(publicreview)-body,1,41,reviewer#3(publicreview)-body,1,41,reviewer#3(publicreview)-body,1,45,reviewer#3(publicreview)-reply,1

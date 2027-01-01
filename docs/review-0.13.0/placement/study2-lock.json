@@ -1,0 +1,76 @@
+{
+ "archive": "3fc3e55d73a3e3a48ee807ae2cdbdf762f191cecfd7e3a9bb0f7f2d54a67d061",
+ "before": "f2c491bdf46e21a1121ea8799ef0485f54cf40711c4c932d02a211d6a9fe1f2c",
+ "engine": {
+  "bridge/editionlinks/contents.mbt": "11f07900c130380d6fabc7bd356cf29e33d4bfb5f55949b58f4c4c572598a477",
+  "bridge/editionlinks/contents_wbtest.mbt": "876dc137f2f103f68261cb6e903db2ea34f07322f5f1b1933bdd1b409be2cce0",
+  "bridge/editionlinks/edge.mbt": "166846dbe76f7e28a150ae31c138419956a58db9c1901a429137f3d13406992e",
+  "bridge/editionlinks/edge_wbtest.mbt": "ac9e21caf74bdb2cbed19ea5bdcf030b66c759fd2403b06a5ca1abe30eb42a38",
+  "bridge/editionlinks/moon.pkg": "b32472696f96a51655b55cadd81b11d967370fa92aadd7e83207b90ebe04dc80",
+  "bridge/editionlinks/pkg.generated.mbti": "2fbbf07586142fc528f9983b599957986d748da3880c6fbc7ae36b9c7f4058fd",
+  "tools/edition/build.py": "b68a93061291c66505fcb2dd3a9e308cd705482150ca4a94a4234f7edeee5c00",
+  "tools/edition/byline.js": "6e999817dbcb65d7ee3a8bbe9a3cf5e1254adaa7a1f1e58c7a15ae7577c00230",
+  "tools/edition/contents.js": "b0389b590ecc11b7665081b8b66f47900a141757a193e85bb89b9d2d3737b046",
+  "tools/edition/edge.js": "706c67d1881db3f72aaf3a68f6e983fba6192e56702ccb23083138124d0f5f7b",
+  "tools/edition/memos.js": "88de885f375c266ae4339b8e4af248073a20054d1ae83da756eefccd92bb4a75",
+  "tools/edition/placement.py": "d489de884827dbb06846dedad86a8b8e8c59a988f73633282fdacf47af2ea5de",
+  "tools/edition/sentence.js": "1bd68310bf11fb48a93c70bc113198a5dab3a39bd71d6035d2ffb0cbab95a288"
+ },
+ "gates": [
+  "journalA",
+  "articleA",
+  "publicA",
+  "manualA",
+  "guardA",
+  "books"
+ ],
+ "inputs": {
+  "acl": "bc9b2d30b709d9bc4124cee6d8f4e3a3b3a6b76e48b7f58ae1b80e8b13953ed6",
+  "articleA": "1b625273c2d88b50e30dc2c5c86cff1f42466fe993c295305899383c4a1ab97c",
+  "books": "aab47ffdbdafea64e2a567785e91d48a58fcfd49ab9f32497623b6c84037608a",
+  "cw": "3eac4f9e3460f05c0168571918637a8da261ef830fe69d78ee4c6c5461bee4ab",
+  "dw": "e908c19e349121e6279b2c034f121583cdd60ed96ab1249bd33494ac4c217b77",
+  "ew": "8c184f2fad4e5d948a0f9baa0853e11e488935f1d32db8d26c15efcf57ecb879",
+  "fw": "fab73824f79abcb9ec885c0a62b5e9f2ca5ec20c90de96ef14e4f1a96f086290",
+  "guardA": "941a9ef05bc7369f78cce9f3c9e26cb07b951a3e201b762adde229644d4111fc",
+  "guardB": "5658d65cdf425098af50702fcf240172ad35774e8c33ce48330e363b33456277",
+  "guards": "59118c70b63fa21b253c4e76787f9a546e126a91dce1edac8d6a7f3de0bcd26c",
+  "han": "f4cbf4d95c619ce8f4c36ddcc01bfe69b71f398b33b902ef206cceb8af6c209e",
+  "journalA": "e2f9b5b45364734e137fcfc6f17cc9a98939fa4e4bd7c4fc37f4779d4c4fd39f",
+  "journalB": "82e8f948f8a72176a163ef17143f4502d508cbed1ee0412e9a8b94c5b0077854",
+  "lbook": "260ba57aeea371a24992b73d27b96709b64e22910b2d9d16f29f36b1f033a0cf",
+  "manualA": "9d5c874ad88c5c33b227293da2c6bd7e7cbf0f7b34666a9de2a48de58c2bd65c",
+  "manualB": "ca11d0cb5879c8bae0ce5b51f755bb79fc338b9d67cab00817406928e5ad7862",
+  "publicA": "5bc451fce12c14acfcb221426f50ab0c17c74d0baa82170a64ec272a420a9c5b",
+  "publicB": "04d19e99291c72583230fed6b4bbdffe36d2de973fc4660a3124f471be17e881",
+  "stress": "a70589a341637ea7d21791be16efbf1745937e9d8da2e1424ec0550d1236998b",
+  "tbook": "f6b3ba907b14a11ac8ffa9b0264da149fe28f3318d3bd795e762ecb46aa3afd8"
+ },
+ "prior": [
+  "cw",
+  "dw",
+  "ew",
+  "fw",
+  "acl",
+  "han",
+  "guards",
+  "stress"
+ ],
+ "readers": {
+  "lab": "13f8645408638787aba079540e275f61356d9c8345044932973b19f9a15ea0b7",
+  "study2": "54830c51514a2466977ad4cd4c3a3cb8dcff12e5621f613825515a97d313e22e",
+  "study2-en": "2648b9bfd5cd44c8bd607cfcc6e98e29c586b3fbb7ec422088f79eb103dd6efa",
+  "web": "8f6ee6e81cbbe34af2b4ab688af55aaa8f62d05f6edc328f9dd6ead925872a3d"
+ },
+ "reference": "d88c959f55a3cb903722eae6868e1d4aa451f9048005cbcf719e6aec625a4e9a",
+ "rules": "Only add decisions with independent evidence. Review every changed physical export. No introduced deviation in exact targets, no lost exact highlight, no new unapproved placement on controls or unverified case to qualify. Preserve the baseline and original experiment. Original books/bk07/21 is still counted U in the frozen table. The sole independent follow-up, if used, is separate. Do not count Gamma failures as holds. All registered pairs are used, with crossed language in lbook and ASCII stop in tbook reported separately. Holdout chosen by sources before looking at new algorithms. Do not claim universal accuracy from this panel.",
+ "time": "2027-01-01T18:04:59.962497+00:00",
+ "unseen": [
+  "publicB",
+  "tbook",
+  "lbook",
+  "journalB",
+  "manualB",
+  "guardB"
+ ]
+}

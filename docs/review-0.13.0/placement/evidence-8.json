@@ -1,0 +1,222 @@
+{
+ "case": "case-0021",
+ "entries": {
+  "experiment": {
+   "mupdf": "Options",
+   "page": 25,
+   "pdfium": "Options",
+   "positions": [
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52
+   ],
+   "quad": [
+    [
+     118.68522644042969,
+     681.350830078125,
+     173.9496612548828,
+     694.1763305664062
+    ]
+   ],
+   "reference_indices": [
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52
+   ],
+   "result": "exact",
+   "saved": "8ba8f5d839123219c7bd9187ea611ce481a06d271986ee18ec42957d398225b2"
+  },
+  "gamma": {
+   "mupdf": "Options",
+   "page": 25,
+   "pdfium": "Options",
+   "positions": [
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52
+   ],
+   "quad": [
+    [
+     118.70999908447266,
+     681.0,
+     174.0,
+     695.3499755859375
+    ]
+   ],
+   "reference_indices": [
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52
+   ],
+   "result": "exact",
+   "saved": "03708d11ab42e13b894f721a9e41d40935cb7b6b4debf574f14eec68c632c208"
+  },
+  "lab": {
+   "mupdf": "Options",
+   "page": 25,
+   "pdfium": "Options",
+   "positions": [
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52
+   ],
+   "quad": [
+    [
+     118.68522644042969,
+     681.350830078125,
+     173.9496612548828,
+     694.1763305664062
+    ]
+   ],
+   "reference_indices": [
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52
+   ],
+   "result": "exact",
+   "saved": "4571f23483b3784d9b2535a3f857640c9c6de87463bfe739da5a5cabac467e61"
+  },
+  "new": {
+   "anchor_top": 72.0,
+   "first_sentence_sha": "e93c20686a685146caf60bef33cdf58d5e46de7df63628463d94804a215e19dd",
+   "level": 2,
+   "line_top": 96.65402221679688,
+   "max_ref_pt": 24,
+   "named_destination": "Fortran Dialect Options",
+   "offset_pt": 24.654022216796875,
+   "page": 25,
+   "passes_original": false,
+   "selected": "Options",
+   "source": "https://gcc.gnu.org/onlinedocs/gcc-14.3.0/gfortran.pdf",
+   "source_digest": "b199f91ee28f098ed3fbe47ec2798994486bad95dc8511c9f36c8beb50818954",
+   "source_font_pt": 14.346199989318848,
+   "title": "Options controlling Fortran dialect",
+   "version": "14.3.0",
+   "word_top_left": [
+    118.70675659179688,
+    96.65402221679688,
+    173.9969940185547,
+    111.0002212524414
+   ]
+  },
+  "old": {
+   "anchor_top": 676.7319946289062,
+   "first_sentence_sha": "e93c20686a685146caf60bef33cdf58d5e46de7df63628463d94804a215e19dd",
+   "level": 2,
+   "line_top": 682.4569702148438,
+   "max_ref_pt": 24,
+   "named_destination": "Fortran Dialect Options",
+   "offset_pt": 5.7249755859375,
+   "page": 24,
+   "passes_original": true,
+   "selected": "Options",
+   "source": "https://gcc.gnu.org/onlinedocs/gcc-13.4.0/gfortran.pdf",
+   "source_digest": "47dea7b2c37621bf308de1f94b04977efb8300fa1eb319cf91b69552fcc21b15",
+   "source_font_pt": 14.346199989318848,
+   "title": "Options controlling Fortran dialect",
+   "version": "13.4.0",
+   "word_top_left": [
+    118.72112274169922,
+    682.4569702148438,
+    173.99700927734375,
+    696.80322265625
+   ]
+  },
+  "source-mark": {
+   "mupdf": "Options",
+   "page": 24,
+   "pdfium": "Options",
+   "positions": [
+    1942,
+    1943,
+    1944,
+    1945,
+    1946,
+    1947,
+    1948
+   ],
+   "quad": [
+    [
+     118.72112274169922,
+     95.19677734375,
+     173.99700927734375,
+     109.54302978515625
+    ]
+   ],
+   "reference_indices": [
+    1942,
+    1943,
+    1944,
+    1945,
+    1946,
+    1947,
+    1948
+   ],
+   "result": "exact",
+   "saved": "072d34149da773b7df288a79381e682dd1596d4f23be9c23ee2b8f835595f595"
+  },
+  "study2": {
+   "mupdf": "Options",
+   "page": 25,
+   "pdfium": "Options",
+   "positions": [
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52
+   ],
+   "quad": [
+    [
+     118.68522644042969,
+     681.350830078125,
+     173.9496612548828,
+     694.1763305664062
+    ]
+   ],
+   "reference_indices": [
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52
+   ],
+   "result": "exact",
+   "saved": "a53a884e7a226ac29fd5fc6585d53a86172b46cbecfa44f70204dc7bef75908e"
+  },
+  "web": {
+   "pages": [],
+   "result": "held"
+  }
+ },
+ "initial": "U",
+ "method": "Use the only named bookmark for this complete heading, verify the printed number and following sentence, then compare independent glyph indices on the correct PDF page. Supplement only."
+}

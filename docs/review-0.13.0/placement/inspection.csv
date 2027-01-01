@@ -1,0 +1,5 @@
+document,case,source,page,method,before,after,baseline,experiment,candidate,gamma
+ar10,69,131,132,long_literal,3,47,confirmed,confirmed,confirmed,confirmed
+ar11,29,12,12,printed_T_vs_prime,23,18,confirmed,confirmed,confirmed,confirmed
+ar12,61,7,8,long_literal,0,26,confirmed,confirmed,confirmed,confirmed
+ar15,31,11,11,long_literal,78,4,confirmed,confirmed,confirmed,confirmed

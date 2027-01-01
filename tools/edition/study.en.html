@@ -26,7 +26,7 @@
 <div class="eyebrow"><span>FIELD NOTES</span><time datetime="2027-01-01">2027.01.01</time></div>
 <h1>Right passage.<br>Right <span>note?</span></h1>
 <p>The highlighted words survived a revision. The value beside them changed. Should the note still say what it used to?</p>
-<p class="summary">We tested four tools on the same documents. <a href="#placement">Gamma placed more marks correctly. </a>We also looked at cited values, repeated quotations and bylines.</p>
+<p class="summary"><a href="#reader2">New comparison on 207 document pairs</a> · The earlier four-tool study below also checks numbers, quotations and bylines.</p>
 </div>
 <figure class="excerpt">
 <figcaption><b>North Quay</b><span>Example · p. 1</span></figcaption>
@@ -40,7 +40,7 @@
 </figure>
 </header>
 <nav class="route" aria-label="Contents">
-<a href="#numbers"><i>01</i>Values in notes</a><a href="#voices"><i>02</i>Review or reply</a><a href="#credits"><i>03</i>Bylines</a><a href="#placement"><i>04</i>Placement</a><a href="#languages"><i>05</i>Languages</a>
+<a href="#numbers"><i>01</i>Values in notes</a><a href="#voices"><i>02</i>Review or reply</a><a href="#credits"><i>03</i>Bylines</a><a href="#placement"><i>04</i>Placement</a><a href="#languages"><i>05</i>Languages</a><a href="#reader2"><i>06</i>Reader 2</a>
 </nav>
 <p class="notice">Real revisions of public papers, simulated annotations. The practice documents and bylines are fictional. No personal files or measurements of reader time were used.</p>
 <section id="numbers">
@@ -205,12 +205,60 @@
 <p class="action"><a href="../en/index.html#guide">Try the three-step walkthrough →</a> Edit the note attached to a highlight in a separate copy. Neither input PDF changes.</p>
 <p class="datafiles"><a href="languages.zip" download>Language checks and recount script</a><a href="compare.html#languages" lang="zh-CN">中文报告</a></p>
 </div></section>
+<section id="reader2">
+<header><span class="part">06<small>Reader 2</small></span><div>
+<h2>Which highlights did we recover?</h2>
+<p class="lead">On 207 new document pairs, PageFerry placed <b>31 more highlights</b> exactly. It recovered 29 that previously needed review and trimmed extra punctuation on two others. It kept every earlier exact match. Gamma’s default export still placed more marks exactly overall.</p>
+</div></header>
+<div class="body methods">
+<p>We enabled automatic placement in all three readers and used Gamma’s default export. An exact match needs the same page and glyphs. Coverage includes all scorable marks in its denominator, even those held for review.</p>
+<div class="settings r2choose"><label for="r2group">Document group</label>
+<select id="r2group" aria-controls="r2results r2notes">
+<option value="fresh">All new documents</option>
+<option value="heldout">Held-out set</option>
+<option value="development">Development set</option>
+<option value="zh">Chinese papers</option>
+<option value="en">English papers</option>
+<option value="journal">eLife papers</option>
+<option value="acl">CCL and SIGHAN</option>
+<option value="arxiv">arXiv in Chinese</option>
+<option value="punctuation">ASCII stop resample</option>
+<option value="cross">Language shifts</option>
+<option value="manual">Technical manuals</option>
+<option value="textbook">Textbooks</option>
+<option value="han">All in Chinese</option>
+<option value="latin">All in English</option>
+<option value="simulated">Separate · simulated reflow</option>
+<option value="recheck">Separate · 8 prior pairs</option>
+<option value="regression">Separate · regression</option>
+</select></div>
+<table id="r2results"><caption>Results by document group</caption>
+<thead><tr><th scope="col">Reader</th><th scope="col">Exact</th><th scope="col">Off</th><th scope="col">Held</th><th scope="col">Coverage</th></tr></thead><tbody></tbody></table>
+<p id="r2notes" aria-live="polite"></p>
+<noscript><p>Of 6,628 scorable marks, R1 placed 5,266 exactly, the experiment 5,288 and R2 5,297. Download the records for a breakdown.</p></noscript>
+<p class="caption">“Gamma plain” keeps just the marks labelled plain by Gamma. All others count as held. No human reviewer was involved. Marks without a target, editorial changes and controls are outside the accuracy figures. Groups overlap.</p>
+<h3>How much searching did this save?</h3>
+<p>Of 6,628 scorable marks, R2 placed 5,297 exactly. Coverage rose from 79.45% to 79.92%. The 104 pairs held out until we froze the code yielded eight extra matches, tied with the original experiment. On 17 Chinese arXiv papers all three versions placed 453 exactly and held 224.</p>
+<p>Gamma placed 1,161 marks exactly that the previous reader (R1) held. R2 recovered 23 of those. All seven gains on the 19 Chinese papers came from a single paper. The eight gains on the 149 English papers came from six papers.</p>
+<p><b>Why keep 1,138 for review?</b> Different section contexts account for 370 holds, changed headings for 159 and review versus reply checks for 139. The first suggestion matched the reference page and text on 1,101, but 133 of those strings occurred more than once on the page. Suggestions stay in the held column.</p>
+<p>Of the 5,299 scorable marks that R2 actually wrote, 5,297 matched and two differed. Another 998 placements had no original reference. These figures cannot tell you how often those were correct or how well your own files will fare.</p>
+<h3>What if I accept every first suggestion?</h3>
+<p>In a separate trial on 42 pairs, a script selected each directly available first location in the proof and downloaded the result. Of 780 added marks, 296 matched exactly, four were off, 426 lacked a reference and 54 concerned altered text. This test involved no human judgment and adds no hits to the table.</p>
+<h3>Did that one word make it across?</h3>
+<p>The heading starting with <i>Options</i> moved from page 24 to page 25 in the Fortran manual. It sat 24.654 points from a bookmark, just outside the 24-point reference window. Checking the contents, first sentence and all seven letters in two PDF engines confirmed the experiment, R2 and Gamma found it. R1 held it. We kept it unscored in the eight-pair recheck.</p>
+<h3>Why keep two deviations?</h3>
+<p>The same review passage appears on pages 41 and 45. PageFerry chose the original review on page 41. Gamma chose the quotation in the authors’ reply on page 45. We retained page 45 as registered. In a manual the two PDF engines disagreed at a comma. Both cases count as deviations.</p>
+<p>We checked a further 62 unscored English marks using wider context. Of the 27 R2 wrote, 25 agreed with this additional reference. On two, both PageFerry and Gamma chose the original review. The reference pointed to the quotation in the reply. We kept this check outside the main table.</p>
+<p class="caption">All marks are simulated on public documents. We report 24 simulated Chinese reflows and eight earlier manual pairs separately. On 368 earlier stress controls intended for review, both R1 and R2 wrote 112. Automatic placement is off by default. Check repeated passages, edited text and similar chapter headings carefully.</p>
+<p class="datafiles"><a href="placement.zip" download>Section 06 records and recount script</a><a href="compare.html#reader2" lang="zh-CN">中文报告</a></p>
+</div></section>
+
 <section id="sources">
 <header><span class="part" lang="en">A<small>Methods</small></span><div>
 <h2>Check the numbers</h2>
 <p class="lead">We fixed the references before scoring. PageFerry read and saved PDFs locally in the browser. Each tool received the same files. Scoring used reference locations only after the run.</p></div></header>
 <div class="body methods">
-<p class="editionNote"><b>What was tested?</b> Sections 01–04 use the frozen measurement build <code>6d2b13a2…</code>. The reader linked here adds an introduction, language options and extra unit spellings. Section 05 reports the separate bilingual checks. The downloadable source rebuilds both versions.</p>
+<p class="editionNote"><b>Which build?</b> Sections 01–04 use the frozen measurement build <code>6d2b13a2…</code>. Section 05 records the original bilingual checks. Section 06 covers the current reader R2, the preceding web reader R1 and the experiment. Each comparison has its own denominator.</p>
 <h3>Positions and bylines</h3>
 <p>Of 11,576 marks, 5,109 had printed-text targets and 44 had joined-word targets, for 5,153 scored cases. We did not assign correctness to 5,593 uncertain and 830 edited-text cases. PageFerry wrote 1,049 and zero respectively. Gamma wrote 5,557 and 829. We checked bylines on all saved marks.</p>
 <p>Strict matches require the correct page and identical non-space glyph sets in both MuPDF and PDFium, each against its own reference. Near matches have MuPDF glyph F1 of at least 0.90. Marks were paired by document and annotation ID. All known targets stay in the denominator.</p>

@@ -1,0 +1,96 @@
+{
+ "added": 780,
+ "before": "6073d035d99a23fa11157ec0fcb7cf06b8c2a75f9115639c258e6fec5d54296f",
+ "marks": 3157,
+ "scores": {
+  "multiple": {
+   "gamma": {
+    "exact": 29
+   },
+   "r2": {
+    "held": 29
+   },
+   "trial": {
+    "exact": 5,
+    "held": 24
+   }
+  },
+  "newly_selected": {
+   "gamma": {
+    "exact": 264,
+    "off": 36
+   },
+   "r2": {
+    "held": 300
+   },
+   "trial": {
+    "exact": 296,
+    "off": 4
+   }
+  },
+  "once": {
+   "gamma": {
+    "exact": 303
+   },
+   "r2": {
+    "held": 303
+   },
+   "trial": {
+    "exact": 256,
+    "held": 47
+   }
+  },
+  "risk_cases": {
+   "gamma": {
+    "written": 54
+   },
+   "r2": {
+    "held": 54
+   },
+   "trial": {
+    "written": 54
+   }
+  },
+  "scorable": {
+   "gamma": {
+    "exact": 1715,
+    "off": 122
+   },
+   "r2": {
+    "exact": 1423,
+    "held": 414
+   },
+   "trial": {
+    "exact": 1719,
+    "held": 114,
+    "off": 4
+   }
+  },
+  "unknown": {
+   "gamma": {
+    "held": 2,
+    "written": 424
+   },
+   "r2": {
+    "held": 426
+   },
+   "trial": {
+    "written": 426
+   }
+  },
+  "unmeasured": {
+   "gamma": {
+    "exact": 11
+   },
+   "r2": {
+    "held": 11
+   },
+   "trial": {
+    "exact": 2,
+    "held": 8,
+    "off": 1
+   }
+  }
+ },
+ "snapshots": 42
+}

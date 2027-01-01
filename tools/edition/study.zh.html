@@ -26,7 +26,7 @@
 <div class="eyebrow"><span>实测手记</span><span lang="en">FIELD NOTES</span><time datetime="2027-01-01">2027.01.01</time></div>
 <h1>高亮搬对了，<br>笔记<span>还对吗？</span></h1>
 <p>论文有了新版本，标黄的几个字一个没动，旁边的数字却变了。旧笔记该保留，还是要跟着改？</p>
-<p class="summary">我们把同一批论文交给四个工具。<a href="#placement">直接看位置，Gamma 搬对的更多。</a>页渡在迁移时多查了三件事。</p>
+<p class="summary"><a href="#reader2">先看新版在 207 对文献上的表现</a>。前面的四款工具对照还检查了数字、转引和署名。</p>
 </div>
 <figure class="excerpt">
 <figcaption><b>北岸渡口</b><span>教学示例　·　第 1 页</span></figcaption>
@@ -40,7 +40,7 @@
 </figure>
 </header>
 <nav class="route" aria-label="报告目录">
-<a href="#numbers"><i>01</i>引用的数字</a><a href="#voices"><i>02</i>原文与转引</a><a href="#credits"><i>03</i>批注署名</a><a href="#placement"><i>04</i>自动迁移</a><a href="#languages"><i>05</i>中英文复测</a>
+<a href="#numbers"><i>01</i>引用的数字</a><a href="#voices"><i>02</i>原文与转引</a><a href="#credits"><i>03</i>批注署名</a><a href="#placement"><i>04</i>自动迁移</a><a href="#languages"><i>05</i>中英文复测</a><a href="#reader2"><i>06</i>新版对照</a>
 </nav>
 <p class="notice">实验使用公开论文的真实修订稿，批注均为模拟。演示文稿与署名为虚构。没有使用个人文档，也没有统计读者的操作时间。</p>
 <section id="numbers">
@@ -206,12 +206,60 @@
 <p class="action"><a href="../index.html#guide">跟着三步练习试一次 →</a> 这里只改附在高亮上的笔记。两份原始 PDF 都保持原样。</p>
 <p class="datafiles"><a href="languages.zip" download>下载双语补测记录与复算脚本</a><a href="compare.en.html#languages" lang="en">Read in English</a></p>
 </div></section>
+<section id="reader2">
+<header><span class="part" lang="en">06<small>Reader 2</small></span><div>
+<h2>多搬回了哪些高亮？</h2>
+<p class="lead">同一批 207 对新文献，页渡这次多放对了 <b>31 条</b>。其中 29 条以前会留给你确认，另外 2 条原先多选了标点。旧版放对的全部保留。Gamma 默认仍能放对更多。</p>
+</div></header>
+<div class="body methods">
+<p>页渡三版都开启自动迁移，Gamma 用默认导出。页码和字形都对才算精确。覆盖率按所有有参照的条目计算，包含暂缓。</p>
+<div class="settings r2choose"><label for="r2group">选择文献组</label>
+<select id="r2group" aria-controls="r2results r2notes">
+<option value="fresh">全部新文献</option>
+<option value="heldout">留出验证</option>
+<option value="development">开发集</option>
+<option value="zh">中文论文</option>
+<option value="en">英文论文</option>
+<option value="journal">eLife 论文</option>
+<option value="acl">CCL 与 SIGHAN</option>
+<option value="arxiv">arXiv 中文论文</option>
+<option value="punctuation">其中使用半角句点的一篇</option>
+<option value="cross">跨语言或正文换语种</option>
+<option value="manual">技术手册</option>
+<option value="textbook">教材</option>
+<option value="han">全部中文文献</option>
+<option value="latin">全部英文文献</option>
+<option value="simulated">另测 · 模拟中文重排</option>
+<option value="recheck">另测 · 复查原 8 对</option>
+<option value="regression">另测 · 旧版回归</option>
+</select></div>
+<table id="r2results"><caption>按文献组查看结果</caption>
+<thead><tr><th scope="col">版本</th><th scope="col">精确</th><th scope="col">偏差</th><th scope="col">暂缓</th><th scope="col">覆盖率</th></tr></thead><tbody></tbody></table>
+<p id="r2notes" aria-live="polite"></p>
+<noscript><p>6,628 条有参照的批注中，R1 命中 5,266 条，实验版 5,288 条，R2 命中 5,297 条。下载记录可查看各组。</p></noscript>
+<p class="caption">“Gamma 普通”只保留 Gamma 标为普通的位置，其余记作暂缓。它不代表真人逐条确认的结果。无参照、改写和刻意设置的对照项单列，不给它们判对错。各筛选项互有重叠。</p>
+<h3>同一批结果，两个不同的问题</h3>
+<p><b>有多少不用重新找？</b> 6,628 条有参照的高亮中，R2 正确自动放回 5,297 条，覆盖率从 79.45% 升到 79.92%。在冻结代码后才检验的 104 对文献中，R2 多命中 8 条，和原实验版持平。单看 17 对中文 arXiv 论文，三版页渡都命中 453 条，另有 224 条暂缓。</p>
+<p>有 1,161 条是 Gamma 默认放对、旧网页 R1 暂缓的。R2 找回其中 23 条。19 对中文论文合计新增 7 条，集中在同一篇。149 对英文论文合计新增 8 条，来自 6 篇。</p>
+<p><b>其余 1,138 条为什么还要看？</b> 其中 370 条被标记为小节不一致，159 条提示标题有变化，139 条涉及审稿与回复的区分。虽然 1,101 条的首选建议页码和文字都对得上，但有 133 条在那一页出现不止一次。建议不计入自动命中。</p>
+<p><b>写入的有多少能核对上？</b> 在有参照且 R2 实际写入的 5,299 条里，5,297 条一致，仍有 2 处偏差。这个比例不适用于另行写入、缺少原始参照的 998 条，也无法保证你自己的文献不会出错。</p>
+<h3>能不能把第一个建议都选上？</h3>
+<p>另在 42 对文档上试了一遍。脚本把校样里能直接选的首个位置都勾上，再核对下载的 PDF。多选的 780 条里，296 条位置精确，4 条偏差，426 条没有参照，54 条原文已改写。一条条点选并不能替你判断笔记是否仍然合适。这是额外的操作测试，不计入上表。</p>
+<h3>手册里那一个词，究竟搬对了吗？</h3>
+<p>旧手册第 24 页的小标题以 <i lang="en">Options</i> 开头，新版挪到了第 25 页。登记参照时，标题离书签落点 24.654 磅，超过了 24 磅的范围。核对目录、首句和两种 PDF 引擎读回的 7 个字母后，实验版、R2 和 Gamma 都搬对了。R1 暂缓。它仍留在原来 8 对手册的无参照栏。</p>
+<h3>两处偏差为什么还留着？</h3>
+<p>一篇评审意见在新版第 41 页和第 45 页出现了两次。页渡选中评审原文，Gamma 选中了作者回复里的引文。预先登记的是第 45 页，我们没有改分。另一处是手册里的逗号，两种 PDF 引擎判定的边界不同。两处都算偏差。</p>
+<p>在没有原始参照的条目中，另有 62 条英文批注可用更长的上下文复查。R2 写入 27 条，25 条与补充参照吻合。另 2 条页渡和 Gamma 都选了评审原文，参照选了作者回复里的引文。这组没有并入主表。</p>
+<p class="caption">以上是公开文档上的模拟批注。另测 24 对中文模拟重排及 8 对旧手册。旧版压力测试中有 368 条刻意要求谨慎的样例，R1 与 R2 均写入 112 条。默认仍需确认。重复引文、改写过的段落和相近章节尤其值得回看。</p>
+<p class="datafiles"><a href="placement.zip" download>下载第 06 节逐条记录与复算脚本</a><a href="compare.en.html#reader2" lang="en">Read in English</a></p>
+</div></section>
+
 <section id="sources">
 <header><span class="part" lang="en">附<small>Methods</small></span><div>
 <h2>怎样核对这些数字</h2>
 <p class="lead">先固定参照，再检查落点。页渡的阅读与导出都在浏览器本机运行。对照程序各自读取同一批输入，评分程序只在导出之后读取参考位置。</p></div></header>
 <div class="body methods">
-<p class="editionNote"><b>测的是哪个版本？</b> 第 01–04 节使用已冻结的实测版 <code>6d2b13a2…</code>。当前网页在此基础上增加了新手练习、双语界面和更多完整单位写法。第 05 节另列双语复测，源码可以分别重建两版。</p>
+<p class="editionNote"><b>测的是哪个版本？</b> 第 01–04 节是冻结实测版 <code>6d2b13a2…</code>，第 05 节保留原双语复测。第 06 节对照当前阅读器 R2、原线上版 R1 和实验版。各项结果分开统计。</p>
 <h3>位置与署名</h3>
 <p>主要样本共 11,576 条。5,109 条有可见印刷文字参照，44 条为合并断词参照，合计 5,153 条进入落点分母。另有 5,593 条目标不确定、830 条文字发生改动，不判对错。页渡在这两组分别写入 1,049 和 0 条，Gamma 写入 5,557 和 829 条。署名另从所有真实导出中读取。</p>
 <p>严格命中要求页码及非空白字符集合在 MuPDF 和 PDFium 中都与各自参照相等。近似匹配按 MuPDF 字符集合的 F1 不低于 0.90 单列。每条按原文稿和批注编号配对，不用写入总数当命中率。</p>

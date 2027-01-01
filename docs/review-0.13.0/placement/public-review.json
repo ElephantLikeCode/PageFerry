@@ -1,0 +1,36 @@
+{
+ "case": "case-0050",
+ "characters": 155,
+ "document": "jh36",
+ "new": {
+  "41": "public review",
+  "45": "reply quotation"
+ },
+ "old": {
+  "34": "public review"
+ },
+ "selected": {
+  "gamma": {
+   "page": 45,
+   "part": "reply quotation",
+   "unchanged": true
+  },
+  "lab": {
+   "page": 41,
+   "part": "public review",
+   "unchanged": true
+  },
+  "study2": {
+   "page": 41,
+   "part": "public review",
+   "unchanged": true
+  },
+  "web": {
+   "page": 41,
+   "part": "public review",
+   "unchanged": true
+  }
+ },
+ "source": 34,
+ "target": 45
+}

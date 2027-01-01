@@ -1,0 +1,65 @@
+{
+ "engine": "54830c51514a2466977ad4cd4c3a3cb8dcff12e5621f613825515a97d313e22e",
+ "rule": "Post-hoc interface stress test. All 19 Chinese papers and five English CCL/SIGHAN, five of each eLife set, three of each manual set, two textbooks. Smallest public source hashes within each set. Check the first available direct selection at each stop, with no actual reader review and no knowledge of individual outcomes while operating. Preserve unavailable items, stop on dialogs. Not counted as automatic.",
+ "selected": {
+  "articleA": [
+   "ac02",
+   "ac05",
+   "ac06",
+   "ac07",
+   "ac04",
+   "ac01",
+   "ac03"
+  ],
+  "journalA": [
+   "jg61",
+   "jg57",
+   "jg10",
+   "jg59",
+   "jg06"
+  ],
+  "journalB": [
+   "jh54",
+   "jh42",
+   "jh43",
+   "jh47",
+   "jh44"
+  ],
+  "manualA": [
+   "ma07",
+   "ma16",
+   "ma11"
+  ],
+  "manualB": [
+   "mb08",
+   "mb01",
+   "mb06"
+  ],
+  "publicA": [
+   "tx03",
+   "tx02"
+  ],
+  "publicB": [
+   "ar08",
+   "ar18",
+   "ar09",
+   "ar10",
+   "ar14",
+   "ar04",
+   "ar16",
+   "ar12",
+   "ar03",
+   "ar02",
+   "ar07",
+   "ar13",
+   "ar15",
+   "ar11",
+   "ar21",
+   "ar01"
+  ],
+  "tbook": [
+   "ar17"
+  ]
+ },
+ "time": "2027-01-01T19:11:27.674546+00:00"
+}

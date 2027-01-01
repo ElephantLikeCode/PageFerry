@@ -1,0 +1,10 @@
+{
+ "before_testing": "Old published web and unmodified experiment use opt-in automatic selection. Gamma guest default export. Identical PDF bytes, paired by annotation ID. Check both readers on outputs, exact vs wrong vs held separate from unknown. Preserve every failure and original ungraded record; expanded reference only based on original docs before scoring. No additional off-target or deleted, no loss of known hits, no unverified gains to merge, check matched decisions, adversarial and fresh validation. Keep uncertain classes for review by default.",
+ "candidate": "13f8645408638787aba079540e275f61356d9c8345044932973b19f9a15ea0b7",
+ "created": "2027-01-01T17:11:07.151487+00:00",
+ "deploy": "c5e77a3df105e5b4ff170b1ad3d43e3feee03d68",
+ "driver": "8c0936bfe9a44dc6a91c6a446cfe94156679f3bd25f383df085f65e0b5678671",
+ "gamma": "ghcr.io/tim4431/gamma@sha256:beba7a51bf6123b97825585687b5bd9a77fadf8212c39d46e61dabd2b1382b75",
+ "grade": "05bca4d76b5d10bfcac3686dfd7d48b04d03747eb2b1f85a3afdd57b6fa45eb7",
+ "website": "8f6ee6e81cbbe34af2b4ab688af55aaa8f62d05f6edc328f9dd6ead925872a3d"
+}

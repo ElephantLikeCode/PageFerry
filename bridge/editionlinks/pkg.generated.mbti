@@ -1,0 +1,17 @@
+// Generated file, DON'T EDIT IT
+package "ElephantLikeCode/page_ferry/bridge/editionlinks"
+
+// Values
+pub fn coincident_edge(FixedArray[Double], FixedArray[Double], FixedArray[Double], Int32, Int32, String) -> Bool
+
+pub fn pair_editions(FixedArray[Int32], FixedArray[Int32]) -> FixedArray[Int32]
+
+pub fn single_byline_mark(String, String) -> Bool
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

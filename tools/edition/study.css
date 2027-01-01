@@ -223,3 +223,27 @@ html[lang=en] .part small{letter-spacing:.012em}
  html[lang=en] .route a{font-size:.8rem}
  html[lang=en] .mast nav a:first-child{display:none}
 }
+
+/* The new comparison is independent of the historical calculator. */
+#reader2 .r2choose{margin:26px 0 12px}
+#reader2 .r2choose>label{display:inline}
+#r2results caption{margin:8px 0;text-align:left;color:var(--dim)}
+#r2results td{white-space:nowrap}
+#r2results th:first-child{text-align:left;line-height:1.4}
+#r2results .r2new>*{font-weight:700;color:var(--green)}
+#r2notes{margin:14px 0 8px}
+#reader2 .caption{overflow-wrap:anywhere}
+#reader2 a:focus-visible{outline-offset:3px}
+@media (max-width:840px) and (min-width:591px){
+ .route{display:grid;grid-template-columns:repeat(3,1fr)}
+ .route a:nth-child(n+4){border-top:1px solid var(--line)}
+}
+@media(max-width:440px){
+ #r2results th:first-child{max-width:78px}
+ #r2results thead th{font-size:.75rem}
+ #r2results tr>*{padding-inline:2px}
+ #r2results{font-size:.78rem}
+}
+@media print{
+ #r2results{break-inside:avoid}
+}
