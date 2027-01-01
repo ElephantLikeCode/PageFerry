@@ -1,0 +1,29 @@
+/* Distinguish source and quotation using their printed locations. */
+#leafWindow #reviewHome {
+ display:flex;max-width:100%;padding:6px 0;align-items:center;white-space:normal;text-align:left;
+ font:550 14px/1.5 var(--ui);color:#075654;text-decoration:underline;text-underline-offset:4px
+}
+#leafWindow #reviewHome:hover {text-decoration-thickness:2px}
+#leafWindow fieldset.reviewOptions {display:flex;align-items:flex-start;gap:4px;flex-direction:column}
+#leafWindow fieldset.reviewOptions>label {padding:6px 2px;white-space:normal;text-wrap:pretty;line-height:1.5}
+#leafWindow fieldset.reviewOptions .proofLinks {align-self:flex-end}
+#modal.reviewSheet {width:min(635px,calc(100% - 26px));max-height:90dvh}
+#modal.reviewSheet #modalContent {padding:18px 26px;min-height:0}
+#modal.reviewSheet input[type=checkbox]{width:17px;height:17px;flex-shrink:0;accent-color:#075653;margin:4px 0}
+.reviewSheet .reviewPrompt {font:400 15px/1.75 var(--ui);color:#26332f}
+#reviewAll {display:flex;align-items:center;gap:12px;padding:11px 0 9px;cursor:pointer;font-size:14px;color:#155b57}
+#reviewList .reviewLine {display:flex;align-items:flex-start;gap:12px;padding:13px 0 16px;
+  border-top:1px solid #c3c9c2;cursor:pointer;font:400 17px/1.55 Georgia,"Songti SC",serif;color:#172f31}
+#reviewList .reviewText {display:grid;min-width:0;overflow-wrap:anywhere;gap:5px}
+#reviewList .reviewOwner,.reviewMemo,#reviewWarning {font:400 13px/1.6 var(--ui);color:#555c57}
+#reviewList .reviewMemo {font-size:14px;color:#414942}
+#reviewList .reviewDestination {font:450 13px/1.6 var(--ui);color:#555c57;display:flex;gap:1px 18px;flex-wrap:wrap}
+#reviewList strong {color:#105a56;font-weight:600}
+#reviewWarning {margin-top:3px;padding-top:12px;border-top:1px solid #c3c9c2}
+@media(max-width:540px) {
+ #modal.reviewSheet #modalContent {padding:14px}
+ #reviewList .reviewLine {gap:9px;font-size:16px}
+ #reviewAll {gap:9px}
+ #leafWindow fieldset.reviewOptions {gap:0}
+ #leafWindow fieldset.reviewOptions>label {min-height:36px}
+}

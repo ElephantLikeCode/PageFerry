@@ -1,0 +1,56 @@
+<main id="home" class="quay">
+  <div class="quayGrid">
+    <section class="boarding" aria-labelledby="coverTitle">
+      <div class="tasks" role="group" aria-label="选择用途">
+        <button class="modeBtn" id="transferMode" aria-pressed="true">迁移批注</button>
+        <button class="modeBtn" id="readingMode" aria-pressed="false">单份摘录</button>
+      </div>
+      <h1 id="coverTitle">把批注带到新版 PDF</h1>
+      <p id="coverCopy">选两份 PDF，核对高亮和笔记，再保存新版副本。</p>
+      <div id="pickIntro" class="sr-only" aria-live="polite">旧版在前，也可直接拖入文件。</div>
+      @PICKER@
+      <p class="privacy"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg>文件只在本机处理，原件保持不变。</p>
+    </section>
+    <aside class="primer" aria-labelledby="primerTitle">
+      <div class="primerHero">@FERRY@</div>
+      <div class="primerText">
+        <p class="primerIndex"><span id="primerKind">新手练习</span><span id="primerDuration">3 步</span></p>
+        <h2 id="primerTitle">试着迁移第一条高亮</h2>
+        <p id="primerCopy">原文从 18 分钟改成了 12 分钟。附在高亮上的旧笔记，要不要一起改？</p>
+        <button type="button" class="soft" id="lessonButton"><span id="primerAction">跟着示例做一遍</span><svg aria-hidden="true" class="ic"><use href="#i-go"/></svg></button>
+      </div>
+    </aside>
+  </div>
+  <footer class="colophon" id="studyFoot">
+    <span class="editionMark" lang="en">PageFerry <span>0.13.0</span></span>
+    <nav aria-label="关于页渡">
+      <button id="moreInfo">支持范围</button>
+      <a id="studyIndex" href="proof/compare.html" target="_blank" rel="noopener noreferrer">实测报告 ↗</a>
+      <a href="https://github.com/ElephantLikeCode/PageFerry" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      <button id="licenseLink">第三方许可</button>
+    </nav>
+  </footer>
+  <noscript>请用启用了 JavaScript 的 Chrome 或 Edge 打开此页。</noscript>
+  <div hidden inert aria-hidden="true">@HOOKS@</div>
+</main>
+<dialog id="primer" aria-labelledby="lessonHeading">
+  <header class="lessonTop"><span id="lessonTitle">新手练习</span><span id="lessonCount"></span>
+    <button id="lessonExit" class="mini" aria-label="退出练习"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
+  </header>
+  <div class="lessonTrack" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="lessonBody">
+    <h2 id="lessonHeading" tabindex="-1"></h2>
+    <p id="lessonCaption"></p>
+    <div id="lessonExamples"></div>
+    <div id="lessonMemo"></div>
+    <p role="status" id="lessonState"></p>
+  </div>
+  <footer id="lessonActions"></footer>
+</dialog>
+<dialog id="notices" aria-labelledby="noticeTitle">
+  <div class="lessonTop"><h2 id="noticeTitle">第三方许可</h2>
+    <button class="mini" id="noticeExit" aria-label="关闭"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
+  </div>
+  <pre id="noticeText" tabindex="0"></pre>
+  <footer><button id="saveNotice" class="primary">下载文本文件</button></footer>
+</dialog>

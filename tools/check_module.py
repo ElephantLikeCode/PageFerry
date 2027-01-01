@@ -40,6 +40,13 @@ def check_consumer(work, target, version):
     lens = (target / "inspection/lens/README.md").read_text("utf-8")
     view, yellow = re.findall(r"^```moonbit\n(.+?)^```", lens, re.MULTILINE | re.DOTALL)
     samples.extend([view, yellow])
+    continuity_doc = (target / "inspection/continuity/README.md").read_text("utf-8")
+    example, = re.findall(r"^```moonbit\n(.+?)^```", continuity_doc, re.MULTILINE | re.DOTALL)
+    samples.append(example)
+    for name in ("bounds", "reviewcopy", "sections", "handover"):
+        guide = (target / "inspection" / name / "README.md").read_text("utf-8")
+        example, = re.findall(r"^```moonbit\n(.+?)^```", guide, re.MULTILINE | re.DOTALL)
+        samples.append(example)
     consumer = work / "consumer"
     consumer.mkdir()
     (work / "moon.work").write_text('members = ["library", "consumer"]\n', encoding="utf-8")
@@ -51,6 +58,11 @@ def check_consumer(work, target, version):
         '"ElephantLikeCode/page_ferry/plaintext", "ElephantLikeCode/page_ferry/inspection", '
         '"ElephantLikeCode/page_ferry/glyphs", "ElephantLikeCode/page_ferry/citation", '
         '"ElephantLikeCode/page_ferry/inspection/sheet", "ElephantLikeCode/page_ferry/inspection/lens", '
+        '"ElephantLikeCode/page_ferry/inspection/continuity", '
+        '"ElephantLikeCode/page_ferry/inspection/bounds", '
+        '"ElephantLikeCode/page_ferry/inspection/reviewcopy", '
+        '"ElephantLikeCode/page_ferry/inspection/sections", '
+        '"ElephantLikeCode/page_ferry/inspection/handover", '
         '"ElephantLikeCode/page_ferry/citation/measurement", '
         '"ElephantLikeCode/page_ferry/proofread/quotation", '
         '"ElephantLikeCode/page_ferry/proofread/chapters", '
@@ -146,7 +158,7 @@ def main():
     archive = ROOT / "_build" / "publish" / f"ElephantLikeCode-page_ferry-{version}.zip"
     moon(ROOT, "package")
     required = {"moon.mod", "README.mbt.md", "LICENSE"}
-    for package_dir in (".", "citation", "citation/measurement", "glyphs", "inspection", "inspection/sheet", "inspection/lens", "plaintext", "proofread", "proofread/quotation", "proofread/chapters", "proofread/anchors", "proofread/front", "cmd/walkthrough", "cmd/quote"):
+    for package_dir in (".", "citation", "citation/measurement", "glyphs", "inspection", "inspection/sheet", "inspection/lens", "inspection/continuity", "inspection/bounds", "inspection/reviewcopy", "inspection/sections", "inspection/handover", "plaintext", "proofread", "proofread/quotation", "proofread/chapters", "proofread/anchors", "proofread/front", "cmd/walkthrough", "cmd/quote"):
         base = ROOT / package_dir
         files = [base / "moon.pkg", base / "pkg.generated.mbti", *base.glob("*.mbt")]
         if package_dir != ".":

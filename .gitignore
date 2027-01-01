@@ -50,3 +50,15 @@ __pycache__/
 /artifacts/
 /test-results/
 /playwright-report/
+
+# Small synthetic pairs embedded by the citation reader
+!examples/harbour-new.pdf
+!examples/harbour-old.pdf
+!examples/reviewers-new.pdf
+!examples/reviewers-old.pdf
+!examples/river-new.pdf
+!examples/river-old.pdf
+!examples/en/harbour-new.pdf
+!examples/en/harbour-old.pdf
+!examples/en/reviewers-new.pdf
+!examples/en/reviewers-old.pdf

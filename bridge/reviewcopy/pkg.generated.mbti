@@ -1,0 +1,13 @@
+// Generated file, DON'T EDIT IT
+package "ElephantLikeCode/page_ferry/bridge/reviewcopy"
+
+// Values
+pub fn destination(Int32, Int32, Int32, String, String, String) -> Int32
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

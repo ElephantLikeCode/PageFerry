@@ -1,0 +1,9 @@
+import {
+  "ElephantLikeCode/page_ferry/inspection/sections" @scope,
+}
+
+pkgtype(kind: "foreign_library")
+
+options(
+  link: { "js": { "format": "esm" } },
+)

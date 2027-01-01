@@ -1,0 +1,17 @@
+// Generated file, DON'T EDIT IT
+package "ElephantLikeCode/page_ferry/inspection/sections"
+
+// Values
+pub fn local_owner(FixedArray[Int32], FixedArray[Int32], Int32, Int32) -> Int32
+
+pub fn same_gap(String, String) -> Bool
+
+pub fn section_owner(Bool, Int32, Int32) -> Int32
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

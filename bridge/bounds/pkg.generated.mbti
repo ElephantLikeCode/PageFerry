@@ -1,0 +1,17 @@
+// Generated file, DON'T EDIT IT
+package "ElephantLikeCode/page_ferry/bridge/bounds"
+
+// Values
+pub fn certificate(String, String, String, String, String, String) -> Int32
+
+pub fn edge(String, String, String, String, String, Bool) -> Int32
+
+pub fn slot(String, String, String, String, String) -> Int32
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

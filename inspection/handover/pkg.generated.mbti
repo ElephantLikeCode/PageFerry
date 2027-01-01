@@ -1,0 +1,31 @@
+// Generated file, DON'T EDIT IT
+package "ElephantLikeCode/page_ferry/inspection/handover"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn classify(Int32, String, String, String, Int32, String, String, Int32) -> Outcome
+
+// Errors
+
+// Types and methods
+type Ledger
+pub fn Ledger::append(Self, Int32, String, Outcome, Int32) -> Int32
+pub fn Ledger::count(Self, Int32, Outcome) -> Int32
+pub fn Ledger::new(Int32) -> Self
+pub fn Ledger::seal(Self, Int32) -> Bool
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Outcome {
+  Unresolved
+  LeftInSource
+  Verbatim
+  Amended
+  Inconsistent
+}
+
+// Type aliases
+
+// Traits

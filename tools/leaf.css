@@ -1,0 +1,140 @@
+#leafWindow {
+  --lf-text:#162d32;--lf-quiet:#475e60;--lf-sep:#c9d2cb;--lf-ink:#005c54;--lf-paper:#f8f7f2;
+  --lf-book:"Source Han Serif SC","Noto Serif CJK SC","Songti SC","STSong","SimSun",serif;
+  color:var(--lf-text);background:var(--lf-paper);color-scheme:light;
+  font:15px/1.6 var(--ui);position:fixed;margin:0;inset:0;border:none;
+  width:100%;height:100vh;height:100dvh;max-height:none;max-width:none;
+  padding:0 max(24px,4vw) 32px;overflow-y:auto;overscroll-behavior:contain;
+  border-radius:0;box-shadow:none;outline:0;
+}
+#leafWindow:not([open]){display:none}
+#leafWindow[open]{display:block}
+#leafWindow::backdrop{background:var(--lf-paper)}
+#leafWindow :is(h1,h2,h3,p,fieldset,legend){padding:0;margin:0;border:none;min-width:0}
+#leafWindow :is(h1,h2,h3,p,button,span,div){letter-spacing:normal}
+#leafWindow button,#leafWindow label{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  min-height:40px;color:var(--lf-ink);font:500 14px/1.4 var(--ui);border:0;
+  border-radius:0;padding:0 2px;white-space:nowrap;background:none;cursor:pointer
+}
+#leafWindow button:hover:not(:disabled),#leafWindow button[aria-pressed=true]{text-decoration:underline;text-underline-offset:.37em;text-decoration-thickness:1.6px}
+#leafWindow button:focus-visible,#leafWindow label:has(input:focus-visible){outline:2px solid var(--lf-ink);outline-offset:2px}
+#leafWindow .leafTop,#leafWindow .leafBoard{width:100%;max-width:1240px;margin-inline:auto}
+#leafWindow .leafTop{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:16px 0 15px;border-bottom:1px solid var(--lf-text)}
+#leafWindow .leafTop h1{display:flex;align-items:baseline;font:500 16px/1.4 var(--lf-book);color:var(--lf-text)}
+#leafWindow .leafWord{display:inline-flex;align-items:baseline;gap:7px;padding-right:22px;border-right:1px solid #adb9b2;margin-right:22px;font:600 23px/1.1 var(--lf-book)}
+#leafWindow .leafWord i{font:italic 22px Georgia,"Times New Roman",serif;letter-spacing:-.025em}
+#leafWindow .leafSub{font:400 13px var(--ui);color:var(--lf-quiet)}
+#leafWindow .leafTop nav{display:flex;align-items:center;gap:22px}
+#leafWindow .leafTop #leafOwn{color:var(--lf-quiet)}
+#leafWindow .leafBoard{display:grid;grid-template-columns:minmax(408px,1.24fr) minmax(392px,1fr);gap:clamp(38px,6vw,100px);align-items:start}
+#leafWindow .leafSheet{grid-column:1;grid-row:1;min-width:0;max-width:100%;width:min(100%,max(462px,calc((100dvh - 202px)*.770)));justify-self:center}
+#leafWindow .leafAside{grid-column:2;grid-row:1;min-width:0;padding-top:clamp(25px,5vh,60px)}
+#leafWindow .leafAside h2{font:600 clamp(26px,2.2vw,34px)/1.42 var(--lf-book);color:var(--lf-text);text-wrap:balance}
+#leafWindow .leafAside header p{font:400 15px/1.7 var(--ui);color:var(--lf-quiet);margin:8px 0 22px}
+#leafWindow .leafCase{padding:clamp(18px,3.4vh,38px) 0 clamp(14px,2.8vh,32px);border-top:1px solid var(--lf-sep)}
+#leafWindow .leafLine{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+#leafWindow .leafLine h3{font:600 18px/1.5 var(--lf-book);color:var(--lf-text);white-space:nowrap}
+#leafWindow .leafLine h3 i{font:italic 20px/1.4 Georgia,serif;color:var(--lf-ink);margin-right:6px}
+#leafWindow .leafLine > span{font:400 13px/1.6 var(--ui);color:var(--lf-quiet)}
+#leafWindow .leafQuote{font:400 clamp(19px,1.55vw,23px)/1.48 "Times New Roman",Times,serif;margin:8px 0 4px;text-wrap:pretty}
+#leafWindow .leafQuote s{color:#943521;text-decoration-thickness:1.5px}
+#leafWindow .leafQuote mark{color:inherit;padding:0;background:linear-gradient(transparent 10%,#ffe796 10% 92%,transparent 92%);box-decoration-break:clone;-webkit-box-decoration-break:clone}
+#leafWindow .leafMemo{font:400 17px/1.65 var(--lf-book);overflow-wrap:anywhere;white-space:pre-wrap;padding-left:0;margin:10px 0;color:var(--lf-ink)}
+#leafWindow .leafMemo q{quotes:"“" "”";margin-left:-.4em}
+#leafWindow .leafMemo span{display:inline-block;font:400 13px/1.5 var(--ui);margin-right:.9em;color:var(--lf-quiet)}
+#leafWindow .leafMemo:has(q:empty){display:none}
+#leafWindow .leafChange{font:400 14px/1.65 var(--ui);color:var(--lf-quiet);margin-top:6px;text-wrap:pretty}
+#leafWindow .leafChange b{font-weight:650;color:var(--lf-text)}
+#leafWindow fieldset{display:flex;flex-wrap:wrap;align-items:center;gap:2px 21px;margin-top:8px}
+#leafWindow label{color:var(--lf-text);padding-inline:0}
+#leafWindow label:hover{color:var(--lf-ink)}
+#leafWindow input[type=radio]{appearance:auto;cursor:pointer;width:16px;height:16px;flex:none;accent-color:var(--lf-ink);margin:0}
+#leafWindow input[type=radio]:checked+span{color:var(--lf-ink);font-weight:650}
+#leafWindow .leafHidden{position:absolute;clip-path:inset(50%);white-space:nowrap;width:1px;height:1px;overflow:hidden}
+#leafWindow .leafActions{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-top:18px;border-top:1px solid var(--lf-text)}
+#leafWindow #leafCount{font:400 14px/1.6 var(--ui);color:var(--lf-quiet);flex:1 1 164px;text-wrap:pretty}
+#leafWindow #leafDownload{color:white;background:var(--lf-ink);padding:0 18px;min-height:46px;font-weight:600}
+#leafWindow #leafDownload:disabled{background:none;color:#536262;border:1px solid #acbdb8;cursor:default;opacity:1}
+#leafWindow .leafStrip{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0 11px}
+#leafWindow .leafStrip>div{display:flex;gap:16px}
+#leafWindow .leafStrip button{color:var(--lf-quiet)}
+#leafWindow .leafStrip button[aria-pressed=true]{font-weight:600;color:var(--lf-ink)}
+#leafWindow #leafCaption,#leafWindow .leafTail,#leafWindow .leafCut::before{font:400 13px/1.55 var(--ui);color:var(--lf-quiet)}
+#leafWindow .leafTail{margin-top:11px;text-align:center}
+#leafWindow .leafFrame{position:relative;aspect-ratio:572/734;border:1px solid #c4cdc5;overflow:hidden;background:white}
+#leafWindow canvas{width:100%;height:auto;display:block;margin:0;padding:0}
+#leafWindow .leafFrame[aria-busy=true] canvas{opacity:.32}
+#leafWindow .leafCut{display:none}
+@media(max-height:810px) and (min-width:941px){
+  #leafWindow .leafTop{padding:8px 0}
+  #leafWindow .leafAside{padding-top:17px}
+  #leafWindow .leafAside header p{margin-bottom:13px}
+  #leafWindow .leafCase{padding:11px 0 10px}
+  #leafWindow .leafMemo{margin-block:4px}
+  #leafWindow .leafQuote,#leafWindow fieldset{margin-top:4px}
+  #leafWindow .leafActions{padding-top:12px}
+  #leafWindow .leafStrip{padding:4px 0 6px}
+}
+@media(max-width:940px){
+  #leafWindow{padding-inline:max(18px,4vw)}
+  #leafWindow .leafTop,#leafWindow .leafBoard{max-width:660px}
+  #leafWindow .leafBoard{display:flex;flex-direction:column;gap:26px}
+  #leafWindow .leafAside,#leafWindow .leafSheet{width:100%}
+  #leafWindow .leafAside{padding-top:22px}
+  #leafWindow .leafAside h2{font-size:26px}
+  #leafWindow .leafAside header p{margin:6px 0 15px}
+  #leafWindow .leafCase{padding:13px 0 10px}
+  #leafWindow .leafCut{display:flex;gap:8px;align-items:center;margin-top:8px;background:#fff;padding:7px}
+  #leafWindow .leafCut::before{content:"新稿局部";flex:none}
+  #leafWindow .leafCut canvas{width:calc(100% - 64px);max-width:246px;min-width:0;aspect-ratio:165/20}
+  #leafWindow #leafCut0{width:calc(86% - 60px);max-width:206px;aspect-ratio:138/20}
+  #leafWindow .leafMemo{margin-block:6px}
+  #leafWindow .leafSub{display:none}
+  #leafWindow .leafActions{gap:10px;padding-top:13px}
+  #leafWindow .leafStrip{border-top:1px solid var(--lf-sep)}
+  #leafWindow .leafQuote{font-size:21px}
+  #leafWindow fieldset{gap:0 17px}
+}
+@media(max-width:590px){
+  #leafWindow .leafTop{padding:6px 0;gap:5px}
+  #leafWindow .leafTop h1{font-size:14px}
+  #leafWindow .leafWord{font-size:19px;padding-right:10px;margin-right:10px}
+  #leafWindow .leafWord i{display:none}
+  #leafWindow .leafTop nav{gap:12px}
+  #leafWindow .leafTop button{font-size:13px}
+  #leafWindow .leafAside h2{font-size:23px}
+  #leafWindow .leafAside header p,#leafWindow .leafChange{font-size:14px}
+  #leafWindow .leafMemo{font-size:16px}
+  #leafWindow .leafQuote{font-size:19px;line-height:1.38}
+  #leafWindow fieldset{gap:0 14px}
+  #leafWindow label{font-size:14px;min-height:44px}
+  #leafWindow #leafDownload{padding:0 14px}
+  #leafWindow #leafCount{flex-basis:110px}
+}
+@media(max-width:360px){
+  #leafWindow{padding-inline:14px}
+  #leafWindow .leafTop nav{gap:8px}
+  #leafWindow .leafActions{display:block}
+  #leafWindow #leafDownload{width:100%;margin-top:8px}
+  #leafWindow label:has([name=leaf1]){padding:0 3px;min-height:40px}
+  #leafWindow fieldset:has([name=leaf1]){flex-direction:column;align-items:start}
+  #leafWindow .leafWord{padding-right:6px;margin-right:6px}
+  #leafWindow .leafAside{padding-top:14px}
+  #leafWindow fieldset{gap:0 13px}
+}
+@media(forced-colors:active){
+  #leafWindow .leafQuote mark{outline:1px solid Highlight}
+  #leafWindow #leafDownload{border:1px solid ButtonText}
+}
+#leafLaunch,#leafReopen{font:500 14px/1.6 var(--ui);color:var(--blue);display:inline-flex;align-items:center;padding:0;background:none}
+#leafLaunch:hover,#leafReopen:hover{text-decoration:underline;text-underline-offset:4px}
+#leafReopen{white-space:nowrap}
+@media(max-width:489px){#leafReopen{font-size:13px}}
+
+#leafWindow .leafCut[aria-busy=true] canvas{visibility:hidden}
+@media(min-width:941px) and (max-width:1059px){#leafWindow .leafBoard{gap:32px}}
+#leafWindow .leafFrame .leafSpacer{margin:0}
+@media(min-width:941px) and (min-height:812px){
+  #leafWindow .leafActions{padding-top:23px}
+}

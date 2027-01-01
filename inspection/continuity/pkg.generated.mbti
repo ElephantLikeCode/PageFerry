@@ -1,0 +1,35 @@
+// Generated file, DON'T EDIT IT
+package "ElephantLikeCode/page_ferry/inspection/continuity"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn contested(String, String, String, String, String, String) -> Bool
+
+pub fn continuity(String, String, String, String, String, String) -> Continuity
+
+pub fn passage(String, String, String, String, String, String) -> Passage
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub enum Continuity {
+  Inspect
+  Retained
+  SameLayoutText
+  NeedsDistinctAnchors
+}
+
+#derive(Eq, @debug.Debug)
+pub enum Passage {
+  Uncertain
+  Bounded
+  Extended
+}
+
+// Type aliases
+
+// Traits

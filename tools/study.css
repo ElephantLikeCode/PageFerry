@@ -1,0 +1,153 @@
+/* A marked passage and changes to its context are two different things. */
+:root{--study-paper:#fffefa;--study-ink:#142d38;--study-highlight:#ffea99;--study-muted:#586968;--study-tint:#eff3ef;--study-rules:#cdd4cd;--study-old:#993e2b;--study-new:#135b77}
+.studyFig .variant u,#focus .selectedText .excerpt u{
+  color:var(--study-ink);background:linear-gradient(to bottom,transparent 12%,var(--study-highlight) 12% 93%,transparent 93%);
+  text-decoration:none;box-decoration-break:clone;-webkit-box-decoration-break:clone;
+}
+.studyFig .variant del,#focus .selectedText .old .excerpt mark{
+  color:var(--study-old);background:none;text-decoration:line-through;text-decoration-thickness:1.6px;
+}
+.studyFig .variant ins,#focus .selectedText .new .excerpt mark{
+  color:var(--study-new);background:none;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.15em;
+}
+#focus .selectedText .excerpt mark{font-weight:500}
+#focus .selectedText .excerpt mark u{color:inherit}
+.studyFig .studyMarginal{display:grid;grid-template-columns:108px 1fr;align-items:baseline;border-top:1px solid var(--study-rules);padding:18px 0 20px}
+.studyMarginal span{font:500 14px/1.6 var(--ui)}
+.studyMarginal q{font:400 18px/1.65 var(--print);quotes:"“" "”";margin-left:-.5em}
+.studyFig .variant{padding-block:20px}
+.studyFig figcaption{color:var(--study-muted)}
+.studyFig .specimenEnd{gap:14px}
+.studyFig .specimenEnd button{white-space:nowrap}
+#focus .readerNotes .noteMain .noteName{display:flex;flex-wrap:wrap;gap:1px 4px;align-items:baseline}
+.noteOrigin{font:600 14px/1.55 var(--ui);color:var(--study-ink)}
+#focus .noteName .noteOrigin:has(+small){width:100%}
+.noteName .byline,.noteName bdi{font:400 13px/1.4 var(--ui);color:var(--study-muted)}
+.noteName bdi{overflow-wrap:anywhere;min-width:0}
+#focus .editionDesk{max-width:1130px;padding:clamp(22px,4vh,54px) clamp(28px,4vw,68px) 38px;--note-measure:144px}
+.readingOverline{display:flex;justify-content:space-between;gap:14px;align-items:center;color:var(--study-muted);font:500 13px/1.55 var(--ui);letter-spacing:.04em}
+.readingLayouts{display:flex;align-items:center;gap:16px}
+.readingLayouts button{font:500 14px/1.45 var(--ui);padding:5px 0;background:transparent;color:var(--study-muted);border:0;border-bottom:1px solid transparent}
+.readingLayouts button[aria-pressed=true]{color:var(--blue);border-color:currentColor}
+.readingLayouts button:hover{color:var(--study-ink)}
+#focus .editionDesk .readLabel{margin-block:10px 20px;gap:6px 18px}
+#focus .editionDesk .readLabel h2{font:600 clamp(23px,2.03vw,31px)/1.35 var(--print);letter-spacing:.01em}
+#focus .readingExercise .readLabel :is(.changedNumber,.changedCue){color:var(--study-old);letter-spacing:.01em;font-size:14px}
+#focus .editionDesk .papers:has(.excerpt){border-top:1px solid var(--study-ink);border-bottom:1px solid var(--study-rules)}
+#focus .editionDesk .paperTop{justify-content:space-between;gap:10px;flex-wrap:wrap}
+.positionKey{font:400 13px/1.55 var(--ui);color:var(--study-muted)}
+.positionKey:before{display:inline-block;content:"";width:1.2em;height:.66em;margin-right:.46em;background:var(--study-highlight)}
+#focus .editionDesk .excerpt{font:400 clamp(21px,1.83vw,27px)/1.54 var(--print);letter-spacing:0;overflow-wrap:anywhere}
+#focus .editionDesk .paper{min-width:0}
+#focus .editionDesk .sheetLink{padding-inline:0}
+#focus .editionDesk .explain{margin-top:12px;gap:4px 18px;line-height:1.7}
+#focus .editionDesk .explain p{font:400 14px/1.8 var(--ui);color:var(--study-muted)}
+#focus .editionDesk .exerciseGuide p{color:var(--study-ink);font-size:15px}
+#focus .editionDesk .readerNotes{display:flex;flex-direction:column;gap:13px;margin-top:17px;min-width:0}
+#focus .editionDesk .readerNotes > .note{order:-1;border-top:1px solid var(--study-rules);margin:0;padding:20px 0 7px}
+#focus .editionDesk .noteMain{grid-template-columns:var(--note-measure) minmax(0,1fr) auto;gap:8px 12px}
+#focus .editionDesk .noteMain p{font:400 19px/1.75 var(--print);margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+#focus .editionDesk .refine{margin:2px 0 0;gap:8px 12px;flex-wrap:wrap}
+.extentTitle{display:block;font:600 14px/1.5 var(--ui);color:var(--study-ink)}
+#focus .readingExercise .refine h3{width:var(--note-measure);margin:0}
+#focus .readingExercise .refine #seePlaces{font-size:13px;min-height:26px;line-height:1.5;padding:0}
+#focus .editionDesk .refine .pickAlt{min-height:39px;border:1px solid var(--study-rules);padding:6px 13px;font-size:14px;text-align:left}
+#focus .editionDesk .refine .pickAlt[aria-pressed=true]{border-color:var(--blue);color:var(--blue);background:#f3f8f4}
+@media(min-width:900px){
+ #focus .editionDesk[data-setting=margin]{max-width:1120px;display:grid;grid-template-columns:minmax(0,2.1fr) minmax(220px,1fr);column-gap:clamp(24px,2.6vw,46px)}
+ #focus .editionDesk[data-setting=margin] > *{grid-column:1/-1}
+ #focus .editionDesk[data-setting=margin] .papers{grid-column:1;display:flex;flex-direction:column;border-bottom-color:var(--study-ink)}
+ #focus .editionDesk[data-setting=margin] .papers .paper{border:none;margin:0;padding:14px 0 20px}
+ #focus .editionDesk[data-setting=margin] .papers .paper+.paper{border-top:1px solid var(--study-rules)}
+ #focus .editionDesk[data-setting=margin] .excerpt{font-size:clamp(20px,1.7vw,25px)}
+ #focus .editionDesk[data-setting=margin] .readerNotes{grid-column:2;grid-row:var(--margin-line,3);margin-top:0;border-top:1px solid var(--study-ink);align-self:stretch}
+ #focus .editionDesk[data-setting=margin] .readerNotes .note{border:0;padding:21px 0 16px}
+ #focus .editionDesk[data-setting=margin] .noteMain{grid-template-columns:minmax(0,1fr) auto;gap:13px}
+ #focus .editionDesk[data-setting=margin] .noteMain p,#focus .editionDesk[data-setting=margin] .noNote{grid-column:1/-1;grid-row:2}
+ #focus .editionDesk[data-setting=margin] .noteMain #editNote{grid-column:2;grid-row:1}
+ #focus .editionDesk[data-setting=margin] .refine{display:flex;align-items:flex-start;flex-direction:column;border-top:1px solid var(--study-rules);padding-top:14px}
+ #focus .editionDesk[data-setting=margin] .refine h3{display:flex;gap:10px;align-items:center;width:auto}
+ #focus .editionDesk[data-setting=margin] .alternates{flex-wrap:wrap;gap:7px;max-width:100%}
+ #focus .editionDesk[data-setting=margin] .refine .pickAlt{padding-inline:9px;max-width:100%}
+ #focus .editionDesk[data-setting=margin] .reply{display:block}
+}
+@media(max-width:1100px){
+ #focus .editionDesk{padding-inline:28px;--note-measure:119px}
+}
+@media(max-width:899px){
+ #focus .editionDesk{padding:18px 22px 28px}
+ #focus .editionDesk[data-setting=margin] .readerNotes{margin-top:12px;padding-left:18px}
+
+}
+@media(max-width:650px){
+ .studyFig .studyMarginal{grid-template-columns:72px 1fr;padding:12px 0}
+ .studyFig .studyMarginal q{font-size:16px}
+ .studyFig .variant{padding-block:12px}
+ .studyFig .specimenEnd{flex-wrap:wrap;gap:4px}
+ #focus .editionDesk{padding:11px 18px 18px}
+ #focus .editionDesk .readingOverline{font-size:12px}
+ .readingLayouts button{font-size:13px;padding:5px 1px}
+ #focus .editionDesk .readLabel{margin:4px 0 11px;gap:3px 10px}
+ #focus .editionDesk .readLabel h2{font-size:22px}
+ #focus .editionDesk .readLabel :is(.changedNumber,.changedCue){font-size:13px}
+ #focus .editionDesk .paperTop{min-height:31px}
+ #focus .editionDesk .papers .paper{padding:5px 0 11px;margin:0}
+ #focus .editionDesk .excerpt{font-size:19px;line-height:1.47}
+ #focus .editionDesk .explain{margin-top:8px;gap:0 14px}
+ #focus .editionDesk .explain p,#focus .editionDesk .exerciseGuide p{font-size:14px;line-height:1.6;flex-basis:100%}
+ #focus .editionDesk .readerNotes{margin-top:6px;gap:6px}
+ #focus .editionDesk .readerNotes .note{padding:11px 0 5px}
+ #focus .editionDesk .noteMain{grid-template-columns:minmax(0,1fr) auto;gap:5px}
+ #focus .editionDesk .noteMain #editNote{grid-column:2;grid-row:1}
+ #focus .editionDesk .noteMain .noteName{column-gap:5px}
+ #focus .editionDesk .noteOrigin:has(+small){width:auto;margin-right:7px}
+ #focus .editionDesk .noteMain p,#focus .editionDesk .noNote{grid-column:1/-1;grid-row:2;font-size:17px}
+ #focus .editionDesk .refine{display:flex;flex-wrap:wrap;gap:5px 10px}
+ #focus .readingExercise .refine h3{display:flex;align-items:center;gap:12px;width:auto}
+ #focus .readingExercise .alternates{width:100%;flex-wrap:wrap;gap:6px;order:1;flex:none}
+ #focus .readingExercise .refine .pickAlt{min-height:38px;padding-inline:9px}
+ #focus .readingExercise #findAnother{margin-left:auto}
+ #focus .editionDesk[data-setting=margin] .readerNotes{padding-left:14px;margin-left:8px}
+}
+@media(forced-colors:active){
+ #focus .selectedText .excerpt u{border-bottom:3px double}
+ .positionKey:before{border-bottom:3px double}
+}
+.readingLayouts .narrowName{display:none}
+.studyFig .variant blockquote,.editionDesk .excerpt{text-wrap:pretty}
+.studyFig .variant u,.readingExercise .excerpt u{white-space:normal}
+#focus .readingExercise .excerpt u:has(mark){white-space:normal}
+.studyFig .variant ins,.studyFig .variant del,#focus .readingExercise .excerpt mark{font-family:"Times New Roman",serif;font-variant-numeric:lining-nums;font-weight:500}
+#focus .readingExercise .excerpt{font-family:"Times New Roman",var(--print);line-height:1.55}
+#focus .readingExercise .paperTop{margin-bottom:4px}
+.studyFig .variant blockquote{font-family:"Times New Roman",var(--print);font-size:clamp(21px,1.7vw,24px)}
+#focus .readingExercise .pickAlt i{border-radius:50%}
+#focus .readingExercise .noteMain .noteName{align-self:start;padding-top:1px}
+#focus .readingExercise .noteOrigin{font-weight:600}
+#focus .readingExercise .sheetLink b{font-weight:600}
+#focus .readingExercise .noteName .byline{letter-spacing:.01em}
+@media(min-width:901px){
+ #focus .editionDesk[data-setting=margin] .papers{justify-content:start}
+ #focus .editionDesk[data-setting=margin] .paper{flex:1;justify-content:flex-start}
+}
+@media(max-width:899px){
+ .readingLayouts .wideName{display:none}
+ .readingLayouts .narrowName{display:inline}
+ #focus .editionDesk[data-setting=margin]{display:flex;flex-direction:column}
+ #focus .editionDesk[data-setting=margin]>.readingOverline{order:-3}
+ #focus .editionDesk[data-setting=margin]>.readLabel{order:-2}
+ #focus .editionDesk[data-setting=margin]>.readerNotes{order:-1;margin:0 0 14px;padding:0}
+ #focus .editionDesk[data-setting=margin] .readerNotes>.note{padding-top:12px}
+ #focus .editionDesk[data-setting=margin] .readerNotes>.note .noteMain p{font-size:18px}
+}
+@media(max-width:650px){
+ .studyFig .variant blockquote{font-size:19px;line-height:1.45}
+ .studyFig .studyMarginal{grid-template-columns:68px 1fr}
+ #focus .editionDesk .positionKey{font-size:12px}
+ #focus .readingExercise .paperTop{margin-bottom:0}
+ #focus .readingExercise .excerpt{line-height:1.43;font-size:19px}
+ #focus .readingExercise .refine .pickAlt{min-height:42px}
+ .home .cover #coverCopy{line-height:1.55}
+}
+
+#focus .editionDesk .readerNotes,.editionDesk .readerNotes > *{min-width:0}

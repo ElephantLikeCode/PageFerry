@@ -1,0 +1,35 @@
+// Generated file, DON'T EDIT IT
+package "ElephantLikeCode/page_ferry/inspection/bounds"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn citation(String, String, String, String, String) -> Citation
+
+pub fn edge_citation(String, String, String, String, String, Bool) -> (Int32, Int32)?
+
+pub fn enclosure(String, String, String, String, String, String) -> Enclosure
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub enum Citation {
+  NoLink
+  Ambiguous
+  Compare(Int32, Int32)
+}
+
+#derive(Eq, @debug.Debug)
+pub enum Enclosure {
+  Review
+  Unchanged
+  PunctuationSpacing
+  CheckContext
+}
+
+// Type aliases
+
+// Traits

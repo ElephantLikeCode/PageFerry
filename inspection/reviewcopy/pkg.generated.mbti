@@ -1,0 +1,22 @@
+// Generated file, DON'T EDIT IT
+package "ElephantLikeCode/page_ferry/inspection/reviewcopy"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn route(Int32, Int32, Int32, String, String, String) -> ReviewRoute
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub enum ReviewRoute {
+  Unclear
+  OfferOriginal(Int32)
+}
+
+// Type aliases
+
+// Traits

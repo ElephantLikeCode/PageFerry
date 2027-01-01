@@ -1,0 +1,74 @@
+/* Three guided decisions and the task index. Native dialogs handle focus and Escape. */
+#primer,#notices,#modal.howto,#modal.sampleContents{
+ color:var(--ink);background:var(--base);border:1px solid var(--darkrule);border-radius:2px;
+ margin:auto;width:min(646px,94vw);padding:0;max-height:min(92dvh,940px);
+ box-shadow:0 15px 60px #152a2b24;overscroll-behavior:contain}
+#primer[open],#notices[open]{display:flex;flex-direction:column}
+#primer::backdrop,#notices::backdrop,#modal::backdrop{background:rgb(22 39 43 / .32)}
+.lessonTop{display:flex;align-items:center;flex:none;gap:18px;padding:13px 26px;
+ color:var(--blue);font-weight:600}
+.lessonTop button.mini{margin-left:auto;width:36px;height:36px}
+#lessonCount{font:15px var(--mono);color:var(--muted)}
+.lessonTrack{display:flex;gap:5px;padding:0 29px;flex:none}
+.lessonTrack span{height:3px;background:var(--rule);flex:1}
+.lessonTrack .on{background:var(--blue)}
+.lessonBody{padding:26px 30px 24px;overflow-y:auto;overscroll-behavior:contain;min-height:0}
+#lessonHeading,#noticeTitle{font:700 28px/1.3 var(--print);margin:0;text-wrap:balance;color:var(--ink);letter-spacing:-.025em;outline:0}
+#lessonCaption{margin:10px 0 23px;line-height:1.65;font-size:16px;color:var(--muted);text-wrap:pretty}
+#lessonExamples{border-block:1px solid var(--darkrule)}
+.lessonLine{display:grid;align-items:baseline;grid-template-columns:4em 1fr;gap:0 10px;padding:17px 0}
+.lessonLine+.lessonLine{border-top:1px solid var(--rule)}
+.lessonLine>span,#lessonMemo>span{font:600 14px/1.4 var(--ui);color:var(--blue)}
+.lessonLine blockquote{font:20px/1.7 var(--print);margin:0;color:var(--ink);text-wrap:pretty;overflow-wrap:anywhere}
+.lessonLine mark{color:var(--ink);background:linear-gradient(transparent 17%,#ffe18b 17%,#ffe18b 96%,transparent 96%);box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.lessonLine ins{background:transparent;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.2em;font-weight:700;color:var(--red)}
+#lessonMemo{padding-top:21px}
+#lessonMemo p{margin:5px 0 0;font:18px/1.5 var(--print);color:var(--ink);overflow-wrap:anywhere}
+#lessonState:empty{display:none}
+#lessonState{font:14px/1.6 var(--ui);color:var(--muted);margin:15px 0 0}
+#primer footer,#notices footer{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:flex-end;
+ flex:none;border-top:1px solid var(--rule);padding:19px 29px}
+#lessonBack{margin-right:auto}
+#notices{width:min(888px,94vw)}
+#noticeTitle{font-size:23px}
+#noticeText{margin:0;white-space:pre-wrap;font:14px/1.55 var(--mono);overflow:auto;overflow-wrap:anywhere;padding:19px 26px;min-height:0;
+ border-top:1px solid var(--rule);background:var(--page);tab-size:4}
+#noticeText:focus-visible{outline-offset:-3px}
+#modal.sampleContents{width:min(700px,94vw)}
+#modal.sampleContents .shelfNote{margin:17px 0 7px;color:var(--muted);font-size:14px;line-height:1.55}
+#shelfNav{display:flex;align-items:center;flex-wrap:wrap;gap:0 22px;border-bottom:1px solid var(--darkrule)}
+#shelfNav button{padding:8px 0;border:0;border-bottom:2px solid transparent;color:var(--muted);font:500 15px/1.5 var(--ui);
+ min-height:44px;border-radius:0;background:none}
+#shelfNav button:hover{color:var(--blue)}
+#shelfNav button[aria-pressed=true]{border-bottom-color:var(--blue);color:var(--blue);font-weight:700}
+#otherSamples button{padding:17px 8px 17px 0;min-width:0;border-radius:0;gap:4px 16px}
+#otherSamples button:hover{background:var(--wash)}
+#otherSamples button::after{color:var(--blue)}
+#otherSamples strong{font:600 17px/1.45 var(--ui);color:var(--ink)}
+#otherSamples span{font-size:15px;line-height:1.55}
+#starterGuide p{font-size:15px;line-height:1.7}
+#starterGuide .downloadExamples{display:flex;gap:10px 26px;flex-wrap:wrap;margin-top:16px}
+@media(max-width:565px){
+ #primer,#notices{width:95vw;max-height:95dvh}
+ .lessonTop{padding:9px 15px}
+ .lessonTrack{padding:0 17px}
+ .lessonBody{padding:18px}
+ #lessonHeading{font-size:24px}
+ #lessonCaption{font-size:15px;margin-bottom:16px}
+ .lessonLine{display:block;padding:12px 0}
+ .lessonLine blockquote{font-size:18px;line-height:1.6;margin-top:4px}
+ #lessonMemo{padding-top:14px}
+ #lessonMemo p{font-size:17px}
+ #primer footer,#notices footer{padding:13px 16px;gap:9px}
+ #primer footer button{padding-inline:11px;--size:14px;--tap:42px}
+ #lessonActions #lessonBack{order:3;flex-basis:100%;min-height:35px;padding-block:3px}
+ #lessonActions button:not(.quiet){flex:1}
+ #noticeText{padding:12px 14px;font-size:13px}
+ #shelfNav{gap:0 15px}
+ #shelfNav button{font-size:14px}
+ #otherSamples button{padding-block:13px;gap:4px 8px}
+ #otherSamples span{font-size:14px}
+ #modal.howto #modalActions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px}
+ #modal.howto #modalActions button{padding:6px 9px;--size:14px;min-height:39px}
+}
+@media(max-height:510px){#primer[open],#notices[open]{display:block;overflow:auto}.lessonBody{overflow:visible}}

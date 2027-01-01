@@ -1,0 +1,12 @@
+#leafWindow #leafZoom{font-size:13px;text-decoration:underline;text-underline-offset:3px}
+#leafWindow .leafDetail{background:#fff;border:1px solid var(--lf-sep);padding:clamp(18px,4vw,40px) 24px}
+#leafWindow .leafDetail figure{margin:0;padding:0;min-width:0}
+#leafWindow .leafDetail figure+figure{margin-top:22px;padding-top:26px;border-top:1px solid var(--lf-sep)}
+#leafWindow .leafDetail figcaption{font:600 22px/1.35 "Times New Roman",serif;margin:0 0 16px 5px;letter-spacing:0}
+#leafWindow .leafDetail canvas{width:100%;height:auto}
+#leafWindow .leafDetail[aria-busy=true] canvas{opacity:.2}
+#leafWindow .leafFrame[hidden],#leafWindow .leafDetail[hidden]{display:none!important}
+#leafWindow .leafStrip{flex-wrap:wrap;gap:4px 12px}
+#leafWindow .leafStrip>div{margin-right:auto}
+@media(max-width:470px){#leafWindow #leafCaption{width:100%}#leafWindow .leafDetail{padding:20px 8px}}
+@media(forced-colors:active){#leafWindow .leafDetail figcaption{color:CanvasText}}

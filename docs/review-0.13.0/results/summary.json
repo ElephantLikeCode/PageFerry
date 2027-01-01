@@ -1,0 +1,509 @@
+{
+  "changes": {
+    "followup": {
+      "FN": 12,
+      "TN": 247,
+      "TP": 50
+    },
+    "main": {
+      "FN": 26,
+      "TN": 346,
+      "TP": 70
+    }
+  },
+  "chosen": {
+    "core": {
+      "all_extra": 118,
+      "in_role_cohort": 96,
+      "primary_target": {
+        "!!": 20,
+        "++": 90,
+        "==": 8
+      }
+    },
+    "transfer": {
+      "all_extra": 178,
+      "in_role_cohort": 143,
+      "primary_target": {
+        "!!": 31,
+        "++": 135,
+        "==": 12
+      }
+    }
+  },
+  "copies_after_review": {
+    "by_type": {
+      "measurements": {
+        "manual": 9,
+        "miss": 9,
+        "saved": 39
+      },
+      "percent": {
+        "manual": 15,
+        "miss": 8,
+        "saved": 29
+      },
+      "variables": {
+        "manual": 10,
+        "miss": 21,
+        "saved": 18
+      }
+    },
+    "checked_documents": 97,
+    "counts": {
+      "manual": 34,
+      "miss": 38,
+      "saved": 86
+    },
+    "exported_documents": 74,
+    "multiple_targets": 26,
+    "no_alert": {
+      "unresolved": 27,
+      "unselected": 2,
+      "window": 9
+    },
+    "other_manual": 1,
+    "screens": {
+      "1280": 49,
+      "390": 48
+    }
+  },
+  "navigation": {
+    "mupdf": {
+      "gamma": {
+        "heading": [
+          4759,
+          4759,
+          4759
+        ],
+        "jump": [
+          21215,
+          21215,
+          21215
+        ],
+        "label": [
+          126,
+          0,
+          0
+        ],
+        "paired": 107,
+        "unresolved": [
+          0,
+          0,
+          0
+        ],
+        "uri": [
+          15251,
+          15251,
+          15251
+        ]
+      },
+      "maforn": {
+        "heading": [
+          4759,
+          4885,
+          4758
+        ],
+        "jump": [
+          21215,
+          0,
+          0
+        ],
+        "label": [
+          126,
+          0,
+          0
+        ],
+        "paired": 107,
+        "unresolved": [
+          0,
+          0,
+          0
+        ],
+        "uri": [
+          15251,
+          15251,
+          15251
+        ]
+      },
+      "reader": {
+        "heading": [
+          4759,
+          4759,
+          4759
+        ],
+        "jump": [
+          21215,
+          21215,
+          21215
+        ],
+        "label": [
+          126,
+          126,
+          126
+        ],
+        "paired": 107,
+        "unresolved": [
+          0,
+          0,
+          0
+        ],
+        "uri": [
+          15251,
+          15251,
+          15251
+        ]
+      }
+    },
+    "pdfium": {
+      "gamma": {
+        "heading": [
+          4557,
+          4759,
+          4557
+        ],
+        "jump": [
+          21215,
+          21215,
+          21215
+        ],
+        "label": [
+          328,
+          0,
+          0
+        ],
+        "paired": 107,
+        "unresolved": [
+          0,
+          0,
+          0
+        ],
+        "uri": [
+          15251,
+          15251,
+          15251
+        ]
+      },
+      "maforn": {
+        "heading": [
+          4557,
+          4885,
+          4557
+        ],
+        "jump": [
+          21215,
+          0,
+          0
+        ],
+        "label": [
+          328,
+          0,
+          0
+        ],
+        "paired": 107,
+        "unresolved": [
+          0,
+          0,
+          0
+        ],
+        "uri": [
+          15251,
+          15251,
+          15251
+        ]
+      },
+      "reader": {
+        "heading": [
+          4557,
+          4557,
+          4557
+        ],
+        "jump": [
+          21215,
+          21215,
+          21215
+        ],
+        "label": [
+          328,
+          328,
+          328
+        ],
+        "paired": 107,
+        "unresolved": [
+          0,
+          0,
+          0
+        ],
+        "uri": [
+          15251,
+          15251,
+          15251
+        ]
+      }
+    }
+  },
+  "paired_improvement": {
+    "auto_over_public": {
+      "equal": 186,
+      "less": 0,
+      "more": 30,
+      "pairs": 216,
+      "pp": 0.602,
+      "resampled_pp": [
+        0.406,
+        0.817
+      ]
+    },
+    "fresh_auto_over_public": {
+      "equal": 59,
+      "less": 0,
+      "more": 13,
+      "pairs": 72,
+      "pp": 0.758,
+      "resampled_pp": [
+        0.406,
+        1.173
+      ]
+    },
+    "transfer_panel_over_prototype": {
+      "equal": 94,
+      "less": 0,
+      "more": 15,
+      "pairs": 109,
+      "pp": 8.257,
+      "resampled_pp": [
+        4.405,
+        12.565
+      ]
+    }
+  },
+  "quote_comparison": {
+    "and_warned_pf": 120,
+    "changed": {
+      "gamma": [
+        158,
+        158,
+        0,
+        0,
+        0
+      ],
+      "maforn": [
+        158,
+        15,
+        135,
+        8,
+        0
+      ],
+      "margin": [
+        158,
+        119,
+        0,
+        39,
+        0
+      ],
+      "reader": [
+        158,
+        0,
+        0,
+        158,
+        0
+      ]
+    },
+    "changed_exact_plain_original_note_gamma": 158,
+    "downloaded": 97,
+    "same": {
+      "gamma": [
+        187,
+        187,
+        0,
+        0,
+        0
+      ],
+      "maforn": [
+        187,
+        15,
+        160,
+        12,
+        0
+      ],
+      "margin": [
+        187,
+        175,
+        0,
+        12,
+        0
+      ],
+      "reader": [
+        187,
+        149,
+        0,
+        38,
+        0
+      ]
+    },
+    "ui_widths": {
+      "1280": 266,
+      "390": 132
+    }
+  },
+  "roles": {
+    "exploratory": {
+      "assisted": {
+        "omit": 12,
+        "review": 153
+      },
+      "final": {
+        "omit": 108,
+        "review": 57
+      },
+      "gamma": {
+        "other": 2,
+        "reply": 40,
+        "review": 123
+      },
+      "maforn": {
+        "omit": 13,
+        "other": 53,
+        "reply": 2,
+        "review": 97
+      },
+      "margin": {
+        "omit": 119,
+        "reply": 27,
+        "review": 19
+      },
+      "prior": {
+        "omit": 41,
+        "review": 124
+      }
+    },
+    "transfer": {
+      "assisted": {
+        "omit": 18,
+        "review": 200
+      },
+      "final": {
+        "omit": 161,
+        "review": 57
+      },
+      "gamma": {
+        "other": 3,
+        "reply": 62,
+        "review": 153
+      },
+      "prior": {
+        "omit": 36,
+        "review": 182
+      }
+    }
+  },
+  "scores_total_exact_deviations_held_dash": {
+    "acl": {
+      "final": [
+        4141,
+        4015,
+        0,
+        126,
+        0
+      ],
+      "gamma": [
+        4141,
+        3836,
+        305,
+        0,
+        299
+      ],
+      "prior": [
+        4141,
+        4015,
+        0,
+        126,
+        0
+      ]
+    },
+    "fresh": {
+      "current": [
+        1715,
+        1421,
+        1,
+        293,
+        0
+      ],
+      "final": [
+        1715,
+        1434,
+        1,
+        280,
+        0
+      ],
+      "gamma": [
+        1715,
+        1689,
+        26,
+        0,
+        7
+      ],
+      "maforn": [
+        1715,
+        626,
+        1019,
+        70,
+        0
+      ],
+      "margin": [
+        1715,
+        1513,
+        0,
+        202,
+        0
+      ]
+    },
+    "primary": {
+      "current": [
+        5153,
+        4302,
+        2,
+        849,
+        0
+      ],
+      "final": [
+        5153,
+        4333,
+        2,
+        818,
+        0
+      ],
+      "gamma": [
+        5153,
+        5077,
+        76,
+        0,
+        21
+      ],
+      "maforn": [
+        5153,
+        1893,
+        3023,
+        237,
+        0
+      ],
+      "margin": [
+        5153,
+        4537,
+        1,
+        615,
+        0
+      ]
+    }
+  },
+  "team": {
+    "gamma": {
+      "G": 6
+    },
+    "reader": {
+      "1": 2,
+      "2": 2,
+      "3": 2
+    }
+  }
+}

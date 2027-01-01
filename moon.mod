@@ -1,6 +1,6 @@
 name = "ElephantLikeCode/page_ferry"
 
-version = "0.12.5"
+version = "0.13.0"
 
 readme = "README.mbt.md"
 
@@ -10,6 +10,6 @@ license = "Apache-2.0"
 
 keywords = [ "annotation", "alignment", "citation", "pdf", "diff" ]
 
-description = "Locate annotations in revised text, inspect changed quotations and verify page geometry."
+description = "Locate annotations across PDF revisions, check cited quantities and verify exported notes."
 
 preferred_target = "js"

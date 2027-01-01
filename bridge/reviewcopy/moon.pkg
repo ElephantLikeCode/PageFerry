@@ -1,0 +1,9 @@
+import {
+  "ElephantLikeCode/page_ferry/inspection/reviewcopy" @copy,
+}
+
+pkgtype(kind: "foreign_library")
+
+options(
+  link: { "js": { "format": "esm" } },
+)

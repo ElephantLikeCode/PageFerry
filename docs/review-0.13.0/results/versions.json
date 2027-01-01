@@ -1,0 +1,83 @@
+{
+  "elife": "c5aa1efd961dbcae6131caf9ab189ad664d12ef6",
+  "engines": {
+    "moon": "0.1.20261218",
+    "node": "22.11.0",
+    "pdfium": "156.0.8076.0",
+    "playwright": "1.62.1",
+    "pymupdf": "1.26.5"
+  },
+  "gamma": {
+    "image": "ghcr.io/tim4431/gamma@sha256:beba7a51bf6123b97825585687b5bd9a77fadf8212c39d46e61dabd2b1382b75",
+    "revision": "2d41018eb4fb3aa275fe372d7fd947e62fc88926",
+    "version": "0.5.7",
+    "workflow": "guest, import annotations, replace PDF attachment, export with no position edits"
+  },
+  "historical_marks": "b4d9f2c18f0e6ac9d0486bef9307ea766fb767dc140df97be1a145ec6dfe968c",
+  "maforn": {
+    "levenshtein": "0.27.1",
+    "sha_main": "5857cf475eda0aa0c4673944cf9e33d568b976c7f24b03bf3e026541439544d5"
+  },
+  "margin": {
+    "component": "analysis.ts",
+    "node": "24.22.1",
+    "revision": "10a54e4f15f606e1dcea5f9de899982043b67ceb",
+    "version": "0.10.0"
+  },
+  "pageferry": {
+    "core": "ee534028ae8df281f5f4ade91e86b683b99a7dac8b6558b32696816705d91232",
+    "current": "be125e0206426c332495db9cd42c96b4cfbf46ee5c2a8bb5d639a5c7d037d6da",
+    "delivered": "6d2b13a23ccd2fb48288f0570f23fe2ad3e9fd1e0828635f921e6b0d4aa098e7",
+    "experiment": "b258cfed5c3657cce46a9569b7db15ada076c999d9e1075f1f4c12c5e18e992e",
+    "first_panel": "85976cee2c9eef709140888353e1cd6582b05990e09fc46660998046a30770e0",
+    "role": "7c0ebddc683354d70a1d726572cd77f87540f8087184c1f73156dd599260f9cc",
+    "source_zip": "7e476b277faf11efd2a1320635f47a53e1a292bd3c46ef554fd2799bb0587556"
+  },
+  "registrations": {
+    "algorithm": {
+      "sha256": "c715be5b46a73ce0d64ccb459049e703eb0173cdcbd77d21d175bad90b6d4f3a",
+      "time": "2027-01-01T07:17:21.326553+00:00"
+    },
+    "alternative": {
+      "sha256": "a76b75dd68bef0f5e1e59e7905b1c2eaccebb4f32e202865ef8703986d97539f",
+      "time": "2027-01-01T07:39:41.874547+00:00"
+    },
+    "matched": {
+      "sha256": "f7f7b0886a480eab3da10d393ae2ca8933ac516445a47319f4a3a874bff2cdcc",
+      "time": ""
+    },
+    "role": {
+      "sha256": "60439b6eb37d44057a4c80f21665957b3210ffb883c5acfd07e61f544daad2fa",
+      "time": "2027-01-01T08:11:24.468183+00:00"
+    },
+    "sample": {
+      "sha256": "694de09fa25f6c0445e506d4c4aec15fdb9f8541752c1453b1f92291cabd1f2b",
+      "time": ""
+    }
+  },
+  "scripts": {
+    "attach_columns.py": "4a671931c5a47b6366a515140fb83e9a5b26d3d1584cc027bc8637a5e81bb9d8",
+    "audit_read.py": "22d3959739fdc3a53293aa0a790cdfd29db462fa0baa4b6fac3dd26e03abaf0f",
+    "check_ship.py": "97a6d751e0f25f0e7f0feeb3eed2da2c2eca2ce89e6f1228c2dc586c133ded69",
+    "citationscore.py": "cfea044a7bcf5b0a99fd9cf48d73b2b376cb2d60a31358a503d4283261a6f7cf",
+    "collect_roles.py": "b91bbf3f48e6885cecfe4c18935c6dee4d142a032498002744542ac285c3f46e",
+    "consistency.py": "f387a027228068ec17a28f78e4e994abf992072b262268f3834482f777e19185",
+    "final_real.mjs": "c677842e0714db9d843ab639f88f851d48b8d004ccc95ae788ca4c442d65d4f6",
+    "links_check.py": "43a4db3b5b85bf85adfa78549159efe4857aaf7e8a9b31cecd84fee6a97d530f",
+    "make_numbers.py": "c8878391c48a7ed54fd2369b2e8db8957063217645b46fe98ec42b0614be1322",
+    "note_primary_links.py": "3b295c1273ecc239a63c30726a6b752ad4a3d4d6797fe9ef2f8564e907f2c413",
+    "number_results.py": "e56c69aa25bf3d06bf2c9d148807e5d508e41079502bc52b75d859eff7d376b6",
+    "rate.py": "fe7823e1c4cd03c44adb812fa2e5c7e0cdca18e85ba36923bb3267d1511ad09c",
+    "rateMargin.py": "b597f513aaf6035b0226974d0ebfd0d90f0684e7d1eadced1525fb58bb22a4fa",
+    "rateRetry.py": "e56eeb8c352260cc0bd247e59c448bfe7c629855162019b438b022285cc6a073",
+    "read_final_real.py": "b44866e9e7d925534bc8d4be481aa343538a3e60d226bf5a2d6d6c41f0c5861e",
+    "reader_e2e.mjs": "6fbd3b5850ba4a6fbd54c4e28d3f22caf6950d96f1493af72d6ae3b320b18061",
+    "role_cohort.py": "9196e3f5ea0dd166f17e031c0a2fee4222c977f960982ad84bfc1360b0c07e4a",
+    "role_extension.py": "9910f452b9be2e2d7c991647bea1e6ad51802640b77a9615add14a4a73b76be8",
+    "routeweb.mjs": "e521e540711882f81d5958e5a156739085d7d13eaed699d7f9facf7d5a9b14d3",
+    "score_more.py": "f3def61a256b171c4a0808b99e9f75a4400ac5e49221576f39d43d63f8749808",
+    "team_readback.py": "05ebaebc78e98961eeb1520c9a97ff0220c6b1c02c7727a61a7f230cd065aaf0",
+    "web.mjs": "69eec7251c2c99b2f08efe4983cb493d1af647b103c047b74e53d640e54e5542",
+    "web_numbers.mjs": "afe8f278ec16525d190004b3b5a2e59c505473125eb7102d6e1dbb2c07cd50da"
+  }
+}

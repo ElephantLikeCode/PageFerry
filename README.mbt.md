@@ -1,15 +1,38 @@
 # PageFerry
 
-Move PDF annotations between editions, with evidence for the reader.
-A passage can still be present while a nearby number, condition or
-negation has changed. PageFerry locates candidates and exposes the
-differences for review. The host supplies text and page geometry.
+Check which notes still fit a revised paper. PageFerry locates passages, compares the surrounding text and checks what actually reached the saved copy. The host supplies text and page geometry.
+
+[Try the English reader](https://pageferry.100elephants.top/en/) · [中文校样](https://pageferry.100elephants.top/) · [English study](https://pageferry.100elephants.top/proof/compare.en.html) · [Source and tests](https://github.com/ElephantLikeCode/PageFerry)
 
 ```sh
-moon add ElephantLikeCode/page_ferry@0.12.5
+moon add ElephantLikeCode/page_ferry@0.13.0
 ```
 
-**0.12.5** adds a selection comparison for a review queue. Import
+## New in 0.13.0
+
+The root package also exports `notes_markdown_en(source)`. It builds an English
+reading list from the same `SourceNotes` used by `notes_markdown(source)` for
+Chinese. Both keep notes, names, replies and passages in their original
+languages and escape Markdown markup supplied by the document.
+
+
+A reader highlighted *average waiting time* and wrote “cite 18 min”. The highlighted words did not change, but the new sentence says 12 min. The UI can now show the conflicting amounts before that note travels to the new copy. The same checks are available as pure MoonBit packages.
+
+| Package under `ElephantLikeCode/page_ferry/inspection` | What it does |
+| --- | --- |
+| [bounds](https://github.com/ElephantLikeCode/PageFerry/tree/main/inspection/bounds) | Connect a measurement in a note to its old and revised context. |
+| [reviewcopy](https://github.com/ElephantLikeCode/PageFerry/tree/main/inspection/reviewcopy) | Offer the original review when the author quotes it in a reply. |
+| [sections](https://github.com/ElephantLikeCode/PageFerry/tree/main/inspection/sections) | Detect conflicting numbered headings and check hyphen spacing. |
+| [handover](https://github.com/ElephantLikeCode/PageFerry/tree/main/inspection/handover) | Separate edited, verbatim, unresolved and omitted notes by PDF byline. |
+| [continuity](https://github.com/ElephantLikeCode/PageFerry/tree/main/inspection/continuity) | Test the text on either side of a proposed span. |
+
+For a minimal example, import `"ElephantLikeCode/page_ferry/inspection/bounds"`. The call `@bounds.citation("18min", "18min", "12min", "R", "R")` returns `Compare(0, 0)`. Each R means the quantity follows the highlighted phrase. Keep the original note unless the reader chooses to update it. Each package above has a runnable example.
+
+The library has no network or PDF parser dependency. The separate browser reader uses PDF.js and pdf-lib. A position match does not verify the interpretation of a note. Recheck important numbers, units and attributions before sharing a revision.
+
+### Selection comparison
+
+Import
 `"ElephantLikeCode/page_ferry/inspection/sheet"` in your `moon.pkg`.
 For example, `@sheet.selection_delta("inven-\ntory", "inventory")` returns
 `BreakSpelling`. A change from `18` to `81` returns `InspectText`.

@@ -1,0 +1,57 @@
+<header class="leafTop">
+  <h1 id="leafTitle"><span class="leafWord">页渡 <i>PageFerry</i></span><button type="button" id="proofName" aria-haspopup="dialog" aria-label="查看两份文件名"></button></h1>
+  <nav aria-label="核对方式">
+    <button type="button" data-proof-view="leaf" aria-pressed="true" title="在真实 PDF 上核对批注">校样</button>
+    <button type="button" data-proof-view="pair" aria-pressed="false" title="并排读新旧原句">并排</button>
+    <button type="button" data-proof-view="margin" aria-pressed="false" title="在原句旁读笔记">旁注</button>
+    <button type="button" id="leafOwn">换文件</button>
+  </nav>
+</header>
+<div class="leafBoard">
+  <aside class="leafAside" aria-labelledby="leafDeck">
+    <header>
+      <h2 id="leafDeck">哪些批注要带到新稿？</h2>
+      <p id="proofIntro">选中的批注会写入新稿副本。两份原文件都不改。</p>
+    </header>
+    <p id="proofNotice" hidden></p>
+    <nav class="proofRange" aria-label="浏览批注">
+      <button type="button" id="proofPrev" aria-label="上一组批注" title="上一组（←）">←</button>
+      <span id="proofRange" aria-live="polite" aria-atomic="true"></span>
+      <button type="button" id="proofNext" aria-label="下一组批注" title="下一组（→）">→</button>
+      <button type="button" id="proofPending">下一条待办</button>
+      <button type="button" id="proofUndo">撤销</button>
+    </nav>
+    <div id="proofRows"></div>
+    <footer class="leafActions">
+      <p id="leafCount" aria-live="polite" role="status"></p>
+      <button type="button" id="leafDownload" disabled>另存新稿 PDF</button>
+    </footer>
+    <nav class="proofTools" aria-label="更多操作">
+      <button type="button" id="proofAll" title="打开批注清单，搜索原文、笔记或署名">全部批注</button>
+      <button type="button" id="proofBatch" hidden></button>
+      <button type="button" id="proofAuto" hidden></button>
+      <button type="button" id="proofExport">导出与进度</button>
+    </nav>
+  </aside>
+  <section class="leafSheet" id="proofSheet" aria-label="实页预览">
+    <div class="leafStrip">
+      <div role="group" aria-label="预览页面">
+        <button type="button" id="leafBefore" aria-pressed="false">旧稿</button>
+        <button type="button" id="leafAfter" aria-pressed="true">新稿副本</button>
+      </div>
+      <button type="button" id="leafZoom" aria-pressed="false" aria-controls="leafDetails">放大标记</button>
+      <span id="leafCaption"></span>
+    </div>
+    <div class="leafFrame" aria-busy="true">
+      <canvas id="leafPage" role="img" aria-label="PDF 实页"></canvas>
+      <span id="proofBusy" role="status">正在读取原页…</span>
+    </div>
+    <section class="leafDetail" id="leafDetails" aria-label="放大查看" hidden></section>
+    <p class="leafTail" id="proofLegend"></p>
+    <nav class="proofPageTools" aria-label="页面工具">
+      <button type="button" id="proofExact" hidden>预览写入后的副本</button>
+      <button type="button" id="proofTail" hidden>查看跨页部分</button>
+      <button type="button" id="proofBack">返回选择批注 ↑</button>
+    </nav>
+  </section>
+</div>

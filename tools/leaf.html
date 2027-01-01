@@ -1,0 +1,55 @@
+<header class="leafTop">
+  <h1 id="leafTitle"><span class="leafWord">页渡 <i>PageFerry</i></span>潮位观测<span class="leafSub">　·　模拟论文</span></h1>
+  <nav aria-label="其他对读方式">
+    <button type="button" id="leafClose" title="切换到逐条对读，保留已作的选择">逐条对读</button>
+    <button type="button" id="leafOwn">用自己的 PDF</button>
+  </nav>
+</header>
+<div class="leafBoard">
+  <aside class="leafAside" aria-labelledby="leafDeck">
+    <header>
+      <h2 id="leafDeck">哪些批注要带到新稿？</h2>
+      <p>把旧稿的高亮和笔记复制到新稿。两份原文件都不改。</p>
+    </header>
+    <section class="leafCase" aria-labelledby="leafHead0">
+      <div class="leafLine"><h3 id="leafHead0"><i>1</i> 测量值变了</h3><span id="leafWho0"></span></div>
+      <div class="leafQuote" lang="en">At the inlet, the <mark>median error</mark> was <s>3.2</s>&nbsp;mm.</div>
+      <p class="leafMemo"><span id="leafOrigin0">旧稿笔记</span><q id="leafMemo0"></q></p>
+      <p class="leafChange">新稿改成 <b>5.2 mm</b>。标黄的是“误差中位数”，不含数字。</p>
+      <div class="leafCut" aria-hidden="true"><canvas id="leafCut0"></canvas></div>
+      <fieldset>
+        <legend class="leafHidden">第一条高亮和笔记</legend>
+        <label><input name="leaf0" type="radio" value="0"><span>带到新稿</span></label>
+        <label><input name="leaf0" type="radio" value="-1"><span>仅留旧稿</span></label>
+      </fieldset>
+    </section>
+    <section class="leafCase" aria-labelledby="leafHead1">
+      <div class="leafLine"><h3 id="leafHead1"><i>2</i> 差异不再显著</h3><span id="leafWho1"></span></div>
+      <div class="leafQuote" lang="en">The difference was <mark>significant after adjustment</mark>.</div>
+      <p class="leafMemo"><span id="leafOrigin1">旧稿笔记</span><q id="leafMemo1"></q></p>
+      <p class="leafChange">新稿多了 <b lang="en">not</b>，差异从“显著”变为“不显著”。</p>
+      <div class="leafCut" aria-hidden="true"><canvas id="leafCut1"></canvas></div>
+      <fieldset>
+        <legend class="leafHidden">第二条高亮的范围和笔记的去向</legend>
+        <label><input name="leaf1" type="radio" value="1"><span>连同 not 标黄</span></label>
+        <label><input name="leaf1" type="radio" value="0"><span>只标原短语</span></label>
+        <label><input name="leaf1" type="radio" value="-1"><span>仅留旧稿</span></label>
+      </fieldset>
+    </section>
+    <footer class="leafActions">
+      <p id="leafCount" aria-live="polite" role="status">选择后可预览新稿上的高亮。</p>
+      <button type="button" id="leafDownload" disabled>另存 PDF 副本</button>
+    </footer>
+  </aside>
+  <section class="leafSheet" aria-label="PDF 实页">
+    <div class="leafStrip">
+      <div role="group" aria-label="预览页面">
+        <button type="button" id="leafBefore" aria-pressed="false">旧稿</button>
+        <button type="button" id="leafAfter" aria-pressed="true">新稿副本</button>
+      </div>
+      <span id="leafCaption">新稿第 3 页</span>
+    </div>
+    <div class="leafFrame" aria-busy="true"><canvas id="leafPage" role="img" aria-label="新稿实页"></canvas></div>
+    <p class="leafTail">笔记附在高亮里，在 PDF 阅读器中点高亮即可查看。</p>
+  </section>
+</div>

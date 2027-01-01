@@ -28,7 +28,12 @@ try{
     await page.evaluate(()=>document.fonts.ready);
     await check("home");
     if(width===768)await page.goto(pathToFileURL(dist).href+"#harbour");
-    else await $("paperDemo").click();
+    else if((await $("paperDemo").innerText()).includes("潮汐簿"))await $("paperDemo").click();
+    else {
+      // The short study now occupies the cover. Use the catalogue to open the same five-note case.
+      await $("moreSamples").click();
+      await page.locator(".sampleContents button").filter({hasText:"潮汐簿"}).click();
+    }
     await $("work").waitFor({timeout:22000});
     await $("readingPairs").waitFor();
     await check("bank");

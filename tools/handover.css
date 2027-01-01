@@ -1,0 +1,49 @@
+/* Print bylines as part of the proof, not as badges. */
+#modal .handoverEntry {display:flex;gap:6px 18px;align-items:baseline;justify-content:space-between;flex-wrap:wrap;
+ margin:14px 0;padding:9px 0;border-block:1px solid #c6c9bf;font-size:14px;line-height:1.65}
+#modal .handoverEntry p{margin:0}
+#modal .handoverEntry button{font-size:14px;padding:7px 0;text-decoration:underline;text-underline-offset:4px;color:#075954}
+#modal.handoverView{width:min(630px,calc(100% - 24px));max-height:92dvh}
+#modal.handoverView #modalContent{min-height:0;padding:20px 28px 14px}
+#handoverSummary{font:600 18px/1.6 var(--lf-book,var(--ui));color:#142f32;margin:0 0 8px}
+#modal .handoverNote{font:400 13.5px/1.65 var(--ui);margin:4px 0 12px;color:#555c57;overflow-wrap:anywhere}
+#modal #handoverEdited{color:#823419}
+#modal .handoverPick{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;font:500 14px/1.5 var(--ui);margin:15px 0}
+#modal .handoverPick select{font:500 15px/1.5 var(--ui);padding:5px 10px;min-height:38px;border:1px solid #929d92;
+ max-width:100%;border-radius:0;background:#fff;color:#183537}
+.handoverLine{margin:0;border-top:1px solid #c6c9bf;padding:13px 0 14px}
+#modal .handoverLine h3{font:550 15px/1.65 var(--ui);display:flex;justify-content:space-between;gap:10px;margin:0;color:#123a3a}
+.handoverLine h3 bdi{white-space:pre-wrap;min-width:0;overflow-wrap:anywhere}
+.handoverLine h3 span{flex:none;font-size:14px;font-weight:500;color:#405955}
+.handoverLine h3 .changed,#modal .handoverFlag{color:#893c25}
+#modal .handoverLocation,#modal .handoverFlag{margin:4px 0;font:400 13px/1.65 var(--ui);color:#59635d}
+#modal .handoverFlag{color:#893c25}
+#modal .handoverQuote{display:grid;grid-template-columns:3.3em minmax(0,1fr);column-gap:10px;
+ font:400 16.5px/1.62 Georgia,"Songti SC","SimSun",serif;color:#152e31;margin:6px 0 0}
+.handoverQuote span{color:#49625d;font:400 13px/2 var(--ui)}
+.handoverQuote bdi{white-space:pre-wrap;overflow-wrap:anywhere}
+#modal .handoverToggle{border-top:1px solid #c6c9bf;padding-top:14px;display:flex;align-items:center;font:500 14px/1.5 var(--ui);gap:10px;cursor:pointer}
+.handoverToggle input{accent-color:#075653;height:17px;width:17px;margin:4px 0}
+#modal #handoverNav{display:flex;justify-content:space-between;align-items:center;gap:7px;padding-bottom:14px;
+ font-size:14px;color:#415450}
+#modal #handoverNav button{min-height:38px;padding:6px 0;color:#105954}
+@media(max-width:525px){
+ #modal.handoverView #modalContent{padding:13px 16px 12px}
+ #modal .handoverQuote{font-size:16px}
+ #modal .handoverPick{gap:10px}
+ #modal .handoverLine h3{font-size:14.5px}
+}
+
+.home .studyFig .variant blockquote{font:500 clamp(17px,1.62vw,22px)/1.7 "Songti SC","STSong","SimSun",serif;letter-spacing:.01em}
+.home .studyFig .variant del,.home .studyFig .variant ins{font:500 1.1em Georgia,serif;font-variant-numeric:tabular-nums}
+.home .studyFig #leadNotes{min-height:42px;white-space:nowrap;color:#075954;text-align:right}
+.home #folioExamples:not([hidden]){display:flex;gap:5px 12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.home #folioExamples button{font-size:14px;min-height:40px;white-space:nowrap}
+@media(max-width:850px){
+ .home .studyFig .variant blockquote{font-size:clamp(17px,4.65vw,21px)}
+ .home #folioExamples:not([hidden]){gap:2px 6px}
+ .home #folioExamples button{font-size:clamp(13px,3.6vw,15px)}
+ .home .studyFig .specimenEnd{gap:6px;flex-wrap:wrap}
+}
+@media(max-width:360px){.home #folioExamples span[aria-hidden]{display:none}}
+.home .studyFig .variant .timeAmount{white-space:nowrap}

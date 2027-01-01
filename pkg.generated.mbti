@@ -40,6 +40,8 @@ pub fn note_bounds(FixedArray[Double], Double, Double) -> Array[Double]
 
 pub fn notes_markdown(SourceNotes) -> String
 
+pub fn notes_markdown_en(SourceNotes) -> String
+
 pub fn ordered_surfaces(Array[String], Array[String]) -> Array[Int32]
 
 pub fn page_ownership(Array[Claim], Array[Bool]) -> Array[Review]

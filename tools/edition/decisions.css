@@ -1,0 +1,119 @@
+/* The same three actions as on the book jacket. Target the decision, not the paper. */
+#leafWindow .leafLine h3{white-space:normal;overflow-wrap:anywhere;line-height:1.35}
+#leafWindow .proofAuthor{max-width:34%;flex-shrink:0}
+#leafWindow .leafActions #leafDownload{border-radius:3px;min-height:44px;padding:10px 18px;font:var(--buttons)}
+#leafWindow #leafDownload:enabled{background:var(--blue);color:white;border:1px solid var(--blue)}
+#leafWindow #leafDownload:enabled:hover{background:#004942}
+#leafWindow .leafCase .sheetChoices{
+ display:flex;flex-flow:row wrap;gap:9px;align-items:stretch;justify-content:flex-start;
+ margin:16px 0 0;padding:0;min-width:0}
+#leafWindow .leafCase .sheetChoices>label,
+#leafWindow .leafCase .sheetChoices>.proofPick,
+#leafWindow .leafCase .sheetChoices>.citeRevise{
+ display:inline-flex;align-items:center;justify-content:center;text-align:center;min-width:0;
+ min-height:42px;padding:8px 13px;gap:7px;flex:1 0 auto;max-width:100%;margin:0;
+ border:1px solid var(--darkrule);border-radius:3px;line-height:1.35;
+ color:var(--ink);font-size:14px;font-family:var(--ui);font-weight:500;
+ text-decoration:none;white-space:normal;overflow-wrap:anywhere;cursor:pointer}
+#leafWindow .leafCase .sheetChoices>label:last-of-type{flex-grow:.45}
+#leafWindow .sheetChoices>label:has(input:checked){background:var(--wash);border-color:var(--blue);color:var(--blue)}
+#leafWindow .leafCase .sheetChoices>.citeRevise,
+#leafWindow .leafCase .sheetChoices>.proofPick{border-color:var(--blue);color:var(--blue);font-weight:650}
+#leafWindow .leafCase .sheetChoices>label:hover,
+#leafWindow .leafCase .sheetChoices>button:hover{background:var(--wash);color:var(--blue)}
+#leafWindow .sheetChoices .proofLinks{gap:8px 20px;flex-basis:100%;flex-wrap:wrap;justify-content:flex-start;margin:0}
+#leafWindow .sheetChoices .proofLinks button{min-height:33px;color:var(--blue);font:500 14px/1.4 var(--ui)}
+#leafWindow fieldset.sheetChoices.reviewOptions{display:grid;grid-template-columns:1fr 1fr}
+#leafWindow .sheetChoices.reviewOptions .proofLinks{justify-content:flex-end}
+#leafWindow .leafCase .citeShift{margin:13px 0 5px;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 7px}
+#leafWindow .leafCase .citeTip{margin-top:5px;color:var(--muted);font-size:14px}
+#leafWindow .leafCase .citeLine{font-size:17px;line-height:1.55}
+#leafWindow #proofRisks,#leafWindow #reviewHome{line-height:1.45;min-height:37px}
+#leafWindow .proofTools button,#leafWindow .proofRange button,#leafWindow .leafTop nav button{font-size:14px}
+#leafWindow #leafCount{margin-right:8px;line-height:1.6;font-variant-numeric:tabular-nums}
+#leafWindow .proofRange{min-height:44px}
+#leafWindow .leafQuote,#leafWindow .leafMemo,#leafWindow .leafCase .citeLine{overflow-wrap:anywhere;line-break:strict;word-break:normal}
+html[lang=en] #leafWindow .leafWord i{display:inline;color:var(--blue);font-style:normal;font-weight:bold}
+html[lang=en] #leafWindow .leafLine{flex-wrap:wrap;row-gap:1px}
+html[lang=en] #leafWindow .leafLine h3{font-size:19px}
+html[lang=en] #leafWindow .leafQuote,html[lang=en] #leafWindow .leafCase .citeLine{font-size:18px}
+html[lang=en] #leafWindow .leafMemo q{quotes:"“" "”" "‘" "’"}
+#primer::backdrop{background-color:rgb(29 54 54 / .42);backdrop-filter:blur(5px)}
+#lessonState{font-size:14px}
+#primer .lessonLine :is(b,ins){white-space:nowrap}
+#noticeText{white-space:pre-wrap}
+.quay .colophon nav #studyIndex{color:var(--muted);text-decoration:none;border:none}
+.quay .colophon nav #studyIndex:hover{text-decoration:underline}
+@media(max-width:760px){
+ .quay .colophon .editionMark{display:none}
+ #leafWindow .proofTools{gap:0 15px;flex-wrap:wrap}
+ #leafWindow .proofTools button,#leafWindow .proofRange button,#leafWindow .leafTop nav button{min-height:38px;font-size:13px}
+ #leafWindow .leafCase .sheetChoices{gap:7px;margin-top:13px}
+ #leafWindow .leafCase .sheetChoices>label,#leafWindow .leafCase .sheetChoices>.citeRevise,
+ #leafWindow .leafCase .sheetChoices>.proofPick{padding:8px 9px;gap:5px}
+ #leafWindow .leafCase .sheetChoices>.citeRevise{flex-basis:100%}
+ #leafWindow .leafCase .sheetChoices>label:last-of-type{flex-grow:1}
+ #leafWindow .leafCase .citeTip{font-size:13px}
+ #leafWindow .sheetChoices .proofLinks{gap:0 18px}
+ #leafWindow .leafCase .sheetChoices.reviewOptions{display:flex}
+ #leafWindow .leafCase .sheetChoices.reviewOptions>label{flex-basis:100%;justify-content:flex-start}
+ #leafWindow .leafCase .sheetChoices.reviewOptions>label:last-of-type{flex-basis:auto}
+ #leafWindow .leafCase .sheetChoices.reviewOptions .proofLinks{flex:1}
+ #noticeText{white-space:pre-line}
+}
+@media(max-width:420px){
+ #leafWindow .leafActions{flex-wrap:wrap;gap:10px}
+ #leafWindow .leafActions #leafDownload{flex:1 0 auto}
+ #leafWindow .leafActions #leafCount{margin:0}
+ #leafWindow .leafTop nav{gap:10px}
+ html[lang=en] #leafWindow .leafTop nav{gap:7px}
+ html[lang=en] #leafWindow #leafTitle{min-width:0}
+ html[lang=en] #leafWindow .proofRange{gap:7px}
+}
+@media(max-width:355px){
+ html[lang=en] #leafWindow .proofRange{flex-wrap:wrap}
+ html[lang=en] #leafWindow .leafTop{gap:5px}
+ html[lang=en] #leafWindow #proofName{font-size:12px}
+ #leafWindow .leafCase .sheetChoices>label{white-space:normal}
+}
+
+/* Prioritize the file name and tool labels over repeating the masthead. */
+@media(max-width:810px){
+ html[lang=en] #leafWindow .leafWord,
+ html[lang=en] #leafWindow .leafWord i{display:none}
+ html[lang=en] #leafWindow #leafTitle{font:500 14px/1.45 var(--ui);text-align:left;display:flex;justify-content:flex-start}
+ html[lang=en] #leafWindow #proofName{margin:0;padding-inline:0;max-width:100%;text-align:left}
+ html[lang=en] #leafWindow .proofRange{display:flex;flex-wrap:wrap;justify-content:space-between;gap:3px;font-size:13px}
+ html[lang=en] #leafWindow .proofRange button{min-width:28px;margin:0;padding-inline:2px;font-size:13px}
+ html[lang=en] #leafWindow #proofPending{margin-left:auto}
+ html[lang=en] #leafWindow #proofUndo{margin-left:6px}
+ html[lang=en] #leafWindow #proofRange{font:13px/1.4 var(--ui)}
+ html[lang=en] #leafWindow .proofRange #proofPrev,html[lang=en] #leafWindow .proofRange #proofNext{font-size:20px}
+}
+@media(max-width:545px){
+ html[lang=en] .working #overview>span{display:none}
+ html[lang=en] .working #openSide{font-size:0;gap:0}
+ html[lang=en] .working #openSide .ic{display:inline-block}
+ html[lang=en] .working #overview .ic{display:inline-block}
+ html[lang=en] .working .navi{gap:5px;padding-inline:10px;flex-wrap:wrap;min-height:50px;height:auto}
+ html[lang=en] .working #views{gap:5px;min-width:0}
+ html[lang=en] .working #views button{font-size:13px;padding-inline:1px;min-height:36px}
+ html[lang=en] .working #overview{min-width:25px;width:25px}
+ html[lang=en] .working .navi{grid-template-columns:auto auto auto minmax(0,1fr) auto;justify-content:space-between}
+ html[lang=en] .working .toptools #exportBtn{padding-inline:8px;min-width:0;white-space:nowrap}
+ html[lang=en] .working .logo b{font-size:18px}
+ html[lang=en] .working .navi .move{gap:3px}
+}
+@media(max-width:375px){
+ html[lang=en] .working .logo b{display:none}
+ html[lang=en] .working .navi{padding-inline:6px;gap:3px}
+ html[lang=en] .working .navi .move{gap:0}
+ html[lang=en] .working .navi .move button{width:24px}
+ html[lang=en] .working #views{gap:4px;justify-content:space-around}
+ html[lang=en] .working #views button{font-size:12px;padding-inline:0}
+ html[lang=en] #leafWindow .proofRange{gap:0}
+ html[lang=en] #leafWindow .leafTop nav button{font-size:12px}
+ html[lang=en] #leafWindow .proofRange #proofUndo{margin-left:4px}
+ html[lang=en] #leafWindow .proofRange button{font-size:12px}
+ html[lang=en] #leafWindow #proofRange{font-size:12px}
+}

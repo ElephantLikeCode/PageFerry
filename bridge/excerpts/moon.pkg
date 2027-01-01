@@ -1,0 +1,10 @@
+import {
+  "ElephantLikeCode/page_ferry" @core,
+  "moonbitlang/core/json",
+}
+
+pkgtype(kind: "foreign_library")
+
+options(
+  link: { "js": { "format": "esm" } },
+)
