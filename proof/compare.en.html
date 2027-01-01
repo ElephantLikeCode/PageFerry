@@ -232,6 +232,30 @@ html[lang=en] .part small{letter-spacing:.012em}
  html[lang=en] .route a{font-size:.8rem}
  html[lang=en] .mast nav a:first-child{display:none}
 }
+
+/* The new comparison is independent of the historical calculator. */
+#reader2 .r2choose{margin:26px 0 12px}
+#reader2 .r2choose>label{display:inline}
+#r2results caption{margin:8px 0;text-align:left;color:var(--dim)}
+#r2results td{white-space:nowrap}
+#r2results th:first-child{text-align:left;line-height:1.4}
+#r2results .r2new>*{font-weight:700;color:var(--green)}
+#r2notes{margin:14px 0 8px}
+#reader2 .caption{overflow-wrap:anywhere}
+#reader2 a:focus-visible{outline-offset:3px}
+@media (max-width:840px) and (min-width:591px){
+ .route{display:grid;grid-template-columns:repeat(3,1fr)}
+ .route a:nth-child(n+4){border-top:1px solid var(--line)}
+}
+@media(max-width:440px){
+ #r2results th:first-child{max-width:78px}
+ #r2results thead th{font-size:.75rem}
+ #r2results tr>*{padding-inline:2px}
+ #r2results{font-size:.78rem}
+}
+@media print{
+ #r2results{break-inside:avoid}
+}
 </style>
 </head>
 <body>
@@ -250,7 +274,7 @@ html[lang=en] .part small{letter-spacing:.012em}
 <div class="eyebrow"><span>FIELD NOTES</span><time datetime="2027-01-01">2027.01.01</time></div>
 <h1>Right passage.<br>Right <span>note?</span></h1>
 <p>The highlighted words survived a revision. The value beside them changed. Should the note still say what it used to?</p>
-<p class="summary">We tested four tools on the same documents. <a href="#placement">Gamma placed more marks correctly. </a>We also looked at cited values, repeated quotations and bylines.</p>
+<p class="summary"><a href="#reader2">New comparison on 207 document pairs</a> · The earlier four-tool study below also checks numbers, quotations and bylines.</p>
 </div>
 <figure class="excerpt">
 <figcaption><b>North Quay</b><span>Example · p. 1</span></figcaption>
@@ -264,7 +288,7 @@ html[lang=en] .part small{letter-spacing:.012em}
 </figure>
 </header>
 <nav class="route" aria-label="Contents">
-<a href="#numbers"><i>01</i>Values in notes</a><a href="#voices"><i>02</i>Review or reply</a><a href="#credits"><i>03</i>Bylines</a><a href="#placement"><i>04</i>Placement</a><a href="#languages"><i>05</i>Languages</a>
+<a href="#numbers"><i>01</i>Values in notes</a><a href="#voices"><i>02</i>Review or reply</a><a href="#credits"><i>03</i>Bylines</a><a href="#placement"><i>04</i>Placement</a><a href="#languages"><i>05</i>Languages</a><a href="#reader2"><i>06</i>Reader 2</a>
 </nav>
 <p class="notice">Real revisions of public papers, simulated annotations. The practice documents and bylines are fictional. No personal files or measurements of reader time were used.</p>
 <section id="numbers">
@@ -429,12 +453,60 @@ html[lang=en] .part small{letter-spacing:.012em}
 <p class="action"><a href="../en/index.html#guide">Try the three-step walkthrough →</a> Edit the note attached to a highlight in a separate copy. Neither input PDF changes.</p>
 <p class="datafiles"><a href="languages.zip" download>Language checks and recount script</a><a href="compare.html#languages" lang="zh-CN">中文报告</a></p>
 </div></section>
+<section id="reader2">
+<header><span class="part">06<small>Reader 2</small></span><div>
+<h2>Which highlights did we recover?</h2>
+<p class="lead">On 207 new document pairs, PageFerry placed <b>31 more highlights</b> exactly. It recovered 29 that previously needed review and trimmed extra punctuation on two others. It kept every earlier exact match. Gamma’s default export still placed more marks exactly overall.</p>
+</div></header>
+<div class="body methods">
+<p>We enabled automatic placement in all three readers and used Gamma’s default export. An exact match needs the same page and glyphs. Coverage includes all scorable marks in its denominator, even those held for review.</p>
+<div class="settings r2choose"><label for="r2group">Document group</label>
+<select id="r2group" aria-controls="r2results r2notes">
+<option value="fresh">All new documents</option>
+<option value="heldout">Held-out set</option>
+<option value="development">Development set</option>
+<option value="zh">Chinese papers</option>
+<option value="en">English papers</option>
+<option value="journal">eLife papers</option>
+<option value="acl">CCL and SIGHAN</option>
+<option value="arxiv">arXiv in Chinese</option>
+<option value="punctuation">ASCII stop resample</option>
+<option value="cross">Language shifts</option>
+<option value="manual">Technical manuals</option>
+<option value="textbook">Textbooks</option>
+<option value="han">All in Chinese</option>
+<option value="latin">All in English</option>
+<option value="simulated">Separate · simulated reflow</option>
+<option value="recheck">Separate · 8 prior pairs</option>
+<option value="regression">Separate · regression</option>
+</select></div>
+<table id="r2results"><caption>Results by document group</caption>
+<thead><tr><th scope="col">Reader</th><th scope="col">Exact</th><th scope="col">Off</th><th scope="col">Held</th><th scope="col">Coverage</th></tr></thead><tbody></tbody></table>
+<p id="r2notes" aria-live="polite"></p>
+<noscript><p>Of 6,628 scorable marks, R1 placed 5,266 exactly, the experiment 5,288 and R2 5,297. Download the records for a breakdown.</p></noscript>
+<p class="caption">“Gamma plain” keeps just the marks labelled plain by Gamma. All others count as held. No human reviewer was involved. Marks without a target, editorial changes and controls are outside the accuracy figures. Groups overlap.</p>
+<h3>How much searching did this save?</h3>
+<p>Of 6,628 scorable marks, R2 placed 5,297 exactly. Coverage rose from 79.45% to 79.92%. The 104 pairs held out until we froze the code yielded eight extra matches, tied with the original experiment. On 17 Chinese arXiv papers all three versions placed 453 exactly and held 224.</p>
+<p>Gamma placed 1,161 marks exactly that the previous reader (R1) held. R2 recovered 23 of those. All seven gains on the 19 Chinese papers came from a single paper. The eight gains on the 149 English papers came from six papers.</p>
+<p><b>Why keep 1,138 for review?</b> Different section contexts account for 370 holds, changed headings for 159 and review versus reply checks for 139. The first suggestion matched the reference page and text on 1,101, but 133 of those strings occurred more than once on the page. Suggestions stay in the held column.</p>
+<p>Of the 5,299 scorable marks that R2 actually wrote, 5,297 matched and two differed. Another 998 placements had no original reference. These figures cannot tell you how often those were correct or how well your own files will fare.</p>
+<h3>What if I accept every first suggestion?</h3>
+<p>In a separate trial on 42 pairs, a script selected each directly available first location in the proof and downloaded the result. Of 780 added marks, 296 matched exactly, four were off, 426 lacked a reference and 54 concerned altered text. This test involved no human judgment and adds no hits to the table.</p>
+<h3>Did that one word make it across?</h3>
+<p>The heading starting with <i>Options</i> moved from page 24 to page 25 in the Fortran manual. It sat 24.654 points from a bookmark, just outside the 24-point reference window. Checking the contents, first sentence and all seven letters in two PDF engines confirmed the experiment, R2 and Gamma found it. R1 held it. We kept it unscored in the eight-pair recheck.</p>
+<h3>Why keep two deviations?</h3>
+<p>The same review passage appears on pages 41 and 45. PageFerry chose the original review on page 41. Gamma chose the quotation in the authors’ reply on page 45. We retained page 45 as registered. In a manual the two PDF engines disagreed at a comma. Both cases count as deviations.</p>
+<p>We checked a further 62 unscored English marks using wider context. Of the 27 R2 wrote, 25 agreed with this additional reference. On two, both PageFerry and Gamma chose the original review. The reference pointed to the quotation in the reply. We kept this check outside the main table.</p>
+<p class="caption">All marks are simulated on public documents. We report 24 simulated Chinese reflows and eight earlier manual pairs separately. On 368 earlier stress controls intended for review, both R1 and R2 wrote 112. Automatic placement is off by default. Check repeated passages, edited text and similar chapter headings carefully.</p>
+<p class="datafiles"><a href="placement.zip" download>Section 06 records and recount script</a><a href="compare.html#reader2" lang="zh-CN">中文报告</a></p>
+</div></section>
+
 <section id="sources">
 <header><span class="part" lang="en">A<small>Methods</small></span><div>
 <h2>Check the numbers</h2>
 <p class="lead">We fixed the references before scoring. PageFerry read and saved PDFs locally in the browser. Each tool received the same files. Scoring used reference locations only after the run.</p></div></header>
 <div class="body methods">
-<p class="editionNote"><b>What was tested?</b> Sections 01–04 use the frozen measurement build <code>6d2b13a2…</code>. The reader linked here adds an introduction, language options and extra unit spellings. Section 05 reports the separate bilingual checks. The downloadable source rebuilds both versions.</p>
+<p class="editionNote"><b>Which build?</b> Sections 01–04 use the frozen measurement build <code>6d2b13a2…</code>. Section 05 records the original bilingual checks. Section 06 covers the current reader R2, the preceding web reader R1 and the experiment. Each comparison has its own denominator.</p>
 <h3>Positions and bylines</h3>
 <p>Of 11,576 marks, 5,109 had printed-text targets and 44 had joined-word targets, for 5,153 scored cases. We did not assign correctness to 5,593 uncertain and 830 edited-text cases. PageFerry wrote 1,049 and zero respectively. Gamma wrote 5,557 and 829. We checked bylines on all saved marks.</p>
 <p>Strict matches require the correct page and identical non-space glyph sets in both MuPDF and PDFium, each against its own reference. Near matches have MuPDF glyph F1 of at least 0.90. Marks were paired by document and annotation ID. All known targets stay in the denominator.</p>
@@ -730,6 +802,79 @@ function render(){
  out.replaceChildren(cap,table,note,parts);
 }
 sample.addEventListener("change",render);hyphen.addEventListener("change",render);render();
+})();
+// Frozen exports only. Keep the denominators and the follow-up panels separate.
+(() => {
+  "use strict";
+  const data = {"acl":{"added":7,"baseline":{"edited_written":0,"exact":329,"held":23,"off":0,"unknown_written":24},"candidate":{"edited_written":0,"exact":336,"held":16,"off":0,"unknown_written":24},"cases":446,"corrected":0,"documents":7,"edited":14,"experiment":{"edited_written":0,"exact":329,"held":23,"off":0,"unknown_written":24},"gamma":{"edited_written":14,"exact":347,"held":0,"off":5,"unknown_written":79},"improved_documents":1,"known":352,"lost":0,"paired":{"both":331,"from_gamma":7,"gamma_earlier":23,"gamma_when_held":16,"only_candidate":5,"only_gamma":16},"plain":{"edited_written":0,"exact":318,"held":29,"off":5,"unknown_written":35},"unknown":80},"arxiv":{"added":0,"baseline":{"edited_written":0,"exact":453,"held":224,"off":0,"unknown_written":20},"candidate":{"edited_written":0,"exact":453,"held":224,"off":0,"unknown_written":20},"cases":1142,"corrected":0,"documents":17,"edited":0,"experiment":{"edited_written":0,"exact":453,"held":224,"off":0,"unknown_written":20},"gamma":{"edited_written":0,"exact":624,"held":0,"off":53,"unknown_written":457},"improved_documents":0,"known":677,"lost":0,"paired":{"both":451,"from_gamma":0,"gamma_earlier":173,"gamma_when_held":173,"only_candidate":2,"only_gamma":173},"plain":{"edited_written":0,"exact":582,"held":89,"off":6,"unknown_written":141},"unknown":465},"cross":{"added":0,"baseline":{"edited_written":0,"exact":0,"held":0,"off":0,"unknown_written":0},"candidate":{"edited_written":0,"exact":0,"held":0,"off":0,"unknown_written":0},"cases":369,"corrected":0,"documents":5,"edited":0,"experiment":{"edited_written":0,"exact":0,"held":0,"off":0,"unknown_written":0},"gamma":{"edited_written":0,"exact":0,"held":0,"off":0,"unknown_written":361},"improved_documents":0,"known":0,"lost":0,"paired":{"both":0,"from_gamma":0,"gamma_earlier":0,"gamma_when_held":0,"only_candidate":0,"only_gamma":0},"plain":{"edited_written":0,"exact":0,"held":0,"off":0,"unknown_written":9},"unknown":369},"development":{"added":21,"baseline":{"edited_written":0,"exact":2709,"held":628,"off":3,"unknown_written":604},"candidate":{"edited_written":0,"exact":2732,"held":607,"off":1,"unknown_written":604},"cases":6992,"corrected":2,"documents":103,"edited":298,"experiment":{"edited_written":0,"exact":2723,"held":614,"off":3,"unknown_written":604},"gamma":{"edited_written":298,"exact":3155,"held":0,"off":185,"unknown_written":3304},"improved_documents":10,"known":3340,"lost":0,"paired":{"both":2643,"from_gamma":16,"gamma_earlier":527,"gamma_when_held":511,"only_candidate":89,"only_gamma":512},"plain":{"edited_written":15,"exact":3062,"held":240,"off":38,"unknown_written":1673},"unknown":3354},"en":{"added":8,"baseline":{"edited_written":0,"exact":3075,"held":498,"off":1,"unknown_written":729},"candidate":{"edited_written":0,"exact":3083,"held":490,"off":1,"unknown_written":730},"cases":7955,"corrected":0,"documents":149,"edited":582,"experiment":{"edited_written":0,"exact":3083,"held":490,"off":1,"unknown_written":730},"gamma":{"edited_written":582,"exact":3523,"held":0,"off":51,"unknown_written":3784},"improved_documents":6,"known":3574,"lost":0,"paired":{"both":3051,"from_gamma":8,"gamma_earlier":479,"gamma_when_held":471,"only_candidate":32,"only_gamma":472},"plain":{"edited_written":27,"exact":3435,"held":108,"off":31,"unknown_written":2155},"unknown":3799},"fresh":{"added":29,"baseline":{"edited_written":0,"exact":5266,"held":1358,"off":4,"unknown_written":997},"candidate":{"edited_written":0,"exact":5297,"held":1329,"off":2,"unknown_written":998},"cases":13460,"corrected":2,"documents":207,"edited":582,"experiment":{"edited_written":0,"exact":5288,"held":1336,"off":4,"unknown_written":998},"gamma":{"edited_written":582,"exact":6300,"held":0,"off":328,"unknown_written":6129},"improved_documents":15,"known":6628,"lost":0,"paired":{"both":5160,"from_gamma":23,"gamma_earlier":1161,"gamma_when_held":1138,"only_candidate":137,"only_gamma":1140},"plain":{"edited_written":27,"exact":6064,"held":495,"off":69,"unknown_written":2977},"unknown":6250},"han":{"added":15,"baseline":{"edited_written":0,"exact":1427,"held":618,"off":2,"unknown_written":100},"candidate":{"edited_written":0,"exact":1444,"held":603,"off":0,"unknown_written":100},"cases":3301,"corrected":2,"documents":37,"edited":0,"experiment":{"edited_written":0,"exact":1435,"held":610,"off":2,"unknown_written":100},"gamma":{"edited_written":0,"exact":1790,"held":0,"off":257,"unknown_written":1246},"improved_documents":7,"known":2047,"lost":0,"paired":{"both":1349,"from_gamma":9,"gamma_earlier":450,"gamma_when_held":441,"only_candidate":95,"only_gamma":441},"plain":{"edited_written":0,"exact":1643,"held":386,"off":18,"unknown_written":339},"unknown":1254},"heldout":{"added":8,"baseline":{"edited_written":0,"exact":2557,"held":730,"off":1,"unknown_written":393},"candidate":{"edited_written":0,"exact":2565,"held":722,"off":1,"unknown_written":394},"cases":6468,"corrected":0,"documents":104,"edited":284,"experiment":{"edited_written":0,"exact":2565,"held":722,"off":1,"unknown_written":394},"gamma":{"edited_written":284,"exact":3145,"held":0,"off":143,"unknown_written":2825},"improved_documents":5,"known":3288,"lost":0,"paired":{"both":2517,"from_gamma":7,"gamma_earlier":634,"gamma_when_held":627,"only_candidate":48,"only_gamma":628},"plain":{"edited_written":12,"exact":3002,"held":255,"off":31,"unknown_written":1304},"unknown":2896},"journal":{"added":8,"baseline":{"edited_written":0,"exact":2917,"held":486,"off":1,"unknown_written":710},"candidate":{"edited_written":0,"exact":2925,"held":478,"off":1,"unknown_written":711},"cases":7708,"corrected":0,"documents":144,"edited":568,"experiment":{"edited_written":0,"exact":2925,"held":478,"off":1,"unknown_written":711},"gamma":{"edited_written":568,"exact":3358,"held":0,"off":46,"unknown_written":3722},"improved_documents":6,"known":3404,"lost":0,"paired":{"both":2898,"from_gamma":8,"gamma_earlier":467,"gamma_when_held":459,"only_candidate":27,"only_gamma":460},"plain":{"edited_written":27,"exact":3271,"held":107,"off":26,"unknown_written":2125},"unknown":3736},"latin":{"added":14,"baseline":{"edited_written":0,"exact":3839,"held":740,"off":2,"unknown_written":897},"candidate":{"edited_written":0,"exact":3853,"held":726,"off":2,"unknown_written":898},"cases":9790,"corrected":0,"documents":165,"edited":582,"experiment":{"edited_written":0,"exact":3853,"held":726,"off":2,"unknown_written":898},"gamma":{"edited_written":582,"exact":4510,"held":0,"off":71,"unknown_written":4522},"improved_documents":8,"known":4581,"lost":0,"paired":{"both":3811,"from_gamma":14,"gamma_earlier":711,"gamma_when_held":697,"only_candidate":42,"only_gamma":699},"plain":{"edited_written":27,"exact":4421,"held":109,"off":51,"unknown_written":2629},"unknown":4627},"manual":{"added":10,"baseline":{"edited_written":0,"exact":1271,"held":512,"off":2,"unknown_written":223},"candidate":{"edited_written":0,"exact":1282,"held":502,"off":1,"unknown_written":223},"cases":3145,"corrected":1,"documents":29,"edited":0,"experiment":{"edited_written":0,"exact":1281,"held":502,"off":2,"unknown_written":223},"gamma":{"edited_written":0,"exact":1645,"held":0,"off":140,"unknown_written":1270},"improved_documents":5,"known":1785,"lost":0,"paired":{"both":1226,"from_gamma":7,"gamma_earlier":425,"gamma_when_held":418,"only_candidate":56,"only_gamma":419},"plain":{"edited_written":0,"exact":1577,"held":177,"off":31,"unknown_written":599},"unknown":1360},"punctuation":{"added":0,"baseline":{"edited_written":0,"exact":28,"held":12,"off":0,"unknown_written":3},"candidate":{"edited_written":0,"exact":28,"held":12,"off":0,"unknown_written":3},"cases":72,"corrected":0,"documents":1,"edited":0,"experiment":{"edited_written":0,"exact":28,"held":12,"off":0,"unknown_written":3},"gamma":{"edited_written":0,"exact":37,"held":0,"off":3,"unknown_written":32},"improved_documents":0,"known":40,"lost":0,"paired":{"both":28,"from_gamma":0,"gamma_earlier":9,"gamma_when_held":9,"only_candidate":0,"only_gamma":9},"plain":{"edited_written":0,"exact":37,"held":3,"off":0,"unknown_written":10},"unknown":32},"recheck":{"added":7,"baseline":{"edited_written":0,"exact":608,"held":240,"off":0,"unknown_written":12},"candidate":{"edited_written":0,"exact":615,"held":233,"off":0,"unknown_written":13},"cases":950,"corrected":0,"documents":8,"edited":0,"experiment":{"edited_written":0,"exact":615,"held":233,"off":0,"unknown_written":13},"gamma":{"edited_written":0,"exact":751,"held":0,"off":97,"unknown_written":102},"improved_documents":1,"known":848,"lost":0,"paired":{"both":591,"from_gamma":1,"gamma_earlier":161,"gamma_when_held":160,"only_candidate":24,"only_gamma":160},"plain":{"edited_written":0,"exact":734,"held":111,"off":3,"unknown_written":37},"unknown":102},"regression":{"added":28,"baseline":{"edited_written":112,"exact":11148,"held":1335,"off":2,"unknown_written":1787},"candidate":{"edited_written":112,"exact":11176,"held":1307,"off":2,"unknown_written":1787},"cases":22304,"corrected":0,"documents":418,"edited":1609,"experiment":{"edited_written":112,"exact":11176,"held":1307,"off":2,"unknown_written":1787},"improved_documents":18,"known":12485,"lost":0,"unknown":8210},"simulated":{"added":29,"baseline":{"edited_written":0,"exact":213,"held":579,"off":0,"unknown_written":0},"candidate":{"edited_written":0,"exact":242,"held":550,"off":0,"unknown_written":0},"cases":960,"corrected":0,"documents":24,"edited":168,"experiment":{"edited_written":0,"exact":213,"held":579,"off":0,"unknown_written":0},"gamma":{"edited_written":168,"exact":792,"held":0,"off":0,"unknown_written":0},"improved_documents":4,"known":792,"lost":0,"paired":{"both":242,"from_gamma":29,"gamma_earlier":579,"gamma_when_held":550,"only_candidate":0,"only_gamma":550},"plain":{"edited_written":80,"exact":792,"held":0,"off":0,"unknown_written":0},"unknown":0},"textbook":{"added":4,"baseline":{"edited_written":0,"exact":296,"held":113,"off":1,"unknown_written":20},"candidate":{"edited_written":0,"exact":301,"held":109,"off":0,"unknown_written":20},"cases":650,"corrected":1,"documents":5,"edited":0,"experiment":{"edited_written":0,"exact":300,"held":109,"off":1,"unknown_written":20},"gamma":{"edited_written":0,"exact":326,"held":0,"off":84,"unknown_written":240},"improved_documents":3,"known":410,"lost":0,"paired":{"both":254,"from_gamma":1,"gamma_earlier":73,"gamma_when_held":72,"only_candidate":47,"only_gamma":72},"plain":{"edited_written":0,"exact":316,"held":93,"off":1,"unknown_written":68},"unknown":240},"zh":{"added":7,"baseline":{"edited_written":0,"exact":624,"held":235,"off":0,"unknown_written":25},"candidate":{"edited_written":0,"exact":631,"held":228,"off":0,"unknown_written":25},"cases":1341,"corrected":0,"documents":19,"edited":0,"experiment":{"edited_written":0,"exact":624,"held":235,"off":0,"unknown_written":25},"gamma":{"edited_written":0,"exact":806,"held":0,"off":53,"unknown_written":474},"improved_documents":1,"known":859,"lost":0,"paired":{"both":629,"from_gamma":7,"gamma_earlier":184,"gamma_when_held":177,"only_candidate":2,"only_gamma":177},"plain":{"edited_written":0,"exact":736,"held":117,"off":6,"unknown_written":146},"unknown":482}};
+  const en = document.documentElement.lang === "en";
+  const say = (zh, english) => en ? english : zh;
+  const num = n => n.toLocaleString(en ? "en-US" : "zh-CN");
+  const pick = document.getElementById("r2group");
+  const table = document.getElementById("r2results");
+  const notes = document.getElementById("r2notes");
+  const names = {
+    baseline: say("页渡 R1", "PageFerry R1"),
+    experiment: say("原实验版", "Experiment"),
+    candidate: say("页渡 R2", "PageFerry R2"),
+    gamma: say("Gamma 默认", "Gamma"),
+    plain: say("Gamma 普通", "Gamma plain"),
+  };
+  const make = (tag, value) => {
+    const node = document.createElement(tag);
+    node.textContent = value;
+    return node;
+  };
+  function show() {
+    const panel = data[pick.value];
+    const choice = pick.selectedOptions[0].text;
+    const {documents, known, unknown, edited, paired} = panel;
+    const count = num(known);
+    table.caption.textContent = say(
+      choice + " · " + num(documents) + " 对文档，" + count + " 条有参照",
+      choice + " · " + num(documents) + " pairs, " + count + " scorable marks"
+    );
+    const body = table.tBodies[0];
+    body.replaceChildren();
+    for (const [name, label] of Object.entries(names)) {
+      const r = panel[name];
+      if (!r) continue;
+      const row = body.insertRow();
+      const key = make("th", pick.value === "regression" && name === "baseline"
+        ? say("初版 0.13.0", "0.13.0") : label);
+      key.scope = "row";
+      row.append(key);
+      for (const stat of [r.exact, r.off, r.held]) {
+        row.insertCell().textContent = known ? num(stat) : "—";
+      }
+      row.insertCell().textContent = known ? (r.exact * 100 / known).toFixed(2) + "%" : "—";
+      if (name === "candidate") row.className = "r2new";
+    }
+    const lines = [];
+    if (known && paired) {
+      const b = num(paired.both), p = num(paired.only_candidate), g = num(paired.only_gamma);
+      lines.push(say(
+        "页渡 R2 和 Gamma 默认都放对了 " + b + " 条。仅页渡放对 " + p + " 条，仅 Gamma 放对 " + g + " 条。",
+        "R2 and Gamma both matched " + b + ". R2 alone matched " + p + " and Gamma alone matched " + g + "."
+      ));
+    }
+    if (!known) lines.push(say("没有可靠参照，无法比较准确性。", "No reference targets. Accuracy cannot be compared."));
+    for (const [field, total, note, detail] of [
+      ["unknown_written", unknown, "无参照", "without a target"],
+      ["edited_written", edited, "另列为改写或对照", "editorial or control marks"],
+    ]) {
+      if (!total) continue;
+      const p = num(panel.candidate[field]);
+      const g = panel.gamma ? say("，Gamma 默认写入 " + num(panel.gamma[field]) + " 条", " and Gamma wrote " + num(panel.gamma[field])) : "";
+      lines.push(say(
+        num(total) + " 条" + note + "的批注中，R2 写入 " + p + " 条" + g + "。",
+        "Of " + num(total) + " " + detail + ", R2 wrote " + p + g + "."
+      ));
+    }
+    notes.textContent = lines.join(en ? " " : "");
+  }
+  pick.addEventListener("change", show);
+  show();
 })();
 </script>
 </body>

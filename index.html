@@ -25581,6 +25581,7 @@ async function matchBooks(a,b,progress,signal) {
   await keepFinalOperators(a,b,rows,signal);
   await keepMeasuredMarks(a,b,rows,signal);
   await removeStrayClosers(a,b,rows,signal);
+  await checkCoincidentEdges(a,b,rows,signal);
   await preferLocalRun(a,b,rows,signal);
   await keepUnlistedSign(a,b,rows,signal);
   await carryLigatures(a,b,rows,signal);
@@ -38016,7 +38017,7 @@ const publicationAlerts=new WeakMap();
 async function checkPublications(book,signal){
   const {a,b}=book;
   if(project!==book||book.readOnly||book.isDemo||a.count<4||b.count<4)return;
-  const list=readyRows().concat(book.rows.filter(r=>liveContact(book,r)||livePassage(book,r)||liveEnclosure(book,r)));
+  const list=readyRows().concat(book.rows.filter(r=>liveContact(book,r)||livePassage(book,r)||liveEnclosure(book,r)||headingTransfer.live(book,r)||abstractTransfer.live(book,r)));
   if(!list.length)return;
   const held=new Map();
   const holdAll=why=>{for(const r of list)held.set(r,why)};
@@ -39571,6 +39572,2304 @@ function enclosingText(p,x,q,y,old,fresh,u,v){
   }
   return grade;
 }
+const {coincidentEdge,singleBylineMark,pairedTitleLines}=(()=>{
+var $reinterpret_view = new DataView(new ArrayBuffer(8));
+function $i64_reinterpret_f64(a) {
+  $reinterpret_view.setBigUint64(0, BigInt.asUintN(64, a), false);
+  return $reinterpret_view.getFloat64(0, false);
+}
+function $oob() {
+  throw new Error("Index out of bounds");
+}
+class $PanicError extends Error {}
+function $panic(message) {
+  throw new $PanicError(message);
+}
+function _M0TPB13StringBuilder(param0) {
+  this.val = param0;
+}
+var _M0FPB12random__seed = () => {
+  const cryptoObj = globalThis.crypto;
+  if (cryptoObj != null && typeof cryptoObj.getRandomValues === "function") {
+    try {
+      const array = new Uint32Array(1);
+      cryptoObj.getRandomValues(array);
+      return array[0] | 0; // Convert to signed 32
+    } catch (_) {
+      // The host refuses Web Crypto here, e.g. Workers at module load
+    }
+  }
+  return Math.floor(Math.random() * 0x100000000) | 0; // Fallback to Math.random
+};
+function _M0TPC16string10StringView(param0, param1, param2) {
+  this.str = param0;
+  this.start = param1;
+  this.end = param2;
+}
+var _M0FPB19int__to__string__js = (x, radix) => {
+  return x.toString(radix);
+};
+function $make_array_len_and_init(a, b) {
+  const arr = new Array(a);
+  arr.fill(b);
+  return arr;
+}
+function _M0TPB3MapGiiE(param0, param1, param2, param3, param4, param5, param6) {
+  this.entries = param0;
+  this.size = param1;
+  this.capacity = param2;
+  this.capacity_mask = param3;
+  this.grow_at = param4;
+  this.head = param5;
+  this.tail = param6;
+}
+function _M0TPB3MapGiRP416ElephantLikeCode11page__ferry6bridge12editionlinks5TitleE(param0, param1, param2, param3, param4, param5, param6) {
+  this.entries = param0;
+  this.size = param1;
+  this.capacity = param2;
+  this.capacity_mask = param3;
+  this.grow_at = param4;
+  this.head = param5;
+  this.tail = param6;
+}
+function _M0TPB3MapGibE(param0, param1, param2, param3, param4, param5, param6) {
+  this.entries = param0;
+  this.size = param1;
+  this.capacity = param2;
+  this.capacity_mask = param3;
+  this.grow_at = param4;
+  this.head = param5;
+  this.tail = param6;
+}
+function _M0TPB5EntryGiiE(param0, param1, param2, param3, param4, param5) {
+  this.prev = param0;
+  this.next = param1;
+  this.psl = param2;
+  this.hash = param3;
+  this.key = param4;
+  this.value = param5;
+}
+function _M0TPB5EntryGiRP416ElephantLikeCode11page__ferry6bridge12editionlinks5TitleE(param0, param1, param2, param3, param4, param5) {
+  this.prev = param0;
+  this.next = param1;
+  this.psl = param2;
+  this.hash = param3;
+  this.key = param4;
+  this.value = param5;
+}
+function _M0TPB5EntryGibE(param0, param1, param2, param3, param4, param5) {
+  this.prev = param0;
+  this.next = param1;
+  this.psl = param2;
+  this.hash = param3;
+  this.key = param4;
+  this.value = param5;
+}
+function _M0TPB9ArrayViewGUiiEE(param0, param1, param2) {
+  this.buf = param0;
+  this.start = param1;
+  this.end = param2;
+}
+function _M0TPB5ArrayGRP416ElephantLikeCode11page__ferry6bridge12editionlinks5TitleE(param0, param1) {
+  this.buf = param0;
+  this.len = param1;
+}
+function _M0TP416ElephantLikeCode11page__ferry6bridge12editionlinks5Title(param0, param1, param2, param3, param4, param5) {
+  this.section = param0;
+  this.name = param1;
+  this.chapter = param2;
+  this.row = param3;
+  this.toc = param4;
+  this.shift = param5;
+}
+function _M0TPB9ArrayViewGUiRP416ElephantLikeCode11page__ferry6bridge12editionlinks5TitleEE(param0, param1, param2) {
+  this.buf = param0;
+  this.start = param1;
+  this.end = param2;
+}
+function _M0TP416ElephantLikeCode11page__ferry6bridge12editionlinks9Directory(param0, param1, param2) {
+  this.count = param0;
+  this.by_section = param1;
+  this.ordered = param2;
+}
+function _M0TPB9ArrayViewGUibEE(param0, param1, param2) {
+  this.buf = param0;
+  this.start = param1;
+  this.end = param2;
+}
+function _M0TPB5ArrayGURP416ElephantLikeCode11page__ferry6bridge12editionlinks5TitleRP416ElephantLikeCode11page__ferry6bridge12editionlinks5TitleEE(param0, param1) {
+  this.buf = param0;
+  this.len = param1;
+}
+var _M0FP092moonbitlang_2fcore_2fbuiltin_2fStringBuilder_24as_24_40moonbitlang_2fcore_2fbuiltin_2eLogger = { method_0: _M0IPB13StringBuilderPB6Logger13write__string, method_1: _M0IP016_24default__implPB6Logger16write__substringGRPB13StringBuilderE, method_2: _M0IPB13StringBuilderPB6Logger11write__view, method_3: _M0IPB13StringBuilderPB6Logger11write__char, method_4: _M0IP016_24default__implPB6Logger28write__string__interpolationGRPB13StringBuilderE, method_5: _M0IP016_24default__implPB6Logger5writeGRPB13StringBuilderE };
+var _M0FPB18double__max__value = $i64_reinterpret_f64(9218868437227405311n);
+var _M0FPB18double__min__value = $i64_reinterpret_f64(18442240474082181119n);
+var _M0FPB4seed = _M0FPB12random__seed();
+function _M0FPB13consume4__acc(acc, input) {
+  const _p = (acc >>> 0) + ((Math.imul(input, -1028477379) | 0) >>> 0) | 0;
+  return Math.imul(_p << 17 | (_p >>> 15 | 0), 668265263) | 0;
+}
+function _M0MPC15array10FixedArray12unsafe__blitGRPB17UnsafeMaybeUninitGRP416ElephantLikeCode11page__ferry6bridge12editionlinks5TitleEE(dst, dst_offset, src, src_offset, len) {
+  if (dst === src && dst_offset < src_offset) {
+    let _tmp = 0;
+    while (true) {
+      const i = _tmp;
+      if (i < len) {
+        const _tmp$2 = dst_offset + i | 0;
+        const _tmp$3 = src_offset + i | 0;
+        if (_tmp$2 >>> 0 < dst.length) {
+          dst[_tmp$2] = _tmp$3 >>> 0 < src.length ? src[_tmp$3] : $oob();
+        } else {
+          $oob();
+        }
+        _tmp = i + 1 | 0;
+        continue;
+      } else {
+        return;
+      }
+    }
+  } else {
+    let _tmp = len - 1 | 0;
+    let _tmp$2 = len > 0;
+    while (true) {
+      const i = _tmp;
+      const _more = _tmp$2;
+      if (_more) {
+        const _tmp$3 = dst_offset + i | 0;
+        const _tmp$4 = src_offset + i | 0;
+        if (_tmp$3 >>> 0 < dst.length) {
+          dst[_tmp$3] = _tmp$4 >>> 0 < src.length ? src[_tmp$4] : $oob();
+        } else {
+          $oob();
+        }
+        _tmp = i - 1 | 0;
+        _tmp$2 = i > 0;
+        continue;
+      } else {
+        return;
+      }
+    }
+  }
+}
+function _M0MPB18UninitializedArray12unsafe__blitGURP416ElephantLikeCode11page__ferry6bridge12editionlinks5TitleRP416ElephantLikeCode11page__ferry6bridge12editionlinks5TitleEE(dst, dst_offset, src, src_offset, len) {
+  _M0MPC15array10FixedArray12unsafe__blitGRPB17UnsafeMaybeUninitGRP416ElephantLikeCode11page__ferry6bridge12editionlinks5TitleEE(dst, dst_offset, src, src_offset, len);
+}
+function _M0MPB18UninitializedArray23unsafe__make__and__blitGURP416ElephantLikeCode11page__ferry6bridge12editionlinks5TitleRP416ElephantLikeCode11page__ferry6bridge12editionlinks5TitleEE(src, allocate_len, src_offset, dst_offset, blit_len) {
+  const dst = new Array(allocate_len);
+  _M0MPB18UninitializedArray12unsafe__blitGURP416ElephantLikeCode11page__ferry6bridge12editionlinks5TitleRP416ElephantLikeCode11page__ferry6bridge12editionlinks5TitleEE(dst, dst_offset, src, src_offset, blit_len);
+  return dst;
+}
+function _M0MPB13StringBuilder13write__objectGiE(self, obj) {
+  _M0IP016_24default__implPB4Show6outputGiE(obj, { self: self, method_table: _M0FP092moonbitlang_2fcore_2fbuiltin_2fStringBuilder_24as_24_40moonbitlang_2fcore_2fbuiltin_2eLogger });
+}
+function _M0MPB18UninitializedArray23make__and__blit_2einnerGURP416ElephantLikeCode11page__ferry6bridge12editionlinks5TitleRP416ElephantLikeCode11page__ferry6bridge12editionlinks5TitleEE(src, allocate_len, len, src_offset, dst_offset) {
+  let _tmp;
+  if (allocate_len >= 0) {
+    let _tmp$2;
+    if (len >= 0) {
+      let _tmp$3;
+      const _p = src.length;
+      if (src_offset >= 0 && src_offset <= (_p - len | 0)) {
+        _tmp$3 = dst_offset >= 0 && dst_offset <= (allocate_len - len | 0);
+      } else {
+        _tmp$3 = false;
+      }
+      _tmp$2 = _tmp$3;
+    } else {
+      _tmp$2 = false;
+    }
+    _tmp = _tmp$2;
+  } else {
+    _tmp = false;
+  }
+  if (_tmp) {
+    return _M0MPB18UninitializedArray23unsafe__make__and__blitGURP416ElephantLikeCode11page__ferry6bridge12editionlinks5TitleRP416ElephantLikeCode11page__ferry6bridge12editionlinks5TitleEE(src, allocate_len, src_offset, dst_offset, len);
+  } else {
+    const _string_builder = _M0MPB13StringBuilder21StringBuilder_2einner(8);
+    const _p = "bounds check failed: allocate_len = ";
+    _string_builder.val = `${_string_builder.val}${_p}`;
+    _M0MPB13StringBuilder13write__objectGiE(_string_builder, allocate_len);
+    const _p$2 = ", src_offset = ";
+    _string_builder.val = `${_string_builder.val}${_p$2}`;
+    _M0MPB13StringBuilder13write__objectGiE(_string_builder, src_offset);
+    const _p$3 = ", dst_offset = ";
+    _string_builder.val = `${_string_builder.val}${_p$3}`;
+    _M0MPB13StringBuilder13write__objectGiE(_string_builder, dst_offset);
+    const _p$4 = ", len = ";
+    _string_builder.val = `${_string_builder.val}${_p$4}`;
+    _M0MPB13StringBuilder13write__objectGiE(_string_builder, len);
+    const _p$5 = ", src.length = ";
+    _string_builder.val = `${_string_builder.val}${_p$5}`;
+    _M0MPB13StringBuilder13write__objectGiE(_string_builder, src.length);
+    return $panic(_string_builder.val);
+  }
+}
+function _M0MPB13StringBuilder21StringBuilder_2einner(capacity) {
+  return capacity >= 0 ? new _M0TPB13StringBuilder("") : $panic("capacity must be non-negative");
+}
+function _M0IPB13StringBuilderPB6Logger11write__char(self, ch) {
+  self.val = `${self.val}${String.fromCodePoint(ch)}`;
+}
+function _M0IPB13StringBuilderPB6Logger13write__string(self, str) {
+  self.val = `${self.val}${str}`;
+}
+function _M0MPC16string6String26unsafe__clamp__end__offset(self, base, lo, end_bound, end) {
+  const rel_lo = lo - base | 0;
+  const len = end_bound - base | 0;
+  if (end <= rel_lo) {
+    return lo;
+  } else {
+    if (end >= len) {
+      return end_bound;
+    } else {
+      const pos = base + end | 0;
+      let _tmp;
+      const _p = self.charCodeAt(pos);
+      if (_p >= 56320 && _p <= 57343) {
+        const _p$2 = self.charCodeAt(pos - 1 | 0);
+        _tmp = _p$2 >= 55296 && _p$2 <= 56319;
+      } else {
+        _tmp = false;
+      }
+      if (_tmp) {
+        return pos - 1 | 0;
+      } else {
+        return pos;
+      }
+    }
+  }
+}
+function _M0MPC16string6String28unsafe__clamp__start__offset(self, base, end_bound, start) {
+  const len = end_bound - base | 0;
+  if (start <= 0) {
+    return base;
+  } else {
+    if (start >= len) {
+      return end_bound;
+    } else {
+      const pos = base + start | 0;
+      let _tmp;
+      const _p = self.charCodeAt(pos);
+      if (_p >= 56320 && _p <= 57343) {
+        const _p$2 = self.charCodeAt(pos - 1 | 0);
+        _tmp = _p$2 >= 55296 && _p$2 <= 56319;
+      } else {
+        _tmp = false;
+      }
+      if (_tmp) {
+        return pos + 1 | 0;
+      } else {
+        return pos;
+      }
+    }
+  }
+}
+function _M0FPB14avalanche__acc(acc) {
+  let acc$2 = acc;
+  acc$2 = acc$2 ^ (acc$2 >>> 15 | 0);
+  acc$2 = Math.imul(acc$2, -2048144777) | 0;
+  acc$2 = acc$2 ^ (acc$2 >>> 13 | 0);
+  acc$2 = Math.imul(acc$2, -1028477379) | 0;
+  acc$2 = acc$2 ^ (acc$2 >>> 16 | 0);
+  return acc$2;
+}
+function _M0FPB13finalize__acc(acc) {
+  return _M0FPB14avalanche__acc(acc);
+}
+function _M0IP016_24default__implPB6Logger28write__string__interpolationGRPB13StringBuilderE(self, show) {
+  show.method_table.method_0(show.self, { self: self, method_table: _M0FP092moonbitlang_2fcore_2fbuiltin_2fStringBuilder_24as_24_40moonbitlang_2fcore_2fbuiltin_2eLogger });
+}
+function _M0IP016_24default__implPB6Logger5writeGRPB13StringBuilderE(self, show) {
+  show.method_table.method_0(show.self, { self: self, method_table: _M0FP092moonbitlang_2fcore_2fbuiltin_2fStringBuilder_24as_24_40moonbitlang_2fcore_2fbuiltin_2eLogger });
+}
+function _M0IP016_24default__implPB6Logger16write__substringGRPB13StringBuilderE(self, value, start, len) {
+  const _bind = start + len | 0;
+  const _bind$2 = value.length;
+  const _bind$3 = _M0MPC16string6String28unsafe__clamp__start__offset(value, 0, _bind$2, start);
+  const _bind$4 = _M0MPC16string6String26unsafe__clamp__end__offset(value, 0, _bind$3, _bind$2, _bind);
+  _M0IPB13StringBuilderPB6Logger11write__view(self, new _M0TPC16string10StringView(value, _bind$3, _bind$4));
+}
+function _M0IP016_24default__implPB4Show6outputGiE(self, logger) {
+  logger.method_table.method_0(logger.self, _M0IPC13int3IntPB4Show10to__string(self));
+}
+function _M0MPC13int3Int18to__string_2einner(self, radix) {
+  return _M0FPB19int__to__string__js(self, radix);
+}
+function _M0MPC16string10StringView9to__owned(self) {
+  return self.str.substring(self.start, self.end);
+}
+function _M0IPB13StringBuilderPB6Logger11write__view(self, str) {
+  self.val = `${self.val}${_M0MPC16string10StringView9to__owned(str)}`;
+}
+function _M0FPB23array__growth__capacity(current, len, required) {
+  if (required < len) {
+    $panic("Array capacity overflow");
+  }
+  const start = current === 0 ? 8 : current;
+  let _tmp = start;
+  while (true) {
+    const space = _tmp;
+    if (space < required) {
+      const next = Math.imul(space, 2) | 0;
+      if (next <= space) {
+        return required;
+      }
+      _tmp = next;
+      continue;
+    } else {
+      return space;
+    }
+  }
+}
+function _M0MPC15array5Array8capacityGURP416ElephantLikeCode11page__ferry6bridge12editionlinks5TitleRP416ElephantLikeCode11page__ferry6bridge12editionlinks5TitleEE(self) {
+  return self.buf.length;
+}
+function _M0MPC15array5Array14resize__bufferGURP416ElephantLikeCode11page__ferry6bridge12editionlinks5TitleRP416ElephantLikeCode11page__ferry6bridge12editionlinks5TitleEE(self, new_capacity) {
+  const old_buf = self.buf;
+  self.buf = [];
+  const len = self.len;
+  const copy_len = len < new_capacity ? len : new_capacity;
+  const new_buf = _M0MPB18UninitializedArray23make__and__blit_2einnerGURP416ElephantLikeCode11page__ferry6bridge12editionlinks5TitleRP416ElephantLikeCode11page__ferry6bridge12editionlinks5TitleEE(old_buf, new_capacity, copy_len, 0, 0);
+  self.buf = new_buf;
+}
+function _M0MPC15array5Array7reallocGURP416ElephantLikeCode11page__ferry6bridge12editionlinks5TitleRP416ElephantLikeCode11page__ferry6bridge12editionlinks5TitleEE(self, required) {
+  const old_cap = _M0MPC15array5Array8capacityGURP416ElephantLikeCode11page__ferry6bridge12editionlinks5TitleRP416ElephantLikeCode11page__ferry6bridge12editionlinks5TitleEE(self);
+  const new_cap = _M0FPB23array__growth__capacity(old_cap, self.len, required);
+  _M0MPC15array5Array14resize__bufferGURP416ElephantLikeCode11page__ferry6bridge12editionlinks5TitleRP416ElephantLikeCode11page__ferry6bridge12editionlinks5TitleEE(self, new_cap);
+}
+function _M0MPC15array5Array4pushGURP416ElephantLikeCode11page__ferry6bridge12editionlinks5TitleRP416ElephantLikeCode11page__ferry6bridge12editionlinks5TitleEE(self, value) {
+  if (self.len === self.buf.length) {
+    _M0MPC15array5Array7reallocGURP416ElephantLikeCode11page__ferry6bridge12editionlinks5TitleRP416ElephantLikeCode11page__ferry6bridge12editionlinks5TitleEE(self, self.len + 1 | 0);
+  }
+  const length = self.len;
+  self.buf[length] = value;
+  self.len = length + 1 | 0;
+}
+function _M0IPC13int3IntPB4Show10to__string(self) {
+  return _M0MPC13int3Int18to__string_2einner(self, 10);
+}
+function _M0IPC16option6OptionPB2Eq5equalGiE(self, other) {
+  if (self === undefined) {
+    return other === undefined;
+  } else {
+    const _Some = self;
+    const _x = _Some;
+    if (other === undefined) {
+      return false;
+    } else {
+      const _Some$2 = other;
+      const _y = _Some$2;
+      return _x === _y;
+    }
+  }
+}
+function _M0MPC16option6Option10unwrap__orGiE(self, default$$) {
+  if (self === undefined) {
+    return default$$;
+  } else {
+    const _Some = self;
+    const _t = _Some;
+    return _t;
+  }
+}
+function _M0FPB21calc__grow__threshold(capacity) {
+  return (Math.imul(capacity / 16 | 0, 13) | 0) + ((Math.imul(capacity % 16 | 0, 13) | 0) / 16 | 0) | 0;
+}
+function _M0MPC13int3Int20next__power__of__two(self) {
+  if (self >= 0) {
+    if (self <= 1) {
+      return 1;
+    }
+    if (self > 1073741824) {
+      return 1073741824;
+    }
+    return (2147483647 >> (Math.clz32(self - 1 | 0) - 1 | 0)) + 1 | 0;
+  } else {
+    return $panic();
+  }
+}
+function _M0FPB8new__mapGiiE(capacity) {
+  const capacity$2 = _M0MPC13int3Int20next__power__of__two(capacity);
+  const _bind = capacity$2 - 1 | 0;
+  const _bind$2 = _M0FPB21calc__grow__threshold(capacity$2);
+  const _bind$3 = $make_array_len_and_init(capacity$2, undefined);
+  const _bind$4 = undefined;
+  return new _M0TPB3MapGiiE(_bind$3, 0, capacity$2, _bind, _bind$2, _bind$4, -1);
+}
+function _M0FPB8new__mapGiRP416ElephantLikeCode11page__ferry6bridge12editionlinks5TitleE(capacity) {
+  const capacity$2 = _M0MPC13int3Int20next__power__of__two(capacity);
+  const _bind = capacity$2 - 1 | 0;
+  const _bind$2 = _M0FPB21calc__grow__threshold(capacity$2);
+  const _bind$3 = $make_array_len_and_init(capacity$2, undefined);
+  const _bind$4 = undefined;
+  return new _M0TPB3MapGiRP416ElephantLikeCode11page__ferry6bridge12editionlinks5TitleE(_bind$3, 0, capacity$2, _bind, _bind$2, _bind$4, -1);
+}
+function _M0FPB8new__mapGibE(capacity) {
+  const capacity$2 = _M0MPC13int3Int20next__power__of__two(capacity);
+  const _bind = capacity$2 - 1 | 0;
+  const _bind$2 = _M0FPB21calc__grow__threshold(capacity$2);
+  const _bind$3 = $make_array_len_and_init(capacity$2, undefined);
+  const _bind$4 = undefined;
+  return new _M0TPB3MapGibE(_bind$3, 0, capacity$2, _bind, _bind$2, _bind$4, -1);
+}
+function _M0FPB21capacity__for__length(length) {
+  if (length <= _M0FPB21calc__grow__threshold(1073741824)) {
+    let capacity = _M0MPC13int3Int20next__power__of__two(length);
+    if (length > _M0FPB21calc__grow__threshold(capacity)) {
+      capacity = Math.imul(capacity, 2) | 0;
+    }
+    return capacity;
+  } else {
+    return $panic("Map capacity overflow");
+  }
+}
+function _M0MPB3Map20add__entry__to__tailGiiE(self, idx, entry) {
+  const _bind = self.tail;
+  if (_bind === -1) {
+    self.head = entry;
+  } else {
+    const _tmp = self.entries;
+    const _p = _bind >>> 0 < _tmp.length ? _tmp[_bind] : $oob();
+    let _tmp$2;
+    if (_p === undefined) {
+      _tmp$2 = $panic();
+    } else {
+      const _p$2 = _p;
+      _tmp$2 = _p$2;
+    }
+    _tmp$2.next = entry;
+  }
+  self.tail = idx;
+  self.entries[idx] = entry;
+  self.size = self.size + 1 | 0;
+}
+function _M0MPB3Map20add__entry__to__tailGiRP416ElephantLikeCode11page__ferry6bridge12editionlinks5TitleE(self, idx, entry) {
+  const _bind = self.tail;
+  if (_bind === -1) {
+    self.head = entry;
+  } else {
+    const _tmp = self.entries;
+    const _p = _bind >>> 0 < _tmp.length ? _tmp[_bind] : $oob();
+    let _tmp$2;
+    if (_p === undefined) {
+      _tmp$2 = $panic();
+    } else {
+      const _p$2 = _p;
+      _tmp$2 = _p$2;
+    }
+    _tmp$2.next = entry;
+  }
+  self.tail = idx;
+  self.entries[idx] = entry;
+  self.size = self.size + 1 | 0;
+}
+function _M0MPB3Map20add__entry__to__tailGibE(self, idx, entry) {
+  const _bind = self.tail;
+  if (_bind === -1) {
+    self.head = entry;
+  } else {
+    const _tmp = self.entries;
+    const _p = _bind >>> 0 < _tmp.length ? _tmp[_bind] : $oob();
+    let _tmp$2;
+    if (_p === undefined) {
+      _tmp$2 = $panic();
+    } else {
+      const _p$2 = _p;
+      _tmp$2 = _p$2;
+    }
+    _tmp$2.next = entry;
+  }
+  self.tail = idx;
+  self.entries[idx] = entry;
+  self.size = self.size + 1 | 0;
+}
+function _M0MPB3Map10set__entryGiiE(self, entry, new_idx) {
+  const _bind = entry.next;
+  if (_bind === undefined) {
+    self.tail = new_idx;
+  } else {
+    const _Some = _bind;
+    const _next = _Some;
+    _next.prev = new_idx;
+  }
+  self.entries[new_idx] = entry;
+}
+function _M0MPB3Map10set__entryGiRP416ElephantLikeCode11page__ferry6bridge12editionlinks5TitleE(self, entry, new_idx) {
+  const _bind = entry.next;
+  if (_bind === undefined) {
+    self.tail = new_idx;
+  } else {
+    const _Some = _bind;
+    const _next = _Some;
+    _next.prev = new_idx;
+  }
+  self.entries[new_idx] = entry;
+}
+function _M0MPB3Map10set__entryGibE(self, entry, new_idx) {
+  const _bind = entry.next;
+  if (_bind === undefined) {
+    self.tail = new_idx;
+  } else {
+    const _Some = _bind;
+    const _next = _Some;
+    _next.prev = new_idx;
+  }
+  self.entries[new_idx] = entry;
+}
+function _M0MPB3Map10push__awayGiiE(self, idx, entry) {
+  let _tmp = entry.psl + 1 | 0;
+  let _tmp$2 = idx + 1 & self.capacity_mask;
+  let _tmp$3 = entry;
+  while (true) {
+    const psl = _tmp;
+    const idx$2 = _tmp$2;
+    const entry$2 = _tmp$3;
+    const _bind = self.entries[idx$2];
+    if (_bind === undefined) {
+      entry$2.psl = psl;
+      _M0MPB3Map10set__entryGiiE(self, entry$2, idx$2);
+      return;
+    } else {
+      const _Some = _bind;
+      const _curr_entry = _Some;
+      if (psl > _curr_entry.psl) {
+        entry$2.psl = psl;
+        _M0MPB3Map10set__entryGiiE(self, entry$2, idx$2);
+        _tmp = _curr_entry.psl + 1 | 0;
+        _tmp$2 = idx$2 + 1 & self.capacity_mask;
+        _tmp$3 = _curr_entry;
+        continue;
+      } else {
+        _tmp = psl + 1 | 0;
+        _tmp$2 = idx$2 + 1 & self.capacity_mask;
+        continue;
+      }
+    }
+  }
+}
+function _M0MPB3Map10push__awayGiRP416ElephantLikeCode11page__ferry6bridge12editionlinks5TitleE(self, idx, entry) {
+  let _tmp = entry.psl + 1 | 0;
+  let _tmp$2 = idx + 1 & self.capacity_mask;
+  let _tmp$3 = entry;
+  while (true) {
+    const psl = _tmp;
+    const idx$2 = _tmp$2;
+    const entry$2 = _tmp$3;
+    const _bind = self.entries[idx$2];
+    if (_bind === undefined) {
+      entry$2.psl = psl;
+      _M0MPB3Map10set__entryGiRP416ElephantLikeCode11page__ferry6bridge12editionlinks5TitleE(self, entry$2, idx$2);
+      return;
+    } else {
+      const _Some = _bind;
+      const _curr_entry = _Some;
+      if (psl > _curr_entry.psl) {
+        entry$2.psl = psl;
+        _M0MPB3Map10set__entryGiRP416ElephantLikeCode11page__ferry6bridge12editionlinks5TitleE(self, entry$2, idx$2);
+        _tmp = _curr_entry.psl + 1 | 0;
+        _tmp$2 = idx$2 + 1 & self.capacity_mask;
+        _tmp$3 = _curr_entry;
+        continue;
+      } else {
+        _tmp = psl + 1 | 0;
+        _tmp$2 = idx$2 + 1 & self.capacity_mask;
+        continue;
+      }
+    }
+  }
+}
+function _M0MPB3Map10push__awayGibE(self, idx, entry) {
+  let _tmp = entry.psl + 1 | 0;
+  let _tmp$2 = idx + 1 & self.capacity_mask;
+  let _tmp$3 = entry;
+  while (true) {
+    const psl = _tmp;
+    const idx$2 = _tmp$2;
+    const entry$2 = _tmp$3;
+    const _bind = self.entries[idx$2];
+    if (_bind === undefined) {
+      entry$2.psl = psl;
+      _M0MPB3Map10set__entryGibE(self, entry$2, idx$2);
+      return;
+    } else {
+      const _Some = _bind;
+      const _curr_entry = _Some;
+      if (psl > _curr_entry.psl) {
+        entry$2.psl = psl;
+        _M0MPB3Map10set__entryGibE(self, entry$2, idx$2);
+        _tmp = _curr_entry.psl + 1 | 0;
+        _tmp$2 = idx$2 + 1 & self.capacity_mask;
+        _tmp$3 = _curr_entry;
+        continue;
+      } else {
+        _tmp = psl + 1 | 0;
+        _tmp$2 = idx$2 + 1 & self.capacity_mask;
+        continue;
+      }
+    }
+  }
+}
+function _M0MPB3Map20rehash__place__entryGiiE(self, outer) {
+  const hash = outer.hash;
+  let _tmp = 0;
+  let _tmp$2 = hash & self.capacity_mask;
+  while (true) {
+    const psl = _tmp;
+    const idx = _tmp$2;
+    const _bind = self.entries[idx];
+    if (_bind === undefined) {
+      outer.psl = psl;
+      outer.prev = self.tail;
+      _M0MPB3Map20add__entry__to__tailGiiE(self, idx, outer);
+      return undefined;
+    } else {
+      const _Some = _bind;
+      const _curr = _Some;
+      if (psl > _curr.psl) {
+        _M0MPB3Map10push__awayGiiE(self, idx, _curr);
+        outer.psl = psl;
+        outer.prev = self.tail;
+        _M0MPB3Map20add__entry__to__tailGiiE(self, idx, outer);
+        return undefined;
+      } else {
+        _tmp = psl + 1 | 0;
+        _tmp$2 = idx + 1 & self.capacity_mask;
+        continue;
+      }
+    }
+  }
+}
+function _M0MPB3Map20rehash__place__entryGiRP416ElephantLikeCode11page__ferry6bridge12editionlinks5TitleE(self, outer) {
+  const hash = outer.hash;
+  let _tmp = 0;
+  let _tmp$2 = hash & self.capacity_mask;
+  while (true) {
+    const psl = _tmp;
+    const idx = _tmp$2;
+    const _bind = self.entries[idx];
+    if (_bind === undefined) {
+      outer.psl = psl;
+      outer.prev = self.tail;
+      _M0MPB3Map20add__entry__to__tailGiRP416ElephantLikeCode11page__ferry6bridge12editionlinks5TitleE(self, idx, outer);
+      return undefined;
+    } else {
+      const _Some = _bind;
+      const _curr = _Some;
+      if (psl > _curr.psl) {
+        _M0MPB3Map10push__awayGiRP416ElephantLikeCode11page__ferry6bridge12editionlinks5TitleE(self, idx, _curr);
+        outer.psl = psl;
+        outer.prev = self.tail;
+        _M0MPB3Map20add__entry__to__tailGiRP416ElephantLikeCode11page__ferry6bridge12editionlinks5TitleE(self, idx, outer);
+        return undefined;
+      } else {
+        _tmp = psl + 1 | 0;
+        _tmp$2 = idx + 1 & self.capacity_mask;
+        continue;
+      }
+    }
+  }
+}
+function _M0MPB3Map20rehash__place__entryGibE(self, outer) {
+  const hash = outer.hash;
+  let _tmp = 0;
+  let _tmp$2 = hash & self.capacity_mask;
+  while (true) {
+    const psl = _tmp;
+    const idx = _tmp$2;
+    const _bind = self.entries[idx];
+    if (_bind === undefined) {
+      outer.psl = psl;
+      outer.prev = self.tail;
+      _M0MPB3Map20add__entry__to__tailGibE(self, idx, outer);
+      return undefined;
+    } else {
+      const _Some = _bind;
+      const _curr = _Some;
+      if (psl > _curr.psl) {
+        _M0MPB3Map10push__awayGibE(self, idx, _curr);
+        outer.psl = psl;
+        outer.prev = self.tail;
+        _M0MPB3Map20add__entry__to__tailGibE(self, idx, outer);
+        return undefined;
+      } else {
+        _tmp = psl + 1 | 0;
+        _tmp$2 = idx + 1 & self.capacity_mask;
+        continue;
+      }
+    }
+  }
+}
+function _M0MPB3Map4growGiiE(self) {
+  const old_head = self.head;
+  const new_capacity = self.capacity << 1;
+  self.entries = $make_array_len_and_init(new_capacity, undefined);
+  self.capacity = new_capacity;
+  self.capacity_mask = new_capacity - 1 | 0;
+  self.grow_at = _M0FPB21calc__grow__threshold(self.capacity);
+  self.size = 0;
+  self.head = undefined;
+  self.tail = -1;
+  let _tmp = old_head;
+  while (true) {
+    const x = _tmp;
+    if (x === undefined) {
+      return;
+    } else {
+      const _Some = x;
+      const _e = _Some;
+      const next_in_chain = _e.next;
+      _e.next = undefined;
+      _M0MPB3Map20rehash__place__entryGiiE(self, _e);
+      _tmp = next_in_chain;
+      continue;
+    }
+  }
+}
+function _M0MPB3Map4growGiRP416ElephantLikeCode11page__ferry6bridge12editionlinks5TitleE(self) {
+  const old_head = self.head;
+  const new_capacity = self.capacity << 1;
+  self.entries = $make_array_len_and_init(new_capacity, undefined);
+  self.capacity = new_capacity;
+  self.capacity_mask = new_capacity - 1 | 0;
+  self.grow_at = _M0FPB21calc__grow__threshold(self.capacity);
+  self.size = 0;
+  self.head = undefined;
+  self.tail = -1;
+  let _tmp = old_head;
+  while (true) {
+    const x = _tmp;
+    if (x === undefined) {
+      return;
+    } else {
+      const _Some = x;
+      const _e = _Some;
+      const next_in_chain = _e.next;
+      _e.next = undefined;
+      _M0MPB3Map20rehash__place__entryGiRP416ElephantLikeCode11page__ferry6bridge12editionlinks5TitleE(self, _e);
+      _tmp = next_in_chain;
+      continue;
+    }
+  }
+}
+function _M0MPB3Map4growGibE(self) {
+  const old_head = self.head;
+  const new_capacity = self.capacity << 1;
+  self.entries = $make_array_len_and_init(new_capacity, undefined);
+  self.capacity = new_capacity;
+  self.capacity_mask = new_capacity - 1 | 0;
+  self.grow_at = _M0FPB21calc__grow__threshold(self.capacity);
+  self.size = 0;
+  self.head = undefined;
+  self.tail = -1;
+  let _tmp = old_head;
+  while (true) {
+    const x = _tmp;
+    if (x === undefined) {
+      return;
+    } else {
+      const _Some = x;
+      const _e = _Some;
+      const next_in_chain = _e.next;
+      _e.next = undefined;
+      _M0MPB3Map20rehash__place__entryGibE(self, _e);
+      _tmp = next_in_chain;
+      continue;
+    }
+  }
+}
+function _M0MPB3Map15set__with__hashGiiE(self, key, value, hash) {
+  let _tmp = 0;
+  let _tmp$2 = hash & self.capacity_mask;
+  while (true) {
+    const psl = _tmp;
+    const idx = _tmp$2;
+    const _bind = self.entries[idx];
+    if (_bind === undefined) {
+      if (self.size >= self.grow_at) {
+        _M0MPB3Map4growGiiE(self);
+        _tmp = 0;
+        _tmp$2 = hash & self.capacity_mask;
+        continue;
+      }
+      const _bind$2 = self.tail;
+      const _bind$3 = undefined;
+      const entry = new _M0TPB5EntryGiiE(_bind$2, _bind$3, psl, hash, key, value);
+      _M0MPB3Map20add__entry__to__tailGiiE(self, idx, entry);
+      return undefined;
+    } else {
+      const _Some = _bind;
+      const _curr_entry = _Some;
+      if (_curr_entry.hash === hash && _curr_entry.key === key) {
+        _curr_entry.value = value;
+        return undefined;
+      }
+      if (psl > _curr_entry.psl) {
+        if (self.size >= self.grow_at) {
+          _M0MPB3Map4growGiiE(self);
+          _tmp = 0;
+          _tmp$2 = hash & self.capacity_mask;
+          continue;
+        }
+        _M0MPB3Map10push__awayGiiE(self, idx, _curr_entry);
+        const _bind$2 = self.tail;
+        const _bind$3 = undefined;
+        const entry = new _M0TPB5EntryGiiE(_bind$2, _bind$3, psl, hash, key, value);
+        _M0MPB3Map20add__entry__to__tailGiiE(self, idx, entry);
+        return undefined;
+      }
+      _tmp = psl + 1 | 0;
+      _tmp$2 = idx + 1 & self.capacity_mask;
+      continue;
+    }
+  }
+}
+function _M0MPB3Map15set__with__hashGiRP416ElephantLikeCode11page__ferry6bridge12editionlinks5TitleE(self, key, value, hash) {
+  let _tmp = 0;
+  let _tmp$2 = hash & self.capacity_mask;
+  while (true) {
+    const psl = _tmp;
+    const idx = _tmp$2;
+    const _bind = self.entries[idx];
+    if (_bind === undefined) {
+      if (self.size >= self.grow_at) {
+        _M0MPB3Map4growGiRP416ElephantLikeCode11page__ferry6bridge12editionlinks5TitleE(self);
+        _tmp = 0;
+        _tmp$2 = hash & self.capacity_mask;
+        continue;
+      }
+      const _bind$2 = self.tail;
+      const _bind$3 = undefined;
+      const entry = new _M0TPB5EntryGiRP416ElephantLikeCode11page__ferry6bridge12editionlinks5TitleE(_bind$2, _bind$3, psl, hash, key, value);
+      _M0MPB3Map20add__entry__to__tailGiRP416ElephantLikeCode11page__ferry6bridge12editionlinks5TitleE(self, idx, entry);
+      return undefined;
+    } else {
+      const _Some = _bind;
+      const _curr_entry = _Some;
+      if (_curr_entry.hash === hash && _curr_entry.key === key) {
+        _curr_entry.value = value;
+        return undefined;
+      }
+      if (psl > _curr_entry.psl) {
+        if (self.size >= self.grow_at) {
+          _M0MPB3Map4growGiRP416ElephantLikeCode11page__ferry6bridge12editionlinks5TitleE(self);
+          _tmp = 0;
+          _tmp$2 = hash & self.capacity_mask;
+          continue;
+        }
+        _M0MPB3Map10push__awayGiRP416ElephantLikeCode11page__ferry6bridge12editionlinks5TitleE(self, idx, _curr_entry);
+        const _bind$2 = self.tail;
+        const _bind$3 = undefined;
+        const entry = new _M0TPB5EntryGiRP416ElephantLikeCode11page__ferry6bridge12editionlinks5TitleE(_bind$2, _bind$3, psl, hash, key, value);
+        _M0MPB3Map20add__entry__to__tailGiRP416ElephantLikeCode11page__ferry6bridge12editionlinks5TitleE(self, idx, entry);
+        return undefined;
+      }
+      _tmp = psl + 1 | 0;
+      _tmp$2 = idx + 1 & self.capacity_mask;
+      continue;
+    }
+  }
+}
+function _M0MPB3Map15set__with__hashGibE(self, key, value, hash) {
+  let _tmp = 0;
+  let _tmp$2 = hash & self.capacity_mask;
+  while (true) {
+    const psl = _tmp;
+    const idx = _tmp$2;
+    const _bind = self.entries[idx];
+    if (_bind === undefined) {
+      if (self.size >= self.grow_at) {
+        _M0MPB3Map4growGibE(self);
+        _tmp = 0;
+        _tmp$2 = hash & self.capacity_mask;
+        continue;
+      }
+      const _bind$2 = self.tail;
+      const _bind$3 = undefined;
+      const entry = new _M0TPB5EntryGibE(_bind$2, _bind$3, psl, hash, key, value);
+      _M0MPB3Map20add__entry__to__tailGibE(self, idx, entry);
+      return undefined;
+    } else {
+      const _Some = _bind;
+      const _curr_entry = _Some;
+      if (_curr_entry.hash === hash && _curr_entry.key === key) {
+        _curr_entry.value = value;
+        return undefined;
+      }
+      if (psl > _curr_entry.psl) {
+        if (self.size >= self.grow_at) {
+          _M0MPB3Map4growGibE(self);
+          _tmp = 0;
+          _tmp$2 = hash & self.capacity_mask;
+          continue;
+        }
+        _M0MPB3Map10push__awayGibE(self, idx, _curr_entry);
+        const _bind$2 = self.tail;
+        const _bind$3 = undefined;
+        const entry = new _M0TPB5EntryGibE(_bind$2, _bind$3, psl, hash, key, value);
+        _M0MPB3Map20add__entry__to__tailGibE(self, idx, entry);
+        return undefined;
+      }
+      _tmp = psl + 1 | 0;
+      _tmp$2 = idx + 1 & self.capacity_mask;
+      continue;
+    }
+  }
+}
+function _M0MPB3Map3setGiiE(self, key, value) {
+  _M0MPB3Map15set__with__hashGiiE(self, key, value, _M0IPC13int3IntPB4Hash4hash(key));
+}
+function _M0MPB3Map3setGiRP416ElephantLikeCode11page__ferry6bridge12editionlinks5TitleE(self, key, value) {
+  _M0MPB3Map15set__with__hashGiRP416ElephantLikeCode11page__ferry6bridge12editionlinks5TitleE(self, key, value, _M0IPC13int3IntPB4Hash4hash(key));
+}
+function _M0MPB3Map3setGibE(self, key, value) {
+  _M0MPB3Map15set__with__hashGibE(self, key, value, _M0IPC13int3IntPB4Hash4hash(key));
+}
+function _M0MPB3Map3MapGiiE(arr, capacity) {
+  const length = arr.end - arr.start | 0;
+  let capacity$2;
+  if (capacity === undefined) {
+    capacity$2 = length === 0 ? 8 : _M0FPB21capacity__for__length(length);
+  } else {
+    const _Some = capacity;
+    const _capacity = _Some;
+    capacity$2 = _capacity >= 0 ? _M0FPB21capacity__for__length(_capacity > length ? _capacity : length) : $panic("capacity must be non-negative");
+  }
+  const m = _M0FPB8new__mapGiiE(capacity$2);
+  const _bind = arr.end - arr.start | 0;
+  let _tmp = 0;
+  while (true) {
+    const _ = _tmp;
+    if (_ < _bind) {
+      const e = arr.buf[arr.start + _ | 0];
+      _M0MPB3Map3setGiiE(m, e._0, e._1);
+      _tmp = _ + 1 | 0;
+      continue;
+    } else {
+      break;
+    }
+  }
+  return m;
+}
+function _M0MPB3Map3MapGiRP416ElephantLikeCode11page__ferry6bridge12editionlinks5TitleE(arr, capacity) {
+  const length = arr.end - arr.start | 0;
+  let capacity$2;
+  if (capacity === undefined) {
+    capacity$2 = length === 0 ? 8 : _M0FPB21capacity__for__length(length);
+  } else {
+    const _Some = capacity;
+    const _capacity = _Some;
+    capacity$2 = _capacity >= 0 ? _M0FPB21capacity__for__length(_capacity > length ? _capacity : length) : $panic("capacity must be non-negative");
+  }
+  const m = _M0FPB8new__mapGiRP416ElephantLikeCode11page__ferry6bridge12editionlinks5TitleE(capacity$2);
+  const _bind = arr.end - arr.start | 0;
+  let _tmp = 0;
+  while (true) {
+    const _ = _tmp;
+    if (_ < _bind) {
+      const e = arr.buf[arr.start + _ | 0];
+      _M0MPB3Map3setGiRP416ElephantLikeCode11page__ferry6bridge12editionlinks5TitleE(m, e._0, e._1);
+      _tmp = _ + 1 | 0;
+      continue;
+    } else {
+      break;
+    }
+  }
+  return m;
+}
+function _M0MPB3Map3MapGibE(arr, capacity) {
+  const length = arr.end - arr.start | 0;
+  let capacity$2;
+  if (capacity === undefined) {
+    capacity$2 = length === 0 ? 8 : _M0FPB21capacity__for__length(length);
+  } else {
+    const _Some = capacity;
+    const _capacity = _Some;
+    capacity$2 = _capacity >= 0 ? _M0FPB21capacity__for__length(_capacity > length ? _capacity : length) : $panic("capacity must be non-negative");
+  }
+  const m = _M0FPB8new__mapGibE(capacity$2);
+  const _bind = arr.end - arr.start | 0;
+  let _tmp = 0;
+  while (true) {
+    const _ = _tmp;
+    if (_ < _bind) {
+      const e = arr.buf[arr.start + _ | 0];
+      _M0MPB3Map3setGibE(m, e._0, e._1);
+      _tmp = _ + 1 | 0;
+      continue;
+    } else {
+      break;
+    }
+  }
+  return m;
+}
+function _M0MPB3Map3getGiiE(self, key) {
+  const hash = _M0IPC13int3IntPB4Hash4hash(key);
+  let _tmp = 0;
+  let _tmp$2 = hash & self.capacity_mask;
+  while (true) {
+    const i = _tmp;
+    const idx = _tmp$2;
+    const _bind = self.entries[idx];
+    if (_bind === undefined) {
+      return undefined;
+    } else {
+      const _Some = _bind;
+      const _entry = _Some;
+      if (_entry.hash === hash && _entry.key === key) {
+        return _entry.value;
+      }
+      if (i > _entry.psl) {
+        return undefined;
+      }
+      _tmp = i + 1 | 0;
+      _tmp$2 = idx + 1 & self.capacity_mask;
+      continue;
+    }
+  }
+}
+function _M0MPB3Map3getGiRP416ElephantLikeCode11page__ferry6bridge12editionlinks5TitleE(self, key) {
+  const hash = _M0IPC13int3IntPB4Hash4hash(key);
+  let _tmp = 0;
+  let _tmp$2 = hash & self.capacity_mask;
+  while (true) {
+    const i = _tmp;
+    const idx = _tmp$2;
+    const _bind = self.entries[idx];
+    if (_bind === undefined) {
+      return undefined;
+    } else {
+      const _Some = _bind;
+      const _entry = _Some;
+      if (_entry.hash === hash && _entry.key === key) {
+        return _entry.value;
+      }
+      if (i > _entry.psl) {
+        return undefined;
+      }
+      _tmp = i + 1 | 0;
+      _tmp$2 = idx + 1 & self.capacity_mask;
+      continue;
+    }
+  }
+}
+function _M0MPB3Map8containsGiiE(self, key) {
+  const hash = _M0IPC13int3IntPB4Hash4hash(key);
+  let _tmp = 0;
+  let _tmp$2 = hash & self.capacity_mask;
+  while (true) {
+    const i = _tmp;
+    const idx = _tmp$2;
+    const _bind = self.entries[idx];
+    if (_bind === undefined) {
+      return false;
+    } else {
+      const _Some = _bind;
+      const _entry = _Some;
+      if (_entry.hash === hash && _entry.key === key) {
+        return true;
+      }
+      if (i > _entry.psl) {
+        return false;
+      }
+      _tmp = i + 1 | 0;
+      _tmp$2 = idx + 1 & self.capacity_mask;
+      continue;
+    }
+  }
+}
+function _M0IPC13int3IntPB4Hash4hash(self) {
+  const acc = (((_M0FPB4seed >>> 0) + (374761393 >>> 0) | 0) >>> 0) + (4 >>> 0) | 0;
+  return _M0FPB13finalize__acc(_M0FPB13consume4__acc(acc, self));
+}
+function _M0FP416ElephantLikeCode11page__ferry6bridge12editionlinks16coincident__edgeN5checkS450(saved, last, g, end, source) {
+  if ((g.length % 8 | 0) !== 0 || (end < 3 || end > (g.length / 8 | 0))) {
+    return false;
+  }
+  const i = Math.imul(end - 2 | 0, 8) | 0;
+  const k = i + 8 | 0;
+  const _bind = i - 8 | 0;
+  const _bind$2 = k + 8 | 0;
+  let _tmp = _bind;
+  while (true) {
+    const m = _tmp;
+    if (m < _bind$2) {
+      let _tmp$2;
+      const _p = m >>> 0 < g.length ? g[m] : $oob();
+      if (!(_p >= _M0FPB18double__min__value && _p <= _M0FPB18double__max__value)) {
+        _tmp$2 = true;
+      } else {
+        _tmp$2 = Math.abs(m >>> 0 < g.length ? g[m] : $oob()) > 1000000;
+      }
+      if (_tmp$2) {
+        return false;
+      }
+      _tmp = m + 1 | 0;
+      continue;
+    } else {
+      break;
+    }
+  }
+  const _tmp$2 = i + 2 | 0;
+  const w = (_tmp$2 >>> 0 < g.length ? g[_tmp$2] : $oob()) - (i >>> 0 < g.length ? g[i] : $oob());
+  const _tmp$3 = i + 5 | 0;
+  const h = _tmp$3 >>> 0 < g.length ? g[_tmp$3] : $oob();
+  let _tmp$4;
+  if (w < 6) {
+    _tmp$4 = true;
+  } else {
+    let _tmp$5;
+    if (w > 32) {
+      _tmp$5 = true;
+    } else {
+      let _tmp$6;
+      if (!(Math.abs(w - h) <= 0.006)) {
+        _tmp$6 = true;
+      } else {
+        let _tmp$7;
+        const _tmp$8 = k + 2 | 0;
+        const _p = (_tmp$8 >>> 0 < g.length ? g[_tmp$8] : $oob()) - (k >>> 0 < g.length ? g[k] : $oob());
+        if (!(Math.abs(w - _p) <= 0.006)) {
+          _tmp$7 = true;
+        } else {
+          let _tmp$9;
+          const _tmp$10 = k + 5 | 0;
+          const _p$2 = _tmp$10 >>> 0 < g.length ? g[_tmp$10] : $oob();
+          if (!(Math.abs(_p$2 - h) <= 0.006)) {
+            _tmp$9 = true;
+          } else {
+            let _tmp$11;
+            const _tmp$12 = i + 4 | 0;
+            const _p$3 = _tmp$12 >>> 0 < g.length ? g[_tmp$12] : $oob();
+            if (!(Math.abs(_p$3 - 0) <= 0.006)) {
+              _tmp$11 = true;
+            } else {
+              let _tmp$13;
+              const _tmp$14 = k + 4 | 0;
+              const _p$4 = _tmp$14 >>> 0 < g.length ? g[_tmp$14] : $oob();
+              if (!(Math.abs(_p$4 - 0) <= 0.006)) {
+                _tmp$13 = true;
+              } else {
+                let _tmp$15;
+                const _tmp$16 = i + 1 | 0;
+                const _p$5 = _tmp$16 >>> 0 < g.length ? g[_tmp$16] : $oob();
+                const _tmp$17 = k + 1 | 0;
+                const _p$6 = _tmp$17 >>> 0 < g.length ? g[_tmp$17] : $oob();
+                if (!(Math.abs(_p$5 - _p$6) <= 0.006)) {
+                  _tmp$15 = true;
+                } else {
+                  let _tmp$18;
+                  const _tmp$19 = i + 3 | 0;
+                  const _p$7 = _tmp$19 >>> 0 < g.length ? g[_tmp$19] : $oob();
+                  const _tmp$20 = i + 1 | 0;
+                  const _p$8 = _tmp$20 >>> 0 < g.length ? g[_tmp$20] : $oob();
+                  if (!(Math.abs(_p$7 - _p$8) <= 0.006)) {
+                    _tmp$18 = true;
+                  } else {
+                    let _tmp$21;
+                    const _tmp$22 = k + 1 | 0;
+                    const _p$9 = _tmp$22 >>> 0 < g.length ? g[_tmp$22] : $oob();
+                    const _tmp$23 = k + 3 | 0;
+                    const _p$10 = _tmp$23 >>> 0 < g.length ? g[_tmp$23] : $oob();
+                    if (!(Math.abs(_p$9 - _p$10) <= 0.006)) {
+                      _tmp$21 = true;
+                    } else {
+                      let _tmp$24;
+                      const _tmp$25 = i - 6 | 0;
+                      const _p$11 = _tmp$25 >>> 0 < g.length ? g[_tmp$25] : $oob();
+                      const _p$12 = i >>> 0 < g.length ? g[i] : $oob();
+                      if (!(Math.abs(_p$11 - _p$12) <= 0.006)) {
+                        _tmp$24 = true;
+                      } else {
+                        let _tmp$26;
+                        const _tmp$27 = i - 7 | 0;
+                        const _p$13 = _tmp$27 >>> 0 < g.length ? g[_tmp$27] : $oob();
+                        const _tmp$28 = i + 1 | 0;
+                        const _p$14 = _tmp$28 >>> 0 < g.length ? g[_tmp$28] : $oob();
+                        if (!(Math.abs(_p$13 - _p$14) <= 0.006)) {
+                          _tmp$26 = true;
+                        } else {
+                          const _tmp$29 = i + 2 | 0;
+                          const _p$15 = _tmp$29 >>> 0 < g.length ? g[_tmp$29] : $oob();
+                          const _tmp$30 = k >>> 0 < g.length ? g[k] : $oob();
+                          const _tmp$31 = k + 2 | 0;
+                          const _p$16 = (_tmp$30 + (_tmp$31 >>> 0 < g.length ? g[_tmp$31] : $oob())) / 2;
+                          _tmp$26 = !(Math.abs(_p$15 - _p$16) <= 0.006);
+                        }
+                        _tmp$24 = _tmp$26;
+                      }
+                      _tmp$21 = _tmp$24;
+                    }
+                    _tmp$18 = _tmp$21;
+                  }
+                  _tmp$15 = _tmp$18;
+                }
+                _tmp$13 = _tmp$15;
+              }
+              _tmp$11 = _tmp$13;
+            }
+            _tmp$9 = _tmp$11;
+          }
+          _tmp$7 = _tmp$9;
+        }
+        _tmp$6 = _tmp$7;
+      }
+      _tmp$5 = _tmp$6;
+    }
+    _tmp$4 = _tmp$5;
+  }
+  if (_tmp$4) {
+    return false;
+  }
+  if (!source) {
+    return true;
+  }
+  const _tmp$5 = last + 2 | 0;
+  const _p = _tmp$5 >>> 0 < saved.length ? saved[_tmp$5] : $oob();
+  const _tmp$6 = i + 2 | 0;
+  const _p$2 = _tmp$6 >>> 0 < g.length ? g[_tmp$6] : $oob();
+  if (Math.abs(_p - _p$2) <= 0.006) {
+    let _tmp$7;
+    const _tmp$8 = last + 6 | 0;
+    const _p$3 = _tmp$8 >>> 0 < saved.length ? saved[_tmp$8] : $oob();
+    const _tmp$9 = i + 2 | 0;
+    const _p$4 = _tmp$9 >>> 0 < g.length ? g[_tmp$9] : $oob();
+    if (Math.abs(_p$3 - _p$4) <= 0.006) {
+      let _tmp$10;
+      const _tmp$11 = last + 1 | 0;
+      const _p$5 = _tmp$11 >>> 0 < saved.length ? saved[_tmp$11] : $oob();
+      const _tmp$12 = last + 3 | 0;
+      const _p$6 = _tmp$12 >>> 0 < saved.length ? saved[_tmp$12] : $oob();
+      if (Math.abs(_p$5 - _p$6) <= 0.006) {
+        let _tmp$13;
+        const _tmp$14 = last + 5 | 0;
+        const _p$7 = _tmp$14 >>> 0 < saved.length ? saved[_tmp$14] : $oob();
+        const _tmp$15 = last + 7 | 0;
+        const _p$8 = _tmp$15 >>> 0 < saved.length ? saved[_tmp$15] : $oob();
+        if (Math.abs(_p$7 - _p$8) <= 0.006) {
+          let _tmp$16;
+          const _p$9 = last >>> 0 < saved.length ? saved[last] : $oob();
+          const _tmp$17 = last + 4 | 0;
+          const _p$10 = _tmp$17 >>> 0 < saved.length ? saved[_tmp$17] : $oob();
+          if (Math.abs(_p$9 - _p$10) <= 0.006) {
+            let _tmp$18;
+            if ((last >>> 0 < saved.length ? saved[last] : $oob()) < (i >>> 0 < g.length ? g[i] : $oob())) {
+              let _tmp$19;
+              const _tmp$20 = last + 1 | 0;
+              const _tmp$21 = _tmp$20 >>> 0 < saved.length ? saved[_tmp$20] : $oob();
+              const _tmp$22 = i + 1 | 0;
+              const _tmp$23 = _tmp$21 - (_tmp$22 >>> 0 < g.length ? g[_tmp$22] : $oob());
+              const _tmp$24 = i + 6 | 0;
+              if (Math.abs(_tmp$23 - h * (_tmp$24 >>> 0 < g.length ? g[_tmp$24] : $oob())) < 0.08) {
+                const _tmp$25 = last + 5 | 0;
+                const _tmp$26 = _tmp$25 >>> 0 < saved.length ? saved[_tmp$25] : $oob();
+                const _tmp$27 = i + 1 | 0;
+                const _tmp$28 = _tmp$26 - (_tmp$27 >>> 0 < g.length ? g[_tmp$27] : $oob());
+                const _tmp$29 = i + 7 | 0;
+                _tmp$19 = Math.abs(_tmp$28 - h * (_tmp$29 >>> 0 < g.length ? g[_tmp$29] : $oob())) < 0.08;
+              } else {
+                _tmp$19 = false;
+              }
+              _tmp$18 = _tmp$19;
+            } else {
+              _tmp$18 = false;
+            }
+            _tmp$16 = _tmp$18;
+          } else {
+            _tmp$16 = false;
+          }
+          _tmp$13 = _tmp$16;
+        } else {
+          _tmp$13 = false;
+        }
+        _tmp$10 = _tmp$13;
+      } else {
+        _tmp$10 = false;
+      }
+      _tmp$7 = _tmp$10;
+    } else {
+      _tmp$7 = false;
+    }
+    return _tmp$7;
+  } else {
+    return false;
+  }
+}
+function _M0FP416ElephantLikeCode11page__ferry6bridge12editionlinks16coincident__edge(prior, later, saved, end_a, end_b, suffix) {
+  let _tmp;
+  let _tmp$2;
+  switch (suffix) {
+    case "。”": {
+      _tmp$2 = true;
+      break;
+    }
+    case "。’": {
+      _tmp$2 = true;
+      break;
+    }
+    case "。（": {
+      _tmp$2 = true;
+      break;
+    }
+    case "。」": {
+      _tmp$2 = true;
+      break;
+    }
+    case "。』": {
+      _tmp$2 = true;
+      break;
+    }
+    default: {
+      _tmp$2 = false;
+    }
+  }
+  if (!_tmp$2) {
+    _tmp = true;
+  } else {
+    _tmp = saved.length < 8 || (saved.length > 64 || (saved.length % 8 | 0) !== 0);
+  }
+  if (_tmp) {
+    return false;
+  }
+  const _bind = saved.length;
+  let _tmp$3 = 0;
+  while (true) {
+    const _ = _tmp$3;
+    if (_ < _bind) {
+      const n = saved[_];
+      if (!(n >= _M0FPB18double__min__value && n <= _M0FPB18double__max__value) || Math.abs(n) > 1000000) {
+        return false;
+      }
+      _tmp$3 = _ + 1 | 0;
+      continue;
+    } else {
+      break;
+    }
+  }
+  const last = saved.length - 8 | 0;
+  return _M0FP416ElephantLikeCode11page__ferry6bridge12editionlinks16coincident__edgeN5checkS450(saved, last, prior, end_a, true) && _M0FP416ElephantLikeCode11page__ferry6bridge12editionlinks16coincident__edgeN5checkS450(saved, last, later, end_b, false);
+}
+function _M0FP416ElephantLikeCode11page__ferry6bridge12editionlinks20single__byline__mark(before, after) {
+  const m = before.length;
+  const n = after.length;
+  let _tmp;
+  if (m < 4) {
+    _tmp = true;
+  } else {
+    let _tmp$2;
+    if (n < 4) {
+      _tmp$2 = true;
+    } else {
+      let _tmp$3;
+      if (m > 200) {
+        _tmp$3 = true;
+      } else {
+        let _tmp$4;
+        if (n > 200) {
+          _tmp$4 = true;
+        } else {
+          const _p = m - n | 0;
+          _tmp$4 = (_p < 0 ? -_p | 0 : _p) !== 1;
+        }
+        _tmp$3 = _tmp$4;
+      }
+      _tmp$2 = _tmp$3;
+    }
+    _tmp = _tmp$2;
+  }
+  if (_tmp) {
+    return false;
+  }
+  let a;
+  let b;
+  _L: {
+    if (m > n) {
+      a = before;
+      b = after;
+      break _L;
+    } else {
+      a = after;
+      b = before;
+      break _L;
+    }
+  }
+  let pos = 0;
+  while (true) {
+    let _tmp$2;
+    if (pos < b.length) {
+      const _tmp$3 = pos;
+      const _tmp$4 = _tmp$3 >>> 0 < a.length ? a.charCodeAt(_tmp$3) : $oob();
+      const _tmp$5 = pos;
+      _tmp$2 = _tmp$4 === (_tmp$5 >>> 0 < b.length ? b.charCodeAt(_tmp$5) : $oob());
+    } else {
+      _tmp$2 = false;
+    }
+    if (_tmp$2) {
+      pos = pos + 1 | 0;
+      continue;
+    } else {
+      break;
+    }
+  }
+  let _tmp$2;
+  if (pos === 0) {
+    _tmp$2 = true;
+  } else {
+    const _tmp$3 = pos;
+    const _bind = _tmp$3 >>> 0 < a.length ? a.charCodeAt(_tmp$3) : $oob();
+    let _tmp$4;
+    switch (_bind) {
+      case 42: {
+        _tmp$4 = true;
+        break;
+      }
+      case 8727: {
+        _tmp$4 = true;
+        break;
+      }
+      case 8224: {
+        _tmp$4 = true;
+        break;
+      }
+      case 8225: {
+        _tmp$4 = true;
+        break;
+      }
+      default: {
+        _tmp$4 = false;
+      }
+    }
+    _tmp$2 = !_tmp$4;
+  }
+  if (_tmp$2) {
+    return false;
+  }
+  while (true) {
+    if (pos < b.length) {
+      const _tmp$3 = pos + 1 | 0;
+      const _tmp$4 = _tmp$3 >>> 0 < a.length ? a.charCodeAt(_tmp$3) : $oob();
+      const _tmp$5 = pos;
+      if (_tmp$4 !== (_tmp$5 >>> 0 < b.length ? b.charCodeAt(_tmp$5) : $oob())) {
+        return false;
+      }
+      pos = pos + 1 | 0;
+      continue;
+    } else {
+      break;
+    }
+  }
+  return true;
+}
+function _M0FP416ElephantLikeCode11page__ferry6bridge12editionlinks8remember(seen, number, row) {
+  if (_M0MPB3Map8containsGiiE(seen, number)) {
+    _M0MPB3Map3setGiiE(seen, number, -1);
+    return;
+  } else {
+    _M0MPB3Map3setGiiE(seen, number, row);
+    return;
+  }
+}
+function _M0FP416ElephantLikeCode11page__ferry6bridge12editionlinks9directory(tape) {
+  if ((tape.length % 5 | 0) === 0 && tape.length <= 20000) {
+    const _bind = [];
+    const index = _M0MPB3Map3MapGiiE(new _M0TPB9ArrayViewGUiiEE(_bind, 0, 0), undefined);
+    const _bind$2 = [];
+    const body = _M0MPB3Map3MapGiiE(new _M0TPB9ArrayViewGUiiEE(_bind$2, 0, 0), undefined);
+    const n = tape.length / 5 | 0;
+    let previous = 0;
+    let entries = 0;
+    let _tmp = 0;
+    while (true) {
+      const i = _tmp;
+      if (i < n) {
+        const at = Math.imul(i, 5) | 0;
+        const number = at >>> 0 < tape.length ? tape[at] : $oob();
+        const _tmp$2 = at + 3 | 0;
+        const page = _tmp$2 >>> 0 < tape.length ? tape[_tmp$2] : $oob();
+        const _tmp$3 = at + 4 | 0;
+        const jump = _tmp$3 >>> 0 < tape.length ? tape[_tmp$3] : $oob();
+        let _tmp$4;
+        if (number < 1) {
+          _tmp$4 = true;
+        } else {
+          let _tmp$5;
+          const _tmp$6 = at + 1 | 0;
+          if ((_tmp$6 >>> 0 < tape.length ? tape[_tmp$6] : $oob()) < 1) {
+            _tmp$5 = true;
+          } else {
+            let _tmp$7;
+            const _tmp$8 = at + 2 | 0;
+            if ((_tmp$8 >>> 0 < tape.length ? tape[_tmp$8] : $oob()) < 1) {
+              _tmp$7 = true;
+            } else {
+              _tmp$7 = page < previous || (page > 4096 || (page < 1 || (jump < 0 || jump > 4096)));
+            }
+            _tmp$5 = _tmp$7;
+          }
+          _tmp$4 = _tmp$5;
+        }
+        if (_tmp$4) {
+          return undefined;
+        }
+        previous = page;
+        if (jump > 0) {
+          entries = entries + 1 | 0;
+          _M0FP416ElephantLikeCode11page__ferry6bridge12editionlinks8remember(index, number, i);
+        } else {
+          _M0FP416ElephantLikeCode11page__ferry6bridge12editionlinks8remember(body, number, i);
+        }
+        _tmp = i + 1 | 0;
+        continue;
+      } else {
+        break;
+      }
+    }
+    if (entries < 10) {
+      return undefined;
+    }
+    const _bind$3 = [];
+    const offsets = _M0MPB3Map3MapGiiE(new _M0TPB9ArrayViewGUiiEE(_bind$3, 0, 0), undefined);
+    const pairs = new _M0TPB5ArrayGRP416ElephantLikeCode11page__ferry6bridge12editionlinks5TitleE([], 0);
+    let winning = -1;
+    let votes = 0;
+    let _tmp$2 = 0;
+    while (true) {
+      const i = _tmp$2;
+      if (i < n) {
+        _L: {
+          const at = Math.imul(i, 5) | 0;
+          const number = at >>> 0 < tape.length ? tape[at] : $oob();
+          if (_M0IPC16option6OptionPB2Eq5equalGiE(_M0MPB3Map3getGiiE(body, number), i)) {
+            const _bind$4 = _M0MPB3Map3getGiiE(index, number);
+            if (_bind$4 === undefined) {
+              break _L;
+            } else {
+              const _Some = _bind$4;
+              const _t = _Some;
+              if (_t >= 0) {
+                const entry = Math.imul(_t, 5) | 0;
+                const _tmp$3 = at + 3 | 0;
+                const _tmp$4 = _tmp$3 >>> 0 < tape.length ? tape[_tmp$3] : $oob();
+                const _tmp$5 = entry + 4 | 0;
+                const shift = _tmp$4 - (_tmp$5 >>> 0 < tape.length ? tape[_tmp$5] : $oob()) | 0;
+                let _tmp$6;
+                const _tmp$7 = entry + 1 | 0;
+                const _tmp$8 = _tmp$7 >>> 0 < tape.length ? tape[_tmp$7] : $oob();
+                const _tmp$9 = at + 1 | 0;
+                if (_tmp$8 !== (_tmp$9 >>> 0 < tape.length ? tape[_tmp$9] : $oob())) {
+                  _tmp$6 = true;
+                } else {
+                  let _tmp$10;
+                  const _tmp$11 = entry + 2 | 0;
+                  const _tmp$12 = _tmp$11 >>> 0 < tape.length ? tape[_tmp$11] : $oob();
+                  const _tmp$13 = at + 2 | 0;
+                  if (_tmp$12 !== (_tmp$13 >>> 0 < tape.length ? tape[_tmp$13] : $oob())) {
+                    _tmp$10 = true;
+                  } else {
+                    let _tmp$14;
+                    const _tmp$15 = entry + 3 | 0;
+                    const _tmp$16 = _tmp$15 >>> 0 < tape.length ? tape[_tmp$15] : $oob();
+                    const _tmp$17 = at + 3 | 0;
+                    if (_tmp$16 >= (_tmp$17 >>> 0 < tape.length ? tape[_tmp$17] : $oob())) {
+                      _tmp$14 = true;
+                    } else {
+                      _tmp$14 = shift < 0 || shift > 256;
+                    }
+                    _tmp$10 = _tmp$14;
+                  }
+                  _tmp$6 = _tmp$10;
+                }
+                if (_tmp$6) {
+                  break _L;
+                }
+                const hits = _M0MPC16option6Option10unwrap__orGiE(_M0MPB3Map3getGiiE(offsets, shift), 0) + 1 | 0;
+                _M0MPB3Map3setGiiE(offsets, shift, hits);
+                if (hits > votes) {
+                  votes = hits;
+                  winning = shift;
+                }
+                const _tmp$10 = at + 1 | 0;
+                const _tmp$11 = _tmp$10 >>> 0 < tape.length ? tape[_tmp$10] : $oob();
+                const _tmp$12 = at + 2 | 0;
+                _M0MPC15array5Array4pushGURP416ElephantLikeCode11page__ferry6bridge12editionlinks5TitleRP416ElephantLikeCode11page__ferry6bridge12editionlinks5TitleEE(pairs, new _M0TP416ElephantLikeCode11page__ferry6bridge12editionlinks5Title(number, _tmp$11, _tmp$12 >>> 0 < tape.length ? tape[_tmp$12] : $oob(), i, _t, shift));
+              } else {
+                break _L;
+              }
+            }
+          } else {
+            break _L;
+          }
+          break _L;
+        }
+        _tmp$2 = i + 1 | 0;
+        continue;
+      } else {
+        break;
+      }
+    }
+    if (votes < 10 || (Math.imul(votes, 4) | 0) < (Math.imul(entries, 3) | 0)) {
+      return undefined;
+    }
+    const _bind$4 = [];
+    const by_section = _M0MPB3Map3MapGiRP416ElephantLikeCode11page__ferry6bridge12editionlinks5TitleE(new _M0TPB9ArrayViewGUiRP416ElephantLikeCode11page__ferry6bridge12editionlinks5TitleEE(_bind$4, 0, 0), undefined);
+    const ordered = new _M0TPB5ArrayGRP416ElephantLikeCode11page__ferry6bridge12editionlinks5TitleE([], 0);
+    let last = -1;
+    const _bind$5 = pairs.len;
+    const _bind$6 = pairs.buf;
+    let _tmp$3 = 0;
+    while (true) {
+      const _ = _tmp$3;
+      if (_ < _bind$5) {
+        const item = _bind$6[_];
+        _L: {
+          if (item.toc <= last) {
+            return undefined;
+          }
+          last = item.toc;
+          if (item.shift !== winning) {
+            break _L;
+          }
+          _M0MPC15array5Array4pushGURP416ElephantLikeCode11page__ferry6bridge12editionlinks5TitleRP416ElephantLikeCode11page__ferry6bridge12editionlinks5TitleEE(ordered, item);
+          _M0MPB3Map3setGiRP416ElephantLikeCode11page__ferry6bridge12editionlinks5TitleE(by_section, item.section, item);
+          break _L;
+        }
+        _tmp$3 = _ + 1 | 0;
+        continue;
+      } else {
+        break;
+      }
+    }
+    return new _M0TP416ElephantLikeCode11page__ferry6bridge12editionlinks9Directory(entries, by_section, ordered);
+  } else {
+    return undefined;
+  }
+}
+function _M0FP416ElephantLikeCode11page__ferry6bridge12editionlinks14pair__editions(a, b) {
+  if ((a.length % 5 | 0) !== 0 || a.length > 20000) {
+    return [];
+  }
+  const out = $make_array_len_and_init(a.length / 5 | 0, 0);
+  const _bind = _M0FP416ElephantLikeCode11page__ferry6bridge12editionlinks9directory(a);
+  if (_bind === undefined) {
+    return out;
+  } else {
+    const _Some = _bind;
+    const _old = _Some;
+    const _bind$2 = _M0FP416ElephantLikeCode11page__ferry6bridge12editionlinks9directory(b);
+    if (_bind$2 === undefined) {
+      return out;
+    } else {
+      const _Some$2 = _bind$2;
+      const _fresh = _Some$2;
+      let previous = -1;
+      const _bind$3 = [];
+      const blocks = _M0MPB3Map3MapGibE(new _M0TPB9ArrayViewGUibEE(_bind$3, 0, 0), undefined);
+      const linked = new _M0TPB5ArrayGURP416ElephantLikeCode11page__ferry6bridge12editionlinks5TitleRP416ElephantLikeCode11page__ferry6bridge12editionlinks5TitleEE([], 0);
+      const _bind$4 = _old.ordered;
+      const _bind$5 = _bind$4.len;
+      const _bind$6 = _bind$4.buf;
+      let _tmp = 0;
+      while (true) {
+        const _ = _tmp;
+        if (_ < _bind$5) {
+          const left = _bind$6[_];
+          _L: {
+            const _bind$7 = _M0MPB3Map3getGiRP416ElephantLikeCode11page__ferry6bridge12editionlinks5TitleE(_fresh.by_section, left.section);
+            if (_bind$7 === undefined) {
+              break _L;
+            } else {
+              const _Some$3 = _bind$7;
+              const _right = _Some$3;
+              if (left.name !== _right.name || left.chapter !== _right.chapter) {
+                break _L;
+              }
+              if (_right.row <= previous) {
+                return out;
+              }
+              previous = _right.row;
+              _M0MPC15array5Array4pushGURP416ElephantLikeCode11page__ferry6bridge12editionlinks5TitleRP416ElephantLikeCode11page__ferry6bridge12editionlinks5TitleEE(linked, { _0: left, _1: _right });
+              _M0MPB3Map3setGibE(blocks, left.chapter, true);
+            }
+            break _L;
+          }
+          _tmp = _ + 1 | 0;
+          continue;
+        } else {
+          break;
+        }
+      }
+      const n = linked.len;
+      if (n < 10 || (blocks.size < 2 || ((Math.imul(n, 5) | 0) < (Math.imul(_old.count, 3) | 0) || (Math.imul(n, 5) | 0) < (Math.imul(_fresh.count, 3) | 0)))) {
+        return out;
+      }
+      let _tmp$2 = 1;
+      while (true) {
+        const i = _tmp$2;
+        if (i < n) {
+          const _bind$7 = i - 1 | 0;
+          if (_bind$7 < 0 || _bind$7 >= linked.len) {
+            $panic();
+          }
+          const _bind$8 = linked.buf[_bind$7];
+          const _l = _bind$8._0;
+          const _r = _bind$8._1;
+          if (i < 0 || i >= linked.len) {
+            $panic();
+          }
+          const _bind$9 = linked.buf[i];
+          const _u = _bind$9._0;
+          const _v = _bind$9._1;
+          if (_l.chapter === _u.chapter && ((_u.toc - _l.toc | 0) <= 3 && ((_v.toc - _r.toc | 0) <= 3 && ((_u.row - _l.row | 0) <= 4 && (_v.row - _r.row | 0) <= 4)))) {
+            const _tmp$3 = _l.row;
+            if (_tmp$3 >>> 0 < out.length) {
+              out[_tmp$3] = _r.row + 1 | 0;
+            } else {
+              $oob();
+            }
+            const _tmp$4 = _u.row;
+            if (_tmp$4 >>> 0 < out.length) {
+              out[_tmp$4] = _v.row + 1 | 0;
+            } else {
+              $oob();
+            }
+          }
+          _tmp$2 = i + 1 | 0;
+          continue;
+        } else {
+          break;
+        }
+      }
+      return out;
+    }
+  }
+}
+return {coincidentEdge:_M0FP416ElephantLikeCode11page__ferry6bridge12editionlinks16coincident__edge,singleBylineMark:_M0FP416ElephantLikeCode11page__ferry6bridge12editionlinks20single__byline__mark,pairedTitleLines:_M0FP416ElephantLikeCode11page__ferry6bridge12editionlinks14pair__editions};
+})();
+
+// A placement decision does not certify a comment. Use these expressions
+// only to veto an automatic selection, never as positive evidence.
+const editionMemo=(()=>{
+  const unsafe=/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f\u00ad\u061c\u200b-\u200f\u202a-\u202e\u2060-\u206f\ud800-\udfff\ue000-\uf8ff\ufeff\ufffd]/u;
+  function refersToLayout(body){
+    if(!body)return false;
+    if(typeof body!=="string"||body.length>2000||unsafe.test(body))return true;
+    const s=body.normalize("NFKC");
+    if(/(?:\b(?:pp?|pages?|fig(?:ure)?s?|tab(?:le)?s?|eq(?:s|uations?)?|sec(?:s|tions?)?|ch(?:apters?)?|lines?|appendi(?:x|ces))[\s.#:–-]*(?:\d|[ivxlcdm]+\b)|§|https?:\/\/|#\d)/iu.test(s))return true;
+    const t=s.replace(/\s/gu,"");
+    if(/(?:第?[0-9一二三四五六七八九十百千万萬零〇两兩壹贰叁肆伍陆柒捌玖拾]+[页頁章節节图圖表行段卷版栏欄式]|[页頁章節节图圖表行段卷版栏欄式编号號][（(:.#\-]*[0-9一二三四五六七八九十百千]|[上下一前后後][一個个]?[页頁章节節图圖表段]|页码|頁碼)/u.test(t))return true;
+    return /\b(?:next|last|above|below|first|previous|opposite|preceding|facing)\s+(?:page|figure|table|section|chapter|paragraph|column)s?\b/iu.test(s);
+  }
+  function aboutByline(body,byline){
+    if(!body)return false;
+    if(refersToLayout(body))return true;
+    const s=body.normalize("NFKC").toLowerCase();
+    if(/[*∗†‡@✝✱★☆]|(?:author|correspond|affiliat|address|contact|byline|asterisk|acknowledg|footnote|email|e-mail|contribut|credit|attribut|institut|funding|orcid|lead|superscript|collaborat|writ(?:er|ten)|wrote|publish|researcher|professor|student|university|laboratory|who(?:se)?\b|name\b)|\b(?:equal(?:ly)?|shared?|first|order|team|group|role|symbol|star|marker|chair|dr|prof|lab|pi)\b/u.test(s))return true;
+    const t=s.replace(/\s/gu,"");
+    if(/(?:作者|著者|一作|二作|三作|末作|同作|共同|合作|贡献|貢獻|团队|團隊|实验室|實驗室|教授|博士|这个人|這個人|第几|第幾|顺序|順序|符号|符號|上标|上標|谁|誰|出自|标记|標記|机构|機構|单位|單位|基金|资助|資助|[署名星注院校系联聯通訊讯脚註頁页])/u.test(t))return true;
+    const words=byline.normalize("NFKC").toLowerCase().match(/\p{L}+/gu)||[];
+    for(const word of words){
+      if(word.length>=2&&s.includes(word))return true;
+      for(const c of word)if(/\p{Script=Han}/u.test(c)&&s.includes(c))return true;
+    }
+    return false;
+  }
+  return {refersToLayout,aboutByline};
+})();
+
+// A hanging quote may have its centre exactly on the previous character's
+// right edge. Require two independent measurements: the saved stripes match
+// the shorter selection, and each edition has the same half-cell collision.
+// The printed text and the saved annotation dictionary are never rewritten.
+async function checkCoincidentEdges(a,b,rows,signal){
+  let remaining=48;
+  function slightInset(book,span,grid,saved){
+    const q=quadFrom(book,span,grid);
+    if(!q.length||q.length>64||!safeQuad(q))return;
+    if(saved){
+      if(q.length!==saved.length)return;
+      for(let n=0;n<q.length;n+=8){
+        for(const u of [0,2,4,6]){
+          if(Math.abs(q[n+u]-saved[n+u])>.08)return;
+        }
+      }
+    }
+    const i=q.length-8;
+    if(q[i+2]-q[i]<6||Math.abs(q[i+6]-q[i+2])>.006)return;
+    // Less than 1/100 of the smallest eligible character. Keep the previous
+    // centre, avoid the following centre, then read all glyph indices back.
+    q[i+2]-=.04;
+    q[i+6]-=.04;
+    if(!safeQuad(q)||!checkQuads(book,span,q)||!inBounds(book.pages[span.page],q)||
+       !shapeHits(book,grid,span,q))return;
+    return q;
+  }
+  for(const row of rows){
+    const c=row.choices[0],x=row.from,y=c?.to;
+    if(!x||!y||row.type!=="Highlight"||!row.batch||row.status!=="same"||
+       row.reason!=="aligned"||row.risks?.length||!row.preselect||row.chosen!==0||
+       row.choices.length!==1||!c.exact||c.evidence!=="quote"||!row.anchored||
+       row.manual||row.action||row.byRule||row.transformedQuad||row.sameQuadKey||
+       row.readerLocked||row.readerHold||row.brokenEdit||row.strokes||row.patch||
+       row.components||row.replyTo||row.replies?.length||row.paper?.blocked||row.paper?.role||
+       row.changedHeading||row.issue||a.signed||b.signed||!safeQuad(row.quad)||
+       row.quad.length>64||x.end-x.start<5||x.end-x.start!==y.end-y.start||
+       x.parts||x.tail||y.parts||y.tail||x.patch||y.patch||
+       a.inkStamps.has(x.page)||b.inkStamps.has(y.page)||b.existing.some(t=>t.page===y.page))continue;
+    const p=a.pages[x.page],q=b.pages[y.page];
+    if(!p?.offsets||!q?.offsets||!equalView(p,q)||p.dynamic||q.dynamic||p.rotation||q.rotation||
+       p.unit!==1||q.unit!==1||uncertainAt(p,x)||uncertainAt(q,y))continue;
+    const literal=clipText(a,x),suffix=literal.slice(-2);
+    if(!/^。[”’（」』]$/u.test(suffix)||!/\p{Script=Han}/u.test(literal)||
+       clipText(b,y).slice(-2)!==suffix||literal.replace(/\n/g,"")!==clipText(b,y).replace(/\n/g,"")||
+       !wrapSource(a,row,b)||!typeEligible(a,row,b,y))continue;
+    if(--remaining<0)break;
+    signal?.throwIfAborted();
+    const g=await a.grid(x.page),h=await b.grid(y.page);
+    if(!coincidentEdge(g,h,new Float64Array(row.quad),x.end,y.end,suffix)||
+       !shapeHits(a,g,x,row.quad))continue;
+    const u={...x,end:x.end-1},v={...y,end:y.end-1};
+    if(!validTarget(b,row,v)||!checkSpan(a,u)||
+       clipText(a,u)!==literal.slice(0,-1)||clipText(b,v)!==clipText(b,y).slice(0,-1)||
+       rows.some(z=>z!==row&&z.type===row.type&&z.choices.some(it=>it.to&&spanKey(it.to)===spanKey(v))))continue;
+    const source=slightInset(a,u,g,row.quad),output=slightInset(b,v,h);
+    if(!source||!output)continue;
+    row.from=u;
+    row.choices[0]={...c,to:v};
+    row.transformedQuad={key:spanKey(v),q:output};
+  }
+}
+
+
+// Proof of a stable sentence. Only called after the baseline document, label,
+// role, duplicate and publication checks. Never change a decision or a note.
+const sentenceEvidence=(()=>{
+ const invisible=/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f\u00ad\u061c\u200b-\u200f\u202a-\u202e\u2060-\u206f\ud800-\udfff\ue000-\uf8ff\ufeff\ufffd]/u;
+ const lower=s=>s.toLowerCase().replace(/[-‐\u00ad]/gu,"");
+ const layout=s=>s.replace(/\ufb00/gu,"ff").replace(/\ufb01/gu,"fi").replace(/\ufb02/gu,"fl")
+  .replace(/\ufb03/gu,"ffi").replace(/\ufb04/gu,"ffl")
+  .replace(/([\p{Script=Han}])\r?\n(?=\p{Script=Han})/gu,"$1")
+  .replace(/[\r\n\t \u00a0]+/gu," ")
+  .replace(/([A-Za-z]{2}[-‐]) (?=[a-z]{2})/gu,"$1")
+  .replace(/([A-Za-z0-9]) (?=[)\]])/gu,"$1")
+  .replace(/([A-Za-z)\]]) (?=, )/gu,"$1")
+  .replace(/([A-Za-z0-9)\]]) (?=\. [A-Z])/gu,"$1")
+  .replace(/(\d+ ?)µ(?=(?:m|g|s|L|l|M|mol|mole|V|F|A|N|W|Hz)(?:[\s,.\/)]|$))/gu,"$1μ")
+  .replace(/(https?:\/\/) (?=[a-z0-9])/gu,"$1");
+ function expand(p,x,sel){
+  const i=p.offsets[x.start],e=p.offsets[x.end],t=i+sel.length;
+  if(!Number.isInteger(i)||!Number.isInteger(e)||i<0||t>e||e>p.raw.length||
+     p.raw.slice(i,t)!==sel||!/^[ \t\r\n]*$/u.test(p.raw.slice(t,e)))return;
+  return [p.raw.slice(Math.max(0,i-900),i),sel,p.raw.slice(t,t+900)];
+ }
+ function span(a,b,left){
+  let i=0;
+  while(i<a.length&&i<b.length&&a[left?a.length-1-i:i]===b[left?b.length-1-i:i])i++;
+  return left?a.slice(a.length-i):a.slice(0,i);
+ }
+ function side(p,x,q,y,before,u,v){
+  const text=(p,x)=>before?p.text.slice(Math.max(0,x.start-72),x.start):p.text.slice(x.end,x.end+72);
+  const shared=lower(span(text(p,x),text(q,y),before));
+  if(shared.length<32||!oneCitation(u.seen,shared)||!oneCitation(v.seen,shared))return "";
+  return shared;
+ }
+ function stop(s){
+  // Use only terminal punctuation with unambiguous adjoining text.
+  // Exclude initials, decimals, ellipses, common reference abbreviations.
+  if(/[\p{L}\p{N}）]([。！？]) *[\p{Script=Han}（]/u.test(s))return true;
+  for(const m of s.matchAll(/([a-z]{3,}|[0-9]{2,}|[)\]])([.?!]) ["“(]?[A-Z](?:[A-Za-z]{2,}|[, ]|\.)/gu)){
+   if(!/^(?:fig|eqs|ref|refs|resp|suppl|etc|approx|rev|chap|vol|drs|jan|feb|mar|apr|jun|jul|aug|sep|oct|nov|dec)$/u.test(m[1]))return true;
+  }
+  return false;
+ }
+ // A note referring to a value or a word lost from the nearby passage
+ // is never an automatic carry. Check both snippets, including Chinese
+ // character pairs. This is a veto, not proof that the claim still holds.
+ function refers(a,b,body){
+  // Fold only for vetoes. Do not use a normalized number or word to prove
+  // a match. Compare whole terms, so "18" does not survive inside "118".
+  const line=t=>layout(t.normalize("NFKC")).replace(/[\u2212\u2012]/gu,"-").replace(/[\t\r\n ]+/gu," ");
+  const before=line(a.join("")),after=line(b.join("")),memo=line(body);
+  const tokenize=s=>{
+    const result=new Map();
+    const add=t=>result.set(t,(result.get(t)||0)+1);
+    for(const m of s.matchAll(/[+\-]?[0-9]+(?:[.,:/][0-9]+)*(?:[eE][+\-]?[0-9]+)?|[\p{Script=Latin}\p{Script=Greek}]+|[\p{Script=Han}]+/gu)){
+      const token=m[0];
+      if(/\p{Script=Han}/u.test(token)){
+        for(let i=1;i<token.length;i++)add(token.slice(i-1,i+1));
+      }else if(/[0-9]/u.test(token)){
+        add(token);
+        const next=s.slice(m.index+token.length,m.index+token.length+22).match(/^ ?([A-Za-zμ°%‰]+|[\p{Script=Han}]{1,2})/u);
+        if(next)add(token+" "+next[1]);
+      }else if(token.length>=3)add(token.toLowerCase());
+    }
+    return result;
+  };
+  const old=tokenize(before),fresh=tokenize(after),words=tokenize(memo);
+  for(const k of words.keys()){
+    if(old.has(k)&&old.get(k)!==fresh.get(k))return true;
+    if(/^\d|^[+\-]\d/u.test(k)&&old.has(k)){
+      for(const [w,n] of old)if(w.startsWith(k+" ")&&fresh.get(w)!==n)return true;
+    }
+  }
+  const polarity=t=>(t.toLowerCase().match(/\b(?:not|none|cannot|no|never|nor|neither|without|except|only|unless|must|should|may|before|after|positive|negative|increase\w*|decrease\w*|lost|gain\w*|improv\w*|deteriorat\w*|reject\w*|accept\w*|exclu\w*|inclu\w*|above|below|less|more|higher|lower|fewer|denied|non-?significant|insignificant|valid|invalid)\b|[<>≤≥=±%°‰不否无未仅非增减少超正负禁限除]/gu)||[]).join("|");
+  const near=arr=>line(arr[0].slice(-156))+" "+line(arr[2].slice(0,156));
+  if(polarity(near(a))!==polarity(near(b)))return true;
+  // A note can refer to a clause just outside the highlight excerpt.
+  // Match the neighbourhood of each term, including quantities repeated
+  // elsewhere in the same paragraph and negatives inserted near that term.
+  const context=(s,k)=>{
+    const v=s.toLowerCase(),items=[];
+    for(let i=v.indexOf(k);i!==-1&&items.length<12;i=v.indexOf(k,i+k.length)){
+      const before=v.slice(Math.max(i-72,0),i),after=v.slice(i+k.length,i+k.length+72);
+      const units=t=>(t.match(/[+\-]?\d+(?:[.,:/]\d+)*(?: ?[%°‰μa-z]+)?/gu)||[]).join(";");
+      items.push([polarity(before),polarity(after),units(before),units(after)]);
+    }
+    return JSON.stringify(items);
+  };
+  if(words.size>250)return true;
+  for(const k of words.keys())if(old.has(k)&&context(before,k)!==context(after,k))return true;
+  return false;
+ }
+ function certify(p,x,q,y,old,fresh,u,v,row){
+  if(row.choices.length>6||row.choices[0].context_score<88||editionMemo.refersToLayout(row.body))return 0;
+  const a=expand(p,x,old[1]),b=expand(q,y,fresh[1]);
+  if(!a||!b||refers(a,b,row.body||""))return 0;
+  const quote=layout(a[1]);
+  if(!quote||quote!==layout(b[1])||quote!==quote.trim()||invisible.test(a[1]+b[1]))return 0;
+  const letters=(quote.match(/\p{Letter}/gu)||[]).length;
+  if(letters<3)return 0;
+  const left=side(p,x,q,y,true,u,v),right=side(p,x,q,y,false,u,v);
+  const ink=lower(p.text.slice(x.start,x.end));
+  if(!left||!right||left===right||ink!==lower(q.text.slice(y.start,y.end))||
+     !oneCitation(u.seen,left+ink+right)||!oneCitation(v.seen,left+ink+right))return 0;
+  const l=span(layout(a[0]),layout(b[0]),true),r=span(layout(a[2]),layout(b[2]),false);
+  if(l.length<36||r.length<36||invisible.test(l+r)||l.length+r.length<138)return 0;
+  if((letters<10||row.choices.length>1)&&(l.length<44||r.length<44||l.length+r.length<175))return 0;
+  const checked=quoteEnclosure(old[0],quote,old[2],fresh[0],quote,fresh[2]);
+  if((checked===1||checked===2)&&stableTerms(old,fresh)&&Math.min(l.length,r.length)>=70&&letters>=6&&stop(l)&&stop(r))return 4;
+  const stable=stableTerms(old,fresh);
+  if(!stop(l)||!stop(r))return 0;
+  if(!stable&&Math.min(l.length,r.length)<42)return 0;
+  return 5;
+ }
+ certify.refers=refers;
+ return certify;
+})();
+
+// Only a reply-free highlight in an actual section heading can pass this
+// additional check. The ordinary proof reader, undo and save checks still apply.
+const headingTransfer=(()=>{
+  const verified=new WeakMap();
+  const unsafe=/[\u0000-\u001f\u007f\u00ad\u061c\u200b-\u200f\u202a-\u202e\u2060-\u206f\ue000-\uf8ff\ufeff\ufffd]/u;
+  function collect(book,intern){
+    if(book.count<8||book.count>650||book.pages.some(p=>!p||!p.offsets||!p.lines||p.rotation||p.dynamic||p.unit!==1)||
+       book.pages.reduce((v,p)=>v+p.raw.length,0)>2600000)return;
+    const tape=[],lines=[],titles=new Map(),pages=new Map();
+    for(const [page,p]of book.pages.entries()){
+      for(const [line,start]of p.lines.entries()){
+        const end=p.lines[line+1]??p.text.length;
+        if(end-start<4||end-start>170||p.offsets[end]-p.offsets[start]>290)continue;
+        const raw=describe(p,start,end);
+        if(unsafe.test(raw))continue;
+        const value=raw.replace(/ +/gu," ");
+        const toc=value.match(/^(.+?) *(?:\. *){4,}([1-9]\d{0,3})$/u);
+        const title=toc?toc[1].trim():value;
+        const named=title.match(/^((?:[1-9][0-9]{0,2}|[A-Z])(?:\.[0-9]{1,3}){1,4})\.? +(.{2,100})$/u);
+        if(!named||title.includes("..")||(named[2].match(/\p{Letter}/gu)||[]).length<2)continue;
+        const number=named[1],tok=intern("number",number),idx=lines.length;
+        if(idx>=4000)return;
+        lines.push({page,line,start,end,title,raw,number});
+        tape.push(tok,intern("title",title),intern("block",number.split(".")[0]),page+1,toc?+toc[2]:0);
+        if(toc){
+          pages.set(tok,pages.has(tok)?null:idx);
+        }else titles.set(page+" "+line,idx);
+      }
+    }
+    if(lines.length<20)return;
+    return {lines,tape:new Int32Array(tape),pages,titles};
+  }
+  // Numerical navigation can be copied between unrelated books. Remove it
+  // and require independent, distinctive prose in the same local sections.
+  // This filter can decline a heading. It cannot identify or move a highlight.
+  function sections(book,data){
+    const chunks=Array(data.lines.length).fill(""),whole=[];
+    let slot=null;
+    for(const [i,p] of book.pages.entries()){
+      const page=[];
+      for(const [j,lo]of p.lines.entries()){
+        const ix=data.titles.get(i+" "+j);
+        if(ix!==undefined){slot=ix;continue}
+        if(slot===null)continue;
+        const hi=p.lines[j+1]??p.text.length;
+        if(hi-lo<6||hi-lo>225||p.offsets[hi]-p.offsets[lo]>490)continue;
+        const s=describe(p,lo,hi);
+        if(unsafe.test(s)||/\. *\. *\.|\.{2,}|(?:https?:\/\/|\bwww\.)/iu.test(s))continue;
+        const words=s.replace(/[^\p{Letter}\p{M}]/gu,"");
+        if(words.length<9)continue;
+        page.push(words);
+        if(i-data.lines[slot].page<3&&chunks[slot].length<1650)chunks[slot]+=words;
+      }
+      whole.push(page.join(""));
+    }
+    return {chunks,whole:whole.join("")};
+  }
+  function related(a,b,old,fresh,target){
+    const l=sections(a,old),r=sections(b,fresh),cache=new Map();
+    let limit=260;
+    function anchor(i){
+      if(cache.has(i))return cache.get(i);
+      const j=target[i]-1,u=l.chunks[i],v=r.chunks[j];
+      if(!u||!v||j<0)return false;
+      const steps=Math.min(34,Math.ceil(u.length/12));
+      // At most one full-document uniqueness search per matching location,
+      // bounded even for a manual full of repeated footers.
+      let hits=0;
+      for(let t=0;t<steps&&hits<4;t++){
+        const pos=t<8?t*9:72+Math.floor((t-8)*Math.max(12,(u.length-95)/26));
+        const probe=u.slice(pos,pos+42);
+        const han=(probe.match(/\p{Script=Han}/gu)||[]).length;
+        const token=han>=14?probe.slice(0,22):probe;
+        if(token.length<(han>=14?22:42)||new Set(token).size<10||!v.includes(token))continue;
+        if(!limit)break;
+        hits++;limit--;
+        if(oneCitation(l.whole,token)&&oneCitation(r.whole,token)){
+          cache.set(i,true);return true;
+        }
+      }
+      cache.set(i,false);return false;
+    }
+    const ids=[];
+    for(let i=0;i<target.length;i++)if(target[i]>0)ids.push(i);
+    const left=new Set(),right=new Set(),chapters=new Set();
+    const trials=Math.min(ids.length,48);
+    for(let n=0;n<trials;n++){
+      const k=ids[Math.floor(n*(ids.length-1)/Math.max(1,trials-1))];
+      if(!anchor(k))continue;
+      left.add(old.lines[k].page);right.add(fresh.lines[target[k]-1].page);
+      chapters.add(old.tape[k*5+2]);
+    }
+    if(left.size<5||right.size<5||chapters.size<2||cache.size>0&&
+       Array.from(cache.values()).filter(Boolean).length*3<trials)return;
+    return anchor;
+  }
+  function matches(a,b){
+    const ids=new Map();
+    const intern=(kind,value)=>{
+      const name=kind+" "+value;
+      if(!ids.has(name))ids.set(name,ids.size+1);
+      return ids.get(name);
+    };
+    const old=collect(a,intern),fresh=collect(b,intern);
+    if(!old||!fresh)return;
+    const target=pairedTitleLines(old.tape,fresh.tape);
+    if(!target.some(n=>n>0))return;
+    const corroborate=related(a,b,old,fresh,target);
+    if(!corroborate)return;
+    const fetch=(book,data,x)=>{
+      const p=book.pages[x.page],k=p.lines.findLastIndex(z=>z<=x.start);
+      const id=data.titles.get(x.page+" "+k),line=data.lines[id];
+      if(!line||x.end>line.end||x.start<line.start||x.end<=x.start)return;
+      const index=data.lines[data.pages.get(data.tape[id*5])];
+      if(!index||index.page>=x.page||index.title!==line.title)return;
+      const list=book.pages[index.page];
+      if(uncertainAt(p,line)||uncertainAt(list,index))return;
+      return {p,id,index,line};
+    };
+    return (x,y)=>{
+      const l=fetch(a,old,x),r=fetch(b,fresh,y);
+      if(!l||!r||target[l.id]!==r.id+1||!corroborate(l.id)||l.line.raw!==r.line.raw||
+         x.start-l.line.start!==y.start-r.line.start||x.end-l.line.start!==y.end-r.line.start||
+         l.p.offsets[x.start]-l.p.offsets[l.line.start]!==r.p.offsets[y.start]-r.p.offsets[r.line.start]||
+         l.p.offsets[x.end-1]-l.p.offsets[l.line.start]!==r.p.offsets[y.end-1]-r.p.offsets[r.line.start])return;
+      return [l,r];
+    };
+  }
+  function ready(book,r){
+    const {a,b,rows}=book,x=r.from,c=r.choices?.[0],y=chosen(r);
+    const safe=t=>["short","scope","weak","many"].includes(t);
+    if(book!==project||book.isDemo||book.readOnly||!r.preselect||r.type!=="Highlight"||
+       r.status!=="review"||r.manual||r.action||r.byRule||!x||!y||c?.to!==y||!c.exact||
+       !originalCandidate(r)||c.evidence!=="quote"||c.readingChoice||!safe(r.reason)||
+       !r.risks?.length||!r.risks.every(safe)||r.readerLocked||r.readerHold||r.folioWitness||
+       r.transformedQuad||r.sameQuadKey||r.invalidTargets||r.replies?.length||r.paper?.blocked||
+       r.paper?.role||r.body?.length>2000||r.quad?.length>32||rows[r.index]!==r||
+       a.signed||a.inkStamps.has(x.page)||b.inkStamps.has(y.page)||b.existing.some(u=>u.page===y.page)||
+       plateFor(r)||marginNote(r)||wordBalances.has(r)||frontReviewFacts.has(r)||frontWarnings.has(r)||
+       contactProofs.has(r)||contactDisputes.has(r)||passageProofs.has(r)||enclosureChecks.has(r)||
+       liveCitation(r)||citationBlocked.has(r)||prefixPreview(r)||excerptChange(r)||
+       !typeEligible(a,r,b,y)||!separatePlate(rows,r,y)||!verifiedIssueLine(book,r)||
+       !reportIndex(a)||!reportIndex(b)||partAt(a,x)||partAt(b,y)||reviewMove(a,x,b,y))return false;
+    const p=a.pages[x.page],q=b.pages[y.page],s=clipText(a,x);
+    if(!p?.offsets||!q?.offsets||!equalView(p,q)||s!==clipText(b,y)||!/\p{Letter}/u.test(s)||
+       (s.length<3&&!/\p{Script=Han}/u.test(s))||unsafe.test(s))return false;
+    if(editionMemo.refersToLayout(r.body))return false;
+    const l=proofWindow(a,x),h=proofWindow(b,y);
+    return !!(l&&h&&!sentenceEvidence.refers(l,h,r.body||""));
+  }
+  async function check(book,signal){
+    if(project!==book||book.rows.length>1000||book.a.count<8||book.b.count<8)return;
+    try{
+      const picks=book.rows.filter(r=>ready(book,r));
+      if(!picks.length||picks.length>140)return;
+      const {a,b}=book,resolve=matches(a,b);
+      if(!resolve)return;
+      const approved=[];
+      for(const r of picks){
+        signal.throwIfAborted();
+        if(project!==book)return;
+        const x=r.from,y=chosen(r),where=resolve(x,y);
+        if(!where)continue;
+        const [l,t]=where,g=await a.grid(x.page),h=await b.grid(y.page);
+        const left=folioFrontLine(l.p,g,l.line.line),right=folioFrontLine(t.p,h,t.line.line);
+        if(!left.clean||!right.clean||left.size<6||right.size<6||left.size>40||right.size>40||
+           Math.abs(Math.log(left.size/right.size))>.18)continue;
+        if(!a.core.reversible(g,x.start,x.end)||!b.core.reversible(h,y.start,y.end)||!shapeHits(a,g,x,r.quad))continue;
+        const shape=quadFrom(b,y,h);
+        if(!safeQuad(shape)||!shapeHits(b,h,y,shape))continue;
+        approved.push([r,{book,c:r.choices[0],x:spanKey(x),y:spanKey(y),body:r.body}]);
+      }
+      signal.throwIfAborted();
+      if(project===book)for(const [r,t]of approved)verified.set(r,t);
+    }catch(error){signal.throwIfAborted()}
+  }
+  function live(book,r){
+    const t=verified.get(r);
+    return !!(t&&t.book===book&&r.choices[0]===t.c&&spanKey(r.from)===t.x&&
+      spanKey(chosen(r))===t.y&&r.body===t.body&&ready(book,r));
+  }
+  return {check,live,has:r=>verified.has(r)};
+})();
+
+// A byline marker can look like a changed chapter title. This separate proof
+// recognises only an identical, delimited abstract under the very same title.
+// A note referring to authorship or a changed affiliation is always reviewed.
+const abstractTransfer=(()=>{
+  const kept=new WeakMap();
+  const unsafe=/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f\u00ad\u061c\u200b-\u200f\u202a-\u202e\u2060-\u206f\ud800-\udfff\ue000-\uf8ff\ufeff\ufffd]/u;
+  function ordinary(text){
+    // Extracted PDF bold strokes can occur two or three times. Recognise
+    // these specific labels only. Do not collapse text from a reader.
+    if(/^(摘要|摘摘要要|摘摘摘要要要)$/.test(text))return "zh";
+    if(/^abstract:?$/iu.test(text))return "en";
+    return "";
+  }
+  function locate(pg){
+    const blocks=[];
+    for(let i=0;i<Math.min(26,pg.lines.length-1);i++){
+      const marker=pageLabel(pg,i).replace(/\s/gu,""),lang=ordinary(marker);
+      if(!lang||i<2)continue;
+      for(let j=i+3;j<Math.min(i+65,pg.lines.length-1);j++){
+        const next=pageLabel(pg,j).replace(/\s/gu,"");
+        const end=lang==="zh"?
+          /^(?:关键词|關鍵詞|关关键键词词|关关关键键键词词词|關關鍵鍵詞詞|關關關鍵鍵鍵詞詞詞)[:：]/u.test(next):
+          /^(?:indexterms|keywords)[:：]/iu.test(next);
+        if(!end)continue;
+        const start=pg.lines[i+1],stop=pg.lines[j],original=pg.raw.slice(pg.offsets[start],pg.offsets[stop]);
+        if(stop-start<180||stop-start>2700||unsafe.test(original))break;
+        const value=pg.text.slice(start,stop);
+        if(new Set(value).size<32||(value.match(/\p{Letter}/gu)||[]).length<135)break;
+        blocks.push({start,stop,lang,value,original,marker,keys:next});
+        break;
+      }
+    }
+    return blocks;
+  }
+  function byline(book,r){
+    const {a,b}=book,x=r.from,y=chosen(r),c=r.choices[0],mark=r.changedHeading;
+    if(project!==book||book.readOnly||book.isDemo||!x||!y||x.page!==0||y.page!==0||
+       !c||c.to!==y||!c.exact||c.context_score<96||r.chosen!==0||!originalCandidate(r)||
+       !["quote","block"].includes(c.evidence)||c.readingChoice||r.choices.length>8||
+       r.type!=="Highlight"||!r.preselect||r.status!=="review"||r.action||r.byRule||
+       r.patch||r.readerLocked||r.readerHold||r.folioWitness||r.sameQuadKey||r.transformedQuad||
+       r.invalidTargets||r.paper?.blocked||r.paper?.role||r.replyTo||r.replies?.length||
+       r.components||r.brokenEdit||r.manual||x.end-x.start<3||x.end-x.start>280||
+       x.end-x.start!==y.end-y.start||r.body?.length>750||book.rows[r.index]!==r||
+       r.reason!=="heading_change"||r.risks?.length!==1||r.risks[0]!==r.reason||
+       !Array.isArray(mark)||mark.length!==2||!mark.every(t=>typeof t==="string"&&t.length<=200&&!unsafe.test(t))||
+       !singleBylineMark(mark[0],mark[1])||!mark.every(t=>/[,，、]/u.test(t)&&!/[0-9@]/u.test(t))||
+       !/[*∗†‡]/u.test(mark[0]+mark[1])||structuredChange(a,r,b,y)||
+       a.signed||b.signed||a.failed.length||b.failed.length||b.outputUnavailable||
+       a.inkStamps.has(0)||b.inkStamps.has(0)||b.existing.some(t=>t.page===0)||
+       plateFor(r)||marginNote(r)||wordBalances.has(r)||frontReviewFacts.has(r)||frontWarnings.has(r)||
+       contactProofs.has(r)||contactDisputes.has(r)||passageProofs.has(r)||enclosureChecks.has(r)||
+       liveCitation(r)||citationBlocked.has(r)||prefixPreview(r)||excerptChange(r)||
+       !typeEligible(a,r,b,y)||!wrapSource(a,r,b)||!separatePlate(book.rows,r,y)||
+       !reportIndex(a)||!reportIndex(b)||partAt(a,x)||partAt(b,y)||ownerAt(a,x)||ownerAt(b,y)||
+       reviewMove(a,x,b,y))return false;
+    const p=a.pages[0],q=b.pages[0],memo=r.body||"";
+    if(!equalView(p,q)||p.unit!==1||q.unit!==1||r.quad?.length>48||!safeQuad(r.quad)||
+       !mark.every((v,i)=>v===pageLabel(i?q:p,1)&&!/[∗*†‡](?!\s*(?:[,，、]|$))/u.test(v)))return false;
+    if(editionMemo.aboutByline(memo,mark[0]))return false;
+    return clipText(a,x)===clipText(b,y)&&/\p{Letter}/u.test(clipText(a,x));
+  }
+  function matchBook(a,b){
+    const valid=d=>d.count>=4&&d.count<=150&&d.pages.every(p=>p?.offsets&&p.raw&&!p.rotation&&!p.dynamic&&!p.uncertain.length&&p.raw.length<36000);
+    if(!valid(a)||!valid(b))return;
+    const p=a.pages[0],q=b.pages[0],title=pageLabel(p,0);
+    if(title.length<9||title.length>180||unsafe.test(title)||title!==pageLabel(q,0)||new Set(title).size<7)return;
+    const u=locate(p),v=locate(q);
+    if(!u.length||u.length!==v.length||u.length>2)return;
+    // All lines between the byline and the body must also agree, including
+    // affiliation, publisher notes, dates and the first abstract label.
+    const lead=(pg,item)=>pg.raw.slice(pg.offsets[pg.lines[2]],pg.offsets[item.start]);
+    const left=lead(p,u[0]),right=lead(q,v[0]);
+    if(!left||unsafe.test(left)||left!==right)return;
+    const parts=u.map((m,i)=>[m,v[i]]);
+    for(const [l,r]of parts){
+      if(l.value!==r.value||l.lang!==r.lang||l.marker!==r.marker||l.keys!==r.keys||
+         l.original!==r.original)return;
+    }
+    const texts=d=>d.pages.map(p=>p.text).join("\u0000");
+    const old=texts(a),fresh=texts(b);
+    if(parts.some(([l])=>!oneCitation(old,l.value)||!oneCitation(fresh,l.value)))return;
+    // Require independent matching prose on two different pages beyond the byline.
+    const matches=new Set();
+    let checks=0;
+    for(let i=1;i<Math.min(10,a.count);i++){
+      const t=a.pages[i].text;
+      for(const from of [95,245,555,755,1005]){
+        const fragment=t.slice(from,from+118);
+        if(fragment.length<118||new Set(fragment).size<22||unsafe.test(fragment))continue;
+        if(++checks>29)return;
+        if(oneCitation(old,fragment)&&oneCitation(fresh,fragment)){
+          const j=b.pages.findIndex(page=>page.text.includes(fragment));
+          if(j>0){matches.add(j);break}
+        }
+      }
+      if(matches.size>=2)break;
+    }
+    return matches.size>=2?parts:null;
+  }
+  async function check(book,signal){
+    if(project!==book||book.readOnly||book.isDemo||book.rows.length>950)return;
+    try{
+      const pending=book.rows.filter(r=>r.reason==="heading_change"&&byline(book,r));
+      if(!pending.length||pending.length>70)return;
+      const {a,b}=book,pairs=matchBook(a,b);
+      if(!pairs)return;
+      const g=await a.grid(0),h=await b.grid(0);
+      for(const r of pending){
+        signal.throwIfAborted();
+        if(book!==project)return;
+        const x=r.from,y=chosen(r);
+        if(!pairs.some(([l,u])=>l.start<=x.start&&l.stop>=x.end&&u.start<=y.start&&
+          u.stop>=y.end&&x.start-l.start===y.start-u.start))continue;
+        if(!a.core.reversible(g,x.start,x.end)||!b.core.reversible(h,y.start,y.end)||
+           !shapeHits(a,g,x,r.quad))continue;
+        const shape=quadFrom(b,y,h);
+        if(!safeQuad(shape)||!shapeHits(b,h,y,shape))continue;
+        kept.set(r,{book,c:r.choices[0],x:spanKey(x),y:spanKey(y),body:r.body});
+      }
+    }catch(error){signal.throwIfAborted()}
+  }
+  function live(book,r){
+    const t=kept.get(r);
+    return !!(t&&t.book===book&&r.choices[0]===t.c&&spanKey(r.from)===t.x&&
+      spanKey(chosen(r))===t.y&&r.body===t.body&&byline(book,r));
+  }
+  return {check,live,has:r=>kept.has(r)};
+})();
+
+
 async function checkEnclosures(book,signal){
   if(project!==book||book.isDemo||book.readOnly||book.rows.length>1800)return;
   const {a,b}=book;
@@ -39589,7 +41888,8 @@ async function checkEnclosures(book,signal){
       if(!u.at(x.page)||!v.at(y.page))continue;
       const old=proofWindow(a,x),fresh=proofWindow(b,y);
       if(!old||!fresh||old[1]!==clipText(a,x)||fresh[1]!==clipText(b,y))continue;
-      const certificate=enclosingText(a.pages[x.page],x,b.pages[y.page],y,old,fresh,u,v);
+      const certificate=enclosingText(a.pages[x.page],x,b.pages[y.page],y,old,fresh,u,v)||
+        sentenceEvidence(a.pages[x.page],x,b.pages[y.page],y,old,fresh,u,v,r);
       if(!certificate)continue;
       const g=await a.grid(x.page),h=await b.grid(y.page);
       if(!a.core.reversible(g,x.start,x.end)||!b.core.reversible(h,y.start,y.end)||
@@ -39935,7 +42235,7 @@ document.getElementById("citationDemo").addEventListener("click",()=>citationDem
 if(location.hash==="#citations")window.addEventListener("load",citationDemo,{once:true});
 window.addEventListener("hashchange",citationDemo);
 function carryReady(){
-  const arr=readyRows().concat(project.rows.filter(r=>liveContact(project,r)||livePassage(project,r)||liveEnclosure(project,r))).filter(r=>!publicationAlerts.has(r)&&!noteCitations.has(r)&&!citationBlocked.has(r));
+  const arr=readyRows().concat(project.rows.filter(r=>liveContact(project,r)||livePassage(project,r)||liveEnclosure(project,r)||headingTransfer.live(project,r)||abstractTransfer.live(project,r))).filter(r=>!publicationAlerts.has(r)&&!noteCitations.has(r)&&!citationBlocked.has(r));
   if(!arr.length){
     paint();hide("manualStatus",false);setText("manualStatus","未自动迁移。请先核对原文和位置。");return;
   }
@@ -58632,6 +60932,9 @@ function captionProof(row){
 
 function readingTitle(r,reason){
   if(liveCitation(r)&&!publicationAlerts.has(r))return "笔记中的数值与新稿不同";
+  if(r.byRule&&headingTransfer.has(r))return "目录和正文标题一致";
+  if(r.byRule&&abstractTransfer.has(r))return "作者标记有变，摘要相同";
+  if(r.byRule&&enclosureChecks.get(r)?.certificate>=4)return "选区两侧文字一致";
   if(r.byRule&&enclosureChecks.has(r))return "原文和两侧的段落都能对应";
   if(!r.manual&&publicationAlerts.has(r))return publicationAlerts.get(r);
   if(r.byRule&&passageProofs.has(r))return "这处高亮前后的文字都对得上";
@@ -58681,6 +60984,9 @@ function readingTitle(r,reason){
 }
 function readingHint(r,reason,signals) {
   const link=liveCitation(r);if(link&&!publicationAlerts.has(r))return "笔记写着 "+link.tag.print+"，新稿此处是 "+link.fresh.print+"。写入前请核对引用。";
+  if(r.byRule&&headingTransfer.has(r))return "两版的节号、标题和选中文字一致，目录与小节正文也能相互印证。请核对笔记是否仍适用。";
+  if(r.byRule&&abstractTransfer.has(r))return "作者行的脚注符号有变化。选中的文字在两版摘要中位置一致，署名信息请单独核对。";
+  if(r.byRule&&enclosureChecks.get(r)?.certificate>=4)return "论文版本顺序、选区及两侧的独有文字能相互印证。请核对笔记是否仍适用。";
   if(r.byRule&&enclosureChecks.has(r))return "已核对论文编号和版本。高亮两侧各有一段只出现一次的文字，原标记与新位置都经过回读。";
   if(!r.manual&&publicationAlerts.has(r))return "页脚未通过核对。这条没有自动带入，请先确认文件、版本和页码。";
   if(r.byRule&&passageProofs.has(r))return "高亮两侧各有一段原文，在两版中都只出现一次。已核对两段之间的高亮范围。";
@@ -73208,7 +75514,7 @@ async function begin(oldFile,newFile,isDemo=false){
     project={...loaded,isDemo};
     if(!loaded.readOnly)allowFrontCopy(project);
     if(!loaded.readOnly)await allowLiteralPhrases(project,ctl.signal);
-    if(!loaded.readOnly&&!isDemo&&$("autoSafe").checked){holdContested(project);await checkContacts(project,ctl.signal);await checkPassages(project,ctl.signal);await checkEnclosures(project,ctl.signal);await checkPublications(project,ctl.signal);}
+    if(!loaded.readOnly&&!isDemo&&$("autoSafe").checked){holdContested(project);await checkContacts(project,ctl.signal);await checkPassages(project,ctl.signal);await checkEnclosures(project,ctl.signal);await headingTransfer.check(project,ctl.signal);await abstractTransfer.check(project,ctl.signal);await checkPublications(project,ctl.signal);}
     ctl.signal.throwIfAborted();
     if(!isDemo)checkReviewNames(project);
     if(!isDemo)warnCitations(project);
