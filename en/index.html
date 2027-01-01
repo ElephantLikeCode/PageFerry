@@ -1358,6 +1358,41 @@ html[lang=en] #leafWindow .leafMemo q{quotes:"“" "”" "‘" "’"}
  html[lang=en] #leafWindow .proofRange button{font-size:12px}
  html[lang=en] #leafWindow #proofRange{font-size:12px}
 }
+/* A paper list with the same buttons as the single-note editor. */
+#modal.matchPreview{width:min(610px,calc(100vw - 24px));border-radius:2px}
+#modal.matchPreview #modalHeading{line-height:1.3;text-wrap:balance}
+#modal.matchPreview #modalContent{padding:0 24px;overscroll-behavior:contain}
+#modal.matchPreview #modalActions{gap:10px}
+#modal.matchPreview #modalActions button{min-height:42px;padding:8px 18px;border-radius:3px}
+#matchPreview p{font:14px/1.65 var(--ui);color:var(--muted);margin:16px 0}
+#matchPreview .matchList{border-top:1px solid var(--darkrule)}
+#matchPreview .matchEntry{display:grid;grid-template-columns:20px minmax(0,1fr);align-items:start;gap:13px;
+ margin:0;padding:17px 4px 17px 2px;border-bottom:1px solid var(--rule);color:var(--ink);cursor:pointer;
+ content-visibility:auto;contain-intrinsic-size:auto 100px}
+#matchPreview .matchEntry:hover,#matchPreview .matchEntry:focus-within{background:rgba(0,65,52,.034)}
+#matchPreview input{width:18px;height:18px;accent-color:var(--blue);margin:1px 0 0}
+#matchPreview .matchDetails{display:grid;min-width:0;gap:6px;overflow-wrap:anywhere}
+#matchPreview .matchLine{font:500 13px/1.6 var(--ui);color:var(--blue);display:flex;flex-wrap:wrap;gap:1px 16px;justify-content:space-between}
+#matchPreview .matchQuote{font:17px/1.55 var(--print);text-align:start}
+#matchPreview .matchMemo{font:14px/1.65 var(--ui);color:var(--muted)}
+#matchPreview .matchBy{font-weight:600;margin-inline-end:10px;color:var(--ink)}
+#matchPreview .matchHint{font-size:13px}
+@media(max-width:550px){
+ #modal.matchPreview #modalContent{padding-inline:16px}
+ #modal.matchPreview #modalHeading{font-size:20px}
+ #modal.matchPreview #modalActions{flex-wrap:nowrap;justify-content:flex-end}
+ #modal.matchPreview #modalActions button{flex:1 1 0;padding-inline:5px}
+ #matchPreview .matchEntry{gap:9px;padding-block:15px}
+ #matchPreview .matchLine{font-size:12px}
+ #matchPreview .matchQuote{font-size:16px}
+}
+#matchPreview .matchAll{display:inline-flex;align-items:center;gap:13px;padding-left:2px;min-height:40px;cursor:pointer;
+ font:500 14px/1.5 var(--ui);color:var(--blue);margin:-4px 0 5px}
+#matchPreview .matchQuote mark{background:linear-gradient(transparent 23%,#ffe89a 23%,#ffe89a 92%,transparent 92%);color:inherit}
+#matchPreview .matchEntry:has(input:not(:checked)) .matchQuote mark{background:none}
+#matchPreview .matchEntry:has(input:not(:checked)) :is(.matchBy,.matchQuote,.matchLine){color:var(--muted)}
+#matchPreview input:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+@media(max-width:550px){#matchPreview .matchAll{gap:9px}#matchPreview .matchLine{column-gap:10px}}
 </style>
 </head>
 <body>
@@ -3431,11 +3466,11 @@ function zOption(kept,a,b){
   }
   if(!fields&&!bad&&!other)return "";
   const show=[];
-  if(names)show.push(names+" bylines");
-  if(tags)show.push(tags+" tagged notes");
+  if(names)show.push(enCount(names,"byline"));
+  if(tags)show.push(enCount(tags,"tagged note"));
   if(other)show.push(other+" Zotero bylines differ from the PDF labels. Use the Zotero bylines");
   if(bad)show.push(bad+" invalid fields will be omitted");
-  if(skipped)show.push("Another "+skipped+" notes will omit these fields");
+  if(skipped)show.push("Another "+enCount(skipped,"note")+" will omit these fields");
   const hint='<span style="display:block;margin-top:3px;font-weight:400;line-height:1.6">'+
     show.join('，')+". These fields travel with the PDF. PDF copies only.</span>";
   return fields?"<label style=\"display:block;margin:12px 0;font-size:14px;cursor:pointer\"><input id=\"useZotero\" type=\"checkbox\" style=\"display:inline-block;vertical-align:middle;width:16px;height:16px;margin:0 7px 2px 0\">Include Zotero bylines and tags"+hint+'</label>':
@@ -25892,8 +25927,8 @@ function updateNameEntry(){
   hide("namePrompt",!groups.length);
   if(!groups.length)return new Set();
   const n=groups.reduce((s,g)=>s+g.matches.length,0);
-  setText("nameReview","Check by name · "+groups.length+" groups");
-  setText("nameCount",n+" marks still match, but the name changed");
+  setText("nameReview","Check by name · "+enCount(groups.length,"group"));
+  setText("nameCount","Matching marks with a name change: "+n);
   $("nameReview").onclick=()=>openNames(availableNames());
   return new Set(groups.flatMap(g=>g.matches.map(t=>t.row)));
 }
@@ -25906,7 +25941,7 @@ function openNames(groups){
   };
   const row=(g,k)=>'<li><label><input type="checkbox" data-name-page="'+k+'" aria-describedby="spans'+k+'">'+
     "<span class=\"pairTitle\"><span><em>From </em>"+heading(g.titleA,g.u)+"</span><i aria-hidden=\"true\">→</i><span><em>To </em>"+heading(g.titleB,g.v)+'</span></span>'+
-    "<small>p. "+(g.i+1)+' → '+(g.j+1)+" · "+g.matches.length+" notes</small></label>"+
+    "<small>p. "+(g.i+1)+' → '+(g.j+1)+" · "+enCount(g.matches.length,"note")+"</small></label>"+
     '<div class="nameQuotes" id="spans'+k+'"></div></li>';
   closeSide();
   modal("Check name changes","<p class=\"namesLead\">Each name changed several times on the same page. The other text and numbers match. Select a group only if the name still refers to the same thing and the notes still apply.</p>"+
@@ -25936,7 +25971,7 @@ function openNames(groups){
   function update(){
     const selectedNow=selected(),n=selectedNow.reduce((total,g)=>total+g.matches.length,0);
     $("nameKeep").disabled=!n;
-    setText("nameKeep",n?"Keep "+n+" notes":"Keep selected");
+    setText("nameKeep",n?"Keep "+enCount(n,"note"):"Keep selected");
   }
   function save(){
     if(project!==origin||!root.isConnected||!$("modal").open)return;
@@ -31228,8 +31263,8 @@ function inspectOrder(){
       intro+"There is one possible match if the page order stayed the same. Swaps between identical backgrounds are undetectable.";
   modal(anchor?"Are these pages consecutive too?":"Are these pages in their original order?",'<p>'+premise+'</p>'+
     "<table class=\"orderTable\"><thead><tr><th>Original</th><th>Revision</th><th>Marks</th></tr></thead><tbody>"+rows+'</tbody></table>'+
-    "<p>These "+n+" pages contain "+marks+" marks. Only the pages listed will be affected. Undo them as a group.</p>",
-    [["Choose by page",closeModal],[(anchor?"Keep consecutive pages":"Keep in this order")+(n>1?" "+n+"":"This page"),()=>{
+    "<p>"+enCount(marks,"mark")+" on "+enCount(n,"page")+". Only the pages listed will be affected. Undo them as a group.</p>",
+    [["Choose by page",closeModal],[n===1?"Keep this page":(anchor?"Keep consecutive pages":"Keep in this order")+" · "+n,()=>{
       const updated=orderOptions(project,matchesMode,anchor);
       if(project!==work||updated.length!==group.length||updated.some((t,i)=>t.row!==group[i].row||t.page!==group[i].page||t.option!==group[i].option)){
         closeModal();toast("The candidates changed. Please review again.");return;
@@ -33930,8 +33965,8 @@ function handoverPage(item){
 }
 function handoverFacts(stats){
   const [open,skipped,kept,edited]=stats;
-  return ["Included "+(kept+edited)+" notes",edited?"Edited "+edited:"",
-    open?"Undecided "+open+" notes":"",skipped?"Original only "+skipped+" notes":""].filter(Boolean).join(", ");
+  return ["Included "+enCount(kept+edited,"note"),edited?"Edited "+edited:"",
+    open?"Undecided "+enCount(open,"note"):"",skipped?"Original only "+enCount(skipped,"note"):""].filter(Boolean).join(", ");
 }
 function handoverText(sheet,reveal,only=-1){
   const group=sheet.groups[only];
@@ -33964,7 +33999,7 @@ function openHandover(sheet,back){
   $("handoverEdited").hidden=!sheet.totals[3];
   const picker=$("handoverWho"),main=$("handoverBody");
   const option=(name,id)=>{const o=document.createElement("option");o.textContent=name;o.value=String(id);picker.append(o)};
-  option("All bylines · "+sheet.groups.length+" groups",-1);
+  option("All bylines · "+enCount(sheet.groups.length,"group"),-1);
   for(const g of sheet.groups)option("Group "+(g.id+1)+"　"+short(handoverName(g.by),48)+"　("+g.items.length+")",g.id);
   const priority=[1,3,4,0];
   const page=12;
@@ -34012,7 +34047,7 @@ function attachHandover(receipt,back){
   const section=editionText("div","handoverEntry","");
   const edited=receipt.totals[3];
   const n=receipt.groups.length;
-  const caption=edited?"Edited: "+edited+" notes. Original bylines retained.":n>1?"Byline groups reviewed: "+n+". Check each group in the copy.":"Review your decisions by byline.";
+  const caption=edited?"Edited: "+enCount(edited,"note")+". Original bylines retained.":n>1?"Byline groups reviewed: "+n+". Check each group in the copy.":"Review your decisions by byline.";
   const b=editionText("button","textLink","Byline review");b.type="button";b.id="handoverShow";
   section.append(editionText("p","",caption),b);
   b.onclick=()=>openHandover(receipt,back);
@@ -34147,7 +34182,7 @@ async function exportXFDF(){
     const filename=fileBase()+"-annotations.xfdf";
     const save=()=>saveBlob(result,"application/vnd.adobe.xfdf",filename);
     save();
-    modal("Annotation file ready","<p>Read back "+count+"  marks. Open the matching revision and import annotations in a reader that supports XFDF.</p>"+
+    modal("Annotation file ready","<p>Read back "+enCount(count,"mark")+". Open the matching revision and import annotations in a reader that supports XFDF.</p>"+
       "<p>The PDF is unchanged. Import depends on your reader and document permissions. Use a working copy and consult the signer for signed documents.</p>"+
       '<p class="saveName">'+esc(filename)+'</p>',
       [["Save progress",saveSession],["Download again",save,"soft","xfAgain"],["Back to list",closeModal,"primary"]]);
@@ -34541,11 +34576,11 @@ function refreshSide(){
   setText("totalLabel",grouped?"Items":"Annotations");
   const risk=rows.filter(r=>needsReview(r)&&matchQuery(r)).length;
   setText("total",n);
-  setText("stats",done===n?"All reviewed":"Left: "+(n-done)+(rows.some(r=>r.strokes)?" items":" notes"));
+  setText("stats",done===n?"All reviewed":"Left: "+enCount((n-done),rows.some(r=>r.strokes)?"item":"note"));
   $("progress").style.width=100*done/Math.max(n,1)+"%";
   setText("trackN",kept);
   $("trackN").toggleAttribute("data-items",grouped);
-  $("exportBtn").title=amount!==kept?kept+" of "+amount+" marks":"";
+  $("exportBtn").title=amount!==kept?kept+" of "+enCount(amount,"mark"):"";
   const auto=autoSummary(rows,done);
   updateCardEntry(auto);
   put("filters",[["all","All"],["open","Pending"],["risk","Check"],["done","Reviewed"]].map(([m,t])=>
@@ -34553,7 +34588,7 @@ function refreshSide(){
   const items=rows.filter(matchesMode);
   const list=$("list");
   hide("searchStat",!listQuery);hide("clearSearch",!$("listSearch").value);hide("searchKey",!!$("listSearch").value);
-  setText("searchStat",listQuery?"In this filter: "+items.length+" notes":"");
+  setText("searchStat",listQuery?"In this filter: "+enCount(items.length,"note"):"");
   if(items.length&&!items.some(r=>r.index===active))active=items[0].index;
   put("list",items.length?items.map(listEntry).join(""):"<p class=\"blank\">No matching annotations.</p>");
   const curr=list.querySelector(".active");
@@ -34568,8 +34603,8 @@ function refreshSide(){
   }
   const count=visibleBatch().length;
   hide("batch",!count);
-  put("batch",icon("adv")+"Confirm group"+(listQuery?"filtered":"matching")+" "+count+(rows.some(r=>r.strokes)?" items":" notes"));
-  setText("scopeHint",count?"":done===n?(amount!==kept?"Ready to export: "+kept+" of "+amount+" marks":"Confirmed for export: "+kept+(grouped?" items":" notes")):"");
+  put("batch",icon("adv")+batchLabel(count,!!listQuery));
+  setText("scopeHint",count?"":done===n?(amount!==kept?"Ready to export: "+kept+" of "+enCount(amount,"mark"):"Confirmed for export: "+enCount(kept,grouped?"item":"note")):"");
   hide("scopeHint",count>0||done!==n);
   $("undo").disabled=!log.length;
   const notices=[];
@@ -34578,11 +34613,11 @@ function refreshSide(){
   if(b.outputUnavailable)notices.push("PDF structure or permissions prevent writing. You can still export a checklist.");
   if(!b.pages.some(p=>p.text)&&!b.failed.length&&!b.outputUnavailable){
     const pending=rows.filter(r=>!r.action&&SUPPORTED.includes(r.type)&&!chosen(r));
-    if(pending.length)notices.push("The revision has no text layer."+pending.length+" marks have no verified position and will be excluded.");
+    if(pending.length)notices.push("The revision has no text layer. Excluded marks without a verified position: "+pending.length+".");
     else if(rows.some(r=>r.type==="Text"&&!r.action&&!chosen(r)))notices.push("No text layer. Sticky notes can be placed manually.");
   }
-  if(b.failed.length)notices.push("Revision: "+b.failed.length+" pages without extractable text.");
-  if(project.a.failed.length)notices.push("Original: "+project.a.failed.length+" pages without extractable text.");
+  if(b.failed.length)notices.push("Revision: "+enCount(b.failed.length,"page")+" without extractable text.");
+  if(project.a.failed.length)notices.push("Original: "+enCount(project.a.failed.length,"page")+" without extractable text.");
   hide("alerts",!notices.length);setText("alerts",notices.join(" "));
   const pos=items.findIndex(r=>r.index===active);
   setText("counter",auto&&(mode==="open"||mode==="automatic")?
@@ -34603,7 +34638,7 @@ function folioPreview(side,row,html){
   const has=Number.isInteger(p),marks=!old&&has&&canPreviewMarks(row,span);
   const title=old?"Original":marks?"Revision preview":row.strokes?"Revision background":"Revision";
   const compare=marks?"<button id=\"markView\" class=\"textLink\" disabled>Overlaying…</button>":"";
-  const empty=row.strokes?(row.pens?"Choose the new page for this group of "+sheetLabel(row)+" marks":"This group"+sheetLabel(row)+"Leave in original"):(!row.preselect&&row.choices.length)?"Choose a location below":row.status==="unsupported"?"Text record only":row.type==="Text"?"Place the sticky note":visualMark(row)?"No unique identical page verified":"No matching text";
+  const empty=row.strokes?(row.pens?sheetLabel(row)+" · Choose a page in the revision":sheetLabel(row)+" · Leave in original"):(!row.preselect&&row.choices.length)?"Choose a location below":row.status==="unsupported"?"Text record only":row.type==="Text"?"Place the sticky note":visualMark(row)?"No unique identical page verified":"No matching text";
   const hint=old?(row.type==="Text"?"Sticky note":"Check the original mark"):row.type==="Text"&&has?"Sticky note located":"";
   const name=old?project.a.file.name:project.b.file.name;
   const labelPages=!old&&textOnly&&chosen(row)?.tail?rangePages(chosen(row)):p+1;
@@ -34986,7 +35021,7 @@ function prepareDetail(root,q){
       const r=book.rows[i],marked=old||r.action==="keep";
       const quote=clipText(old?book.a:book.b,old?r.from:chosen(r)).trim();
       const label=i===0?(old?"Measurement: 3.2 mm":"Measurement: 5.2 mm"):(old?"Significant after adjustment":"Not significant after adjustment");
-      const text=label+"，"+(marked?"Highlight "+quote:"No highlight");
+      const text=label+", "+(marked?"Highlight "+quote:"No highlight");
       ranges.push(text);
       canvas.setAttribute("aria-label",text);
       canvas.width=270*3;canvas.height=21*3;
@@ -35029,11 +35064,11 @@ function paperLeaf(){
     const k=total();
     count.textContent=k?"Selected: "+k+". "+(session.rows.some(r=>!r.action)?"Unselected highlights stay in the original.":"The text stays intact."):
       session.rows.every(r=>r.action==="skip")?"Both stay in the original.":"Select a mark to preview it on the revision.";
-    q("Caption").textContent=original?"Original p. 2 · 2 annotations":"Revision p. 3 · "+k+" annotations";
+    q("Caption").textContent=original?"Original p. 2 · 2 annotations":"Revision p. 3 · "+enCount(k,"annotation");
     viewBefore.setAttribute("aria-pressed",String(original));
     viewAfter.setAttribute("aria-pressed",String(!original));
     q("Page").setAttribute("aria-label",q("Caption").textContent);
-    save.textContent=k?"Save PDF · "+k+" notes":"Save PDF copy";
+    save.textContent=k?"Save PDF · "+enCount(k,"note"):"Save PDF copy";
     save.disabled=!k||!ready||waiting;
     for(const [i,r] of session.rows.entries()){
       const note=q("Memo"+i);
@@ -35911,14 +35946,14 @@ function reviewPanel(book){
     const n=picked().length;
     apply.disabled=!n||busy;
     all.checked=n===items.length;all.indeterminate=n>0&&n<items.length;
-    apply.textContent=n?"Keep on review · "+n+" notes":"Keep on review";
+    apply.textContent=n?"Keep on review · "+enCount(n,"note"):"Keep on review";
   };
   const checks=items.map(({r,owner,h,g,quote})=>{
     const holder=editionText("label","reviewLine","");
     const input=editionText("input","","");input.type="checkbox";input.onchange=refresh;
     const text=editionText("span","reviewText","");
     const page="Reviewer #"+owner+"  Original p. "+(r.from.page+1)+"";
-    const title=editionText("span","reviewOwner",page+" · p. "+(r.index+1)+" notes");
+    const title=editionText("span","reviewOwner",page+" · Annotation "+(r.index+1));
     text.append(title,editionText("bdi","",short(citationText(quote),190)));
     const destination=editionText("span","reviewDestination","");
     destination.append(editionText("strong","","Revision p. "+(h.page+1)+" · Review"),
@@ -35966,7 +36001,7 @@ function makePersonalSheet(session){
     output.textContent=(!exportable?(session.b.signed?"Export annotations":"Export checklist"):
       picked&&renderer.locked()?"Checking copy…":
       picked&&!renderer.ready()?"Save copy":"Save PDF")+
-      (picked&&!renderer.locked()?" · "+picked+(rows.some(r=>r.strokes)?" items":" notes"):"");
+      (picked&&!renderer.locked()?" · "+enCount(picked,rows.some(r=>r.strokes)?"item":"note"):"");
     if(!exportable)output.disabled=false;
   }
   const control=(name,fn,cls="")=>{
@@ -36057,7 +36092,7 @@ function makePersonalSheet(session){
       quote.prepend(editionText("small","proofSource","Original p. "+(r.page+1)+""));
       section.append(quote);
     }else{
-      const label=kindTitle(r)+(r.pens?" · "+r.pens.length+" marks":"");
+      const label=kindTitle(r)+(r.pens?" · "+enCount(r.pens.length,"mark"):"");
       section.append(editionText("p","proofPageRef","Original p. "+(r.page+1)+" · "+label));
     }
     const memo=editionText("p","leafMemo","");
@@ -36103,7 +36138,7 @@ function makePersonalSheet(session){
     else if(!extent&&r.choices.length>1&&span&&!r.manual&&!r.byRule&&!line)line="Multiple candidates. Check the text and page numbers.";
     else if(span&&!hasTarget&&exportable&&r.status!=="unsupported"&&!line)line="Check the location in Compare.";
     if(r.marginSource||r.rebuiltText||r.penPictures||r.pictureText)line="Special appearance or stamp. Check what can be kept in Compare.";
-    if(r.replies?.length)line=(line?line+" ":"")+"Includes "+r.replies.length+" replies. Open Compare to read them.";
+    if(r.replies?.length)line=(line?line+" ":"")+"Includes "+enCount(r.replies.length,"reply","replies")+". Open Compare to read the thread.";
     if(line){
       const explain=editionText("p","leafChange",line);
       if(words.value&&line===words.change){
@@ -36159,7 +36194,7 @@ function makePersonalSheet(session){
     const first=groups[n][0],last=groups[n].at(-1);
     group=groups[n];
     const moved=lastRow&&!group.includes(lastRow);lastRow=rowAt();
-    q("proofRange").textContent=groups.length===1?"Total: "+rows.length+(rows.some(r=>r.strokes)?" items":" annotations"):"Annotation "+(first.index+1)+(first!==last?"–"+(last.index+1):"")+" / "+rows.length;
+    q("proofRange").textContent=groups.length===1?"Total: "+enCount(rows.length,rows.some(r=>r.strokes)?"item":"annotation"):"Annotation "+(first.index+1)+(first!==last?"–"+(last.index+1):"")+" / "+rows.length;
     q("proofPrev").hidden=q("proofNext").hidden=groups.length===1;
     const button=(id,group)=>{q(id).disabled=!group;q(id).onclick=()=>jump(group?.[0])};
     button("proofPrev",groups[n-1]);button("proofNext",groups[n+1]);
@@ -36174,9 +36209,9 @@ function makePersonalSheet(session){
     if(moved)root.scrollTop=0;
     const auto=rows.filter(r=>r.byRule).length;
     picked=rows.filter(r=>r.action==="keep").length;
-    const unit=rows.some(r=>r.strokes)?" items":" notes";
+    const unit=rows.some(r=>r.strokes)?"item":"note";
     decisionCount(counter,picked,pending.length,rows.length);
-    const msg=[$("alerts").hidden?"":$("alerts").textContent,auto?"Auto-selected: "+auto+unit+". Spot-check important passages.":
+    const msg=[$("alerts").hidden?"":$("alerts").textContent,auto?"Auto-selected: "+enCount(auto,unit)+". Spot-check important passages.":
       $("autoSafe").checked&&!session.isDemo&&!picked&&!log.length?"No marks qualified. Review them individually.":""].filter(Boolean).join(" ");
     notice.hidden=!msg;notice.textContent=msg;
     if(!exportable){
@@ -36189,14 +36224,14 @@ function makePersonalSheet(session){
     route.onclick=()=>reviewPanel(session);
     const unusual=citationEntries(session),toRead=unusual.filter(item=>!item.r.action).length;
     const risks=q("proofRisks");risks.hidden=!unusual.length;
-    risks.textContent=unusual.length?(toRead?"Check values · "+toRead+" pending":"Review record · "+unusual.length+" notes")+" →":"";
+    risks.textContent=unusual.length?(toRead?"Check values · "+toRead+" pending":"Review record · "+unusual.length)+" →":"";
     risks.onclick=()=>openCitations(session,jump);
     const carried=unusual.filter(item=>item.linked&&item.r.action==="keep").length;
-    if(carried)counter.textContent+=" Including "+carried+" notes with different values.";
+    if(carried)counter.textContent+=" · Values to check: "+carried;
     const batch=visibleBatch();
     q("proofBatch").hidden=!batch.length||!exportable;
-    q("proofBatch").textContent="Confirm "+batch.length+unit;
-    q("proofAuto").hidden=!auto;q("proofAuto").textContent="Spot-check "+auto+unit;
+    q("proofBatch").textContent=batchLabel(batch.length,!!listQuery);
+    q("proofAuto").hidden=!auto;q("proofAuto").textContent="Spot-check "+enCount(auto,unit);
     q("leafOwn").textContent=session.isDemo?"My PDFs":"Files";
     renderer.show(group,showNew);showNew=false;
   }
@@ -36207,7 +36242,7 @@ function makePersonalSheet(session){
   q("proofBack").onclick=()=>{root.scrollTop=0;q("leafDeck").focus({preventScroll:true})};
   q("leafDeck").tabIndex=-1;
   q("proofName").onclick=()=>{
-    const entry=(tag,book)=>'<h3>'+tag+' · '+book.count+"</h3><p style=\"overflow-wrap:anywhere\"><bdi>"+esc(book.file.name)+'</bdi></p>';
+    const entry=(tag,book)=>'<h3>'+tag+' · '+enCount(book.count,"page")+"</h3><p style=\"overflow-wrap:anywhere\"><bdi>"+esc(book.file.name)+'</bdi></p>';
     modal("Files in this review",entry("Original",session.a)+entry("Revision",session.b)+"<p>Processing stays in your browser. Downloads create separate copies.</p>",[["Resume",closeModal,"primary"]]);
   };
   q("leafOwn").onclick=()=>{$("restart").click()};
@@ -36261,7 +36296,7 @@ function paint(){
   const alt=(row.readerLocked||row.readerHold||row.byRule)?"":switchMarkup(row);
   const also=project.rows.filter(r=>r.status==="unsupported"&&!r.action&&r.type===row.type);
   const ignore=row.status==="unsupported"&&!row.action&&also.length>1?
-    "<button class=\"textLink\" id=\"skipOther\">Skip "+also.length+" similar items</button>":"";
+    "<button class=\"textLink\" id=\"skipOther\">Skip "+enCount(also.length,"similar item")+"</button>":"";
   const message='<div class="explain"><p>'+esc(explanation)+'</p>'+context+ignore+(!showChoices(row)?alt:"")+'</div>';
   const heading='<div class="readLabel"><h2>'+esc(row.readerHold?"Leave in original":readingTitle(row,reason))+'</h2>'+
     '<span>'+esc(kindTitle(row))+(row.action?' · '+esc(statusOf(row)):"")+'</span></div>';
@@ -36437,15 +36472,7 @@ function setupReview(){
     })
   }
   setupAutoReview();
-  listen("batch",()=>{
-    const arr=visibleBatch();
-    if(!arr.length)return;
-    const unit=arr.some(r=>r.strokes)?" items":" notes";
-    modal("Confirm "+arr.length+unit+"？",
-      (arr.some(r=>r.strokes)?"<p>Text or background verified. Ink, drawings and text boxes move in page groups. Preview the PDF before saving.</p>":"<p>Text, context and location passed the checks. Repeated sentences may still mean different things. Spot-check Reviewed before saving.</p>")+
-      "<p class=\"inlineWarn\">Another "+(project.rows.length-arr.length)+"  items will keep their status. You can undo this group in one step.</p>",
-      [["Review first",closeModal],["Confirm "+arr.length+unit,()=>{closeModal();closeSide();applyRows(arr,r=>r.action="keep")},"primary","applyBatch"]]);
-  });
+  listen("batch",previewBatch);
   listen("undo",()=>{
     const last=log.pop();if(!last)return;
     for(const obj of last.states)Object.assign(project.rows[obj.index],obj);
@@ -39924,14 +39951,14 @@ function autoSummary(rows,done){
   const auto=carried.length;
   const objects=project.b.signed||project.b.outputUnavailable?auto:writtenMarkers(carried);
   if(!auto&&mode==="automatic")mode="all";
-  const preview=mode==="automatic",unit=rows.some(r=>r.strokes)||auto!==objects?" items":" notes";
-  const label=auto+unit+(auto!==objects?"（"+objects+" marks)":"");
+  const preview=mode==="automatic",unit=rows.some(r=>r.strokes)||auto!==objects?"item":"note";
+  const label=enCount(auto,unit)+(auto!==objects?" ("+enCount(objects,"mark")+")":"");
   hide("autoStatus",!auto);
   hide("manualStatus");
   sampleButton(preview,rows);
   hide("retractAuto",!auto||!preview);
   setText("autoCount",!auto?"":preview?"Auto-selected: "+label:
-    "Auto-selected: "+label+(done<rows.length?", pending: "+(rows.length-done)+unit:project.b.signed?", annotations ready":", copy available"));
+    "Auto-selected: "+label+(done<rows.length?", pending: "+(rows.length-done):project.b.signed?", annotations ready":", copy available"));
   setText("reviewAuto",!preview?"Spot-check":done<rows.length?"Back to pending":"View all");
   $("reviewAuto").setAttribute("aria-pressed",String(preview));
   return auto;
@@ -39950,7 +39977,7 @@ function setupAutoReview(){
   listen("retractAuto",()=>{
     const batch=project.rows.filter(r=>r.byRule);
     if(!batch.length)return;
-    modal("Move "+batch.length+(batch.some(r=>r.strokes)?" items":" notes")+" back to pending?",
+    modal("Move "+enCount(batch.length,batch.some(r=>r.strokes)?"item":"note")+" back to pending?",
       "<p>Only automatic selections will be cleared. Your choices, edits and skips remain. Previously downloaded copies stay intact.</p>",
       [["Cancel",closeModal],["Undo group",()=>{
         closeModal();closeSide();resetSearch();mode="open";active=batch[0].index;
@@ -40040,7 +40067,7 @@ function updateCardEntry(auto){
   btn.hidden=!show;
   if(!show)return;
   btn.textContent="Group review · "+count;
-  btn.setAttribute("aria-label","Compare marks"+count+" pending");
+  btn.setAttribute("aria-label","Compare marks, "+count+" pending");
   btn.onclick=()=>openCards(cardRows());
 }
 function cardBody(row){
@@ -40110,7 +40137,7 @@ function openCards(rows){
     $("cardsBack").disabled=n>0||find(-1)<0;
     $("cardsForward").disabled=n>0||find(1)<0;
     $("cardsKeep").disabled=!n;
-    setText("cardsKeep",n?"Keep "+n+" notes":"Keep selected");
+    setText("cardsKeep",n?"Keep "+enCount(n,"note"):"Keep selected");
     setText("cardsAll",n?"Clear selection":"Select group");
     $("cardsAll").disabled=!n&&host.dataset.read!=="yes";
     for(const btn of host.querySelectorAll("[data-card-jump]"))btn.disabled=!!n;
@@ -40188,7 +40215,7 @@ function versionGroup(row) {
 }
 function pageJourney(r) {
   const s=chosen(r);
-  return (r.page+1)+" → "+(s?rangePages(s):"？");
+  return (r.page+1)+" → "+(s?rangePages(s):"?");
 }
 function compareExcerpt(r) {
   const [old,next]=annotatedDiff(r);
@@ -43657,7 +43684,7 @@ function wordNote(t){
   const pages=[...new Set(t.alternatives.slice(1).map(([item])=>item.to.page+1))].sort((a,b)=>a-b);
   const places=pages.length&&pages.length<=4&&pages.every(p=>Number.isInteger(p)&&p>0)?
     "See also p. "+pages.join(", ")+".":"";
-  const rest=t.count>1?"First of "+t.count+" candidates."+places:"";
+  const rest=t.count>1?"First of "+t.count+" candidates. "+places:"";
   if(t.conflict)return "Earlier headings differ. Check this mark separately.";
   return rest+"Each side has a passage that occurs just once per document."+
     (t.headings?"":"Check the section too.");
@@ -53438,7 +53465,7 @@ function openCoverTitle(){
     all.indeterminate=tally>0&&tally<checked.length;
     all.checked=tally>0&&tally===checked.length;
     $("titleApply").disabled=!tally;
-    setText("titleApply",tally?"Confirm "+tally+" notes":"Confirm selection");
+    setText("titleApply",tally?"Confirm "+enCount(tally,"note"):"Confirm selection");
   };
   const commit=show(()=>{
     const selected=refs.filter((v,i)=>checked[i].checked);
@@ -53593,7 +53620,7 @@ function openCutDesk(start=0){
   }
   const actions=[["Cancel",closeModal,"soft","slipExit"]];
   if(count)actions.push(["Confirm selection",apply,"primary","slipSave"]);
-  modal("Hyphenation · "+rows.length+" notes",body,actions,"slipDesk");
+  modal("Hyphenation · "+enCount(rows.length,"note"),body,actions,"slipDesk");
   const readHere=offerPageProofs(book,rows.map(t=>t.r));
   const boxes=[...$("modalContent").querySelectorAll(".slipPick")];
   const jumps=[...$("modalContent").querySelectorAll("[data-slip-open]")];
@@ -53601,7 +53628,7 @@ function openCutDesk(start=0){
   function refresh(){
     const n=boxes.filter(el=>el.checked).length;
     if(save){
-      save.disabled=!n;save.textContent=n?"Confirm "+n+" notes":"Confirm selection";
+      save.disabled=!n;save.textContent=n?"Confirm "+enCount(n,"note"):"Confirm selection";
       all.indeterminate=n>0&&n<count;all.checked=n===count;
     }
     for(const el of jumps)el.disabled=!!n;
@@ -55878,7 +55905,7 @@ function presentSheet(run,stack){
         toast(count?"Confirmed: "+count+". Undo as a group.":"No new marks added in this group.");
       }
     };
-    const label=count?"Confirm "+count+" notes"+(later?" and continue":""):later?"Next group":"Done";
+    const label=count?"Confirm "+enCount(count,"note")+(later?" and continue":""):later?"Next group":"Done";
     const body="<p class=\"proofLead\">Selected: "+count+". Another "+(sheet.length-count)+
       " pending."+(count?"Undo this group after confirming.":"")+'</p>'+
       '<ol class="proofReceipt">'+sheet.map((t,i)=>{
@@ -55901,7 +55928,7 @@ function presentSheet(run,stack){
   };
   const inspect=()=>{
     if(!count){jump();return}
-    modal("Leave this group?","<p>Selected: "+count+"  items awaiting confirmation. Opening the page will clear your choices for this group.</p>",[
+    modal("Leave this group?","<p>Selected: "+enCount(count,"item")+" awaiting confirmation. Opening the page will clear your choices for this group.</p>",[
       ["Continue",()=>presentSheet(run,stack),"soft","proofStay"],
       ["Discard and view page",jump,"primary","proofLeave"]
     ]);
@@ -55957,7 +55984,7 @@ function offerPageProofs(book,rows){
   if(!items.length)return;
   const button=document.createElement("button");
   button.id="readThese";button.type="button";button.className="textLink";
-  button.textContent="Review "+items.length+" items →";
+  button.textContent="Review "+enCount(items.length,"item")+" →";
   button.onclick=()=>openSheetAt({book,items,offset:0});
   $("modalContent").querySelector(".slipLead").append("　",button);
   return button;
@@ -55968,7 +55995,7 @@ function offerSheets(shown,current){
   if(!items.length)return;
   const box=$("slipLaunch"),button=document.createElement("button");
   button.id="openProofSheets";button.type="button";
-  button.textContent="Review "+items.length+" items →";
+  button.textContent="Review "+enCount(items.length,"item")+" →";
   button.onclick=()=>openSheetAt({book,items,offset:0});
   const label=document.createElement("small");
   offerProofGroups(book,items,box,button,label);
@@ -58052,7 +58079,7 @@ function automaticCompare(container,row){
   button.type="button";
   button.id="seePlaces";
   button.className="textLink";
-  button.textContent=(repeatedProse(row)?"Repeated passages · ":"")+"Compare "+row.choices.length+" locations";
+  button.textContent=(repeatedProse(row)?"Repeated passages · ":"")+"Compare "+enCount(row.choices.length,"location");
   button.onclick=()=>openPlaces(row);
   label.insertAdjacentElement("afterend",button);
 }
@@ -58207,7 +58234,7 @@ function openPlaces(row){
   const legend="<p class=\"placeLegend\">Bold marks the selection."+
     (hasClue?"An underline shows matching nearby words.":'')+
     "Confirm after switching locations.</p>";
-  modal("Compare "+row.choices.length+" places",(automatic?"<p class=\"placeLegend\">Auto-selected. Reopening removes this mark from the copy. Select again or undo.</p>":"")+(repeated?passageLegend(repeated,hasClue,sections):automatic?"":legend)+narrowComparison(sections,spans)+print(text[0],0)+note+
+  modal("Compare "+enCount(row.choices.length,"location"),(automatic?"<p class=\"placeLegend\">Auto-selected. Reopening removes this mark from the copy. Select again or undo.</p>":"")+(repeated?passageLegend(repeated,hasClue,sections):automatic?"":legend)+narrowComparison(sections,spans)+print(text[0],0)+note+
     text.slice(1).map((t,i)=>print(t,i+1)).join(""),placeActions(row,chosenAt,info,automatic),"placesView");
   $("modalContent").querySelectorAll("[data-visit]").forEach(b=>b.onclick=()=>{
     const i=Number(b.dataset.visit);
@@ -58230,7 +58257,7 @@ function compareLink(container,row){
   button.type="button";
   button.id="seePlaces";
   button.className="textLink";
-  button.textContent="Compare "+row.choices.length+" locations";
+  button.textContent="Compare "+enCount(row.choices.length,"location");
   button.onclick=()=>openPlaces(row);
   head.replaceChildren(button);
 }
@@ -58672,12 +58699,12 @@ function readingHint(r,reason,signals) {
     const [s]=r.inkPlacement;
     const ratio=+(100*s).toFixed(2);
     const change=ratio===100?"Page shifted or margins changed":"Full page"+(s<1?"Reduced ":"Zoom in")+" to "+ratio+"%";
-    if(r.type==="Drawing")return change+". After checking the images, "+r.strokes.length+" drawings will have positions, outlines and line widths scaled together. They stay editable.";
-    return change+". Character positions, figures and margins match. "+r.strokes.length+" marks will follow this scale and offset. They remain editable ink.";
+    if(r.type==="Drawing")return change+". After checking the images, "+enCount(r.strokes.length,"drawing")+" will have positions, outlines and line widths scaled together. They stay editable.";
+    return change+". Character positions, figures and margins match. "+enCount(r.strokes.length,"mark")+" will follow this scale and offset. They remain editable ink.";
   }
   if(r.inkImageProof&&r.pens&&chosen(r)){
     const operation=r.inkImageProof==="reduced_markup"?"Lower resolution":r.inkImageProof==="rgb_markup"?"Different image encoding":"Recompression";
-    return "Using the new settings: "+operation+". Images match in content, page size and position. "+r.strokes.length+" ink marks retain original coordinates.";
+    return "Using the new settings: "+operation+". Images match in content, page size and position. "+"Ink marks at their original coordinates: "+r.strokes.length+".";
   }
   if(!r.manual&&reason==="form_edit")return issues[reason]+(r.choices.length>1?" Compare other locations below.":"");
   if(!r.manual&&["page_markup","scaled_markup","jpeg_markup","rgb_markup","reduced_markup","citation_list","journal_year","numbered_insert","page_owner","printed_title"].includes(reason))return issues[reason];
@@ -58696,7 +58723,7 @@ function readingHint(r,reason,signals) {
   if(r.type==="FreeText"&&r.pens)return r.strokes.length+" text boxes retain their location, text and appearance. Editing may change layout.";
   if(r.strokes)return !r.pens?issues[r.reason]:sheetLabel(r)+" · Marks: "+r.strokes.length+". Marks stay in place. Open to compare them with the new background.";
   if(!r.manual&&(r.onPaper||reason==="edit_link"||reason==="edit_hold"))return issues[reason];
-  if(reason==="disjoint"&&!r.manual)return "Only one page has these glyphs and coordinates."+r.ranges.length+" parts remain separate with the gaps left clear.";
+  if(reason==="disjoint"&&!r.manual)return "Only one page has these glyphs and coordinates. "+r.ranges.length+" parts remain separate with the gaps left clear.";
   const picked=chosen(r);
   const other=r.choices.find((c,i)=>i!==r.chosen&&c.exact);
   if(r.manual&&(r.reason==="outside"||r.reason==="removed"))return "This occurrence may be from another passage. Check the subject.";
@@ -60780,7 +60807,7 @@ function bindPrintedSearch(row,book,busy,open,clear){
     }
     clear();
     const {list,limited}=withCompounds(book,row,q,quotedSpans(book,row,q));
-    const message=(list.length?"Found "+list.length+" matches. Choose one to preview.":"No complete match. Try keywords above or select start and end.")+
+    const message=(list.length?"Found "+enCount(list.length,"match","matches")+". Choose one to preview.":"No complete match. Try keywords above or select start and end.")+
       (limited?"Only some results were checked or displayed.":"")+
       (q.damaged?"One original character is unreadable (□). Check the page.":"")+
       (list.some(v=>v.flags&4)?"Some words were joined across line breaks and some retained hyphens. Check the page.":list.some(v=>v.flags&1)?"Check the hyphen after joining words across lines.":"");
@@ -61010,7 +61037,7 @@ async function findTarget(){
           setProposed(null);
         }else show(chosen);
         hide("undoBox",!boxes.length);
-        setText("manualHint",boxes.length?"Selected "+boxes.length+" areas."+(head?"The note stays on the previous page.":"Select more if needed."):tip);
+        setText("manualHint",boxes.length?"Selected "+enCount(boxes.length,"area")+". "+(head?"The note stays on the previous page.":"Select more if needed."):tip);
       };
       if(boxesMode)$("undoBox").onclick=()=>{
         if(!corner)boxes.pop();
@@ -61214,14 +61241,14 @@ async function restoreSession(file){
     for(const [idx,r] of marked.entries()){
       if(marked.slice(0,idx).some(z=>conflicts(r,place(r),z,place(z))))throw Error("Conflicting destination pages.");
     }
-    const warning=recheck?"<p>"+recheck+" annotations need a new location check and are pending again.</p>":"";
-    modal("Restore saved progress?","<p>Both files and annotation identifiers verified. Restoring "+changes.filter(x=>x.action==="keep").length+" confirmed marks will replace your choices and notes. Only load progress files you saved yourself.</p>"+warning,
+    const warning=recheck?"<p>Annotations returned to pending for another location check: "+recheck+".</p>":"";
+    modal("Restore saved progress?","<p>Both files and annotation identifiers verified. Restoring "+enCount(changes.filter(x=>x.action==="keep").length,"confirmed mark")+" will replace your choices and notes. Only load progress files you saved yourself.</p>"+warning,
       [["Cancel",closeModal],["Restore",()=>{
         closeModal();mode="all";resetSearch();active=0;
         applyRows(project.rows,r=>Object.assign(r,changes[r.index]),false);
         const first=project.rows.findIndex(r=>!r.action);
         if(first>=0){if(project.rows.some(r=>r.byRule))mode="open";navigate(first)}
-        dirty=false;toast(recheck?"Restored. Recheck "+recheck+" annotations.":"Progress restored.")
+        dirty=false;toast(recheck?"Restored. Recheck "+enCount(recheck,"annotation")+".":"Progress restored.")
       },"primary","restoreOK"]]);
   }catch(e){setText("saveHint","Could not restore."+reportError(e))}
 }
@@ -70609,7 +70636,7 @@ function unpickedSection(row){
     }[change.change];
     if(!reason)continue;
     const label="Candidate "+(index+1);
-    return {kind:"unpicked",text:reason+"（"+label+", item "+(c.to.page+1)+")",change,copy:c.to,label};
+    return {kind:"unpicked",text:reason+" ("+label+", p. "+(c.to.page+1)+")",change,copy:c.to,label};
   }
 }
 
@@ -70629,8 +70656,8 @@ function pairsClue(row){
   if(!z)return null;
   const same=z.flatMap((v,i)=>i&&v===z[0]?[i]:[]);
   const where=!same.length?"Different number in candidate":same.length===1?
-    "Location "+same[0]+" has the same number":""+same.length+" matches with this number";
-  return {kind:"number",text:"Original followed by "+z[0]+"，"+where};
+    "Location "+same[0]+" has the same number":""+enCount(same.length,"match","matches")+" with this number";
+  return {kind:"number",text:"Original followed by "+z[0]+", "+where};
 }
 function bracketLine(labels,i){
   if(!labels)return "";
@@ -70713,7 +70740,7 @@ function inviteChapters(filter){
   if(!entries.length)return;
   const head=document.createElement("button");
   head.id="chapterOpen";head.type="button";head.className="textLink";
-  head.textContent="Check by section "+entries.length+" notes";
+  head.textContent="Check by section "+enCount(entries.length,"note");
   head.onclick=()=>openChapters(filter);
   const caption=document.createElement("span");
   caption.textContent="Reviews and responses";
@@ -70760,15 +70787,15 @@ function openChapters(filter="all"){
   if(!list.length){returnToIndex(filter);return}
   const session=project,per=12,selectedIds=new Set();
   const pending=project.rows.filter(r=>!r.action&&r.status!=="unsupported").length;
-  const intro=pending>list.length?"Another "+(pending-list.length)+" items remain pending.":"";
+  const intro=pending>list.length?" Still pending: "+(pending-list.length)+".":"";
   const selectable=list.some(e=>e.safe);
   let offset=0;
   const update=()=>{
     const selected=$("chapterRows").querySelectorAll("input:checked");
     const all=$("chapterRows").querySelectorAll("input");
     $("chapterToggle").hidden=!all.length;
-    $("chapterToggle").textContent=all.length===selected.length?"Clear page":"Select on page: "+all.length+" notes";
-    $("chapterSave").textContent="Confirm "+selectedIds.size+" notes";
+    $("chapterToggle").textContent=all.length===selected.length?"Clear page":"Select on page: "+enCount(all.length,"note");
+    $("chapterSave").textContent="Confirm "+enCount(selectedIds.size,"note");
     $("chapterSave").disabled=!selectedIds.size;
     $("chapterSave").hidden=!selectable;
   };
@@ -70799,7 +70826,7 @@ function openChapters(filter="all"){
     const part=list.slice(offset,offset+per);
     put("chapterRows",part.map(chapterArticle).join(""));
     for(const box of $("chapterRows").querySelectorAll("input"))box.checked=selectedIds.has(Number(box.dataset.select));
-    setText("chapterRange",list.length<=per?"Total: "+list.length+" notes":(offset+1)+" – "+(offset+part.length)+" / "+list.length);
+    setText("chapterRange",list.length<=per?"Total: "+enCount(list.length,"note"):(offset+1)+" – "+(offset+part.length)+" / "+list.length);
     put("chapterPages",list.length<=per?"":"<button class=\"soft\" id=\"chapterPrev\">Previous</button><button class=\"soft\" id=\"chapterNext\">Next</button>");
     if($("chapterPrev")){
       for(const [id,step]of [["chapterPrev",-per],["chapterNext",per]]){
@@ -70921,9 +70948,9 @@ function sourceCaption(box,active,rows){
   const status=document.createElement("p");
   status.className="sourceCaption";
   status.textContent=[
-    rows.length>n+pending?"Headings differ: "+(rows.length-n-pending)+" notes":"",
-    pending?"Multiple matches: "+pending+" notes":"",
-    n?"Repeated quotations: "+n+" notes":""
+    rows.length>n+pending?"Headings differ: "+enCount((rows.length-n-pending),"note"):"",
+    pending?"Multiple matches: "+enCount(pending,"note"):"",
+    n?"Repeated quotations: "+enCount(n,"note"):""
   ].filter(Boolean).join(", ")+". Choose an item to compare headings and context. Only detected clues are listed.";
   box.prepend(status);
 }
@@ -71108,7 +71135,7 @@ function compareQuoteText(row){
     entry.append(h);
     if(i){
       const lengths=document.createElement("small");
-      lengths.textContent="Consecutive matching characters. Before: "+counts[2*i-2]+". After: "+counts[2*i-1]+" characters";
+      lengths.textContent="Consecutive matching characters. Before: "+counts[2*i-2]+". After: "+enCount(counts[2*i-1],"character");
       entry.append(lengths);
     }
     quoteParagraph(entry,lines[i],changes[i],false);box.append(entry);
@@ -71367,7 +71394,7 @@ function openPageReview(lead){
     applyRows(picked,r=>r.action="keep",picked.includes(lead));
     toast("Confirmed: "+picked.length+". Undo as a group.");
   };
-  modal("Page review · "+rows.length+" notes",body,
+  modal("Page review · "+enCount(rows.length,"note"),body,
     [["Cancel",closeModal],["Confirm selection",apply,"primary","confirmPage"]],"pageReview");
   const toggle=$("choosePage"),submit=$("confirmPage");
   const boxes=Array.from($("modalContent").querySelectorAll(".pickReview"));
@@ -71376,7 +71403,7 @@ function openPageReview(lead){
     toggle.checked=n===rows.length;
     toggle.indeterminate=n>0&&!toggle.checked;
     submit.disabled=!n;
-    submit.textContent=n?"Confirm "+n+" notes":"Confirm selection";
+    submit.textContent=n?"Confirm "+enCount(n,"note"):"Confirm selection";
   }
   for(const box of boxes)box.onchange=update;
   toggle.onchange=()=>{for(const box of boxes)box.checked=toggle.checked;update()};
@@ -71396,7 +71423,7 @@ function pageReviewLink(row){
   if(!size)return null;
   const link=document.createElement("button");
   link.className="otherCitation";link.id="pageReview";link.type="button";
-  link.textContent="Check together on this page: "+size+" notes";
+  link.textContent="Check together on this page: "+enCount(size,"note");
   link.onclick=()=>openPageReview(row);
   return link;
 }
@@ -71593,14 +71620,14 @@ function exportOptions(){
   const xf=!b.outputUnavailable&&n>0&&!pens.length&&!edits.length;
   const pdf=n>0&&!b.signed&&!b.outputUnavailable;
   const amount=writtenMarkers(kept);
-  const entry=pdf&&amount!==n?n+" of "+amount+" marks":n+(pens.length?" items":" annotations");
+  const entry=pdf&&amount!==n?n+" of "+enCount(amount,"mark"):enCount(n,pens.length?"item":"annotation");
   const unit=rows.some(r=>r.strokes)?" items":" notes";
-  const summary='<div class="summary"><b>'+entry+'</b> '+(b.signed?"Save separately":b.outputUnavailable?"Confirmed":"Include in copy")+(notes?(pdf&&amount!==n?", including ":", plus ")+notes+" replies":"")+
-      (pens.length?"<p>Processed by page: "+new Set(pens.map(r=>r.page)).size+" pages with "+penCount+" ink marks, drawings or text boxes.</p>":'')+
-      (edits.length?"<p>Keeping "+edits.length+" insertion marks "+(children?"and "+children+" linked strikeouts":'')+". Links between edits are saved only in the PDF. Icons vary by reader.</p>":'')+
-      (recordOnly?"<p>"+recordOnly+" items are record-only and excluded from automatic selection.</p>":'')+
-      (auto?"<p>Auto-selected: "+auto+(pens.length?" items":" notes")+", confirmed manually: "+(n-auto)+(pens.length?" items":" notes")+'.</p>':'')+
-      '<p>'+skipped+unit+" skipped, "+open+unit+" pending. These stay out of the export.</p></div>"+
+  const summary='<div class="summary"><b>'+entry+'</b> '+(b.signed?"Save separately":b.outputUnavailable?"Confirmed":"Include in copy")+(notes?(pdf&&amount!==n?", including ":", plus ")+enCount(notes,"reply","replies"):"")+
+      (pens.length?"<p>Processed by page: "+enCount(new Set(pens.map(r=>r.page)).size,"page")+". Ink marks, drawings and text boxes: "+penCount+".</p>":'')+
+      (edits.length?"<p>Keeping "+enCount(edits.length,"insertion mark")+" "+(children?"and "+enCount(children,"linked strikeout"):'')+". Links between edits are saved only in the PDF. Icons vary by reader.</p>":'')+
+      (recordOnly?"<p>Record-only items excluded from automatic selection: "+recordOnly+".</p>":'')+
+      (auto?"<p>Auto-selected: "+enCount(auto,pens.length?"item":"note")+", confirmed manually: "+enCount(n-auto,pens.length?"item":"note")+'.</p>':'')+
+      '<p>'+skipped+" skipped, "+open+" pending. These stay out of the export.</p></div>"+
       (extra?"<p>"+extra+" cross-page. Total: "+(n+extra+penCount-pens.length+children)+" marks. A cross-page note goes on the first part only.</p>":'')+
       (b.signed?"<p>Signed revision. Download text annotations separately as XFDF for import into a compatible reader if permitted. Reply links depend on the reader.</p>":
         b.outputUnavailable?"<p>Cannot write to the revision. Export a checklist or save progress first.</p>":
@@ -71669,7 +71696,7 @@ async function viewGenerated(bytes){
       const src=showOriginal?project.b:{doc};
       await renderPage(src,k,[],$("fullCanvas"),true,false);
       if(closed||token!==shown)return;
-      setText("proofLabel",(showOriginal?"Before · Revision":"After · Copy")+"　"+(index+1)+" / "+order.length+" changed pages");
+      setText("proofLabel",(showOriginal?"Before · Revision":"After · Copy")+"　"+(index+1)+" / "+enCount(order.length,"changed page"));
     }catch(e){
       if(!closed&&token===shown)setText("proofLabel","Preview unavailable."+reportError(e));
     }
@@ -71696,7 +71723,7 @@ function finishPDF(bytes){
     const kept=project.rows.filter(r=>r.action==="keep");
     const count=kept.length;
     const objects=writtenMarkers(kept);
-    const unit=objects===count?" annotations":" marks ("+count+" items)";
+    const unit=objects===count?(count===1?" annotation":" annotations"):" marks ("+enCount(count,"item")+")";
     const unsettled=project.rows.length-count;
     download();
     dirty=unsettled>0;
@@ -71704,7 +71731,7 @@ function finishPDF(bytes){
     try{sheet=handoverSheet(project,bytes,objects)}catch{sheet=null}
     const showReceipt=()=>{
     modal("Copy ready","<p>Written and verified: "+objects+unit+". Open this file in your browser downloads: <b>"+esc(filename)+'</b>.</p>'+
-      (unsettled?"<p class=\"inlineWarn\">Another "+unsettled+" items excluded. Save progress or export a checklist.</p>":"")+
+      (unsettled?"<p class=\"inlineWarn\">Another "+enCount(unsettled,"item")+" excluded. Save progress or export a checklist.</p>":"")+
       "<div class=\"utilities\"><button class=\"textLink\" id=\"again\">Download again</button><button class=\"textLink\" id=\"afterReport\">Save checklist</button></div>",
       [["Save progress",saveSession],["Back to list",closeModal,"primary"]]);
     listen("again",download);listen("afterReport",exportReport);
@@ -71719,7 +71746,7 @@ async function exportPDF(preview=false){
   modal("Preparing copy","<p id=\"saveProcess\" role=\"status\">Preparing to write selected annotations…</p>");
   $("modalX").disabled=true;
   try{
-    const bytes=await writeCopy(project,(i,n)=>setText("saveProcess",i===n?"Reopening to verify text and locations…":"Written: "+Math.floor(i)+" / "+n+" items"),optedIn);
+    const bytes=await writeCopy(project,(i,n)=>setText("saveProcess",i===n?"Reopening to verify text and locations…":"Written: "+Math.floor(i)+" / "+enCount(n,"item")),optedIn);
     if(preview)await viewGenerated(bytes);else finishPDF(bytes);
   }catch(e){
     modal("Could not create copy",'<p class="trouble">'+esc(reportError(e))+"</p><p>Originals and progress are safe. You can save a checklist first.</p>",
@@ -71765,9 +71792,9 @@ function showInventory(source,info,asMarkdown){
   const title=info.total?"Annotations and excerpts":"No separate annotations found";
   const status='<p class="fileStatus"><bdi>'+esc(source.title)+'</bdi> · '+source.page_count+(source.page_count===1?" page":" pages")+"</p>";
   const warnings=[];
-  if(info.partial)warnings.push(""+source.failed+" pages had extraction problems. Check the original.");
+  if(info.partial)warnings.push(""+enCount(source.failed,"page")+" had extraction problems. Check the original.");
   if(info.no_text)warnings.push("No readable text layer. Existing marks are still visible. Standalone highlights may transfer if scans are unchanged. Run OCR separately for text in images.");
-  else if(source.empty>source.failed)warnings.push(""+(source.empty-source.failed)+" pages without readable text. They may be images or blank.");
+  else if(source.empty>source.failed)warnings.push(""+enCount(source.empty-source.failed,"page")+" without readable text. Check for scans or blank pages.");
   if(!info.total){
     warnings.push("Select a highlight in your PDF reader. If selectable, export a PDF with embedded annotations. Flattened colors, printed marks and private reader notes are unavailable here.");
   }
@@ -71795,7 +71822,7 @@ function showInventory(source,info,asMarkdown){
     function render(){
       const up=Math.min(matches.length,pos+25);
       $("scanList").insertAdjacentHTML("beforeend",matches.slice(pos,up).map(view).join(""));
-      pos=up;hide("scanMore",pos>=matches.length);setText("scanCount",matches.length+" notes");
+      pos=up;hide("scanMore",pos>=matches.length);setText("scanCount",enCount(matches.length,"note"));
       if(matches.length===0)put("scanList","<p class=\"scanWarn\">No matching annotations.</p>");
     }
     $("scanQuery").oninput=ev=>{
@@ -73158,7 +73185,7 @@ for(const name of ["drop","dragover"])window.addEventListener(name,e=>e.preventD
 function advance(which,i,n){
   const order={old:[.01,.37,"Reading annotations"],new:[.38,.39,"Indexing the revision"],match:[.77,.06,"Comparing passages and context"],sheets:[.83,.06,"Comparing page backgrounds"],pens:[.89,.07,"Checking ink, shapes and text boxes"],geometry:[.96,.04,"Checking highlight ranges"]}[which];
   setText("stage",order[2]);
-  setText("stageDetail",i+" / "+n+(which==="match"||which==="geometry"?" notes":""));
+  setText("stageDetail",i+" / "+n+(which==="match"||which==="geometry"?(n===1?" note":" notes"):""));
   $("stageBar").style.width=((order[0]+order[1]*i/Math.max(1,n))*100)+"%";
 }
 async function begin(oldFile,newFile,isDemo=false){
@@ -73536,7 +73563,7 @@ async function reviewLayers(oldFile,newFile){
     const remaining=next<0?job.rows.findIndex((r,k)=>!seen.has(k)):next;
     if(remaining>=0)move(remaining);
     else if(!keep&&job.rows.length>1)move((at+1)%job.rows.length);
-    else tell("All candidates reviewed. Keeping "+picked.size+" pages. The copy includes every page of the revision.");
+    else tell("All candidates reviewed. Keeping "+enCount(picked.size,"page")+". The copy includes every page of the revision.");
   }
   async function exportChoice(){
     if(closed||busy||pending||!picked.size)return;
@@ -73548,7 +73575,7 @@ async function reviewLayers(oldFile,newFile){
       const base=newFile.name.replace(/\.pdf$/i,"").replace(/[\\/:*?"<>|]/g,"_").slice(0,120);
       saveBlob(bytes,"application/pdf",base+"-ink.pdf");
       submitted=selection();
-      tell("Download requested for the full revision."+selected.length+" pages have removable stamps. Open and check them.");
+      tell("Download requested. Pages with removable stamps: "+selected.length+". Check the complete revision.");
     }catch(e){if(!closed)tell(reportError(e))}
     finally{busy=false;updateControls()}
   }
@@ -73572,7 +73599,7 @@ async function reviewLayers(oldFile,newFile){
       working("No reliably separable pages",reason+" If ink is part of the page image, export a PDF with editable annotations from the original reader.");return;
     }
     $("liftState").className="";
-    setText("liftState","Original "+job.a.count+" pages. Found "+job.rows.length+" to review. The full copy adds one removable stamp per selected page. Colors may vary. No individual strokes, author or date. Unsuitable for redaction or signatures.");
+    setText("liftState","Original "+enCount(job.a.count,"page")+". Found "+job.rows.length+" to review. The full copy adds one removable stamp per selected page. Colors may vary. No individual strokes, author or date. Unsuitable for redaction or signatures.");
     hide("liftStrip",false);bottom.hidden=false;
     for(const r of job.rows)picker.add(new Option());
     picker.onchange=()=>move(picker.selectedIndex);
@@ -84584,6 +84611,8 @@ function _M0FP416ElephantLikeCode11page__ferry6bridge8excerpts17reading__list__e
 return {readingListEn:_M0FP416ElephantLikeCode11page__ferry6bridge8excerpts17reading__list__en};
 })();
 
+function enCount(n,one,many=one+"s"){return n+" "+(n===1?one:many)}
+
 
 // Shared by the two readers. Translate the interface, never a user's PDF.
 function langPair(zh,en){return document.documentElement.lang==="en"?en:zh}
@@ -84600,7 +84629,7 @@ function refreshPrimer(){
       putLabel("primerCopy","打开摘录，按页码检查批注、笔记和回复，再下载 Markdown。","Open the list, check the annotations and replies by page, then save a Markdown file.");
     }else if(ready){
       putLabel("primerTitle","先核对新旧顺序","Check the file order");
-      putLabel("primerCopy","上面是带批注的旧版，下面是新版。打开校样后，选「带到新稿」才会把批注写进副本。也可以勾选自动迁移，再检查余下的批注。","Put the annotated original first. Open the proof and choose which marks to keep. You can also opt in to automatic selection, then review the rest.");
+      putLabel("primerCopy","带批注的旧稿在上，修订稿在下。顺序反了可以交换。打开校样，核对高亮和笔记，再把选中的批注另存为新稿副本。","Put the annotated original first. Swap the files if needed. Open the proof, check the highlights and notes, then save a copy with the marks you chose.");
     }else if(a){
       putLabel("primerTitle","再选一份新版","Now choose the revision");
       putLabel("primerCopy","请选择同一篇文献修订后的 PDF。只有旧稿？切到「单份摘录」可以把笔记整理成一份文档。","Choose a revised PDF of the same work. If you only have the original, switch to Extract notes to save a reading list.");
@@ -84813,8 +84842,8 @@ function showQuickHelp(){
     ["怎样使用页渡？",""],
     ["1　准备文件","迁移批注需要同一文献的两个版本。先选带高亮的旧版，再选修订版。若只有一个 PDF，切换到「单份摘录」，按页导出笔记和回复。"],
     ["2　核对位置和笔记","先看划了哪段，再看附带的笔记是否仍然成立。虚线框只是候选位置。原句没变，附近的数字也可能变了。提醒只覆盖部分写法，请核实单位和原意。"],
-    ["3　决定哪些写进副本","「带到新稿」保留这条批注。「跳过这条」只把它留在旧稿。「编辑笔记」只改副本，仍保留原署名。最后另存 PDF，点开高亮抽查。"],
-    ["批注很多时","选好两个文件后，可勾选自动迁移，再打开校样抽查。其余项目仍需确认。关闭页面前先导出副本或进度。"],
+    ["3　决定哪些写进副本","保留原笔记，或先试改再确认。「跳过这条」只把它留在旧稿。副本保留原署名。最后点「另存新稿 PDF」，打开文件抽查高亮。"],
+    ["批注很多时","选完两份 PDF 可勾选自动迁移，再抽查已选条目。校样下方若出现「核对匹配项」，可先看高亮、页码和笔记，取消不确定的条目再选入。关闭页面前保存副本或进度。"],
     ["没有读到批注？","请先确认能在阅读器里单独点选批注。若标记已经压成图片，可尝试在两份版式相同的文件上分离笔迹。扫描件和复杂排版请逐页核对。"],
     ["本机处理","文件、笔记和处理进度留在此浏览器。没有云端副本。可在 GitHub 查看源码及离线版。"]
   ];
@@ -84823,7 +84852,7 @@ function showQuickHelp(){
     ["1　Choose the files","Start with the annotated PDF, then choose a revision of the same work. With one PDF, use Extract notes to save notes and replies in page order."],
     ["2　Read the passage and the note","Check the marked words and the note attached to them. A dotted outline is a proposed location. Numbers nearby can change even when the words match. Alerts cover only some formats. Check units and meaning."],
     ["3　Decide what goes in the copy","Keep adds this annotation to the revision. Skip leaves it in the original only. Editing changes the copy and retains the byline. Save the PDF and spot-check the highlights."],
-    ["Many annotations?","After choosing both files, turn on automatic selection if you wish. Spot-check the results and review the rest. Export your copy or progress before closing the page."],
+    ["Many annotations?","You can turn on automatic selection after choosing both PDFs. Spot-check the results. If a match review is available, check the passages and deselect any you want to revisit. Save a copy or your progress before leaving."],
     ["Missing annotations?","First see whether your PDF reader lets you select a mark. Flattened ink may be separable if the layout is identical. Check scans and complex layouts page by page."],
     ["Local processing","Your PDFs, notes and review progress stay in the browser. There is no cloud backup. Source code and an offline edition are on GitHub."]
   ];
@@ -84908,6 +84937,109 @@ function decisionCount(counter,kept,pending,total){
   const label=langPair(["已选 "+kept,"待核对 "+pending,"已跳过 "+skipped],
     [kept+" kept",pending+" pending",skipped+" skipped"]);
   counter.textContent=(skipped?label:label.slice(0,2)).join("  ·  ");
+}
+// This view lists the same rows the user could previously approve together.
+// Keep tentative checkboxes out of the live review until the user confirms.
+function batchLabel(count,filtered=false){
+  return (filtered?langPair("核对筛选结果","Filtered matches"):
+    langPair("核对匹配项",count===1?"Review match":"Review matches"))+" · "+count;
+}
+function previewBatch(){
+  const book=project;
+  if(!book)return;
+  const rows=visibleBatch();
+  if(!rows.length)return;
+  const pick=langPair,boxes=[];
+  const heading=pick("核对这 "+rows.length+" 条批注",rows.length===1?"Review this match":"Review "+rows.length+" matches");
+  const buttonText=n=>pick("选入 "+n+" 条","Keep "+n);
+  const text=(tag,cls,value)=>editionText(tag,cls,value);
+  const shortened=(value,len)=>{
+    const clean=simplify(value||"");
+    if(clean.length<=len)return clean;
+    const part=clean.slice(0,len).replace(/[\ud800-\udbff]$/u,"");
+    return part+"…";
+  };
+  function apply(){
+    if(project!==book||!$("modal").open||!$("matchPreview")?.isConnected)return;
+    const selected=boxes.filter(v=>v.box.checked);
+    if(!selected.length)return;
+    const valid=new Set(visibleBatch());
+    if(selected.some(({row,target,body})=>!valid.has(row)||chosen(row)!==target||row.body!==body)){
+      closeModal();
+      toast(pick("批注状态已变化，请重新核对。","The selection changed. Review the matches again."));
+      return;
+    }
+    closeModal();closeSide();applyRows(selected.map(v=>v.row),r=>r.action="keep");
+  }
+  modal(heading,'<div id="matchPreview"></div>',
+    [[pick("返回","Back"),closeModal,"soft","matchBack"],
+     [buttonText(rows.length),apply,"primary","applyBatch"]],"matchPreview");
+  const parent=$("matchPreview"),submit=$("applyBatch");
+  const intro=rows.length===1?
+    pick("这一条的原文和位置都能对应。请看看笔记还适不适用。","One match passed the checks. See whether the note still applies."):
+    pick("先核对新稿里的位置和笔记。不想一起带走的，可以取消勾选。","Review the matches in the revision. Clear any you want to decide on later.");
+  const grouped=rows.some(row=>row.strokes||row.pens);
+  parent.append(text("p","matchIntro",grouped?
+    pick("手写和图形按页成组显示。取消勾选可留到稍后核对。","Ink and drawings are grouped by page. Clear any you want to check later."):intro));
+  const list=text("div","matchList","");
+  parent.append(list);
+  let master=null;
+  const tally=()=>{
+    let n=0;
+    for(const {box}of boxes)if(box.checked)n++;
+    if(master){
+      master.indeterminate=n>0&&n<rows.length;
+      master.checked=n===rows.length;
+    }
+    submit.disabled=n===0;submit.textContent=buttonText(n);
+  };
+  if(rows.length>3){
+    const all=text("label","matchAll", "");
+    master=document.createElement("input");
+    master.type="checkbox";master.checked=true;
+    master.onchange=()=>{for(const {box} of boxes)box.checked=master.checked;tally()};
+    all.append(master,text("span","",pick("全选","Select all")));
+    list.before(all);
+  }
+  for(const row of rows){
+    const target=chosen(row),body=row.body;
+    const label=text("label","matchEntry","");
+    const box=document.createElement("input");
+    box.type="checkbox";box.checked=true;
+    const description=text("span","matchDetails","");
+    const id=pick("批注 ","No. ")+(row.index+1);
+    const from=row.from??row;
+    const pages=Number.isInteger(from.page)&&Number.isInteger(target?.page)?
+      pick("旧稿 "+rangePages(from)+" 页 → 新稿 "+rangePages(target)+" 页",
+           "Original p. "+rangePages(from)+" → Revision p. "+rangePages(target)):"";
+    const kind=row.pens?sheetLabel(row):kindTitle(row);
+    const meta=text("span","matchLine","");
+    meta.append(text("span","",id+" · "+kind));
+    if(pages)meta.append(text("span","",pages));
+    description.append(meta);
+    const quote=target&&!row.pens&&!row.strokes?shortened(clipText(book.b,target),160):"";
+    if(quote){
+      const line=text("span","matchQuote","");
+      line.append(text(row.type==="Highlight"?"mark":"bdi","",quote));
+      line.dir="auto";description.append(line);
+    }
+    const memo=shortened(body,440),by=shortened(row.author,48);
+    if(memo||by){
+      const note=text("span","matchMemo","");
+      const tag=text("span","matchBy",memo?pick("笔记","Note"):pick("署名","By"));
+      if(by)tag.append(" · ",text("bdi","",by));
+      note.append(tag);
+      if(memo)note.append(text("bdi","",memo));
+      description.append(note);
+    }
+    label.append(box,description);list.append(label);boxes.push({box,row,target,body});
+  }
+  list.addEventListener("change",tally);
+  parent.append(text("p","matchHint",
+    pick("仅选入勾选的批注。其他条目保持原状，选入后也可以撤销。",
+         "Only checked items will be selected. You can undo the selection.")));
+  submit.setAttribute("aria-live","polite");
+  $("modalContent").scrollTop=0;
 }
 </script>
 </body></html>

@@ -1358,6 +1358,41 @@ html[lang=en] #leafWindow .leafMemo q{quotes:"“" "”" "‘" "’"}
  html[lang=en] #leafWindow .proofRange button{font-size:12px}
  html[lang=en] #leafWindow #proofRange{font-size:12px}
 }
+/* A paper list with the same buttons as the single-note editor. */
+#modal.matchPreview{width:min(610px,calc(100vw - 24px));border-radius:2px}
+#modal.matchPreview #modalHeading{line-height:1.3;text-wrap:balance}
+#modal.matchPreview #modalContent{padding:0 24px;overscroll-behavior:contain}
+#modal.matchPreview #modalActions{gap:10px}
+#modal.matchPreview #modalActions button{min-height:42px;padding:8px 18px;border-radius:3px}
+#matchPreview p{font:14px/1.65 var(--ui);color:var(--muted);margin:16px 0}
+#matchPreview .matchList{border-top:1px solid var(--darkrule)}
+#matchPreview .matchEntry{display:grid;grid-template-columns:20px minmax(0,1fr);align-items:start;gap:13px;
+ margin:0;padding:17px 4px 17px 2px;border-bottom:1px solid var(--rule);color:var(--ink);cursor:pointer;
+ content-visibility:auto;contain-intrinsic-size:auto 100px}
+#matchPreview .matchEntry:hover,#matchPreview .matchEntry:focus-within{background:rgba(0,65,52,.034)}
+#matchPreview input{width:18px;height:18px;accent-color:var(--blue);margin:1px 0 0}
+#matchPreview .matchDetails{display:grid;min-width:0;gap:6px;overflow-wrap:anywhere}
+#matchPreview .matchLine{font:500 13px/1.6 var(--ui);color:var(--blue);display:flex;flex-wrap:wrap;gap:1px 16px;justify-content:space-between}
+#matchPreview .matchQuote{font:17px/1.55 var(--print);text-align:start}
+#matchPreview .matchMemo{font:14px/1.65 var(--ui);color:var(--muted)}
+#matchPreview .matchBy{font-weight:600;margin-inline-end:10px;color:var(--ink)}
+#matchPreview .matchHint{font-size:13px}
+@media(max-width:550px){
+ #modal.matchPreview #modalContent{padding-inline:16px}
+ #modal.matchPreview #modalHeading{font-size:20px}
+ #modal.matchPreview #modalActions{flex-wrap:nowrap;justify-content:flex-end}
+ #modal.matchPreview #modalActions button{flex:1 1 0;padding-inline:5px}
+ #matchPreview .matchEntry{gap:9px;padding-block:15px}
+ #matchPreview .matchLine{font-size:12px}
+ #matchPreview .matchQuote{font-size:16px}
+}
+#matchPreview .matchAll{display:inline-flex;align-items:center;gap:13px;padding-left:2px;min-height:40px;cursor:pointer;
+ font:500 14px/1.5 var(--ui);color:var(--blue);margin:-4px 0 5px}
+#matchPreview .matchQuote mark{background:linear-gradient(transparent 23%,#ffe89a 23%,#ffe89a 92%,transparent 92%);color:inherit}
+#matchPreview .matchEntry:has(input:not(:checked)) .matchQuote mark{background:none}
+#matchPreview .matchEntry:has(input:not(:checked)) :is(.matchBy,.matchQuote,.matchLine){color:var(--muted)}
+#matchPreview input:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+@media(max-width:550px){#matchPreview .matchAll{gap:9px}#matchPreview .matchLine{column-gap:10px}}
 </style>
 </head>
 <body>
@@ -34568,7 +34603,7 @@ function refreshSide(){
   }
   const count=visibleBatch().length;
   hide("batch",!count);
-  put("batch",icon("adv")+"批量确认"+(listQuery?"筛选的":"一致的")+" "+count+(rows.some(r=>r.strokes)?" 项":" 条"));
+  put("batch",icon("adv")+batchLabel(count,!!listQuery));
   setText("scopeHint",count?"":done===n?(amount!==kept?"可导出 "+kept+" 项，共 "+amount+" 个标记":"可导出已确认的 "+kept+(grouped?" 项":" 条")):"");
   hide("scopeHint",count>0||done!==n);
   $("undo").disabled=!log.length;
@@ -36195,7 +36230,7 @@ function makePersonalSheet(session){
     if(carried)counter.textContent+=" 其中 "+carried+" 条笔记仍有数值差异。";
     const batch=visibleBatch();
     q("proofBatch").hidden=!batch.length||!exportable;
-    q("proofBatch").textContent="批量确认 "+batch.length+unit;
+    q("proofBatch").textContent=batchLabel(batch.length,!!listQuery);
     q("proofAuto").hidden=!auto;q("proofAuto").textContent="抽查自动迁移 "+auto+unit;
     q("leafOwn").textContent=session.isDemo?"用自己的 PDF":"换文件";
     renderer.show(group,showNew);showNew=false;
@@ -36437,15 +36472,7 @@ function setupReview(){
     })
   }
   setupAutoReview();
-  listen("batch",()=>{
-    const arr=visibleBatch();
-    if(!arr.length)return;
-    const unit=arr.some(r=>r.strokes)?" 项":" 条";
-    modal("批量确认 "+arr.length+unit+"？",
-      (arr.some(r=>r.strokes)?'<p>已核对文字或底图。手写、图形和文本框按页分组迁移，下载前可预览实际副本。</p>':'<p>这些标记的原文、周边内容和位置已通过检查。相同的句子仍可能有不同含义，导出前可以在“已处理”中抽查。</p>')+
-      '<p class="inlineWarn">其余 '+(project.rows.length-arr.length)+' 条维持现在的状态。批量确认后可以一次撤销。</p>',
-      [["再看一下",closeModal],["确认这 "+arr.length+unit,()=>{closeModal();closeSide();applyRows(arr,r=>r.action="keep")},"primary","applyBatch"]]);
-  });
+  listen("batch",previewBatch);
   listen("undo",()=>{
     const last=log.pop();if(!last)return;
     for(const obj of last.states)Object.assign(project.rows[obj.index],obj);
@@ -77031,7 +77058,7 @@ function refreshPrimer(){
       putLabel("primerCopy","打开摘录，按页码检查批注、笔记和回复，再下载 Markdown。","Open the list, check the annotations and replies by page, then save a Markdown file.");
     }else if(ready){
       putLabel("primerTitle","先核对新旧顺序","Check the file order");
-      putLabel("primerCopy","上面是带批注的旧版，下面是新版。打开校样后，选「带到新稿」才会把批注写进副本。也可以勾选自动迁移，再检查余下的批注。","Put the annotated original first. Open the proof and choose which marks to keep. You can also opt in to automatic selection, then review the rest.");
+      putLabel("primerCopy","带批注的旧稿在上，修订稿在下。顺序反了可以交换。打开校样，核对高亮和笔记，再把选中的批注另存为新稿副本。","Put the annotated original first. Swap the files if needed. Open the proof, check the highlights and notes, then save a copy with the marks you chose.");
     }else if(a){
       putLabel("primerTitle","再选一份新版","Now choose the revision");
       putLabel("primerCopy","请选择同一篇文献修订后的 PDF。只有旧稿？切到「单份摘录」可以把笔记整理成一份文档。","Choose a revised PDF of the same work. If you only have the original, switch to Extract notes to save a reading list.");
@@ -77244,8 +77271,8 @@ function showQuickHelp(){
     ["怎样使用页渡？",""],
     ["1　准备文件","迁移批注需要同一文献的两个版本。先选带高亮的旧版，再选修订版。若只有一个 PDF，切换到「单份摘录」，按页导出笔记和回复。"],
     ["2　核对位置和笔记","先看划了哪段，再看附带的笔记是否仍然成立。虚线框只是候选位置。原句没变，附近的数字也可能变了。提醒只覆盖部分写法，请核实单位和原意。"],
-    ["3　决定哪些写进副本","「带到新稿」保留这条批注。「跳过这条」只把它留在旧稿。「编辑笔记」只改副本，仍保留原署名。最后另存 PDF，点开高亮抽查。"],
-    ["批注很多时","选好两个文件后，可勾选自动迁移，再打开校样抽查。其余项目仍需确认。关闭页面前先导出副本或进度。"],
+    ["3　决定哪些写进副本","保留原笔记，或先试改再确认。「跳过这条」只把它留在旧稿。副本保留原署名。最后点「另存新稿 PDF」，打开文件抽查高亮。"],
+    ["批注很多时","选完两份 PDF 可勾选自动迁移，再抽查已选条目。校样下方若出现「核对匹配项」，可先看高亮、页码和笔记，取消不确定的条目再选入。关闭页面前保存副本或进度。"],
     ["没有读到批注？","请先确认能在阅读器里单独点选批注。若标记已经压成图片，可尝试在两份版式相同的文件上分离笔迹。扫描件和复杂排版请逐页核对。"],
     ["本机处理","文件、笔记和处理进度留在此浏览器。没有云端副本。可在 GitHub 查看源码及离线版。"]
   ];
@@ -77254,7 +77281,7 @@ function showQuickHelp(){
     ["1　Choose the files","Start with the annotated PDF, then choose a revision of the same work. With one PDF, use Extract notes to save notes and replies in page order."],
     ["2　Read the passage and the note","Check the marked words and the note attached to them. A dotted outline is a proposed location. Numbers nearby can change even when the words match. Alerts cover only some formats. Check units and meaning."],
     ["3　Decide what goes in the copy","Keep adds this annotation to the revision. Skip leaves it in the original only. Editing changes the copy and retains the byline. Save the PDF and spot-check the highlights."],
-    ["Many annotations?","After choosing both files, turn on automatic selection if you wish. Spot-check the results and review the rest. Export your copy or progress before closing the page."],
+    ["Many annotations?","You can turn on automatic selection after choosing both PDFs. Spot-check the results. If a match review is available, check the passages and deselect any you want to revisit. Save a copy or your progress before leaving."],
     ["Missing annotations?","First see whether your PDF reader lets you select a mark. Flattened ink may be separable if the layout is identical. Check scans and complex layouts page by page."],
     ["Local processing","Your PDFs, notes and review progress stay in the browser. There is no cloud backup. Source code and an offline edition are on GitHub."]
   ];
@@ -77339,6 +77366,109 @@ function decisionCount(counter,kept,pending,total){
   const label=langPair(["已选 "+kept,"待核对 "+pending,"已跳过 "+skipped],
     [kept+" kept",pending+" pending",skipped+" skipped"]);
   counter.textContent=(skipped?label:label.slice(0,2)).join("  ·  ");
+}
+// This view lists the same rows the user could previously approve together.
+// Keep tentative checkboxes out of the live review until the user confirms.
+function batchLabel(count,filtered=false){
+  return (filtered?langPair("核对筛选结果","Filtered matches"):
+    langPair("核对匹配项",count===1?"Review match":"Review matches"))+" · "+count;
+}
+function previewBatch(){
+  const book=project;
+  if(!book)return;
+  const rows=visibleBatch();
+  if(!rows.length)return;
+  const pick=langPair,boxes=[];
+  const heading=pick("核对这 "+rows.length+" 条批注",rows.length===1?"Review this match":"Review "+rows.length+" matches");
+  const buttonText=n=>pick("选入 "+n+" 条","Keep "+n);
+  const text=(tag,cls,value)=>editionText(tag,cls,value);
+  const shortened=(value,len)=>{
+    const clean=simplify(value||"");
+    if(clean.length<=len)return clean;
+    const part=clean.slice(0,len).replace(/[\ud800-\udbff]$/u,"");
+    return part+"…";
+  };
+  function apply(){
+    if(project!==book||!$("modal").open||!$("matchPreview")?.isConnected)return;
+    const selected=boxes.filter(v=>v.box.checked);
+    if(!selected.length)return;
+    const valid=new Set(visibleBatch());
+    if(selected.some(({row,target,body})=>!valid.has(row)||chosen(row)!==target||row.body!==body)){
+      closeModal();
+      toast(pick("批注状态已变化，请重新核对。","The selection changed. Review the matches again."));
+      return;
+    }
+    closeModal();closeSide();applyRows(selected.map(v=>v.row),r=>r.action="keep");
+  }
+  modal(heading,'<div id="matchPreview"></div>',
+    [[pick("返回","Back"),closeModal,"soft","matchBack"],
+     [buttonText(rows.length),apply,"primary","applyBatch"]],"matchPreview");
+  const parent=$("matchPreview"),submit=$("applyBatch");
+  const intro=rows.length===1?
+    pick("这一条的原文和位置都能对应。请看看笔记还适不适用。","One match passed the checks. See whether the note still applies."):
+    pick("先核对新稿里的位置和笔记。不想一起带走的，可以取消勾选。","Review the matches in the revision. Clear any you want to decide on later.");
+  const grouped=rows.some(row=>row.strokes||row.pens);
+  parent.append(text("p","matchIntro",grouped?
+    pick("手写和图形按页成组显示。取消勾选可留到稍后核对。","Ink and drawings are grouped by page. Clear any you want to check later."):intro));
+  const list=text("div","matchList","");
+  parent.append(list);
+  let master=null;
+  const tally=()=>{
+    let n=0;
+    for(const {box}of boxes)if(box.checked)n++;
+    if(master){
+      master.indeterminate=n>0&&n<rows.length;
+      master.checked=n===rows.length;
+    }
+    submit.disabled=n===0;submit.textContent=buttonText(n);
+  };
+  if(rows.length>3){
+    const all=text("label","matchAll", "");
+    master=document.createElement("input");
+    master.type="checkbox";master.checked=true;
+    master.onchange=()=>{for(const {box} of boxes)box.checked=master.checked;tally()};
+    all.append(master,text("span","",pick("全选","Select all")));
+    list.before(all);
+  }
+  for(const row of rows){
+    const target=chosen(row),body=row.body;
+    const label=text("label","matchEntry","");
+    const box=document.createElement("input");
+    box.type="checkbox";box.checked=true;
+    const description=text("span","matchDetails","");
+    const id=pick("批注 ","No. ")+(row.index+1);
+    const from=row.from??row;
+    const pages=Number.isInteger(from.page)&&Number.isInteger(target?.page)?
+      pick("旧稿 "+rangePages(from)+" 页 → 新稿 "+rangePages(target)+" 页",
+           "Original p. "+rangePages(from)+" → Revision p. "+rangePages(target)):"";
+    const kind=row.pens?sheetLabel(row):kindTitle(row);
+    const meta=text("span","matchLine","");
+    meta.append(text("span","",id+" · "+kind));
+    if(pages)meta.append(text("span","",pages));
+    description.append(meta);
+    const quote=target&&!row.pens&&!row.strokes?shortened(clipText(book.b,target),160):"";
+    if(quote){
+      const line=text("span","matchQuote","");
+      line.append(text(row.type==="Highlight"?"mark":"bdi","",quote));
+      line.dir="auto";description.append(line);
+    }
+    const memo=shortened(body,440),by=shortened(row.author,48);
+    if(memo||by){
+      const note=text("span","matchMemo","");
+      const tag=text("span","matchBy",memo?pick("笔记","Note"):pick("署名","By"));
+      if(by)tag.append(" · ",text("bdi","",by));
+      note.append(tag);
+      if(memo)note.append(text("bdi","",memo));
+      description.append(note);
+    }
+    label.append(box,description);list.append(label);boxes.push({box,row,target,body});
+  }
+  list.addEventListener("change",tally);
+  parent.append(text("p","matchHint",
+    pick("仅选入勾选的批注。其他条目保持原状，选入后也可以撤销。",
+         "Only checked items will be selected. You can undo the selection.")));
+  submit.setAttribute("aria-live","polite");
+  $("modalContent").scrollTop=0;
 }
 </script>
 </body></html>
