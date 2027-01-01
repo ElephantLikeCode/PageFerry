@@ -77,7 +77,7 @@ python 实测数据/check.py
 <li><code>marks.csv</code> 以 sample、paper、case 对应一次高亮。P 为印刷字符，J 为需要拼合断词的参照，E 为有意改写，U 为无可靠位置。前两类才进入正确率统计。</li>
 <li><code>base</code>、<code>trial</code>、<code>gamma</code> 表示公开版、校样版和 Gamma 默认导出。后缀 2 是 PDFium 的核对。等号表示吻合，点号表示未写，加号仅表示在 E 或 U 写入。h 和 H 都表示只少一个行末连字符，波浪号表示其他近似，叹号为其余偏差，问号表示该方法未运行。flag 的 p、r、c、l 分别代表无提醒、粗定位、最接近和丢失。parent、spacing 为早期实验分支，不用于主结论。</li>
 <li><code>receipts.csv</code> 记录输入和运行凭据的摘要值。<code>rendering.csv</code> 核对展示修订前后的导出。<code>sections.csv</code> 是页上章节线索，<code>supplement.csv</code> 是未知位置的补查，<code>few.csv</code> 是少量批注的挑战，<code>alternative.csv</code> 是额外断词试验，<code>retries.csv</code> 是首次失败和重试的记录。补查中的双等号表示两种读回吻合，双问号表示没有建立补充参照。</li>
-<li><a href="source.zip">在线版源码</a>中包含前一版，构建方法见 PROOF-SITE.md。公开项目见 <a href="https://github.com/ElephantLikeCode/PageFerry">PageFerry</a>。对照软件见 <a href="https://github.com/tim4431/gamma">Gamma</a>，容器版本 0.5.7，镜像摘要 <code>sha256:beba7a51bf6123b97825585687b5bd9a77fadf8212c39d46e61dabd2b1382b75</code>。</li>
+<li><a href="https://raw.githubusercontent.com/ElephantLikeCode/PageFerry/a595b9e198990fd6f443c1297bd16a21c5579c3c/proof/source.zip">在线版源码</a>中包含前一版，构建方法见 PROOF-SITE.md。公开项目见 <a href="https://github.com/ElephantLikeCode/PageFerry">PageFerry</a>。对照软件见 <a href="https://github.com/tim4431/gamma">Gamma</a>，容器版本 0.5.7，镜像摘要 <code>sha256:beba7a51bf6123b97825585687b5bd9a77fadf8212c39d46e61dabd2b1382b75</code>。</li>
 </ul>
 <p>旧实测中匹配版本的 SHA-256 为 <code>3ca1b8143524eff442cb25342b45284208312d865c678deb5390a2004523d0bb</code>。当时的 R3 试用文件为 <code>fd37534df30f49fc884bb173153f8f9d21b0141477c0cd3d75b6178e21a4716c</code>。</p>
 <h2>本次网页更新</h2>
