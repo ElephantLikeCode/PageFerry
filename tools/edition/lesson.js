@@ -13,7 +13,7 @@ function refreshPrimer(){
       putLabel("primerCopy","打开摘录，按页码检查批注、笔记和回复，再下载 Markdown。","Open the list, check the annotations and replies by page, then save a Markdown file.");
     }else if(ready){
       putLabel("primerTitle","先核对新旧顺序","Check the file order");
-      putLabel("primerCopy","上面是带批注的旧版，下面是新版。打开校样后，选「带到新稿」才会把批注写进副本。也可以勾选自动迁移，再检查余下的批注。","Put the annotated original first. Open the proof and choose which marks to keep. You can also opt in to automatic selection, then review the rest.");
+      putLabel("primerCopy","带批注的旧稿在上，修订稿在下。顺序反了可以交换。打开校样，核对高亮和笔记，再把选中的批注另存为新稿副本。","Put the annotated original first. Swap the files if needed. Open the proof, check the highlights and notes, then save a copy with the marks you chose.");
     }else if(a){
       putLabel("primerTitle","再选一份新版","Now choose the revision");
       putLabel("primerCopy","请选择同一篇文献修订后的 PDF。只有旧稿？切到「单份摘录」可以把笔记整理成一份文档。","Choose a revised PDF of the same work. If you only have the original, switch to Extract notes to save a reading list.");

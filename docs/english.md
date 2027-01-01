@@ -2,7 +2,7 @@
 
 Move highlights, notes and replies from an annotated PDF to a revision. Both files stay in your browser. You save a separate copy.
 
-**[Open the English reader](https://pageferry.100elephants.top/en/)** · [Three-step walkthrough](https://pageferry.100elephants.top/en/#guide) · [Examples](https://pageferry.100elephants.top/en/#samples) · [Offline edition](https://pageferry.100elephants.top/PageFerry-0.13.0.zip) · [Study](https://pageferry.100elephants.top/proof/compare.en.html) · [中文](../README.md)
+**[Open the English reader](https://pageferry.100elephants.top/en/)** · [Three-step walkthrough](https://pageferry.100elephants.top/en/#guide) · [Examples](https://pageferry.100elephants.top/en/#samples) · [Offline edition](https://pageferry.100elephants.top/PageFerry-0.13.0-reader1.zip) · [Study](https://pageferry.100elephants.top/proof/compare.en.html) · [中文](../README.md)
 
 [![Original and revision file selectors, with a guided example beside them](review-0.13.0/home.en.png)](https://pageferry.100elephants.top/en/#guide)
 
@@ -11,7 +11,7 @@ Move highlights, notes and replies from an annotated PDF to a revision. Both fil
 Start with [one highlight](https://pageferry.100elephants.top/en/#guide). The words *mean waiting time* are yellow. You attached a note citing 18 minutes. The revised passage still contains those words but now says 12 minutes. Keep 18 to remember the older draft, or change the note in your copy to 12. Download the practice PDF and select the yellow highlight to read your decision.
 
 * **Two PDFs.** Choose the annotated original first, then a revision of the same document. Open the proof. Check both the passage and its context before you choose what to keep. Switch to Compare or Notes for a different view.
-* **Many marks.** After choosing both files, you can enable automatic selection. It is off by default. Spot-check selected items and review the rest. Save the copy or export your progress before leaving the page.
+* **Many marks.** When the proof offers **Review matches**, open it to check passages, page numbers, notes and bylines. Clear any you want to revisit, then select **Keep**. Undo restores the group. Automatic selection is optional and off by default. Save the copy or your progress before leaving.
 * **One PDF.** Use Extract notes to organise passages, comments and replies in page order. Save a Markdown file. English headings leave Chinese names, quotations and comments in their original language.
 
 Try [checking values](https://pageferry.100elephants.top/en/#citations), [distinguishing a review from the author’s quotation in Chinese](https://pageferry.100elephants.top/en/#river) or [checking three bylines after exporting](https://pageferry.100elephants.top/en/#reviewers). You can also open the English [annotated original](../examples/en/harbour-old.pdf) and [revision](../examples/en/harbour-new.pdf) yourself.
@@ -35,7 +35,9 @@ A separate check used 751 simulated notes on 398 paper pairs. Of 158 notes citin
 
 ## Run locally
 
-Unzip the entire [offline edition](https://pageferry.100elephants.top/PageFerry-0.13.0.zip). Open `en/index.html` in desktop Chrome or Edge. No server or account is required.
+The site and offline reader include the updated match preview. The Mooncakes library remains at 0.13.0. The earlier reader is in the [original release](https://github.com/ElephantLikeCode/PageFerry/releases/tag/v0.13.0).
+
+Unzip the entire [offline edition](https://pageferry.100elephants.top/PageFerry-0.13.0-reader1.zip). Open `en/index.html` in desktop Chrome or Edge. No server or account is required.
 
 The standalone [MoonBit library](https://mooncakes.io/docs/ElephantLikeCode/page_ferry) works on text and geometry supplied by a host. PDF.js reads documents in the browser and pdf-lib writes a copy. See the [MoonBit examples](../README.mbt.md) and [build instructions](../CITATION-REVIEW.md).
 

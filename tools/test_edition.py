@@ -24,6 +24,11 @@ def main():
     call("edition_verify.py", out / "guide")
     if args.quick:
         return
+    call("edition-tasks.mjs", site, out / "guide", out / "files")
+    call("edition_tasks.py", site, out / "guide", out / "files")
+    call("group_tasks.py", "make", out / "matches")
+    call("edition-group.mjs", site, out / "matches")
+    call("group_tasks.py", "verify", out / "matches")
     call("bilingual_cases.py", out / "fixtures")
     for name, page in [("zh",site/"index.html"), ("en",site/"en"/"index.html")]:
         call("bilingual_review.mjs", page, out/"fixtures", out/name)

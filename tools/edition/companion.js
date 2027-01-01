@@ -62,8 +62,8 @@ function showQuickHelp(){
     ["怎样使用页渡？",""],
     ["1　准备文件","迁移批注需要同一文献的两个版本。先选带高亮的旧版，再选修订版。若只有一个 PDF，切换到「单份摘录」，按页导出笔记和回复。"],
     ["2　核对位置和笔记","先看划了哪段，再看附带的笔记是否仍然成立。虚线框只是候选位置。原句没变，附近的数字也可能变了。提醒只覆盖部分写法，请核实单位和原意。"],
-    ["3　决定哪些写进副本","「带到新稿」保留这条批注。「跳过这条」只把它留在旧稿。「编辑笔记」只改副本，仍保留原署名。最后另存 PDF，点开高亮抽查。"],
-    ["批注很多时","选好两个文件后，可勾选自动迁移，再打开校样抽查。其余项目仍需确认。关闭页面前先导出副本或进度。"],
+    ["3　决定哪些写进副本","保留原笔记，或先试改再确认。「跳过这条」只把它留在旧稿。副本保留原署名。最后点「另存新稿 PDF」，打开文件抽查高亮。"],
+    ["批注很多时","选完两份 PDF 可勾选自动迁移，再抽查已选条目。校样下方若出现「核对匹配项」，可先看高亮、页码和笔记，取消不确定的条目再选入。关闭页面前保存副本或进度。"],
     ["没有读到批注？","请先确认能在阅读器里单独点选批注。若标记已经压成图片，可尝试在两份版式相同的文件上分离笔迹。扫描件和复杂排版请逐页核对。"],
     ["本机处理","文件、笔记和处理进度留在此浏览器。没有云端副本。可在 GitHub 查看源码及离线版。"]
   ];
@@ -72,7 +72,7 @@ function showQuickHelp(){
     ["1　Choose the files","Start with the annotated PDF, then choose a revision of the same work. With one PDF, use Extract notes to save notes and replies in page order."],
     ["2　Read the passage and the note","Check the marked words and the note attached to them. A dotted outline is a proposed location. Numbers nearby can change even when the words match. Alerts cover only some formats. Check units and meaning."],
     ["3　Decide what goes in the copy","Keep adds this annotation to the revision. Skip leaves it in the original only. Editing changes the copy and retains the byline. Save the PDF and spot-check the highlights."],
-    ["Many annotations?","After choosing both files, turn on automatic selection if you wish. Spot-check the results and review the rest. Export your copy or progress before closing the page."],
+    ["Many annotations?","You can turn on automatic selection after choosing both PDFs. Spot-check the results. If a match review is available, check the passages and deselect any you want to revisit. Save a copy or your progress before leaving."],
     ["Missing annotations?","First see whether your PDF reader lets you select a mark. Flattened ink may be separable if the layout is identical. Check scans and complex layouts page by page."],
     ["Local processing","Your PDFs, notes and review progress stay in the browser. There is no cloud backup. Source code and an offline edition are on GitHub."]
   ];

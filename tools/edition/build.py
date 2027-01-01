@@ -90,7 +90,7 @@ def compile_page(pre,script,after,lang):
         script = once(script, "showInventory(source,info,()=>get(data,true));",
                       "showInventory(source,info,()=>readingListEn(data));")
         script += "\n" + module
-    pre = once(pre, "</head>", "<style>\n"+read("reader.css")+read("lesson.css")+read("decisions.css")+"</style>\n</head>")
+    pre = once(pre, "</head>", "<style>\n"+read("reader.css")+read("lesson.css")+read("decisions.css")+read("preview.css")+"</style>\n</head>")
     script, text = notice(script)
     # The paper matcher remains byte-for-byte the measured one. Add explicit
     # unit spellings to the separate note checks, without converting values
@@ -138,7 +138,18 @@ def compile_page(pre,script,after,lang):
     if lang == "en":
         script = script.replace('+"p. "+','+" p. "+')
         script = script.replace('lang="zh-CN"><head>', 'lang="en"><head>')
-    script += "\n\n" + read("lesson.js")+read("companion.js")+read("decisions.js")
+    # The set of eligible rows still comes from visibleBatch. The dialog
+    # previews those exact rows and lets readers exclude individual matches.
+    block = bounds(script,'  listen("batch",()=>{','  listen("undo",()=>{')
+    script = once(script, block, '  listen("batch",previewBatch);\n')
+    block = bounds(script,'  put("batch",icon("adv")+',';\n')
+    script = once(script, block, '  put("batch",icon("adv")+batchLabel(count,!!listQuery))')
+    block = bounds(script,'    q("proofBatch").textContent=',';\n')
+    script = once(script, block, '    q("proofBatch").textContent=batchLabel(batch.length,!!listQuery)')
+    if lang == "en":
+        from counters import counts
+        script = counts(script)
+    script += "\n\n" + read("lesson.js")+read("companion.js")+read("decisions.js")+read("preview.js")
     return (pre+script+after).encode("utf-8"), text
 
 

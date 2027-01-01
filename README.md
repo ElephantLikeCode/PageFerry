@@ -2,7 +2,7 @@
 
 把旧 PDF 的高亮、笔记和回复带到修订稿。两份文件都留在浏览器里，下载的是一份新副本。
 
-**[打开页渡](https://pageferry.100elephants.top/)**　[三步练习](https://pageferry.100elephants.top/#guide)　[English reader](https://pageferry.100elephants.top/en/)　[English guide](docs/english.md)　[离线版 0.13.0](https://pageferry.100elephants.top/PageFerry-0.13.0.zip)　[实测报告](https://pageferry.100elephants.top/proof/compare.html)
+**[打开页渡](https://pageferry.100elephants.top/)**　[三步练习](https://pageferry.100elephants.top/#guide)　[English reader](https://pageferry.100elephants.top/en/)　[English guide](docs/english.md)　[双语离线版](https://pageferry.100elephants.top/PageFerry-0.13.0-reader1.zip)　[实测报告](https://pageferry.100elephants.top/proof/compare.html)
 
 [![页渡首页，左边选旧版和新版 PDF，右边开始三步练习](docs/review-0.13.0/home.zh.png)](https://pageferry.100elephants.top/#guide)
 
@@ -11,10 +11,12 @@
 试试[迁移第一条高亮](https://pageferry.100elephants.top/#guide)。你在旧稿里标黄了「平均候船时间」，旁边记下「引用 18 分钟」。新稿保留了这几个字，却把数字改成了 12 分钟。**高亮标的是词，18 分钟写在笔记里。** 你可以保留当时的记录，也可以把副本里的笔记改为 12 分钟。下载练习 PDF，点开黄色高亮就能核对。
 
 - **迁移批注**　先选带批注的旧 PDF，再选同一篇文献的新 PDF。打开校样，逐条决定哪些要带到新稿。仅有一个候选也要检查上下文。需要更大的视野，可切到「并排」或「旁注」。
-- **批注很多**　两个文件选好后，可勾选自动迁移。它默认关闭。请抽查已选条目，再核对其余项目。关闭页面前保存副本或导出进度。
+- **批注很多**　打开校样后，若出现「核对匹配项」，点开就能看到高亮、新旧页码、笔记和署名。取消不确定的条目，再点「选入」。可一次撤销。也可在打开前勾选自动迁移，先抽查已选项。关闭页面前保存副本或导出进度。
 - **只有一份文件**　用「单份摘录」按页整理原句、笔记和回复，导出 Markdown。界面语言只影响标签。中文署名、英文引文和混排笔记保持原文。
 
 [示例库](https://pageferry.100elephants.top/#samples)按用途分类。[核对笔记](https://pageferry.100elephants.top/#citations)处理数字变化，[江岸手记](https://pageferry.100elephants.top/#river)区分审稿原文和回复里的引文，[三人合校](https://pageferry.100elephants.top/#reviewers)演示如何按署名核对下载的副本。也可自行下载 [带笔记的旧稿](examples/harbour-old.pdf) 和 [修订稿](examples/harbour-new.pdf)。
+
+网页与双语离线包已更新核对界面。Mooncakes 库仍为 0.13.0。旧版压缩包见 [0.13.0 发布记录](https://github.com/ElephantLikeCode/PageFerry/releases/tag/v0.13.0)。
 
 ## 实际测了什么
 
@@ -35,7 +37,7 @@ eLife 这批稿件中，Gamma 默认多放对 744 条。页渡相较前一版多
 
 ## 安装与复验
 
-浏览器版无需账号和服务器。想离线使用，请完整解压 [离线包](https://pageferry.100elephants.top/PageFerry-0.13.0.zip)，用桌面 Chrome 或 Edge 打开 `index.html`。英文入口在 `en/index.html`。
+浏览器版无需账号和服务器。想离线使用，请完整解压 [离线包](https://pageferry.100elephants.top/PageFerry-0.13.0-reader1.zip)，用桌面 Chrome 或 Edge 打开 `index.html`。英文入口在 `en/index.html`。
 
 [Mooncakes](https://mooncakes.io/docs/ElephantLikeCode/page_ferry) 提供可单独使用的 MoonBit 库。它接收文字与几何信息，负责定位、核对和导出检查。浏览器还使用 PDF.js 读文件、pdf-lib 写副本。参见 [接口和示例](README.mbt.md) 与 [从干净目录构建网页](CITATION-REVIEW.md)。
 
