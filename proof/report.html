@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; object-src 'none'; form-action 'none'">
+<title>自动迁移的高亮，有多少标对了？ · 页渡实测</title>
+<style>
+:root{color-scheme:light;--ink:#132d31;--fine:#485c60;--green:#005f59;--line:#bfcbc4;--paper:#fbfaf6;--rust:#963d22;--book:Georgia,"Times New Roman","Songti SC","Noto Serif CJK SC","STSong","SimSun",serif}
+*{box-sizing:border-box}
+body{font:16px/1.8 "PingFang SC","Microsoft YaHei",sans-serif;background:var(--paper);color:var(--ink);margin:0 auto;max-width:1320px;padding:0 clamp(19px,5vw,72px) 46px}
+button,a{color:var(--green);text-underline-offset:4px;font-size:inherit;cursor:pointer}a:hover,button:hover{color:#142e31;text-decoration:underline}
+button{padding:5px 0;min-height:44px;background:none;border:none;font-family:inherit;line-height:1.3}
+:focus-visible{outline:2px solid var(--green);outline-offset:4px}
+a.logo{color:var(--ink);font:600 24px/1.5 var(--book);text-decoration:none}
+a.logo i{font:italic 24px Georgia}
+header,footer,.nav,.choose,.samples,.basis,.rowlabel,.navlinks{display:flex;justify-content:space-between;gap:9px 26px;align-items:center;flex-wrap:wrap}
+header,footer{font-size:15px;padding:20px 0 16px;border-bottom:1px solid var(--ink)}
+h1,h2,h3,p,figure,blockquote{margin:0}h1,h2,h3{font-family:var(--book);font-weight:600;line-height:1.42;text-wrap:balance}
+article{margin:43px auto 38px;display:grid;grid-template-columns:minmax(0,2.16fr) minmax(246px,1fr);gap:34px clamp(42px,6vw,93px)}
+.lead{grid-column:1/-1}
+.lead small,.overline{font:italic 18px/1.6 Georgia;color:var(--fine)}
+h1{font-size:clamp(32px,3.05vw,47px);margin:9px 0 11px}h2{font-size:24px;margin:0 0 11px}
+h3{font-size:18px;margin-bottom:6px}
+.lead p{font:19px/1.82 var(--book);max-width:44em;color:#29413f}
+.choose{border-bottom:1px solid var(--ink);padding-top:1px;gap:3px 15px;align-items:flex-end}
+.samples,.basis{justify-content:flex-start;gap:1px 18px}
+.basis{font-size:14px;gap:0 16px}
+.choose button{white-space:nowrap;font-size:15px;color:var(--fine);border-bottom:3px solid transparent;margin:0 0 -1px;line-height:1.6}
+.choose button[aria-pressed=true]{font-weight:600;color:var(--green);border-color:var(--green)}
+button:disabled{cursor:default;opacity:.48}
+button:disabled:hover{text-decoration:none}
+#headline{margin:27px 0 4px;font:600 clamp(22px,2.15vw,32px)/1.5 var(--book)}
+#description{font-size:15px;color:var(--fine);margin-bottom:20px}
+.scale{font:14px/1.4 Georgia,serif;color:var(--fine);display:flex;justify-content:space-between;padding-bottom:3px;border-bottom:1px solid var(--line);font-variant-numeric:lining-nums}
+.trace{padding:10px 0 7px}
+.rowlabel{font-size:15px;gap:2px 16px;flex-wrap:nowrap}
+.rowlabel .metric{white-space:nowrap;font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.rowlabel strong{font-weight:600;color:var(--green)}
+.line{height:10px;margin:4px 0 0;background:repeating-linear-gradient(90deg,transparent 0,transparent calc(25% - 1px),#c7ceca calc(25% - 1px),#c7ceca 25%),#ebece6}
+.line span{display:block;height:100%;background:#829490}
+.trace.trial .line span{background:var(--green)}
+.trace.gamma .line span{background:#465767}
+.trace.quiet .line span{background:repeating-linear-gradient(135deg,#6f8293 0,#6f8293 3px,transparent 3px,transparent 5px);border:1px solid #6f8293}
+.rowlabel b{display:inline-block;width:4.8em;text-align:right;font-weight:600}
+.data{font-size:14px;border-collapse:collapse;width:100%;margin-top:24px;font-variant-numeric:tabular-nums;line-height:1.4}
+.data th,.data td{text-align:right;padding:9px 0 9px 9px;border-bottom:1px solid var(--line);font-weight:400}
+.data th:first-child{text-align:left;padding-left:0}
+.data thead th{border-top:1px solid var(--ink);font-size:13px;color:var(--fine);vertical-align:bottom}
+.data tbody tr:nth-child(2){color:var(--green)}
+.data tbody tr:nth-child(2) th{font-weight:600}
+.caption,#sampleNote{font-size:14px;line-height:1.82;color:var(--fine);margin-top:12px}
+#sampleNote{color:var(--ink);margin-top:19px}
+aside{align-self:start;font-size:15px}
+aside section{border-top:1px solid var(--ink);padding-top:17px;margin-bottom:27px}
+aside p{margin:7px 0;line-height:1.85}
+aside b{font-weight:600}#gain{font:30px/1.3 var(--book);color:var(--green);margin-bottom:13px;font-variant-numeric:lining-nums}
+#gain small{font-size:16px;color:var(--fine)}.accent{color:var(--rust)}
+#peer{line-height:1.82}#stats{font-size:14px;color:var(--fine)}
+.method{grid-column:1/-1;border-top:1px solid var(--ink);padding:25px 0 0}
+.method-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px 43px;font-size:15px;line-height:1.8;margin-top:15px}
+.method-grid h3 i{font:italic 18px/1.4 Georgia;color:var(--green);margin-right:9px}
+footer{border-bottom:none;border-top:1px solid var(--ink);color:var(--fine)}
+[hidden]{display:none!important}
+@media(max-width:1075px){article{grid-template-columns:1fr 275px;gap:25px 32px}.choose{flex-direction:column;align-items:flex-start}.samples{width:100%;border-bottom:1px solid var(--line)}.basis button{min-height:38px;font-size:14px}}
+@media(max-width:850px){article{grid-template-columns:1fr;margin-top:27px}aside{display:grid;grid-template-columns:1fr 1fr;gap:20px 25px}aside section{margin:0}.method-grid{grid-template-columns:1fr;gap:18px}#headline{margin-top:22px}.lead p{font-size:18px}.navlinks{gap:14px}.samples{gap:0 20px}}
+@media(max-width:560px){body{padding-inline:16px}header,footer{padding:14px 0 12px;font-size:14px;gap:6px 11px}a.logo,a.logo i{font-size:20px}
+article{margin:21px auto 30px;gap:21px}.lead small{font-size:15px}h1{font-size:27px;margin:5px 0 8px}.lead p{font-size:17px}
+.samples{justify-content:space-between;gap:4px 10px}.samples button{font-size:14px}.basis button{min-height:39px;font-size:14px}.navlinks{gap:13px}
+#headline{font-size:21px;margin-top:17px}#description{font-size:14px;margin-bottom:17px}.rowlabel{font-size:14px;gap:3px}
+.rowlabel b{width:4.5em}.trace{padding:8px 0 6px}.line{height:9px}
+.data{font-size:13px}.data thead th{font-size:12px}.data th,.data td{padding:9px 0 9px 5px}
+aside{display:block}aside section+section{margin-top:25px}
+h2{font-size:21px}footer .nav{gap:13px}.method{padding-top:18px}.method-grid{margin-top:11px}}
+@media(max-width:360px){body{padding-inline:13px}.samples{gap:1px 6px}.samples button{font-size:13px}.rowlabel{font-size:13px}header,footer{font-size:13px}.navlinks{gap:9px}a.logo,a.logo i{font-size:17px}.data th,.data td{padding-left:3px}h1{font-size:24px}}
+@media(forced-colors:active){.line span{outline:1px solid Highlight}.choose button[aria-pressed=true]{border-color:Highlight}}
+@media print{header nav,.choose,footer{display:none}article{display:block}.trace,table,aside,.method{break-inside:avoid}.line{print-color-adjust:exact}aside{margin-top:30px}.method-grid{display:block}.method-grid section{margin:12px 0}}
+#splitNote:not(:empty){margin-top:14px;font-size:14px;color:var(--fine)}
+.caseStudy{grid-column:1/-1;display:grid;grid-template-columns:minmax(195px,1fr) minmax(0,2.14fr);font-size:15px;gap:20px clamp(36px,5vw,76px);border-top:1px solid var(--ink);padding-top:24px}
+.caseStudy h2{margin-top:5px}.caseLinks{font-size:14px;color:var(--fine);margin-top:7px}
+.passageMap{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 15px;align-items:stretch;margin:5px 0 16px}
+.passageMap>div{border-bottom:1px solid var(--line);padding:0 0 11px;display:flex;flex-direction:column}
+.passageMap b{font:600 17px/1.6 var(--book);margin:4px 0}
+.passageMap span,.passageMap small{color:var(--fine);font-size:14px}
+.passageMap>div:nth-child(2) b{color:var(--green)}
+@media(max-width:850px){.caseStudy{grid-template-columns:1fr}}
+@media(max-width:564px){.passageMap{grid-template-columns:1fr;gap:14px}.passageMap>div{display:grid;grid-template-columns:1fr;align-items:center;gap:2px 6px}.passageMap b{margin:0;grid-column:1/-1;grid-row:2}.passageMap span{grid-row:1;grid-column:2;text-align:right}.passageMap small{grid-row:1;grid-column:1}.samples{width:100%;display:grid;grid-template-columns:1fr 1fr}.samples button{text-align:left}.basis{gap:24px;justify-content:flex-start}.rowlabel{line-height:1.4}}
+@media print{.navlinks,.nav,.basis button[aria-pressed=false],.samples button[aria-pressed=false]{display:none}article,.method-grid,.caseStudy{display:block}article>section,aside{margin-top:14pt}section,table,figure{break-inside:avoid}body{padding:0}}
+</style></head><body>
+<header><a class="logo" href="../">页渡 <i>PageFerry</i></a>
+<nav class="navlinks" aria-label="试用"><a href="method.html">实测方法</a><a href="../#leaf">试读论文 →</a></nav></header>
+<main><article>
+<section class="lead"><small lang="en">Page proofs &nbsp; / &nbsp; Field report</small>
+<h1>自动迁移的高亮，有多少标对了？</h1>
+<p>给公开论文的旧稿加上模拟高亮，让两款工具迁移到修订稿。再打开导出的 PDF，用两个独立的阅读引擎核对页码和标黄的字符。</p></section>
+<section aria-labelledby="headline">
+<div class="choose">
+<div class="samples" role="group" aria-label="论文样本">
+<button data-s="new" aria-pressed="true">对比 144 篇</button>
+<button data-s="holdout" aria-pressed="false">新测 72 篇</button>
+<button data-s="confirm" aria-pressed="false">复验 72 篇</button>
+<button data-s="early" aria-pressed="false">早期 144 篇</button>
+</div>
+<div class="basis" role="group" aria-label="批注抽样"><button data-part="0" aria-pressed="true">常规</button><button data-part="1" aria-pressed="false">行末样本</button></div>
+</div>
+<h2 id="headline" aria-live="polite"></h2>
+<p id="description"></p>
+<figure>
+<div aria-hidden="true" class="scale"><span>0</span><span>25</span><span>50</span><span>75</span><span>100%</span></div>
+<div id="bars" aria-label="正确自动迁移占可核对高亮的比例"></div>
+<figcaption class="caption">每一行的分母相同，只含有明确参照的测试高亮。测试时主动勾选页渡的自动迁移选项。默认关闭。</figcaption>
+</figure>
+<table class="data" aria-label="同组测试高亮的去向，单位为条"><thead><tr><th>导出方式</th><th>位置吻合</th><th>未完全<br>吻合</th><th>未写入</th><th>另有<br>待核实</th></tr></thead><tbody id="breakdown"></tbody></table>
+<p class="caption">“未完全吻合”也包括只差一个行末连字符的情况。“另有待核实”只统计缺少可靠参照、但工具已写入的批注，单列在分母之外。</p>
+<p id="sampleNote"></p><p id="splitNote"></p>
+</section>
+<aside>
+<section><h2>每篇都有改善吗？</h2><p id="gain"></p><p id="verdict"></p><p id="stats"></p></section>
+<section><h2 id="subhead"></h2><p id="peer"></p><p id="distinction"></p></section>
+</aside>
+<section class="caseStudy">
+<div><small class="overline" lang="en">A closer look &nbsp; / &nbsp; 01</small><h2>同一句话，该标在哪一页？</h2>
+<p>在新测 72 篇的常规样本里，页渡两版有同一条高亮与参照不一致。旧稿高亮的是一位审稿人的原话。修订稿保留了这段审稿意见，作者又在回复中引用了一次。</p></div>
+<div><div class="passageMap">
+<div><small>旧稿 · 第 16 页</small><b>审稿意见原文</b><span>原高亮</span></div>
+<div><small>新版 · 第 15 页</small><b>审稿意见</b><span>两版页渡的落点</span></div>
+<div><small>新版 · 第 16 页</small><b>作者回复中的引文</b><span>测试参照</span></div>
+</div>
+<p>PDF 回读确认页码不同。保留原来那条审稿意见有其依据，统计仍按预先确定的参照，记为一次未完全吻合。</p>
+<div class="caseLinks">对照 eLife 论文 97228　
+<a href="https://github.com/elifesciences/enhanced-preprints-data/blob/c5aa1efd961dbcae6131caf9ab189ad664d12ef6/data/97228/v1/97228-v1.pdf" rel="noreferrer">旧稿</a>　
+<a href="https://github.com/elifesciences/enhanced-preprints-data/blob/c5aa1efd961dbcae6131caf9ab189ad664d12ef6/data/97228/v2/97228-v2.pdf" rel="noreferrer">修订稿</a></div></div></section>
+<section class="method"><h2>读这些数字时，留意三件事</h2><p>表中保留 R2 / R3 的论文实测。当前网页已支持用自己的文件看校样，新增的界面测试单列在<a href="method.html">实测方法</a>末尾。</p>
+<div class="method-grid">
+<section><h3><i>01</i>位置对了，笔记还适用吗？</h3><p>同一句话可能从审稿意见进入作者回复。定位吻合依然算作吻合。是否要带走原笔记，仍由读者决定。换了数值或否定词时，尤其要留意上下文。</p></section>
+<section><h3><i>02</i>Gamma 的两种统计口径</h3><p>默认导出可能写入带警告的结果。“Gamma 无提示”在同一份记录里仅计入 plain 项，其他项视为未写入。这是对照统计，不能当成有人逐条确认后的成绩。</p></section>
+<section><h3><i>03</i>这些结果能推到哪一步？</h3><p>样本来自 eLife 的英文论文，批注由测试程序生成。另测 83 对会议论文，详见完整说明。扫描件、中文论文和真实读者的判断不能用这里的比例推算。</p></section>
+</div></section>
+</article></main>
+<footer><span>校样版 R2 / R3　·　公开版 0.12.5　·　Gamma 0.5.7</span>
+<nav class="nav" aria-label="实验资料"><a href="method.html">完整说明</a><a href="marks.csv" download>逐条数据</a><a href="data.zip" download>下载核对材料</a></nav></footer>
+<script>
+"use strict";
+const counts={"early":{"size":7656,"papers":144,"known":3390,"base":{"E":0,"U":687,"exact":2753,"joined":5,"just_dash":0,"mean_paper_pct":79.4193,"n":3442,"near":0,"printed":2748,"read_disagreement":0,"wrong":2},"trial":{"E":0,"U":687,"exact":2858,"joined":5,"just_dash":0,"mean_paper_pct":82.5926,"n":3545,"near":0,"printed":2853,"read_disagreement":0,"wrong":0},"gamma_papers":144,"gamma":{"E":558,"U":3603,"base_only":28,"exact":3335,"gap":609,"gap_new_wrong":0,"gap_recovered":102,"joined":46,"just_dash":23,"mean_paper_pct":98.475,"n":7551,"near":16,"printed":3289,"read_disagreement":0,"still_held":507,"trial_only":31,"wrong":55},"quiet":{"E":20,"U":2093,"base_only":31,"exact":3256,"gap":533,"gap_new_wrong":0,"gap_recovered":78,"joined":44,"just_dash":23,"mean_paper_pct":96.0107,"n":5402,"near":5,"printed":3212,"read_disagreement":0,"still_held":455,"trial_only":58,"wrong":33},"references":{"E":559,"J":46,"P":3344,"U":3707},"better":64,"same":80,"worse":0,"delta_pp":3.0973,"ci95_pp":[2.35,3.943],"withdrawn":{"E":0,"U":0,"exact":0,"joined":0,"just_dash":0,"n":2,"near":0,"printed":0,"read_disagreement":0,"wrong":2},"by_kind":{"J":{"base":5,"gamma":46,"n":46,"quiet":44,"trial":5},"P":{"base":2748,"gamma":3289,"n":3344,"quiet":3212,"trial":2853}},"drawn":144,"role":155},"early_lines":{"size":1133,"papers":144,"known":525,"base":{"E":0,"U":66,"exact":328,"joined":8,"just_dash":0,"mean_paper_pct":64.2511,"n":394,"near":0,"printed":320,"read_disagreement":0,"wrong":0},"trial":{"E":0,"U":66,"exact":387,"joined":8,"just_dash":0,"mean_paper_pct":76.3987,"n":453,"near":0,"printed":379,"read_disagreement":0,"wrong":0},"gamma_papers":144,"gamma":{"E":0,"U":587,"base_only":6,"exact":511,"gap":189,"gap_new_wrong":0,"gap_recovered":58,"joined":74,"just_dash":5,"mean_paper_pct":97.4055,"n":1112,"near":8,"printed":437,"read_disagreement":0,"still_held":131,"trial_only":7,"wrong":14},"quiet":{"E":0,"U":153,"base_only":14,"exact":405,"gap":91,"gap_new_wrong":0,"gap_recovered":5,"joined":73,"just_dash":5,"mean_paper_pct":75.0145,"n":565,"near":1,"printed":332,"read_disagreement":0,"still_held":86,"trial_only":68,"wrong":7},"references":{"J":74,"P":451,"U":608},"better":47,"same":97,"worse":0,"delta_pp":11.2381,"ci95_pp":[8.591,14.059],"withdrawn":{"E":0,"U":0,"exact":0,"joined":0,"just_dash":0,"n":0,"near":0,"printed":0,"read_disagreement":0,"wrong":0},"by_kind":{"J":{"base":8,"gamma":74,"n":74,"quiet":73,"trial":8},"P":{"base":320,"gamma":437,"n":451,"quiet":332,"trial":379}},"drawn":144,"role":8},"new":{"size":7665,"papers":144,"known":3252,"base":{"E":0,"U":672,"exact":2628,"joined":3,"just_dash":0,"mean_paper_pct":78.9576,"n":3300,"near":0,"printed":2625,"read_disagreement":0,"wrong":0},"trial":{"E":0,"U":672,"exact":2745,"joined":3,"just_dash":0,"mean_paper_pct":82.6878,"n":3417,"near":0,"printed":2742,"read_disagreement":0,"wrong":0},"gamma_papers":144,"gamma":{"E":563,"U":3782,"base_only":14,"exact":3213,"gap":599,"gap_new_wrong":0,"gap_recovered":113,"joined":26,"just_dash":13,"mean_paper_pct":98.8687,"n":7597,"near":14,"printed":3187,"read_disagreement":0,"still_held":486,"trial_only":18,"wrong":39},"quiet":{"E":21,"U":2069,"base_only":17,"exact":3124,"gap":513,"gap_new_wrong":0,"gap_recovered":84,"joined":23,"just_dash":13,"mean_paper_pct":96.172,"n":5239,"near":9,"printed":3101,"read_disagreement":0,"still_held":429,"trial_only":50,"wrong":25},"references":{"E":564,"J":27,"P":3225,"U":3849},"better":66,"same":78,"worse":0,"delta_pp":3.5978,"ci95_pp":[2.698,4.603],"withdrawn":{"E":0,"U":0,"exact":0,"joined":0,"just_dash":0,"n":0,"near":0,"printed":0,"read_disagreement":0,"wrong":0},"by_kind":{"J":{"base":3,"gamma":26,"n":27,"quiet":23,"trial":3},"P":{"base":2625,"gamma":3187,"n":3225,"quiet":3101,"trial":2742}},"drawn":144,"role":154},"new_lines":{"size":1171,"papers":143,"known":523,"base":{"E":0,"U":58,"exact":327,"joined":9,"just_dash":0,"mean_paper_pct":60.1546,"n":385,"near":0,"printed":318,"read_disagreement":0,"wrong":0},"trial":{"E":0,"U":58,"exact":393,"joined":9,"just_dash":0,"mean_paper_pct":75.1448,"n":451,"near":0,"printed":384,"read_disagreement":0,"wrong":0},"gamma_papers":143,"gamma":{"E":0,"U":640,"base_only":3,"exact":511,"gap":187,"gap_new_wrong":0,"gap_recovered":65,"joined":60,"just_dash":3,"mean_paper_pct":98.033,"n":1163,"near":8,"printed":451,"read_disagreement":0,"still_held":122,"trial_only":4,"wrong":12},"quiet":{"E":0,"U":147,"base_only":13,"exact":377,"gap":63,"gap_new_wrong":0,"gap_recovered":8,"joined":51,"just_dash":3,"mean_paper_pct":69.1649,"n":527,"near":0,"printed":326,"read_disagreement":0,"still_held":55,"trial_only":71,"wrong":3},"references":{"J":60,"P":463,"U":648},"better":47,"same":96,"worse":0,"delta_pp":12.6195,"ci95_pp":[9.325,16.231],"withdrawn":{"E":0,"U":0,"exact":0,"joined":0,"just_dash":0,"n":0,"near":0,"printed":0,"read_disagreement":0,"wrong":0},"by_kind":{"J":{"base":9,"gamma":60,"n":60,"quiet":51,"trial":9},"P":{"base":318,"gamma":451,"n":463,"quiet":326,"trial":384}},"drawn":144,"role":25},"confirm":{"size":3872,"papers":72,"known":1749,"base":{"E":0,"U":359,"exact":1398,"joined":3,"just_dash":0,"mean_paper_pct":78.428,"n":1757,"near":0,"printed":1395,"read_disagreement":0,"wrong":0},"trial":{"E":0,"U":359,"exact":1459,"joined":3,"just_dash":0,"mean_paper_pct":81.8583,"n":1818,"near":0,"printed":1456,"read_disagreement":0,"wrong":0},"gamma_papers":0,"gamma":{"E":0,"U":0,"base_only":0,"exact":0,"gap":0,"gap_new_wrong":0,"gap_recovered":0,"joined":0,"just_dash":0,"mean_paper_pct":null,"n":0,"near":0,"printed":0,"read_disagreement":0,"still_held":0,"trial_only":0,"wrong":0},"quiet":{"E":0,"U":0,"base_only":0,"exact":0,"gap":0,"gap_new_wrong":0,"gap_recovered":0,"joined":0,"just_dash":0,"mean_paper_pct":null,"n":0,"near":0,"printed":0,"read_disagreement":0,"still_held":0,"trial_only":0,"wrong":0},"references":{"E":272,"J":14,"P":1735,"U":1851},"better":33,"same":39,"worse":0,"delta_pp":3.4877,"ci95_pp":[2.395,4.721],"withdrawn":{"E":0,"U":0,"exact":0,"joined":0,"just_dash":0,"n":0,"near":0,"printed":0,"read_disagreement":0,"wrong":0},"by_kind":{"J":{"base":3,"gamma":0,"n":14,"quiet":0,"trial":3},"P":{"base":1395,"gamma":0,"n":1735,"quiet":0,"trial":1456}},"drawn":72,"role":0},"confirm_lines":{"size":567,"papers":72,"known":267,"base":{"E":0,"U":34,"exact":183,"joined":7,"just_dash":0,"mean_paper_pct":67.3521,"n":217,"near":0,"printed":176,"read_disagreement":0,"wrong":0},"trial":{"E":0,"U":34,"exact":211,"joined":7,"just_dash":0,"mean_paper_pct":78.6472,"n":245,"near":0,"printed":204,"read_disagreement":0,"wrong":0},"gamma_papers":0,"gamma":{"E":0,"U":0,"base_only":0,"exact":0,"gap":0,"gap_new_wrong":0,"gap_recovered":0,"joined":0,"just_dash":0,"mean_paper_pct":null,"n":0,"near":0,"printed":0,"read_disagreement":0,"still_held":0,"trial_only":0,"wrong":0},"quiet":{"E":0,"U":0,"base_only":0,"exact":0,"gap":0,"gap_new_wrong":0,"gap_recovered":0,"joined":0,"just_dash":0,"mean_paper_pct":null,"n":0,"near":0,"printed":0,"read_disagreement":0,"still_held":0,"trial_only":0,"wrong":0},"references":{"J":31,"P":236,"U":300},"better":22,"same":50,"worse":0,"delta_pp":10.4869,"ci95_pp":[6.746,14.658],"withdrawn":{"E":0,"U":0,"exact":0,"joined":0,"just_dash":0,"n":0,"near":0,"printed":0,"read_disagreement":0,"wrong":0},"by_kind":{"J":{"base":7,"gamma":0,"n":31,"quiet":0,"trial":7},"P":{"base":176,"gamma":0,"n":236,"quiet":0,"trial":204}},"drawn":72,"role":0},"holdout":{"size":3874,"papers":72,"known":1689,"base":{"E":0,"U":335,"exact":1372,"joined":2,"just_dash":0,"mean_paper_pct":79.9938,"n":1708,"near":0,"printed":1370,"read_disagreement":0,"wrong":1},"trial":{"E":0,"U":334,"exact":1422,"joined":2,"just_dash":0,"mean_paper_pct":82.8721,"n":1757,"near":0,"printed":1420,"read_disagreement":0,"wrong":1},"gamma_papers":0,"gamma":{"E":0,"U":0,"base_only":0,"exact":0,"gap":0,"gap_new_wrong":0,"gap_recovered":0,"joined":0,"just_dash":0,"mean_paper_pct":null,"n":0,"near":0,"printed":0,"read_disagreement":0,"still_held":0,"trial_only":0,"wrong":0},"quiet":{"E":0,"U":0,"base_only":0,"exact":0,"gap":0,"gap_new_wrong":0,"gap_recovered":0,"joined":0,"just_dash":0,"mean_paper_pct":null,"n":0,"near":0,"printed":0,"read_disagreement":0,"still_held":0,"trial_only":0,"wrong":0},"references":{"E":285,"J":15,"P":1674,"U":1900},"better":30,"same":42,"worse":0,"delta_pp":2.9603,"ci95_pp":[1.841,4.387],"withdrawn":{"E":0,"U":1,"exact":0,"joined":0,"just_dash":0,"n":1,"near":0,"printed":0,"read_disagreement":0,"wrong":0},"by_kind":{"J":{"base":2,"gamma":0,"n":15,"quiet":0,"trial":2},"P":{"base":1370,"gamma":0,"n":1674,"quiet":0,"trial":1420}},"drawn":72,"role":0},"holdout_lines":{"size":538,"papers":72,"known":231,"base":{"E":0,"U":34,"exact":156,"joined":7,"just_dash":0,"mean_paper_pct":68.2018,"n":190,"near":0,"printed":149,"read_disagreement":0,"wrong":0},"trial":{"E":0,"U":34,"exact":166,"joined":7,"just_dash":0,"mean_paper_pct":71.3951,"n":200,"near":0,"printed":159,"read_disagreement":0,"wrong":0},"gamma_papers":0,"gamma":{"E":0,"U":0,"base_only":0,"exact":0,"gap":0,"gap_new_wrong":0,"gap_recovered":0,"joined":0,"just_dash":0,"mean_paper_pct":null,"n":0,"near":0,"printed":0,"read_disagreement":0,"still_held":0,"trial_only":0,"wrong":0},"quiet":{"E":0,"U":0,"base_only":0,"exact":0,"gap":0,"gap_new_wrong":0,"gap_recovered":0,"joined":0,"just_dash":0,"mean_paper_pct":null,"n":0,"near":0,"printed":0,"read_disagreement":0,"still_held":0,"trial_only":0,"wrong":0},"references":{"J":34,"P":197,"U":307},"better":9,"same":63,"worse":0,"delta_pp":4.329,"ci95_pp":[1.878,7.025],"withdrawn":{"E":0,"U":0,"exact":0,"joined":0,"just_dash":0,"n":0,"near":0,"printed":0,"read_disagreement":0,"wrong":0},"by_kind":{"J":{"base":7,"gamma":0,"n":34,"quiet":0,"trial":7},"P":{"base":149,"gamma":0,"n":197,"quiet":0,"trial":159}},"drawn":72,"role":0}};
+const fmt=n=>Number(n).toLocaleString("zh-CN"),id=s=>document.getElementById(s);
+const ratio=(n,d)=>100*n/d;
+const labels={base:"公开版 0.12.5",trial:"页渡校样版",gamma:"Gamma 默认",quiet:"Gamma 无提示"};
+const make=(tag,words,cls)=>{let el=document.createElement(tag);if(words!=null)el.textContent=words;if(cls)el.className=cls;return el};
+let sample="new",subset="0";
+function choose(){
+ for(const el of document.querySelectorAll("[data-s]"))el.setAttribute("aria-pressed",String(sample===el.dataset.s));
+ for(const el of document.querySelectorAll("[data-part]"))el.setAttribute("aria-pressed",String(subset===el.dataset.part));
+ const d=counts[sample+(subset==="1"?"_lines":"")],n=d.known;
+ const peer=d.gamma_papers!==0,g=d.gamma,t=d.trial,b=d.base;
+ const extra=t.exact-b.exact,rev=d.withdrawn.exact,was=b.wrong,still=t.wrong;
+ id("headline").textContent="比公开版多标对 "+fmt(extra)+" 条高亮";
+ id("description").textContent=d.papers+" 对论文版本，共 "+fmt(d.size)+" 条测试高亮。"+(peer?"在完全相同的文件上测试两款工具。":"这组只比较页渡的两个版本。");
+ id("bars").replaceChildren();id("breakdown").replaceChildren();
+ for(const code of peer?["base","trial","gamma","quiet"]:["base","trial"]){
+  const row=d[code],p=ratio(row.exact,n),w=n-row.exact-row.wrong;
+  const fig=make("div",null,"trace "+code),name=make("div",null,"rowlabel"),line=make("div",null,"line");
+  const metric=make("span",fmt(row.exact)+" / "+fmt(n),"metric");
+  metric.append(make("b",p.toFixed(1)+"%"));
+  name.append(make(code==="trial"?"strong":"span",labels[code]),metric);
+  const marker=make("span");marker.style.width=p.toFixed(4)+"%";line.append(marker);fig.append(name,line);id("bars").append(fig);
+  const tr=make("tr"),label=make("th",labels[code]);label.scope="row";tr.append(label);
+  for(const v of [row.exact,row.wrong,w,row.U])tr.append(make("td",fmt(v)));
+  id("breakdown").append(tr);
+ }
+ const edit=d.references.E||0;
+ id("sampleNote").textContent="其中，"+fmt(d.references.U||0)+" 条缺少可核实的目标位置。"+(edit?"另设 "+fmt(edit)+" 条有意改动的对照，页渡校样版写入 "+fmt(t.E)+" 条"+(peer?"，Gamma 默认写入 "+fmt(g.E)+" 条":"")+"。两类均不计入上图。":"这组只抽行末样本。")+(d.papers<d.drawn?"有 "+(d.drawn-d.papers)+" 篇未抽到符合条件的样本。":"");
+ const split=d.by_kind.J;
+ id("splitNote").textContent=subset==="1"?"行末样本包括附近的短语。真正需要拼合断词才能建立参照的有 "+split.n+" 条，页渡两版分别自动写准 "+split.base+" 条和 "+split.trial+" 条"+(peer?"，Gamma 默认写准 "+split.gamma+" 条":"")+"。":"";
+ id("gain").replaceChildren(make("span",(extra>=0?"+":"")+d.delta_pp.toFixed(2)),make("small","　个百分点"));
+ const reg=sample==="holdout"?"这组论文在校样版固定后抽取。":sample==="confirm"?"这组用于验证首个候选版，校样版再做复测。":sample==="early"?"早期样本参与了方法开发。":"这批用于对照和排查，复测前已看过部分结果。";
+ id("verdict").textContent="按论文比较，"+d.better+" 篇增加，"+d.same+" 篇持平，"+d.worse+" 篇减少。"+(was===still?(still===0?"两版在可核对样本中都没发现自动写错位置。":"两版都有 "+still+" 条未完全吻合。"):"未完全吻合的写入从 "+was+" 条变为 "+still+" 条。")+(rev?"另有 "+rev+" 条原本正确的改为复核。":"");
+ id("stats").textContent=reg+"按论文重抽样，增幅的 95% 区间为 "+d.ci95_pp.map(v=>v.toFixed(2)).join(" 到 ")+" 个百分点。";
+ id("subhead").textContent=peer?"缩小了多少差距？":"还有哪些要看？";
+ id("peer").textContent=peer?"Gamma 默认导出位置吻合、公开版页渡留给读者核对的有 "+fmt(g.gap)+" 条。校样版自动找回其中 "+fmt(g.gap_recovered)+" 条，另外 "+fmt(g.still_held)+" 条继续留给读者。":"可核对的高亮中，还有 "+fmt(n-t.exact-t.wrong)+" 条没有自动写入。可以在对读页确认范围，或让它只留在旧稿。";
+ id("distinction").textContent=peer?(d.role?"其中 "+fmt(d.role)+" 条在旧稿出自审稿意见，新稿的参照落在作者回复里。页面标题和出版方的章节记录相符。":"同一句也可能出现在不同位置。")+(" 另有 "+fmt(g.trial_only)+" 条高亮页渡校样版标对了，Gamma 默认导出没能完全吻合。"):"这一组没有运行 Gamma。可切换到“对比 144 篇”，查看相同文件上的结果。";
+}
+for(const b of document.querySelectorAll("[data-s],[data-part]"))b.addEventListener("click",()=>{if(b.dataset.s)sample=b.dataset.s;else subset=b.dataset.part;choose()});
+choose();
+</script></body></html>

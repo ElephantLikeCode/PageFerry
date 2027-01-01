@@ -1,0 +1,84 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>页渡 · 实测方法与局限</title>
+<style>
+:root{background:#faf9f4;color:#182f34;font:16px/1.9 system-ui,"Microsoft YaHei",sans-serif}
+body{margin:0 auto;padding:0 clamp(18px,4vw,54px) 80px;max-width:920px;overflow-wrap:anywhere}
+a{color:#00625a;text-underline-offset:.24em}
+nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0;border-bottom:1px solid #183438}
+nav a{text-decoration:none}nav b{font:600 21px Georgia,serif}
+h1,h2,h3{font-family:Georgia,"Songti SC",SimSun,serif;line-height:1.45;text-wrap:balance}
+h1{font-size:clamp(25px,4.5vw,40px);margin:40px 0 12px}
+h2{border-top:1px solid #a6bbb1;padding-top:24px;margin:38px 0 17px;font-size:clamp(21px,3vw,27px)}
+p,li{max-width:50em}li{margin:9px 0}ul,ol{padding-left:1.5em}
+.table{overflow:auto;width:100%}table{border-collapse:collapse;font-size:14px;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:10px 13px;white-space:nowrap;text-align:right;border-bottom:1px solid #ccd6d0}th{border-color:#32514d}td:first-child,th:first-child{text-align:left}
+code{font-size:.93em}pre{padding:14px 0;border-block:1px solid #99b0a9;overflow-x:auto}
+</style></head><body><nav><a href="../"><b>页渡 <i>PageFerry</i></b></a><a href="report.html">返回实测对照</a></nav>
+<main><h1>页渡 PageFerry ｜ 把批注带到哪一页</h1>
+<p>2027 年 1 月 1 日 · <a href="../#leaf">打开校样</a> · <a href="../#study">试读并排</a> · <a href="../#margin">试读旁注</a> · <a href="report.html">实测对照</a> · <a href="data.zip">下载核对材料</a></p>
+<h2>先看一份真正导出的 PDF</h2>
+<p>示例的旧稿有两条高亮，各附一条笔记。校样用黄色标高亮，用删除线、下划线标示论文的文字改动。选择只作用于要另存的副本。</p>
+<ul>
+<li><a href="first.pdf">只带第一条</a>会标黄 <em>median error</em>。旁边的 3.2 mm 改成 5.2 mm，这两个数值都不属于高亮。旧笔记提醒读者引用前核对数值和单位。</li>
+<li><a href="second.pdf">只带第二条并包含 not</a>会标黄 <em>not significant after adjustment</em>。如果只标旧短语，就很容易漏读否定词。</li>
+<li><a href="both.pdf">两条都带，包含 not</a>与<a href="phrase.pdf">两条都带，保留原范围</a>的区别只有第二处高亮范围。可在 PDF 阅读器中点高亮查看笔记。「澜」是虚构的批注人。</li>
+</ul>
+<p>并排适合比较原句，旁注适合先读笔记。校样现在也能直接读取自己的文件。打开<a href="../">页渡</a>可以用自己的有文字层的 PDF，先选带批注的旧稿，再选修订稿。自动迁移需要主动勾选，可整组撤回。使用自己的 PDF 时还有原页核对、调整位置和编辑笔记。扫描件和受保护文件有局限，关页前请另存副本，再打开检查。</p>
+<h2>能少确认多少</h2>
+<p><strong>在 144 对对照论文中，公开版页渡留待确认、Gamma 默认导出位置吻合的有 599 条。校样版自动找回其中 113 条，占 18.9%，余下 486 条保持待确认。</strong> 这一组的常规高亮总共多写准 117 条。增加的 117 条中，113 条和 Gamma 一致，4 条是 Gamma 默认没有完全吻合的。另有 14 条在公开版页渡里就已经吻合，Gamma 默认没完全吻合。</p>
+<p><strong>把方法固定后，另抽的 72 对论文里，1,689 条常规高亮有明确参照。</strong> 公开版自动写准 1,372 条，校样版 1,422 条，增加 50 条。30 篇增加，42 篇持平。以所有可核对高亮为分母，覆盖率从 81.23% 增至 84.19%，提升 2.96 个百分点。两版各有 1 条写入与参照不一致，详见下文。新增 50 条无一偏离参照，也未在刻意改写或未知位置新加自动写入。</p>
+<p>这些比例衡量有参照的高亮能自动落对多少。它们无法说明一位读者愿意留下哪些笔记，也无法担保所有未核实的写入都正确。</p>
+<h3>同一批文件，四种统计口径</h3>
+<p>下表为 144 对论文的 7,665 条常规模拟高亮。前三个数字列相加均为 3,252。最后两列在这个分母以外。</p>
+<div class="table" role="region" tabindex="0" aria-label="实测数据表"><table><thead><tr><th scope="col">方式</th><th scope="col">页码和字符吻合</th><th scope="col">未完全吻合</th><th scope="col">未写入</th><th scope="col">无可靠参照却已写入</th><th scope="col">刻意改写处已写入</th></tr></thead><tbody>
+<tr><td>页渡 0.12.5，勾选自动</td><td>2,628</td><td>0</td><td>624</td><td>672</td><td>0</td></tr>
+<tr><td>页渡校样版，勾选自动</td><td>2,745</td><td>0</td><td>507</td><td>672</td><td>0</td></tr>
+<tr><td>Gamma 0.5.7 默认导出</td><td>3,213</td><td>39</td><td>0</td><td>3,782</td><td>563</td></tr>
+<tr><td>Gamma 同批只保留无提醒项</td><td>3,124</td><td>25</td><td>103</td><td>2,069</td><td>21</td></tr>
+</tbody></table></div>
+<p>校样版覆盖率从公开版的 80.81% 提升到 84.41%。Gamma 默认覆盖率为 98.80%，在这个指标上更高。39 条未完全吻合里，13 条只差一个行末连字符，14 条是其他小范围差异，12 条是其余偏差。严格口径不把其中任何一条计为吻合，阅读时有些偏差可能可以接受。按 Gamma 无提醒项重新算，页渡校样版在 513 条差距中找回 84 条。</p>
+<p>Gamma 使用本机容器，经正常替换和导出流程读取实际生成的文件。默认导出可能带有提醒。无提醒一行是在同一份记录中只留 <code>plain</code>，其余按未写入处理。没有请真人逐条审校。页渡也只计算主动启用自动迁移后无需逐条确认的写入。同一对输入和同一评分规则用于两款工具。对照工作中，行末样本 <code>bk / wb54</code> 首次本地请求出现 URLError，未取得可评分的导出。记录已保留，原文件原设置重试成功，表中计一次成功运行。网络异常不作为定位偏差。</p>
+<h3>各组单列</h3>
+<div class="table" role="region" tabindex="0" aria-label="实测数据表"><table><thead><tr><th scope="col">论文版本对</th><th scope="col">高亮抽法</th><th scope="col">有明确参照</th><th scope="col">公开版吻合</th><th scope="col">校样版吻合</th><th scope="col">增加</th><th scope="col">校样版未完全吻合</th><th scope="col">Gamma 默认吻合</th></tr></thead><tbody>
+<tr><td>早期开发 144</td><td>常规</td><td>3,390</td><td>2,753</td><td>2,858</td><td>105</td><td>0</td><td>3,335</td></tr>
+<tr><td>同组 144</td><td>行末</td><td>525</td><td>328</td><td>387</td><td>59</td><td>0</td><td>511</td></tr>
+<tr><td>对照 144</td><td>常规</td><td>3,252</td><td>2,628</td><td>2,745</td><td>117</td><td>0</td><td>3,213</td></tr>
+<tr><td>同组 143</td><td>行末</td><td>523</td><td>327</td><td>393</td><td>66</td><td>0</td><td>511</td></tr>
+<tr><td>首轮验证 72</td><td>常规</td><td>1,749</td><td>1,398</td><td>1,459</td><td>61</td><td>0</td><td>未运行</td></tr>
+<tr><td>同组 72</td><td>行末</td><td>267</td><td>183</td><td>211</td><td>28</td><td>0</td><td>未运行</td></tr>
+<tr><td>最后新取 72</td><td>常规</td><td>1,689</td><td>1,372</td><td>1,422</td><td>50</td><td>1</td><td>未运行</td></tr>
+<tr><td>同组 72</td><td>行末</td><td>231</td><td>156</td><td>166</td><td>10</td><td>0</td><td>未运行</td></tr>
+<tr><td>ACL 会议论文回归 83</td><td>常规</td><td>4,141</td><td>4,015</td><td>4,015</td><td>0</td><td>0</td><td>3,836</td></tr>
+</tbody></table></div>
+<p>四组 eLife 论文之间没有重复的文章编号。同一组中的两种取样往往来自同一篇论文，不可相加当作独立论文。对照组有一篇没有可用的行末样本，未补选。全部记录涵盖 432 篇 eLife 论文及另外 83 对会议论文，共 946 次成对输入、31,322 条模拟高亮。ACL 仅用于回归检查，Gamma 的 305 个未完全吻合中 299 个只少一个行末连字符，1 个在两个评分引擎间有分歧。该组不能说明校样版优于公开版。</p>
+<h3>真正需要拼合断词的例子</h3>
+<p>在 143 对行末对照里，Gamma 默认位置吻合、页渡原先待核对的 187 条中，校样版找回 65 条。<strong>这包含换行附近的高亮。</strong> 这组 523 条有参照的高亮中，真正需要拼合断词才能建立参照的有 60 条。页渡两版都只自动写准 9 条，Gamma 默认写准全部 60 条。常规对照也有 27 条这类高亮，页渡两版均为 3 条，Gamma 默认为 26 条。因此本轮的主要进步来自能在连续原文中验证位置的普通高亮。</p>
+<p>另外试了更严格的断词方法，分别检查真实换行、两版独立的完整拼写、上下文和几何范围。它在 143 对行末对照中仅新增 1 条吻合，在首轮验证的 72 对常规和 72 对行末中均没有新增。该实验单列于 <code>alternative.csv</code>，未合入试用版。旧申报材料里的九处断词属于更早的测试，详见<a href="https://github.com/ElephantLikeCode/PageFerry/blob/main/docs/folio/proof.zh.md">公开版的原始说明</a>。</p>
+<h2>为什么有些看似合理的位置仍要核对</h2>
+<p>标黄的词太短、旧句被重复引用、修改了数字或否定词时，摘出相同的几句话仍不足以判断读者的意图。校样版用 MoonBit 检查原词和两侧连续的文字。对这次新增的自动匹配，还要求可相互核对的出版信息、版本方向、唯一位置、双向字符坐标和可写的高亮范围。已有标记、证据冲突或内容变化会限制自动处理。普通文件不具备可核实的出版物页脚时，不能假设也有相同幅度的收益。数字显示部分只比较字面，不做单位换算或论文推断。</p>
+<p><strong>一个有争议的参照</strong>　最后新测一组的 <code>dw / wd45 / 52</code> 来自 eLife 论文 97228。<a href="https://github.com/elifesciences/enhanced-preprints-data/blob/c5aa1efd961dbcae6131caf9ab189ad664d12ef6/data/97228/v1/97228-v1.pdf">旧稿第 16 个 PDF 页面</a>标在第一位审稿人的意见里。<a href="https://github.com/elifesciences/enhanced-preprints-data/blob/c5aa1efd961dbcae6131caf9ab189ad664d12ef6/data/97228/v2/97228-v2.pdf">修订稿</a>第 15 页保留这句话，第 16 页的作者回复又引用了一次。重新渲染两版和导出页确认，页渡两版都落在第 15 页，预先锁定的参照选了第 16 页。严格结果保留一次未完全吻合。要追踪原审稿意见还是追踪作者的回复，应由读者决定。</p>
+<p><strong>同一句话换了章节</strong>　常规对照的 599 条差距里，154 条在原稿审稿意见和修订稿的作者回复中都能找到，页面标题和出版方 XML 对这个判断一致。Gamma 对参照的吻合照常计入。校样版新增自动写入的 117 条中，没有同时满足这两个条件的跨章节例子。不能据此断言所有这类迁移都不合适。</p>
+<p><strong>另查没有可靠目标的高亮</strong>　常规对照中有 3,849 条原先没有可靠参照。利用唯一字面位置和出版方 XML 另作核查，页渡校样版写入的 672 条中有 429 条得到两套引擎支持，另 243 条仍不明。Gamma 默认写入的 3,782 条中有 760 条得到支持，15 条没有完全对上补充参照，3,007 条未解决。补查只覆盖部分容易复核的文字，两种方法写入的集合也不同。它们全部保留在原有的未知组里。</p>
+<p><strong>批注很少时</strong>　从早期难例中选 14 对，每份只留 1 至 3 条高亮，替换模拟作者、笔记和颜色。共 24 条，公开版写准 0 条、错页 2 条、待核对 22 条。校样版写准 15 条、错页 0 条、待核对 9 条。另对已有重复批注、去掉首面出版信息两种情况各测 13 条，校样版均未擅自写入。这里故意挑了难题，不能用它估计平常一份 PDF 的表现。</p>
+<h2>怎样读这组证据</h2>
+<ol>
+<li>使用 <a href="https://github.com/elifesciences/enhanced-preprints-data">eLife 各版 PDF</a>、<a href="https://github.com/elifesciences/elife-article-xml">出版方 XML</a>和先前收集的 <a href="https://aclanthology.org/info/corrections/">ACL 论文修订记录</a>。使用真实论文与程序合成的测试批注。样本受语言、版本对、可下载性和文件大小约束。不能推算到扫描件、中文材料或真人笔记。</li>
+<li>早期样本参与过开发。对照组 144 篇也已查看过部分结果。首轮验证的 72 篇用于测试先前候选版本，后来对校样版复测。最后的 72 篇是先固定校样版的匹配实现和抽样登记，再取第一版与第二版做独立验证。没有因低分更换文章，最后两组没有做 Gamma 对照。</li>
+<li>读回真实导出，用 PyMuPDF 和 PDFium 分别检查位置。先看同一 PDF 页和同一组有序字符，两套评分均通过才算吻合。刻意改写和无可靠参照的高亮都只列写入数。笔记是否仍符合原意、读者核对用时、手绘或语义质量不在该指标内。</li>
+<li>按文章对分组重抽样 20,000 次，保留同一组中每篇文章的分子和分母，种子为 8219。常规对照的覆盖率增幅 95% 区间为 2.70 至 4.60 个百分点，最后新测组为 1.84 至 4.39 个百分点。区间描述这一批文章的重抽样波动，不含参考标注、选样或读者意图的不确定性。</li>
+<li>校样版在对应 <code>Trial-R2</code> 的匹配实现上计分。给读者的 <code>Trial-R3</code> 修订了显示，避免把 12.6 写成 2.6，保留负号、指数和区间。对展示修订版完整重跑 946 次输入，有 908 对输出 PDF 仅将批注的创建和修改时间归一后即逐字节相同，涵盖 16,242 条写入。另 38 对两版都没有自动写入。 37 份另造的数值用例中，36 份已导出并复读，确认笔记跟随实际的高亮范围，1 份没有可靠位置而留待人工选择。</li>
+</ol>
+<h2>如何复核</h2>
+<p><a href="marks.csv">逐条表</a>和<a href="summary.json">汇总</a>不含论文正文和读者的文件。下载核对材料后，在解压目录执行以下命令，使用 Python 3.10 或更高版本，无需第三方库。它复算已有记录，不下载论文、不启动 Gamma，也无法代替重新渲染 PDF。</p>
+<pre><code>
+python 实测数据/verify.py 实测数据
+python 实测数据/check.py
+</code></pre>
+<ul>
+<li><code>marks.csv</code> 以 sample、paper、case 对应一次高亮。P 为印刷字符，J 为需要拼合断词的参照，E 为有意改写，U 为无可靠位置。前两类才进入正确率统计。</li>
+<li><code>base</code>、<code>trial</code>、<code>gamma</code> 表示公开版、校样版和 Gamma 默认导出。后缀 2 是 PDFium 的核对。等号表示吻合，点号表示未写，加号仅表示在 E 或 U 写入。h 和 H 都表示只少一个行末连字符，波浪号表示其他近似，叹号为其余偏差，问号表示该方法未运行。flag 的 p、r、c、l 分别代表无提醒、粗定位、最接近和丢失。parent、spacing 为早期实验分支，不用于主结论。</li>
+<li><code>receipts.csv</code> 记录输入和运行凭据的摘要值。<code>rendering.csv</code> 核对展示修订前后的导出。<code>sections.csv</code> 是页上章节线索，<code>supplement.csv</code> 是未知位置的补查，<code>few.csv</code> 是少量批注的挑战，<code>alternative.csv</code> 是额外断词试验，<code>retries.csv</code> 是首次失败和重试的记录。补查中的双等号表示两种读回吻合，双问号表示没有建立补充参照。</li>
+<li><a href="source.zip">在线版源码</a>中包含前一版，构建方法见 PROOF-SITE.md。公开项目见 <a href="https://github.com/ElephantLikeCode/PageFerry">PageFerry</a>。对照软件见 <a href="https://github.com/tim4431/gamma">Gamma</a>，容器版本 0.5.7，镜像摘要 <code>sha256:beba7a51bf6123b97825585687b5bd9a77fadf8212c39d46e61dabd2b1382b75</code>。</li>
+</ul>
+<p>旧实测中匹配版本的 SHA-256 为 <code>3ca1b8143524eff442cb25342b45284208312d865c678deb5390a2004523d0bb</code>。当时的 R3 试用文件为 <code>fd37534df30f49fc884bb173153f8f9d21b0141477c0cd3d75b6178e21a4716c</code>。</p>
+<h2>本次网页更新</h2>
+<p>两份 PDF 迁移默认进入校样，也可以切换到并排和旁注。前面的论文统计仍是原有的匹配实验。网页另外用 4 篇公开论文的 8 组输入做回归检查，242 条测试批注中有 85 条自动迁移。结果和已保存的 R3 输出一致，比较了批注的页码、类型、坐标、署名与笔记。另有 18 组浏览器流程测试，下载了 17 份合成 PDF 副本，MuPDF 与 PDFium 对其中 287 处高亮的回读一致。这些重复测试不能作为新增论文或新的总体准确率证据。</p></main></body></html>

@@ -1,0 +1,4142 @@
+{
+  "A": {
+    "added_paths": {
+      "different": {},
+      "resolved": 61,
+      "reviewer_quote": 0,
+      "total": 63
+    },
+    "added_vs_parent": {
+      "E": 0,
+      "U": 0,
+      "exact": 0,
+      "joined": 0,
+      "just_dash": 0,
+      "n": 0,
+      "near": 0,
+      "printed": 0,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "additional": {
+      "E": 0,
+      "U": 0,
+      "exact": 63,
+      "joined": 0,
+      "just_dash": 0,
+      "n": 63,
+      "near": 0,
+      "printed": 63,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "altered": 0,
+    "base": {
+      "E": 0,
+      "U": 351,
+      "exact": 1309,
+      "joined": 2,
+      "just_dash": 0,
+      "mean_paper_pct": 78.9443,
+      "n": 1660,
+      "near": 0,
+      "printed": 1307,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "better": 35,
+    "by_kind": {
+      "J": {
+        "base": 2,
+        "gamma": 16,
+        "n": 17,
+        "quiet": 15,
+        "trial": 2
+      },
+      "P": {
+        "base": 1307,
+        "gamma": 1605,
+        "n": 1619,
+        "quiet": 1565,
+        "trial": 1370
+      }
+    },
+    "ci95_pp": [
+      2.644,
+      5.214
+    ],
+    "delta": 63,
+    "delta_pp": 3.8509,
+    "gamma": {
+      "E": 283,
+      "U": 1895,
+      "base_only": 4,
+      "exact": 1621,
+      "gap": 316,
+      "gap_new_wrong": 0,
+      "gap_recovered": 63,
+      "joined": 16,
+      "just_dash": 4,
+      "mean_paper_pct": 99.0626,
+      "n": 3814,
+      "near": 8,
+      "printed": 1605,
+      "read_disagreement": 0,
+      "still_held": 253,
+      "trial_only": 4,
+      "wrong": 15
+    },
+    "gamma_flags": {
+      "c": 59,
+      "l": 470,
+      "p": 2636,
+      "r": 682
+    },
+    "gamma_k": 1636,
+    "gamma_n": 3847,
+    "gamma_papers": 72,
+    "gamma_paths": {
+      "different": {
+        "back > body": 1,
+        "body > author-comment": 1,
+        "referee-report > author-comment": 82
+      },
+      "resolved": 278,
+      "reviewer_quote": 82,
+      "total": 316
+    },
+    "gamma_uncaught_paths": {
+      "different": {
+        "back > body": 1,
+        "body > author-comment": 1,
+        "referee-report > author-comment": 82
+      },
+      "resolved": 217,
+      "reviewer_quote": 82,
+      "total": 253
+    },
+    "known": 1636,
+    "largest": 6,
+    "lost_vs_parent": {
+      "E": 0,
+      "U": 0,
+      "exact": 0,
+      "joined": 0,
+      "just_dash": 0,
+      "n": 0,
+      "near": 0,
+      "printed": 0,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "papers": 72,
+    "parent": {
+      "E": 0,
+      "U": 351,
+      "exact": 1372,
+      "joined": 2,
+      "just_dash": 0,
+      "n": 1723,
+      "near": 0,
+      "printed": 1370,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "parent_ci": {
+      "better": 35,
+      "ci95_pp": [],
+      "delta": 63,
+      "delta_pp": 3.8509,
+      "largest": 6,
+      "papers": 72,
+      "same": 37,
+      "smallest": 0,
+      "worse": 0
+    },
+    "parent_delta": 63,
+    "quiet": {
+      "E": 13,
+      "U": 1033,
+      "base_only": 7,
+      "exact": 1580,
+      "gap": 278,
+      "gap_new_wrong": 0,
+      "gap_recovered": 55,
+      "joined": 15,
+      "just_dash": 4,
+      "mean_paper_pct": 96.7141,
+      "n": 2636,
+      "near": 5,
+      "printed": 1565,
+      "read_disagreement": 0,
+      "still_held": 223,
+      "trial_only": 15,
+      "wrong": 10
+    },
+    "quiet_paths": {
+      "different": {
+        "back > body": 1,
+        "body > author-comment": 1,
+        "referee-report > author-comment": 74
+      },
+      "resolved": 242,
+      "reviewer_quote": 74,
+      "total": 278
+    },
+    "reference_disagrees": 2,
+    "references": {
+      "E": 283,
+      "J": 17,
+      "P": 1619,
+      "U": 1928
+    },
+    "same": 37,
+    "size": 3847,
+    "smallest": 0,
+    "spacing": {
+      "E": 0,
+      "U": 351,
+      "exact": 1372,
+      "joined": 2,
+      "just_dash": 0,
+      "n": 1723,
+      "near": 0,
+      "printed": 1370,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "spacing_lost": {
+      "E": 0,
+      "U": 0,
+      "exact": 0,
+      "joined": 0,
+      "just_dash": 0,
+      "n": 0,
+      "near": 0,
+      "printed": 0,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "spacing_new": {
+      "E": 0,
+      "U": 0,
+      "exact": 0,
+      "joined": 0,
+      "just_dash": 0,
+      "n": 0,
+      "near": 0,
+      "printed": 0,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "trial": {
+      "E": 0,
+      "U": 351,
+      "exact": 1372,
+      "joined": 2,
+      "just_dash": 0,
+      "mean_paper_pct": 83.0489,
+      "n": 1723,
+      "near": 0,
+      "printed": 1370,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "unchanged_from_parent": 3847,
+    "withdrawn": {
+      "E": 0,
+      "U": 0,
+      "exact": 0,
+      "joined": 0,
+      "just_dash": 0,
+      "n": 0,
+      "near": 0,
+      "printed": 0,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "worse": 0
+  },
+  "A_lines": {
+    "added_paths": {
+      "different": {},
+      "resolved": 30,
+      "reviewer_quote": 0,
+      "total": 30
+    },
+    "added_vs_parent": {
+      "E": 0,
+      "U": 0,
+      "exact": 0,
+      "joined": 0,
+      "just_dash": 0,
+      "n": 0,
+      "near": 0,
+      "printed": 0,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "additional": {
+      "E": 0,
+      "U": 0,
+      "exact": 30,
+      "joined": 0,
+      "just_dash": 0,
+      "n": 30,
+      "near": 0,
+      "printed": 30,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "altered": 0,
+    "base": {
+      "E": 0,
+      "U": 27,
+      "exact": 158,
+      "joined": 1,
+      "just_dash": 0,
+      "mean_paper_pct": 55.8102,
+      "n": 185,
+      "near": 0,
+      "printed": 157,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "better": 24,
+    "by_kind": {
+      "J": {
+        "base": 1,
+        "gamma": 22,
+        "n": 22,
+        "quiet": 20,
+        "trial": 1
+      },
+      "P": {
+        "base": 157,
+        "gamma": 226,
+        "n": 231,
+        "quiet": 166,
+        "trial": 187
+      }
+    },
+    "ci95_pp": [
+      7.843,
+      16.393
+    ],
+    "delta": 30,
+    "delta_pp": 11.8577,
+    "gamma": {
+      "E": 0,
+      "U": 327,
+      "base_only": 1,
+      "exact": 248,
+      "gap": 91,
+      "gap_new_wrong": 0,
+      "gap_recovered": 30,
+      "joined": 22,
+      "just_dash": 1,
+      "mean_paper_pct": 98.6034,
+      "n": 580,
+      "near": 3,
+      "printed": 226,
+      "read_disagreement": 0,
+      "still_held": 61,
+      "trial_only": 1,
+      "wrong": 5
+    },
+    "gamma_flags": {
+      "c": 6,
+      "l": 71,
+      "p": 259,
+      "r": 250
+    },
+    "gamma_k": 253,
+    "gamma_n": 586,
+    "gamma_papers": 71,
+    "gamma_paths": {
+      "different": {
+        "referee-report > author-comment": 14
+      },
+      "resolved": 71,
+      "reviewer_quote": 14,
+      "total": 91
+    },
+    "gamma_uncaught_paths": {
+      "different": {
+        "referee-report > author-comment": 14
+      },
+      "resolved": 41,
+      "reviewer_quote": 14,
+      "total": 61
+    },
+    "known": 253,
+    "largest": 2,
+    "lost_vs_parent": {
+      "E": 0,
+      "U": 0,
+      "exact": 0,
+      "joined": 0,
+      "just_dash": 0,
+      "n": 0,
+      "near": 0,
+      "printed": 0,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "papers": 71,
+    "parent": {
+      "E": 0,
+      "U": 27,
+      "exact": 188,
+      "joined": 1,
+      "just_dash": 0,
+      "n": 215,
+      "near": 0,
+      "printed": 187,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "parent_ci": {
+      "better": 24,
+      "ci95_pp": [],
+      "delta": 30,
+      "delta_pp": 11.8577,
+      "largest": 2,
+      "papers": 71,
+      "same": 47,
+      "smallest": 0,
+      "worse": 0
+    },
+    "parent_delta": 30,
+    "quiet": {
+      "E": 0,
+      "U": 72,
+      "base_only": 6,
+      "exact": 186,
+      "gap": 34,
+      "gap_new_wrong": 0,
+      "gap_recovered": 5,
+      "joined": 20,
+      "just_dash": 1,
+      "mean_paper_pct": 69.2928,
+      "n": 259,
+      "near": 0,
+      "printed": 166,
+      "read_disagreement": 0,
+      "still_held": 29,
+      "trial_only": 31,
+      "wrong": 1
+    },
+    "quiet_paths": {
+      "different": {
+        "referee-report > author-comment": 3
+      },
+      "resolved": 16,
+      "reviewer_quote": 3,
+      "total": 34
+    },
+    "reference_disagrees": 0,
+    "references": {
+      "J": 22,
+      "P": 231,
+      "U": 333
+    },
+    "same": 47,
+    "size": 586,
+    "smallest": 0,
+    "spacing": {
+      "E": 0,
+      "U": 27,
+      "exact": 188,
+      "joined": 1,
+      "just_dash": 0,
+      "n": 215,
+      "near": 0,
+      "printed": 187,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "spacing_lost": {
+      "E": 0,
+      "U": 0,
+      "exact": 0,
+      "joined": 0,
+      "just_dash": 0,
+      "n": 0,
+      "near": 0,
+      "printed": 0,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "spacing_new": {
+      "E": 0,
+      "U": 0,
+      "exact": 0,
+      "joined": 0,
+      "just_dash": 0,
+      "n": 0,
+      "near": 0,
+      "printed": 0,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "trial": {
+      "E": 0,
+      "U": 27,
+      "exact": 188,
+      "joined": 1,
+      "just_dash": 0,
+      "mean_paper_pct": 72.3685,
+      "n": 215,
+      "near": 0,
+      "printed": 187,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "unchanged_from_parent": 586,
+    "withdrawn": {
+      "E": 0,
+      "U": 0,
+      "exact": 0,
+      "joined": 0,
+      "just_dash": 0,
+      "n": 0,
+      "near": 0,
+      "printed": 0,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "worse": 0
+  },
+  "B": {
+    "added_paths": {
+      "different": {
+        "back > body": 1
+      },
+      "resolved": 53,
+      "reviewer_quote": 0,
+      "total": 54
+    },
+    "added_vs_parent": {
+      "E": 0,
+      "U": 0,
+      "exact": 2,
+      "joined": 0,
+      "just_dash": 0,
+      "n": 2,
+      "near": 0,
+      "printed": 2,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "additional": {
+      "E": 0,
+      "U": 0,
+      "exact": 54,
+      "joined": 0,
+      "just_dash": 0,
+      "n": 54,
+      "near": 0,
+      "printed": 54,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "altered": 0,
+    "base": {
+      "E": 0,
+      "U": 321,
+      "exact": 1319,
+      "joined": 1,
+      "just_dash": 0,
+      "mean_paper_pct": 78.9709,
+      "n": 1640,
+      "near": 0,
+      "printed": 1318,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "better": 31,
+    "by_kind": {
+      "J": {
+        "base": 1,
+        "gamma": 10,
+        "n": 10,
+        "quiet": 8,
+        "trial": 1
+      },
+      "P": {
+        "base": 1318,
+        "gamma": 1582,
+        "n": 1606,
+        "quiet": 1536,
+        "trial": 1372
+      }
+    },
+    "ci95_pp": [
+      2.086,
+      4.861
+    ],
+    "delta": 54,
+    "delta_pp": 3.3416,
+    "gamma": {
+      "E": 280,
+      "U": 1887,
+      "base_only": 10,
+      "exact": 1592,
+      "gap": 283,
+      "gap_new_wrong": 0,
+      "gap_recovered": 50,
+      "joined": 10,
+      "just_dash": 9,
+      "mean_paper_pct": 98.6748,
+      "n": 3783,
+      "near": 6,
+      "printed": 1582,
+      "read_disagreement": 0,
+      "still_held": 233,
+      "trial_only": 14,
+      "wrong": 24
+    },
+    "gamma_flags": {
+      "c": 60,
+      "l": 445,
+      "p": 2603,
+      "r": 710
+    },
+    "gamma_k": 1616,
+    "gamma_n": 3818,
+    "gamma_papers": 72,
+    "gamma_paths": {
+      "different": {
+        "author-comment > body": 2,
+        "back > body": 2,
+        "body > author-comment": 1,
+        "body > back": 3,
+        "editor-report > author-comment": 5,
+        "referee-report > author-comment": 72
+      },
+      "resolved": 245,
+      "reviewer_quote": 72,
+      "total": 283
+    },
+    "gamma_uncaught_paths": {
+      "different": {
+        "author-comment > body": 2,
+        "back > body": 1,
+        "body > author-comment": 1,
+        "body > back": 3,
+        "editor-report > author-comment": 5,
+        "referee-report > author-comment": 72
+      },
+      "resolved": 196,
+      "reviewer_quote": 72,
+      "total": 233
+    },
+    "known": 1616,
+    "largest": 7,
+    "lost_vs_parent": {
+      "E": 0,
+      "U": 0,
+      "exact": 0,
+      "joined": 0,
+      "just_dash": 0,
+      "n": 0,
+      "near": 0,
+      "printed": 0,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "papers": 72,
+    "parent": {
+      "E": 0,
+      "U": 321,
+      "exact": 1371,
+      "joined": 1,
+      "just_dash": 0,
+      "n": 1692,
+      "near": 0,
+      "printed": 1370,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "parent_ci": {
+      "better": 31,
+      "ci95_pp": [],
+      "delta": 52,
+      "delta_pp": 3.2178,
+      "largest": 7,
+      "papers": 72,
+      "same": 40,
+      "smallest": -2,
+      "worse": 1
+    },
+    "parent_delta": 52,
+    "quiet": {
+      "E": 8,
+      "U": 1036,
+      "base_only": 10,
+      "exact": 1544,
+      "gap": 235,
+      "gap_new_wrong": 0,
+      "gap_recovered": 29,
+      "joined": 8,
+      "just_dash": 9,
+      "mean_paper_pct": 95.6299,
+      "n": 2603,
+      "near": 4,
+      "printed": 1536,
+      "read_disagreement": 0,
+      "still_held": 206,
+      "trial_only": 35,
+      "wrong": 15
+    },
+    "quiet_paths": {
+      "different": {
+        "author-comment > body": 2,
+        "back > body": 1,
+        "body > author-comment": 1,
+        "body > back": 2,
+        "editor-report > author-comment": 4,
+        "referee-report > author-comment": 71
+      },
+      "resolved": 201,
+      "reviewer_quote": 71,
+      "total": 235
+    },
+    "reference_disagrees": 0,
+    "references": {
+      "E": 281,
+      "J": 10,
+      "P": 1606,
+      "U": 1921
+    },
+    "same": 41,
+    "size": 3818,
+    "smallest": 0,
+    "spacing": {
+      "E": 0,
+      "U": 321,
+      "exact": 1373,
+      "joined": 1,
+      "just_dash": 0,
+      "n": 1694,
+      "near": 0,
+      "printed": 1372,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "spacing_lost": {
+      "E": 0,
+      "U": 0,
+      "exact": 0,
+      "joined": 0,
+      "just_dash": 0,
+      "n": 0,
+      "near": 0,
+      "printed": 0,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "spacing_new": {
+      "E": 0,
+      "U": 0,
+      "exact": 2,
+      "joined": 0,
+      "just_dash": 0,
+      "n": 2,
+      "near": 0,
+      "printed": 2,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "trial": {
+      "E": 0,
+      "U": 321,
+      "exact": 1373,
+      "joined": 1,
+      "just_dash": 0,
+      "mean_paper_pct": 82.3266,
+      "n": 1694,
+      "near": 0,
+      "printed": 1372,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "unchanged_from_parent": 3816,
+    "withdrawn": {
+      "E": 0,
+      "U": 0,
+      "exact": 0,
+      "joined": 0,
+      "just_dash": 0,
+      "n": 0,
+      "near": 0,
+      "printed": 0,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "worse": 0
+  },
+  "B_lines": {
+    "added_paths": {
+      "different": {},
+      "resolved": 36,
+      "reviewer_quote": 0,
+      "total": 36
+    },
+    "added_vs_parent": {
+      "E": 0,
+      "U": 0,
+      "exact": 0,
+      "joined": 0,
+      "just_dash": 0,
+      "n": 0,
+      "near": 0,
+      "printed": 0,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "additional": {
+      "E": 0,
+      "U": 0,
+      "exact": 36,
+      "joined": 0,
+      "just_dash": 0,
+      "n": 36,
+      "near": 0,
+      "printed": 36,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "altered": 0,
+    "base": {
+      "E": 0,
+      "U": 31,
+      "exact": 169,
+      "joined": 8,
+      "just_dash": 0,
+      "mean_paper_pct": 64.4989,
+      "n": 200,
+      "near": 0,
+      "printed": 161,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "better": 23,
+    "by_kind": {
+      "J": {
+        "base": 8,
+        "gamma": 38,
+        "n": 38,
+        "quiet": 31,
+        "trial": 8
+      },
+      "P": {
+        "base": 161,
+        "gamma": 225,
+        "n": 232,
+        "quiet": 160,
+        "trial": 197
+      }
+    },
+    "ci95_pp": [
+      8.392,
+      18.978
+    ],
+    "delta": 36,
+    "delta_pp": 13.3333,
+    "gamma": {
+      "E": 0,
+      "U": 313,
+      "base_only": 2,
+      "exact": 263,
+      "gap": 96,
+      "gap_new_wrong": 0,
+      "gap_recovered": 35,
+      "joined": 38,
+      "just_dash": 2,
+      "mean_paper_pct": 97.4627,
+      "n": 583,
+      "near": 5,
+      "printed": 225,
+      "read_disagreement": 0,
+      "still_held": 61,
+      "trial_only": 3,
+      "wrong": 7
+    },
+    "gamma_flags": {
+      "c": 2,
+      "l": 54,
+      "p": 268,
+      "r": 261
+    },
+    "gamma_k": 270,
+    "gamma_n": 585,
+    "gamma_papers": 72,
+    "gamma_paths": {
+      "different": {
+        "editor-report > author-comment": 1,
+        "referee-report > author-comment": 11
+      },
+      "resolved": 86,
+      "reviewer_quote": 11,
+      "total": 96
+    },
+    "gamma_uncaught_paths": {
+      "different": {
+        "editor-report > author-comment": 1,
+        "referee-report > author-comment": 11
+      },
+      "resolved": 51,
+      "reviewer_quote": 11,
+      "total": 61
+    },
+    "known": 270,
+    "largest": 4,
+    "lost_vs_parent": {
+      "E": 0,
+      "U": 0,
+      "exact": 0,
+      "joined": 0,
+      "just_dash": 0,
+      "n": 0,
+      "near": 0,
+      "printed": 0,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "papers": 72,
+    "parent": {
+      "E": 0,
+      "U": 31,
+      "exact": 205,
+      "joined": 8,
+      "just_dash": 0,
+      "n": 236,
+      "near": 0,
+      "printed": 197,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "parent_ci": {
+      "better": 23,
+      "ci95_pp": [],
+      "delta": 36,
+      "delta_pp": 13.3333,
+      "largest": 4,
+      "papers": 72,
+      "same": 49,
+      "smallest": 0,
+      "worse": 0
+    },
+    "parent_delta": 36,
+    "quiet": {
+      "E": 0,
+      "U": 75,
+      "base_only": 7,
+      "exact": 191,
+      "gap": 29,
+      "gap_new_wrong": 0,
+      "gap_recovered": 3,
+      "joined": 31,
+      "just_dash": 2,
+      "mean_paper_pct": 69.037,
+      "n": 268,
+      "near": 0,
+      "printed": 160,
+      "read_disagreement": 0,
+      "still_held": 26,
+      "trial_only": 40,
+      "wrong": 2
+    },
+    "quiet_paths": {
+      "different": {},
+      "resolved": 21,
+      "reviewer_quote": 0,
+      "total": 29
+    },
+    "reference_disagrees": 0,
+    "references": {
+      "J": 38,
+      "P": 232,
+      "U": 315
+    },
+    "same": 49,
+    "size": 585,
+    "smallest": 0,
+    "spacing": {
+      "E": 0,
+      "U": 31,
+      "exact": 205,
+      "joined": 8,
+      "just_dash": 0,
+      "n": 236,
+      "near": 0,
+      "printed": 197,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "spacing_lost": {
+      "E": 0,
+      "U": 0,
+      "exact": 0,
+      "joined": 0,
+      "just_dash": 0,
+      "n": 0,
+      "near": 0,
+      "printed": 0,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "spacing_new": {
+      "E": 0,
+      "U": 0,
+      "exact": 0,
+      "joined": 0,
+      "just_dash": 0,
+      "n": 0,
+      "near": 0,
+      "printed": 0,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "trial": {
+      "E": 0,
+      "U": 31,
+      "exact": 205,
+      "joined": 8,
+      "just_dash": 0,
+      "mean_paper_pct": 77.9211,
+      "n": 236,
+      "near": 0,
+      "printed": 197,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "unchanged_from_parent": 585,
+    "withdrawn": {
+      "E": 0,
+      "U": 0,
+      "exact": 0,
+      "joined": 0,
+      "just_dash": 0,
+      "n": 0,
+      "near": 0,
+      "printed": 0,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "worse": 0
+  },
+  "G": {
+    "added_paths": {
+      "different": {
+        "body > back": 2
+      },
+      "resolved": 46,
+      "reviewer_quote": 0,
+      "total": 49
+    },
+    "added_vs_parent": {
+      "E": 0,
+      "U": 0,
+      "exact": 0,
+      "joined": 0,
+      "just_dash": 0,
+      "n": 0,
+      "near": 0,
+      "printed": 0,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "additional": {
+      "E": 0,
+      "U": 0,
+      "exact": 49,
+      "joined": 0,
+      "just_dash": 0,
+      "n": 49,
+      "near": 0,
+      "printed": 49,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "altered": 0,
+    "base": {
+      "E": 0,
+      "U": 314,
+      "exact": 1396,
+      "joined": 4,
+      "just_dash": 0,
+      "mean_paper_pct": 79.9127,
+      "n": 1711,
+      "near": 0,
+      "printed": 1392,
+      "read_disagreement": 0,
+      "wrong": 1
+    },
+    "better": 29,
+    "by_kind": {
+      "J": {
+        "base": 4,
+        "gamma": 31,
+        "n": 31,
+        "quiet": 29,
+        "trial": 4
+      },
+      "P": {
+        "base": 1392,
+        "gamma": 1642,
+        "n": 1671,
+        "quiet": 1612,
+        "trial": 1441
+      }
+    },
+    "ci95_pp": [
+      1.79,
+      4.203
+    ],
+    "delta": 49,
+    "delta_pp": 2.879,
+    "gamma": {
+      "E": 277,
+      "U": 1809,
+      "base_only": 15,
+      "exact": 1673,
+      "gap": 291,
+      "gap_new_wrong": 0,
+      "gap_recovered": 48,
+      "joined": 31,
+      "just_dash": 12,
+      "mean_paper_pct": 98.3811,
+      "n": 3788,
+      "near": 8,
+      "printed": 1642,
+      "read_disagreement": 0,
+      "still_held": 243,
+      "trial_only": 16,
+      "wrong": 29
+    },
+    "gamma_flags": {
+      "c": 63,
+      "l": 434,
+      "p": 2683,
+      "r": 651
+    },
+    "gamma_k": 1702,
+    "gamma_n": 3831,
+    "gamma_papers": 72,
+    "gamma_paths": {
+      "different": {
+        "body > back": 4,
+        "front > author-comment": 1,
+        "referee-report > author-comment": 60
+      },
+      "resolved": 251,
+      "reviewer_quote": 60,
+      "total": 291
+    },
+    "gamma_uncaught_paths": {
+      "different": {
+        "body > back": 2,
+        "front > author-comment": 1,
+        "referee-report > author-comment": 60
+      },
+      "resolved": 206,
+      "reviewer_quote": 60,
+      "total": 243
+    },
+    "known": 1702,
+    "largest": 8,
+    "lost_vs_parent": {
+      "E": 0,
+      "U": 0,
+      "exact": 0,
+      "joined": 0,
+      "just_dash": 0,
+      "n": 0,
+      "near": 0,
+      "printed": 0,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "papers": 72,
+    "parent": {
+      "E": 0,
+      "U": 314,
+      "exact": 1445,
+      "joined": 4,
+      "just_dash": 0,
+      "n": 1759,
+      "near": 0,
+      "printed": 1441,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "parent_ci": {
+      "better": 29,
+      "ci95_pp": [],
+      "delta": 49,
+      "delta_pp": 2.879,
+      "largest": 8,
+      "papers": 72,
+      "same": 43,
+      "smallest": 0,
+      "worse": 0
+    },
+    "parent_delta": 49,
+    "quiet": {
+      "E": 10,
+      "U": 1014,
+      "base_only": 17,
+      "exact": 1641,
+      "gap": 261,
+      "gap_new_wrong": 0,
+      "gap_recovered": 38,
+      "joined": 29,
+      "just_dash": 12,
+      "mean_paper_pct": 96.3649,
+      "n": 2683,
+      "near": 3,
+      "printed": 1612,
+      "read_disagreement": 0,
+      "still_held": 223,
+      "trial_only": 28,
+      "wrong": 18
+    },
+    "quiet_paths": {
+      "different": {
+        "body > back": 2,
+        "front > author-comment": 1,
+        "referee-report > author-comment": 58
+      },
+      "resolved": 222,
+      "reviewer_quote": 58,
+      "total": 261
+    },
+    "reference_disagrees": 1,
+    "references": {
+      "E": 278,
+      "J": 31,
+      "P": 1671,
+      "U": 1851
+    },
+    "same": 43,
+    "size": 3831,
+    "smallest": 0,
+    "spacing": {
+      "E": 0,
+      "U": 314,
+      "exact": 1446,
+      "joined": 4,
+      "just_dash": 0,
+      "n": 1760,
+      "near": 0,
+      "printed": 1442,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "spacing_lost": {
+      "E": 0,
+      "U": 0,
+      "exact": 0,
+      "joined": 0,
+      "just_dash": 0,
+      "n": 0,
+      "near": 0,
+      "printed": 0,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "spacing_new": {
+      "E": 0,
+      "U": 0,
+      "exact": 1,
+      "joined": 0,
+      "just_dash": 0,
+      "n": 1,
+      "near": 0,
+      "printed": 1,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "trial": {
+      "E": 0,
+      "U": 314,
+      "exact": 1445,
+      "joined": 4,
+      "just_dash": 0,
+      "mean_paper_pct": 82.8004,
+      "n": 1759,
+      "near": 0,
+      "printed": 1441,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "unchanged_from_parent": 3831,
+    "withdrawn": {
+      "E": 0,
+      "U": 0,
+      "exact": 0,
+      "joined": 0,
+      "just_dash": 0,
+      "n": 1,
+      "near": 0,
+      "printed": 0,
+      "read_disagreement": 0,
+      "wrong": 1
+    },
+    "worse": 0
+  },
+  "G_lines": {
+    "added_paths": {
+      "different": {
+        "body > back": 1
+      },
+      "resolved": 27,
+      "reviewer_quote": 0,
+      "total": 27
+    },
+    "added_vs_parent": {
+      "E": 0,
+      "U": 0,
+      "exact": 0,
+      "joined": 0,
+      "just_dash": 0,
+      "n": 0,
+      "near": 0,
+      "printed": 0,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "additional": {
+      "E": 0,
+      "U": 0,
+      "exact": 27,
+      "joined": 0,
+      "just_dash": 0,
+      "n": 27,
+      "near": 0,
+      "printed": 27,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "altered": 0,
+    "base": {
+      "E": 0,
+      "U": 32,
+      "exact": 171,
+      "joined": 5,
+      "just_dash": 0,
+      "mean_paper_pct": 64.0366,
+      "n": 203,
+      "near": 0,
+      "printed": 166,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "better": 19,
+    "by_kind": {
+      "J": {
+        "base": 5,
+        "gamma": 57,
+        "n": 57,
+        "quiet": 56,
+        "trial": 5
+      },
+      "P": {
+        "base": 166,
+        "gamma": 217,
+        "n": 224,
+        "quiet": 171,
+        "trial": 193
+      }
+    },
+    "ci95_pp": [
+      5.725,
+      13.919
+    ],
+    "delta": 27,
+    "delta_pp": 9.6085,
+    "gamma": {
+      "E": 0,
+      "U": 322,
+      "base_only": 3,
+      "exact": 274,
+      "gap": 106,
+      "gap_new_wrong": 0,
+      "gap_recovered": 26,
+      "joined": 57,
+      "just_dash": 3,
+      "mean_paper_pct": 97.144,
+      "n": 603,
+      "near": 3,
+      "printed": 217,
+      "read_disagreement": 0,
+      "still_held": 80,
+      "trial_only": 4,
+      "wrong": 7
+    },
+    "gamma_flags": {
+      "c": 11,
+      "l": 46,
+      "p": 316,
+      "r": 237
+    },
+    "gamma_k": 281,
+    "gamma_n": 610,
+    "gamma_papers": 72,
+    "gamma_paths": {
+      "different": {
+        "body > back": 1,
+        "referee-report > author-comment": 3
+      },
+      "resolved": 92,
+      "reviewer_quote": 3,
+      "total": 106
+    },
+    "gamma_uncaught_paths": {
+      "different": {
+        "referee-report > author-comment": 3
+      },
+      "resolved": 66,
+      "reviewer_quote": 3,
+      "total": 80
+    },
+    "known": 281,
+    "largest": 3,
+    "lost_vs_parent": {
+      "E": 0,
+      "U": 0,
+      "exact": 0,
+      "joined": 0,
+      "just_dash": 0,
+      "n": 0,
+      "near": 0,
+      "printed": 0,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "papers": 72,
+    "parent": {
+      "E": 0,
+      "U": 32,
+      "exact": 198,
+      "joined": 5,
+      "just_dash": 0,
+      "n": 230,
+      "near": 0,
+      "printed": 193,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "parent_ci": {
+      "better": 19,
+      "ci95_pp": [],
+      "delta": 27,
+      "delta_pp": 9.6085,
+      "largest": 3,
+      "papers": 72,
+      "same": 53,
+      "smallest": 0,
+      "worse": 0
+    },
+    "parent_delta": 27,
+    "quiet": {
+      "E": 0,
+      "U": 85,
+      "base_only": 9,
+      "exact": 227,
+      "gap": 65,
+      "gap_new_wrong": 0,
+      "gap_recovered": 3,
+      "joined": 56,
+      "just_dash": 3,
+      "mean_paper_pct": 75.9698,
+      "n": 316,
+      "near": 0,
+      "printed": 171,
+      "read_disagreement": 0,
+      "still_held": 62,
+      "trial_only": 33,
+      "wrong": 4
+    },
+    "quiet_paths": {
+      "different": {
+        "referee-report > author-comment": 1
+      },
+      "resolved": 53,
+      "reviewer_quote": 1,
+      "total": 65
+    },
+    "reference_disagrees": 0,
+    "references": {
+      "J": 57,
+      "P": 224,
+      "U": 329
+    },
+    "same": 53,
+    "size": 610,
+    "smallest": 0,
+    "spacing": {
+      "E": 0,
+      "U": 32,
+      "exact": 199,
+      "joined": 5,
+      "just_dash": 0,
+      "n": 231,
+      "near": 0,
+      "printed": 194,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "spacing_lost": {
+      "E": 0,
+      "U": 0,
+      "exact": 0,
+      "joined": 0,
+      "just_dash": 0,
+      "n": 0,
+      "near": 0,
+      "printed": 0,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "spacing_new": {
+      "E": 0,
+      "U": 0,
+      "exact": 1,
+      "joined": 0,
+      "just_dash": 0,
+      "n": 1,
+      "near": 0,
+      "printed": 1,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "trial": {
+      "E": 0,
+      "U": 32,
+      "exact": 198,
+      "joined": 5,
+      "just_dash": 0,
+      "mean_paper_pct": 76.2046,
+      "n": 230,
+      "near": 0,
+      "printed": 193,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "unchanged_from_parent": 610,
+    "withdrawn": {
+      "E": 0,
+      "U": 0,
+      "exact": 0,
+      "joined": 0,
+      "just_dash": 0,
+      "n": 0,
+      "near": 0,
+      "printed": 0,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "worse": 0
+  },
+  "S": {
+    "added_paths": {
+      "different": {
+        "back > body": 1
+      },
+      "resolved": 52,
+      "reviewer_quote": 0,
+      "total": 56
+    },
+    "added_vs_parent": {
+      "E": 0,
+      "U": 0,
+      "exact": 0,
+      "joined": 0,
+      "just_dash": 0,
+      "n": 0,
+      "near": 0,
+      "printed": 0,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "additional": {
+      "E": 0,
+      "U": 0,
+      "exact": 56,
+      "joined": 0,
+      "just_dash": 0,
+      "n": 56,
+      "near": 0,
+      "printed": 56,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "altered": 0,
+    "base": {
+      "E": 0,
+      "U": 373,
+      "exact": 1357,
+      "joined": 1,
+      "just_dash": 0,
+      "mean_paper_pct": 78.926,
+      "n": 1731,
+      "near": 0,
+      "printed": 1356,
+      "read_disagreement": 0,
+      "wrong": 1
+    },
+    "better": 35,
+    "by_kind": {
+      "J": {
+        "base": 1,
+        "gamma": 15,
+        "n": 15,
+        "quiet": 15,
+        "trial": 1
+      },
+      "P": {
+        "base": 1356,
+        "gamma": 1647,
+        "n": 1673,
+        "quiet": 1600,
+        "trial": 1412
+      }
+    },
+    "ci95_pp": [
+      2.35,
+      4.389
+    ],
+    "delta": 56,
+    "delta_pp": 3.3175,
+    "gamma": {
+      "E": 281,
+      "U": 1794,
+      "base_only": 13,
+      "exact": 1662,
+      "gap": 318,
+      "gap_new_wrong": 0,
+      "gap_recovered": 54,
+      "joined": 15,
+      "just_dash": 11,
+      "mean_paper_pct": 98.5688,
+      "n": 3763,
+      "near": 8,
+      "printed": 1647,
+      "read_disagreement": 0,
+      "still_held": 264,
+      "trial_only": 15,
+      "wrong": 26
+    },
+    "gamma_flags": {
+      "c": 51,
+      "l": 402,
+      "p": 2719,
+      "r": 653
+    },
+    "gamma_k": 1688,
+    "gamma_n": 3825,
+    "gamma_papers": 72,
+    "gamma_paths": {
+      "different": {
+        "back > body": 1,
+        "referee-report > author-comment": 95
+      },
+      "resolved": 280,
+      "reviewer_quote": 95,
+      "total": 318
+    },
+    "gamma_uncaught_paths": {
+      "different": {
+        "referee-report > author-comment": 95
+      },
+      "resolved": 230,
+      "reviewer_quote": 95,
+      "total": 264
+    },
+    "known": 1688,
+    "largest": 6,
+    "lost_vs_parent": {
+      "E": 0,
+      "U": 0,
+      "exact": 0,
+      "joined": 0,
+      "just_dash": 0,
+      "n": 0,
+      "near": 0,
+      "printed": 0,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "papers": 72,
+    "parent": {
+      "E": 0,
+      "U": 373,
+      "exact": 1413,
+      "joined": 1,
+      "just_dash": 0,
+      "n": 1786,
+      "near": 0,
+      "printed": 1412,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "parent_ci": {
+      "better": 35,
+      "ci95_pp": [],
+      "delta": 56,
+      "delta_pp": 3.3175,
+      "largest": 6,
+      "papers": 72,
+      "same": 37,
+      "smallest": 0,
+      "worse": 0
+    },
+    "parent_delta": 56,
+    "quiet": {
+      "E": 10,
+      "U": 1079,
+      "base_only": 14,
+      "exact": 1615,
+      "gap": 272,
+      "gap_new_wrong": 0,
+      "gap_recovered": 40,
+      "joined": 15,
+      "just_dash": 11,
+      "mean_paper_pct": 95.6564,
+      "n": 2719,
+      "near": 2,
+      "printed": 1600,
+      "read_disagreement": 0,
+      "still_held": 232,
+      "trial_only": 30,
+      "wrong": 15
+    },
+    "quiet_paths": {
+      "different": {
+        "back > body": 1,
+        "referee-report > author-comment": 94
+      },
+      "resolved": 240,
+      "reviewer_quote": 94,
+      "total": 272
+    },
+    "reference_disagrees": 0,
+    "references": {
+      "E": 281,
+      "J": 15,
+      "P": 1673,
+      "U": 1856
+    },
+    "same": 37,
+    "size": 3825,
+    "smallest": 0,
+    "spacing": {
+      "E": 0,
+      "U": 373,
+      "exact": 1414,
+      "joined": 1,
+      "just_dash": 0,
+      "n": 1787,
+      "near": 0,
+      "printed": 1413,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "spacing_lost": {
+      "E": 0,
+      "U": 0,
+      "exact": 0,
+      "joined": 0,
+      "just_dash": 0,
+      "n": 0,
+      "near": 0,
+      "printed": 0,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "spacing_new": {
+      "E": 0,
+      "U": 0,
+      "exact": 1,
+      "joined": 0,
+      "just_dash": 0,
+      "n": 1,
+      "near": 0,
+      "printed": 1,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "trial": {
+      "E": 0,
+      "U": 373,
+      "exact": 1413,
+      "joined": 1,
+      "just_dash": 0,
+      "mean_paper_pct": 82.3849,
+      "n": 1786,
+      "near": 0,
+      "printed": 1412,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "unchanged_from_parent": 3825,
+    "withdrawn": {
+      "E": 0,
+      "U": 0,
+      "exact": 0,
+      "joined": 0,
+      "just_dash": 0,
+      "n": 1,
+      "near": 0,
+      "printed": 0,
+      "read_disagreement": 0,
+      "wrong": 1
+    },
+    "worse": 0
+  },
+  "S_lines": {
+    "added_paths": {
+      "different": {},
+      "resolved": 31,
+      "reviewer_quote": 0,
+      "total": 32
+    },
+    "added_vs_parent": {
+      "E": 0,
+      "U": 0,
+      "exact": 0,
+      "joined": 0,
+      "just_dash": 0,
+      "n": 0,
+      "near": 0,
+      "printed": 0,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "additional": {
+      "E": 0,
+      "U": 0,
+      "exact": 32,
+      "joined": 0,
+      "just_dash": 0,
+      "n": 32,
+      "near": 0,
+      "printed": 32,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "altered": 0,
+    "base": {
+      "E": 0,
+      "U": 34,
+      "exact": 157,
+      "joined": 3,
+      "just_dash": 0,
+      "mean_paper_pct": 64.4721,
+      "n": 191,
+      "near": 0,
+      "printed": 154,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "better": 28,
+    "by_kind": {
+      "J": {
+        "base": 3,
+        "gamma": 17,
+        "n": 17,
+        "quiet": 17,
+        "trial": 3
+      },
+      "P": {
+        "base": 154,
+        "gamma": 220,
+        "n": 227,
+        "quiet": 161,
+        "trial": 186
+      }
+    },
+    "ci95_pp": [
+      9.607,
+      16.602
+    ],
+    "delta": 32,
+    "delta_pp": 13.1148,
+    "gamma": {
+      "E": 0,
+      "U": 265,
+      "base_only": 3,
+      "exact": 237,
+      "gap": 83,
+      "gap_new_wrong": 0,
+      "gap_recovered": 32,
+      "joined": 17,
+      "just_dash": 2,
+      "mean_paper_pct": 97.675,
+      "n": 509,
+      "near": 5,
+      "printed": 220,
+      "read_disagreement": 0,
+      "still_held": 51,
+      "trial_only": 3,
+      "wrong": 7
+    },
+    "gamma_flags": {
+      "c": 11,
+      "l": 56,
+      "p": 249,
+      "r": 207
+    },
+    "gamma_k": 244,
+    "gamma_n": 523,
+    "gamma_papers": 72,
+    "gamma_paths": {
+      "different": {
+        "referee-report > author-comment": 5
+      },
+      "resolved": 71,
+      "reviewer_quote": 5,
+      "total": 83
+    },
+    "gamma_uncaught_paths": {
+      "different": {
+        "referee-report > author-comment": 5
+      },
+      "resolved": 40,
+      "reviewer_quote": 5,
+      "total": 51
+    },
+    "known": 244,
+    "largest": 3,
+    "lost_vs_parent": {
+      "E": 0,
+      "U": 0,
+      "exact": 0,
+      "joined": 0,
+      "just_dash": 0,
+      "n": 0,
+      "near": 0,
+      "printed": 0,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "papers": 72,
+    "parent": {
+      "E": 0,
+      "U": 34,
+      "exact": 189,
+      "joined": 3,
+      "just_dash": 0,
+      "n": 223,
+      "near": 0,
+      "printed": 186,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "parent_ci": {
+      "better": 28,
+      "ci95_pp": [],
+      "delta": 32,
+      "delta_pp": 13.1148,
+      "largest": 3,
+      "papers": 72,
+      "same": 44,
+      "smallest": 0,
+      "worse": 0
+    },
+    "parent_delta": 32,
+    "quiet": {
+      "E": 0,
+      "U": 68,
+      "base_only": 5,
+      "exact": 178,
+      "gap": 26,
+      "gap_new_wrong": 0,
+      "gap_recovered": 2,
+      "joined": 17,
+      "just_dash": 2,
+      "mean_paper_pct": 74.0302,
+      "n": 249,
+      "near": 1,
+      "printed": 161,
+      "read_disagreement": 0,
+      "still_held": 24,
+      "trial_only": 35,
+      "wrong": 3
+    },
+    "quiet_paths": {
+      "different": {
+        "referee-report > author-comment": 2
+      },
+      "resolved": 17,
+      "reviewer_quote": 2,
+      "total": 26
+    },
+    "reference_disagrees": 0,
+    "references": {
+      "J": 17,
+      "P": 227,
+      "U": 279
+    },
+    "same": 44,
+    "size": 523,
+    "smallest": 0,
+    "spacing": {
+      "E": 0,
+      "U": 34,
+      "exact": 190,
+      "joined": 3,
+      "just_dash": 0,
+      "n": 224,
+      "near": 0,
+      "printed": 187,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "spacing_lost": {
+      "E": 0,
+      "U": 0,
+      "exact": 0,
+      "joined": 0,
+      "just_dash": 0,
+      "n": 0,
+      "near": 0,
+      "printed": 0,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "spacing_new": {
+      "E": 0,
+      "U": 0,
+      "exact": 1,
+      "joined": 0,
+      "just_dash": 0,
+      "n": 1,
+      "near": 0,
+      "printed": 1,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "trial": {
+      "E": 0,
+      "U": 34,
+      "exact": 189,
+      "joined": 3,
+      "just_dash": 0,
+      "mean_paper_pct": 76.5987,
+      "n": 223,
+      "near": 0,
+      "printed": 186,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "unchanged_from_parent": 523,
+    "withdrawn": {
+      "E": 0,
+      "U": 0,
+      "exact": 0,
+      "joined": 0,
+      "just_dash": 0,
+      "n": 0,
+      "near": 0,
+      "printed": 0,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "worse": 0
+  },
+  "conference": {
+    "added_paths": {
+      "different": {},
+      "resolved": 0,
+      "reviewer_quote": 0,
+      "total": 0
+    },
+    "added_vs_parent": {
+      "E": 0,
+      "U": 0,
+      "exact": 0,
+      "joined": 0,
+      "just_dash": 0,
+      "n": 0,
+      "near": 0,
+      "printed": 0,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "additional": {
+      "E": 0,
+      "U": 0,
+      "exact": 0,
+      "joined": 0,
+      "just_dash": 0,
+      "n": 0,
+      "near": 0,
+      "printed": 0,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "altered": 0,
+    "base": {
+      "E": 0,
+      "U": 341,
+      "exact": 4015,
+      "joined": 7,
+      "just_dash": 0,
+      "mean_paper_pct": 96.4068,
+      "n": 4356,
+      "near": 0,
+      "printed": 4008,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "better": 0,
+    "by_kind": {
+      "J": {
+        "base": 7,
+        "gamma": 41,
+        "n": 41,
+        "quiet": 41,
+        "trial": 7
+      },
+      "P": {
+        "base": 4008,
+        "gamma": 3795,
+        "n": 4100,
+        "quiet": 3791,
+        "trial": 4008
+      }
+    },
+    "ci95_pp": [
+      0.0,
+      0.0
+    ],
+    "delta": 0,
+    "delta_pp": 0.0,
+    "gamma": {
+      "E": 127,
+      "U": 572,
+      "base_only": 295,
+      "exact": 3836,
+      "gap": 116,
+      "gap_new_wrong": 0,
+      "gap_recovered": 0,
+      "joined": 41,
+      "just_dash": 299,
+      "mean_paper_pct": 92.6377,
+      "n": 4840,
+      "near": 3,
+      "printed": 3795,
+      "read_disagreement": 1,
+      "still_held": 116,
+      "trial_only": 295,
+      "wrong": 305
+    },
+    "gamma_flags": {
+      "c": 13,
+      "l": 89,
+      "p": 4595,
+      "r": 149
+    },
+    "gamma_k": 4141,
+    "gamma_n": 4846,
+    "gamma_papers": 83,
+    "gamma_paths": {
+      "different": {},
+      "resolved": 0,
+      "reviewer_quote": 0,
+      "total": 116
+    },
+    "gamma_uncaught_paths": {
+      "different": {},
+      "resolved": 0,
+      "reviewer_quote": 0,
+      "total": 116
+    },
+    "known": 4141,
+    "largest": 0,
+    "lost_vs_parent": {
+      "E": 0,
+      "U": 0,
+      "exact": 0,
+      "joined": 0,
+      "just_dash": 0,
+      "n": 0,
+      "near": 0,
+      "printed": 0,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "papers": 83,
+    "parent": {
+      "E": 0,
+      "U": 341,
+      "exact": 4015,
+      "joined": 7,
+      "just_dash": 0,
+      "n": 4356,
+      "near": 0,
+      "printed": 4008,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "parent_ci": {
+      "better": 0,
+      "ci95_pp": [],
+      "delta": 0,
+      "delta_pp": 0.0,
+      "largest": 0,
+      "papers": 83,
+      "same": 83,
+      "smallest": 0,
+      "worse": 0
+    },
+    "parent_delta": 0,
+    "quiet": {
+      "E": 3,
+      "U": 457,
+      "base_only": 299,
+      "exact": 3832,
+      "gap": 116,
+      "gap_new_wrong": 0,
+      "gap_recovered": 0,
+      "joined": 41,
+      "just_dash": 299,
+      "mean_paper_pct": 92.5328,
+      "n": 4595,
+      "near": 3,
+      "printed": 3791,
+      "read_disagreement": 1,
+      "still_held": 116,
+      "trial_only": 299,
+      "wrong": 303
+    },
+    "quiet_paths": {
+      "different": {},
+      "resolved": 0,
+      "reviewer_quote": 0,
+      "total": 116
+    },
+    "reference_disagrees": 23,
+    "references": {
+      "E": 127,
+      "J": 41,
+      "P": 4100,
+      "U": 578
+    },
+    "same": 83,
+    "size": 4846,
+    "smallest": 0,
+    "spacing": {
+      "E": 0,
+      "U": 341,
+      "exact": 4015,
+      "joined": 7,
+      "just_dash": 0,
+      "n": 4356,
+      "near": 0,
+      "printed": 4008,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "spacing_lost": {
+      "E": 0,
+      "U": 0,
+      "exact": 0,
+      "joined": 0,
+      "just_dash": 0,
+      "n": 0,
+      "near": 0,
+      "printed": 0,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "spacing_new": {
+      "E": 0,
+      "U": 0,
+      "exact": 0,
+      "joined": 0,
+      "just_dash": 0,
+      "n": 0,
+      "near": 0,
+      "printed": 0,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "trial": {
+      "E": 0,
+      "U": 341,
+      "exact": 4015,
+      "joined": 7,
+      "just_dash": 0,
+      "mean_paper_pct": 96.4068,
+      "n": 4356,
+      "near": 0,
+      "printed": 4008,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "unchanged_from_parent": 4846,
+    "withdrawn": {
+      "E": 0,
+      "U": 0,
+      "exact": 0,
+      "joined": 0,
+      "just_dash": 0,
+      "n": 0,
+      "near": 0,
+      "printed": 0,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "worse": 0
+  },
+  "confirm": {
+    "added_paths": {
+      "different": {
+        "body > back": 1
+      },
+      "resolved": 57,
+      "reviewer_quote": 0,
+      "total": 61
+    },
+    "added_vs_parent": {
+      "E": 0,
+      "U": 0,
+      "exact": 0,
+      "joined": 0,
+      "just_dash": 0,
+      "n": 0,
+      "near": 0,
+      "printed": 0,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "additional": {
+      "E": 0,
+      "U": 0,
+      "exact": 61,
+      "joined": 0,
+      "just_dash": 0,
+      "n": 61,
+      "near": 0,
+      "printed": 61,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "altered": 0,
+    "base": {
+      "E": 0,
+      "U": 359,
+      "exact": 1398,
+      "joined": 3,
+      "just_dash": 0,
+      "mean_paper_pct": 78.428,
+      "n": 1757,
+      "near": 0,
+      "printed": 1395,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "better": 33,
+    "by_kind": {
+      "J": {
+        "base": 3,
+        "gamma": 0,
+        "n": 14,
+        "quiet": 0,
+        "trial": 3
+      },
+      "P": {
+        "base": 1395,
+        "gamma": 0,
+        "n": 1735,
+        "quiet": 0,
+        "trial": 1456
+      }
+    },
+    "ci95_pp": [
+      2.395,
+      4.721
+    ],
+    "delta": 61,
+    "delta_pp": 3.4877,
+    "gamma": {
+      "E": 0,
+      "U": 0,
+      "base_only": 0,
+      "exact": 0,
+      "gap": 0,
+      "gap_new_wrong": 0,
+      "gap_recovered": 0,
+      "joined": 0,
+      "just_dash": 0,
+      "mean_paper_pct": null,
+      "n": 0,
+      "near": 0,
+      "printed": 0,
+      "read_disagreement": 0,
+      "still_held": 0,
+      "trial_only": 0,
+      "wrong": 0
+    },
+    "gamma_flags": {},
+    "gamma_k": 0,
+    "gamma_n": 0,
+    "gamma_papers": 0,
+    "gamma_paths": {
+      "different": {},
+      "resolved": 0,
+      "reviewer_quote": 0,
+      "total": 0
+    },
+    "gamma_uncaught_paths": {
+      "different": {},
+      "resolved": 0,
+      "reviewer_quote": 0,
+      "total": 0
+    },
+    "known": 1749,
+    "largest": 7,
+    "lost_vs_parent": {
+      "E": 0,
+      "U": 0,
+      "exact": 0,
+      "joined": 0,
+      "just_dash": 0,
+      "n": 0,
+      "near": 0,
+      "printed": 0,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "papers": 72,
+    "parent": {
+      "E": 0,
+      "U": 359,
+      "exact": 1459,
+      "joined": 3,
+      "just_dash": 0,
+      "n": 1818,
+      "near": 0,
+      "printed": 1456,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "parent_ci": {
+      "better": 33,
+      "ci95_pp": [
+        2.395,
+        4.721
+      ],
+      "delta": 61,
+      "delta_pp": 3.4877,
+      "largest": 7,
+      "papers": 72,
+      "same": 39,
+      "smallest": 0,
+      "worse": 0
+    },
+    "parent_delta": 61,
+    "quiet": {
+      "E": 0,
+      "U": 0,
+      "base_only": 0,
+      "exact": 0,
+      "gap": 0,
+      "gap_new_wrong": 0,
+      "gap_recovered": 0,
+      "joined": 0,
+      "just_dash": 0,
+      "mean_paper_pct": null,
+      "n": 0,
+      "near": 0,
+      "printed": 0,
+      "read_disagreement": 0,
+      "still_held": 0,
+      "trial_only": 0,
+      "wrong": 0
+    },
+    "quiet_paths": {
+      "different": {},
+      "resolved": 0,
+      "reviewer_quote": 0,
+      "total": 0
+    },
+    "reference_disagrees": 0,
+    "references": {
+      "E": 272,
+      "J": 14,
+      "P": 1735,
+      "U": 1851
+    },
+    "same": 39,
+    "size": 3872,
+    "smallest": 0,
+    "spacing": {
+      "E": 0,
+      "U": 359,
+      "exact": 1460,
+      "joined": 3,
+      "just_dash": 0,
+      "n": 1819,
+      "near": 0,
+      "printed": 1457,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "spacing_lost": {
+      "E": 0,
+      "U": 0,
+      "exact": 0,
+      "joined": 0,
+      "just_dash": 0,
+      "n": 0,
+      "near": 0,
+      "printed": 0,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "spacing_new": {
+      "E": 0,
+      "U": 0,
+      "exact": 1,
+      "joined": 0,
+      "just_dash": 0,
+      "n": 1,
+      "near": 0,
+      "printed": 1,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "trial": {
+      "E": 0,
+      "U": 359,
+      "exact": 1459,
+      "joined": 3,
+      "just_dash": 0,
+      "mean_paper_pct": 81.8583,
+      "n": 1818,
+      "near": 0,
+      "printed": 1456,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "unchanged_from_parent": 3872,
+    "withdrawn": {
+      "E": 0,
+      "U": 0,
+      "exact": 0,
+      "joined": 0,
+      "just_dash": 0,
+      "n": 0,
+      "near": 0,
+      "printed": 0,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "worse": 0
+  },
+  "confirm_lines": {
+    "added_paths": {
+      "different": {},
+      "resolved": 26,
+      "reviewer_quote": 0,
+      "total": 28
+    },
+    "added_vs_parent": {
+      "E": 0,
+      "U": 0,
+      "exact": 0,
+      "joined": 0,
+      "just_dash": 0,
+      "n": 0,
+      "near": 0,
+      "printed": 0,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "additional": {
+      "E": 0,
+      "U": 0,
+      "exact": 28,
+      "joined": 0,
+      "just_dash": 0,
+      "n": 28,
+      "near": 0,
+      "printed": 28,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "altered": 0,
+    "base": {
+      "E": 0,
+      "U": 34,
+      "exact": 183,
+      "joined": 7,
+      "just_dash": 0,
+      "mean_paper_pct": 67.3521,
+      "n": 217,
+      "near": 0,
+      "printed": 176,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "better": 22,
+    "by_kind": {
+      "J": {
+        "base": 7,
+        "gamma": 0,
+        "n": 31,
+        "quiet": 0,
+        "trial": 7
+      },
+      "P": {
+        "base": 176,
+        "gamma": 0,
+        "n": 236,
+        "quiet": 0,
+        "trial": 204
+      }
+    },
+    "ci95_pp": [
+      6.746,
+      14.658
+    ],
+    "delta": 28,
+    "delta_pp": 10.4869,
+    "gamma": {
+      "E": 0,
+      "U": 0,
+      "base_only": 0,
+      "exact": 0,
+      "gap": 0,
+      "gap_new_wrong": 0,
+      "gap_recovered": 0,
+      "joined": 0,
+      "just_dash": 0,
+      "mean_paper_pct": null,
+      "n": 0,
+      "near": 0,
+      "printed": 0,
+      "read_disagreement": 0,
+      "still_held": 0,
+      "trial_only": 0,
+      "wrong": 0
+    },
+    "gamma_flags": {},
+    "gamma_k": 0,
+    "gamma_n": 0,
+    "gamma_papers": 0,
+    "gamma_paths": {
+      "different": {},
+      "resolved": 0,
+      "reviewer_quote": 0,
+      "total": 0
+    },
+    "gamma_uncaught_paths": {
+      "different": {},
+      "resolved": 0,
+      "reviewer_quote": 0,
+      "total": 0
+    },
+    "known": 267,
+    "largest": 3,
+    "lost_vs_parent": {
+      "E": 0,
+      "U": 0,
+      "exact": 0,
+      "joined": 0,
+      "just_dash": 0,
+      "n": 0,
+      "near": 0,
+      "printed": 0,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "papers": 72,
+    "parent": {
+      "E": 0,
+      "U": 34,
+      "exact": 211,
+      "joined": 7,
+      "just_dash": 0,
+      "n": 245,
+      "near": 0,
+      "printed": 204,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "parent_ci": {
+      "better": 22,
+      "ci95_pp": [],
+      "delta": 28,
+      "delta_pp": 10.4869,
+      "largest": 3,
+      "papers": 72,
+      "same": 50,
+      "smallest": 0,
+      "worse": 0
+    },
+    "parent_delta": 28,
+    "quiet": {
+      "E": 0,
+      "U": 0,
+      "base_only": 0,
+      "exact": 0,
+      "gap": 0,
+      "gap_new_wrong": 0,
+      "gap_recovered": 0,
+      "joined": 0,
+      "just_dash": 0,
+      "mean_paper_pct": null,
+      "n": 0,
+      "near": 0,
+      "printed": 0,
+      "read_disagreement": 0,
+      "still_held": 0,
+      "trial_only": 0,
+      "wrong": 0
+    },
+    "quiet_paths": {
+      "different": {},
+      "resolved": 0,
+      "reviewer_quote": 0,
+      "total": 0
+    },
+    "reference_disagrees": 0,
+    "references": {
+      "J": 31,
+      "P": 236,
+      "U": 300
+    },
+    "same": 50,
+    "size": 567,
+    "smallest": 0,
+    "spacing": {
+      "E": 0,
+      "U": 34,
+      "exact": 211,
+      "joined": 7,
+      "just_dash": 0,
+      "n": 245,
+      "near": 0,
+      "printed": 204,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "spacing_lost": {
+      "E": 0,
+      "U": 0,
+      "exact": 0,
+      "joined": 0,
+      "just_dash": 0,
+      "n": 0,
+      "near": 0,
+      "printed": 0,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "spacing_new": {
+      "E": 0,
+      "U": 0,
+      "exact": 0,
+      "joined": 0,
+      "just_dash": 0,
+      "n": 0,
+      "near": 0,
+      "printed": 0,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "trial": {
+      "E": 0,
+      "U": 34,
+      "exact": 211,
+      "joined": 7,
+      "just_dash": 0,
+      "mean_paper_pct": 78.6472,
+      "n": 245,
+      "near": 0,
+      "printed": 204,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "unchanged_from_parent": 567,
+    "withdrawn": {
+      "E": 0,
+      "U": 0,
+      "exact": 0,
+      "joined": 0,
+      "just_dash": 0,
+      "n": 0,
+      "near": 0,
+      "printed": 0,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "worse": 0
+  },
+  "early": {
+    "added_paths": {
+      "different": {
+        "back > body": 1,
+        "body > back": 2
+      },
+      "resolved": 98,
+      "reviewer_quote": 0,
+      "total": 105
+    },
+    "added_vs_parent": {
+      "E": 0,
+      "U": 0,
+      "exact": 0,
+      "joined": 0,
+      "just_dash": 0,
+      "n": 0,
+      "near": 0,
+      "printed": 0,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "additional": {
+      "E": 0,
+      "U": 0,
+      "exact": 105,
+      "joined": 0,
+      "just_dash": 0,
+      "n": 105,
+      "near": 0,
+      "printed": 105,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "altered": 0,
+    "base": {
+      "E": 0,
+      "U": 687,
+      "exact": 2753,
+      "joined": 5,
+      "just_dash": 0,
+      "mean_paper_pct": 79.4193,
+      "n": 3442,
+      "near": 0,
+      "printed": 2748,
+      "read_disagreement": 0,
+      "wrong": 2
+    },
+    "better": 64,
+    "by_kind": {
+      "J": {
+        "base": 5,
+        "gamma": 46,
+        "n": 46,
+        "quiet": 44,
+        "trial": 5
+      },
+      "P": {
+        "base": 2748,
+        "gamma": 3289,
+        "n": 3344,
+        "quiet": 3212,
+        "trial": 2853
+      }
+    },
+    "ci95_pp": [
+      2.35,
+      3.943
+    ],
+    "delta": 105,
+    "delta_pp": 3.0973,
+    "gamma": {
+      "E": 558,
+      "U": 3603,
+      "base_only": 28,
+      "exact": 3335,
+      "gap": 609,
+      "gap_new_wrong": 0,
+      "gap_recovered": 102,
+      "joined": 46,
+      "just_dash": 23,
+      "mean_paper_pct": 98.475,
+      "n": 7551,
+      "near": 16,
+      "printed": 3289,
+      "read_disagreement": 0,
+      "still_held": 507,
+      "trial_only": 31,
+      "wrong": 55
+    },
+    "gamma_flags": {
+      "c": 114,
+      "l": 836,
+      "p": 5402,
+      "r": 1304
+    },
+    "gamma_k": 3390,
+    "gamma_n": 7656,
+    "gamma_papers": 144,
+    "gamma_paths": {
+      "different": {
+        "back > body": 1,
+        "body > back": 4,
+        "front > author-comment": 1,
+        "referee-report > author-comment": 155
+      },
+      "resolved": 531,
+      "reviewer_quote": 155,
+      "total": 609
+    },
+    "gamma_uncaught_paths": {
+      "different": {
+        "body > back": 2,
+        "front > author-comment": 1,
+        "referee-report > author-comment": 155
+      },
+      "resolved": 436,
+      "reviewer_quote": 155,
+      "total": 507
+    },
+    "known": 3390,
+    "largest": 8,
+    "lost_vs_parent": {
+      "E": 0,
+      "U": 0,
+      "exact": 0,
+      "joined": 0,
+      "just_dash": 0,
+      "n": 0,
+      "near": 0,
+      "printed": 0,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "papers": 144,
+    "parent": {
+      "E": 0,
+      "U": 687,
+      "exact": 2858,
+      "joined": 5,
+      "just_dash": 0,
+      "n": 3545,
+      "near": 0,
+      "printed": 2853,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "parent_ci": {
+      "better": 64,
+      "ci95_pp": [
+        2.35,
+        3.943
+      ],
+      "delta": 105,
+      "delta_pp": 3.0973,
+      "largest": 8,
+      "papers": 144,
+      "same": 80,
+      "smallest": 0,
+      "worse": 0
+    },
+    "parent_delta": 105,
+    "quiet": {
+      "E": 20,
+      "U": 2093,
+      "base_only": 31,
+      "exact": 3256,
+      "gap": 533,
+      "gap_new_wrong": 0,
+      "gap_recovered": 78,
+      "joined": 44,
+      "just_dash": 23,
+      "mean_paper_pct": 96.0107,
+      "n": 5402,
+      "near": 5,
+      "printed": 3212,
+      "read_disagreement": 0,
+      "still_held": 455,
+      "trial_only": 58,
+      "wrong": 33
+    },
+    "quiet_paths": {
+      "different": {
+        "back > body": 1,
+        "body > back": 2,
+        "front > author-comment": 1,
+        "referee-report > author-comment": 152
+      },
+      "resolved": 462,
+      "reviewer_quote": 152,
+      "total": 533
+    },
+    "reference_disagrees": 1,
+    "references": {
+      "E": 559,
+      "J": 46,
+      "P": 3344,
+      "U": 3707
+    },
+    "same": 80,
+    "size": 7656,
+    "smallest": 0,
+    "spacing": {
+      "E": 0,
+      "U": 687,
+      "exact": 2860,
+      "joined": 5,
+      "just_dash": 0,
+      "n": 3547,
+      "near": 0,
+      "printed": 2855,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "spacing_lost": {
+      "E": 0,
+      "U": 0,
+      "exact": 0,
+      "joined": 0,
+      "just_dash": 0,
+      "n": 0,
+      "near": 0,
+      "printed": 0,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "spacing_new": {
+      "E": 0,
+      "U": 0,
+      "exact": 2,
+      "joined": 0,
+      "just_dash": 0,
+      "n": 2,
+      "near": 0,
+      "printed": 2,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "trial": {
+      "E": 0,
+      "U": 687,
+      "exact": 2858,
+      "joined": 5,
+      "just_dash": 0,
+      "mean_paper_pct": 82.5926,
+      "n": 3545,
+      "near": 0,
+      "printed": 2853,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "unchanged_from_parent": 7656,
+    "withdrawn": {
+      "E": 0,
+      "U": 0,
+      "exact": 0,
+      "joined": 0,
+      "just_dash": 0,
+      "n": 2,
+      "near": 0,
+      "printed": 0,
+      "read_disagreement": 0,
+      "wrong": 2
+    },
+    "worse": 0
+  },
+  "early_lines": {
+    "added_paths": {
+      "different": {
+        "body > back": 1
+      },
+      "resolved": 58,
+      "reviewer_quote": 0,
+      "total": 59
+    },
+    "added_vs_parent": {
+      "E": 0,
+      "U": 0,
+      "exact": 0,
+      "joined": 0,
+      "just_dash": 0,
+      "n": 0,
+      "near": 0,
+      "printed": 0,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "additional": {
+      "E": 0,
+      "U": 0,
+      "exact": 59,
+      "joined": 0,
+      "just_dash": 0,
+      "n": 59,
+      "near": 0,
+      "printed": 59,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "altered": 0,
+    "base": {
+      "E": 0,
+      "U": 66,
+      "exact": 328,
+      "joined": 8,
+      "just_dash": 0,
+      "mean_paper_pct": 64.2511,
+      "n": 394,
+      "near": 0,
+      "printed": 320,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "better": 47,
+    "by_kind": {
+      "J": {
+        "base": 8,
+        "gamma": 74,
+        "n": 74,
+        "quiet": 73,
+        "trial": 8
+      },
+      "P": {
+        "base": 320,
+        "gamma": 437,
+        "n": 451,
+        "quiet": 332,
+        "trial": 379
+      }
+    },
+    "ci95_pp": [
+      8.591,
+      14.059
+    ],
+    "delta": 59,
+    "delta_pp": 11.2381,
+    "gamma": {
+      "E": 0,
+      "U": 587,
+      "base_only": 6,
+      "exact": 511,
+      "gap": 189,
+      "gap_new_wrong": 0,
+      "gap_recovered": 58,
+      "joined": 74,
+      "just_dash": 5,
+      "mean_paper_pct": 97.4055,
+      "n": 1112,
+      "near": 8,
+      "printed": 437,
+      "read_disagreement": 0,
+      "still_held": 131,
+      "trial_only": 7,
+      "wrong": 14
+    },
+    "gamma_flags": {
+      "c": 22,
+      "l": 102,
+      "p": 565,
+      "r": 444
+    },
+    "gamma_k": 525,
+    "gamma_n": 1133,
+    "gamma_papers": 144,
+    "gamma_paths": {
+      "different": {
+        "body > back": 1,
+        "referee-report > author-comment": 8
+      },
+      "resolved": 163,
+      "reviewer_quote": 8,
+      "total": 189
+    },
+    "gamma_uncaught_paths": {
+      "different": {
+        "referee-report > author-comment": 8
+      },
+      "resolved": 106,
+      "reviewer_quote": 8,
+      "total": 131
+    },
+    "known": 525,
+    "largest": 3,
+    "lost_vs_parent": {
+      "E": 0,
+      "U": 0,
+      "exact": 0,
+      "joined": 0,
+      "just_dash": 0,
+      "n": 0,
+      "near": 0,
+      "printed": 0,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "papers": 144,
+    "parent": {
+      "E": 0,
+      "U": 66,
+      "exact": 387,
+      "joined": 8,
+      "just_dash": 0,
+      "n": 453,
+      "near": 0,
+      "printed": 379,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "parent_ci": {
+      "better": 47,
+      "ci95_pp": [],
+      "delta": 59,
+      "delta_pp": 11.2381,
+      "largest": 3,
+      "papers": 144,
+      "same": 97,
+      "smallest": 0,
+      "worse": 0
+    },
+    "parent_delta": 59,
+    "quiet": {
+      "E": 0,
+      "U": 153,
+      "base_only": 14,
+      "exact": 405,
+      "gap": 91,
+      "gap_new_wrong": 0,
+      "gap_recovered": 5,
+      "joined": 73,
+      "just_dash": 5,
+      "mean_paper_pct": 75.0145,
+      "n": 565,
+      "near": 1,
+      "printed": 332,
+      "read_disagreement": 0,
+      "still_held": 86,
+      "trial_only": 68,
+      "wrong": 7
+    },
+    "quiet_paths": {
+      "different": {
+        "referee-report > author-comment": 3
+      },
+      "resolved": 70,
+      "reviewer_quote": 3,
+      "total": 91
+    },
+    "reference_disagrees": 0,
+    "references": {
+      "J": 74,
+      "P": 451,
+      "U": 608
+    },
+    "same": 97,
+    "size": 1133,
+    "smallest": 0,
+    "spacing": {
+      "E": 0,
+      "U": 66,
+      "exact": 389,
+      "joined": 8,
+      "just_dash": 0,
+      "n": 455,
+      "near": 0,
+      "printed": 381,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "spacing_lost": {
+      "E": 0,
+      "U": 0,
+      "exact": 0,
+      "joined": 0,
+      "just_dash": 0,
+      "n": 0,
+      "near": 0,
+      "printed": 0,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "spacing_new": {
+      "E": 0,
+      "U": 0,
+      "exact": 2,
+      "joined": 0,
+      "just_dash": 0,
+      "n": 2,
+      "near": 0,
+      "printed": 2,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "trial": {
+      "E": 0,
+      "U": 66,
+      "exact": 387,
+      "joined": 8,
+      "just_dash": 0,
+      "mean_paper_pct": 76.3987,
+      "n": 453,
+      "near": 0,
+      "printed": 379,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "unchanged_from_parent": 1133,
+    "withdrawn": {
+      "E": 0,
+      "U": 0,
+      "exact": 0,
+      "joined": 0,
+      "just_dash": 0,
+      "n": 0,
+      "near": 0,
+      "printed": 0,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "worse": 0
+  },
+  "holdout": {
+    "added_paths": {
+      "different": {
+        "back > body": 1
+      },
+      "resolved": 48,
+      "reviewer_quote": 0,
+      "total": 50
+    },
+    "additional": {
+      "E": 0,
+      "U": 0,
+      "exact": 50,
+      "joined": 0,
+      "just_dash": 0,
+      "n": 50,
+      "near": 0,
+      "printed": 50,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "altered": 0,
+    "base": {
+      "E": 0,
+      "U": 335,
+      "exact": 1372,
+      "joined": 2,
+      "just_dash": 0,
+      "mean_paper_pct": 79.9938,
+      "n": 1708,
+      "near": 0,
+      "printed": 1370,
+      "read_disagreement": 0,
+      "wrong": 1
+    },
+    "better": 30,
+    "by_kind": {
+      "J": {
+        "base": 2,
+        "gamma": 0,
+        "n": 15,
+        "quiet": 0,
+        "trial": 2
+      },
+      "P": {
+        "base": 1370,
+        "gamma": 0,
+        "n": 1674,
+        "quiet": 0,
+        "trial": 1420
+      }
+    },
+    "ci95_pp": [
+      1.841,
+      4.387
+    ],
+    "delta": 50,
+    "delta_pp": 2.9603,
+    "gamma": {
+      "E": 0,
+      "U": 0,
+      "base_only": 0,
+      "exact": 0,
+      "gap": 0,
+      "gap_new_wrong": 0,
+      "gap_recovered": 0,
+      "joined": 0,
+      "just_dash": 0,
+      "mean_paper_pct": null,
+      "n": 0,
+      "near": 0,
+      "printed": 0,
+      "read_disagreement": 0,
+      "still_held": 0,
+      "trial_only": 0,
+      "wrong": 0
+    },
+    "gamma_flags": {},
+    "gamma_k": 0,
+    "gamma_n": 0,
+    "gamma_papers": 0,
+    "gamma_paths": {
+      "different": {},
+      "resolved": 0,
+      "reviewer_quote": 0,
+      "total": 0
+    },
+    "gamma_uncaught_paths": {
+      "different": {},
+      "resolved": 0,
+      "reviewer_quote": 0,
+      "total": 0
+    },
+    "known": 1689,
+    "largest": 9,
+    "papers": 72,
+    "quiet": {
+      "E": 0,
+      "U": 0,
+      "base_only": 0,
+      "exact": 0,
+      "gap": 0,
+      "gap_new_wrong": 0,
+      "gap_recovered": 0,
+      "joined": 0,
+      "just_dash": 0,
+      "mean_paper_pct": null,
+      "n": 0,
+      "near": 0,
+      "printed": 0,
+      "read_disagreement": 0,
+      "still_held": 0,
+      "trial_only": 0,
+      "wrong": 0
+    },
+    "quiet_paths": {
+      "different": {},
+      "resolved": 0,
+      "reviewer_quote": 0,
+      "total": 0
+    },
+    "reference_disagrees": 0,
+    "references": {
+      "E": 285,
+      "J": 15,
+      "P": 1674,
+      "U": 1900
+    },
+    "same": 42,
+    "size": 3874,
+    "smallest": 0,
+    "trial": {
+      "E": 0,
+      "U": 334,
+      "exact": 1422,
+      "joined": 2,
+      "just_dash": 0,
+      "mean_paper_pct": 82.8721,
+      "n": 1757,
+      "near": 0,
+      "printed": 1420,
+      "read_disagreement": 0,
+      "wrong": 1
+    },
+    "withdrawn": {
+      "E": 0,
+      "U": 1,
+      "exact": 0,
+      "joined": 0,
+      "just_dash": 0,
+      "n": 1,
+      "near": 0,
+      "printed": 0,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "worse": 0
+  },
+  "holdout_lines": {
+    "added_paths": {
+      "different": {},
+      "resolved": 10,
+      "reviewer_quote": 0,
+      "total": 10
+    },
+    "additional": {
+      "E": 0,
+      "U": 0,
+      "exact": 10,
+      "joined": 0,
+      "just_dash": 0,
+      "n": 10,
+      "near": 0,
+      "printed": 10,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "altered": 0,
+    "base": {
+      "E": 0,
+      "U": 34,
+      "exact": 156,
+      "joined": 7,
+      "just_dash": 0,
+      "mean_paper_pct": 68.2018,
+      "n": 190,
+      "near": 0,
+      "printed": 149,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "better": 9,
+    "by_kind": {
+      "J": {
+        "base": 7,
+        "gamma": 0,
+        "n": 34,
+        "quiet": 0,
+        "trial": 7
+      },
+      "P": {
+        "base": 149,
+        "gamma": 0,
+        "n": 197,
+        "quiet": 0,
+        "trial": 159
+      }
+    },
+    "ci95_pp": [
+      1.878,
+      7.025
+    ],
+    "delta": 10,
+    "delta_pp": 4.329,
+    "gamma": {
+      "E": 0,
+      "U": 0,
+      "base_only": 0,
+      "exact": 0,
+      "gap": 0,
+      "gap_new_wrong": 0,
+      "gap_recovered": 0,
+      "joined": 0,
+      "just_dash": 0,
+      "mean_paper_pct": null,
+      "n": 0,
+      "near": 0,
+      "printed": 0,
+      "read_disagreement": 0,
+      "still_held": 0,
+      "trial_only": 0,
+      "wrong": 0
+    },
+    "gamma_flags": {},
+    "gamma_k": 0,
+    "gamma_n": 0,
+    "gamma_papers": 0,
+    "gamma_paths": {
+      "different": {},
+      "resolved": 0,
+      "reviewer_quote": 0,
+      "total": 0
+    },
+    "gamma_uncaught_paths": {
+      "different": {},
+      "resolved": 0,
+      "reviewer_quote": 0,
+      "total": 0
+    },
+    "known": 231,
+    "largest": 2,
+    "papers": 72,
+    "quiet": {
+      "E": 0,
+      "U": 0,
+      "base_only": 0,
+      "exact": 0,
+      "gap": 0,
+      "gap_new_wrong": 0,
+      "gap_recovered": 0,
+      "joined": 0,
+      "just_dash": 0,
+      "mean_paper_pct": null,
+      "n": 0,
+      "near": 0,
+      "printed": 0,
+      "read_disagreement": 0,
+      "still_held": 0,
+      "trial_only": 0,
+      "wrong": 0
+    },
+    "quiet_paths": {
+      "different": {},
+      "resolved": 0,
+      "reviewer_quote": 0,
+      "total": 0
+    },
+    "reference_disagrees": 0,
+    "references": {
+      "J": 34,
+      "P": 197,
+      "U": 307
+    },
+    "same": 63,
+    "size": 538,
+    "smallest": 0,
+    "trial": {
+      "E": 0,
+      "U": 34,
+      "exact": 166,
+      "joined": 7,
+      "just_dash": 0,
+      "mean_paper_pct": 71.3951,
+      "n": 200,
+      "near": 0,
+      "printed": 159,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "withdrawn": {
+      "E": 0,
+      "U": 0,
+      "exact": 0,
+      "joined": 0,
+      "just_dash": 0,
+      "n": 0,
+      "near": 0,
+      "printed": 0,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "worse": 0
+  },
+  "new": {
+    "added_paths": {
+      "different": {
+        "back > body": 1
+      },
+      "resolved": 114,
+      "reviewer_quote": 0,
+      "total": 117
+    },
+    "added_vs_parent": {
+      "E": 0,
+      "U": 0,
+      "exact": 2,
+      "joined": 0,
+      "just_dash": 0,
+      "n": 2,
+      "near": 0,
+      "printed": 2,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "additional": {
+      "E": 0,
+      "U": 0,
+      "exact": 117,
+      "joined": 0,
+      "just_dash": 0,
+      "n": 117,
+      "near": 0,
+      "printed": 117,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "altered": 0,
+    "base": {
+      "E": 0,
+      "U": 672,
+      "exact": 2628,
+      "joined": 3,
+      "just_dash": 0,
+      "mean_paper_pct": 78.9576,
+      "n": 3300,
+      "near": 0,
+      "printed": 2625,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "better": 66,
+    "by_kind": {
+      "J": {
+        "base": 3,
+        "gamma": 26,
+        "n": 27,
+        "quiet": 23,
+        "trial": 3
+      },
+      "P": {
+        "base": 2625,
+        "gamma": 3187,
+        "n": 3225,
+        "quiet": 3101,
+        "trial": 2742
+      }
+    },
+    "ci95_pp": [
+      2.698,
+      4.603
+    ],
+    "delta": 117,
+    "delta_pp": 3.5978,
+    "gamma": {
+      "E": 563,
+      "U": 3782,
+      "base_only": 14,
+      "exact": 3213,
+      "gap": 599,
+      "gap_new_wrong": 0,
+      "gap_recovered": 113,
+      "joined": 26,
+      "just_dash": 13,
+      "mean_paper_pct": 98.8687,
+      "n": 7597,
+      "near": 14,
+      "printed": 3187,
+      "read_disagreement": 0,
+      "still_held": 486,
+      "trial_only": 18,
+      "wrong": 39
+    },
+    "gamma_flags": {
+      "c": 119,
+      "l": 915,
+      "p": 5239,
+      "r": 1392
+    },
+    "gamma_k": 3252,
+    "gamma_n": 7665,
+    "gamma_papers": 144,
+    "gamma_paths": {
+      "different": {
+        "author-comment > body": 2,
+        "back > body": 3,
+        "body > author-comment": 2,
+        "body > back": 3,
+        "editor-report > author-comment": 5,
+        "referee-report > author-comment": 154
+      },
+      "resolved": 523,
+      "reviewer_quote": 154,
+      "total": 599
+    },
+    "gamma_uncaught_paths": {
+      "different": {
+        "author-comment > body": 2,
+        "back > body": 2,
+        "body > author-comment": 2,
+        "body > back": 3,
+        "editor-report > author-comment": 5,
+        "referee-report > author-comment": 154
+      },
+      "resolved": 413,
+      "reviewer_quote": 154,
+      "total": 486
+    },
+    "known": 3252,
+    "largest": 7,
+    "lost_vs_parent": {
+      "E": 0,
+      "U": 0,
+      "exact": 0,
+      "joined": 0,
+      "just_dash": 0,
+      "n": 0,
+      "near": 0,
+      "printed": 0,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "papers": 144,
+    "parent": {
+      "E": 0,
+      "U": 672,
+      "exact": 2743,
+      "joined": 3,
+      "just_dash": 0,
+      "n": 3415,
+      "near": 0,
+      "printed": 2740,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "parent_ci": {
+      "better": 66,
+      "ci95_pp": [
+        2.624,
+        4.559
+      ],
+      "delta": 115,
+      "delta_pp": 3.5363,
+      "largest": 7,
+      "papers": 144,
+      "same": 77,
+      "smallest": -2,
+      "worse": 1
+    },
+    "parent_delta": 115,
+    "quiet": {
+      "E": 21,
+      "U": 2069,
+      "base_only": 17,
+      "exact": 3124,
+      "gap": 513,
+      "gap_new_wrong": 0,
+      "gap_recovered": 84,
+      "joined": 23,
+      "just_dash": 13,
+      "mean_paper_pct": 96.172,
+      "n": 5239,
+      "near": 9,
+      "printed": 3101,
+      "read_disagreement": 0,
+      "still_held": 429,
+      "trial_only": 50,
+      "wrong": 25
+    },
+    "quiet_paths": {
+      "different": {
+        "author-comment > body": 2,
+        "back > body": 2,
+        "body > author-comment": 2,
+        "body > back": 2,
+        "editor-report > author-comment": 4,
+        "referee-report > author-comment": 145
+      },
+      "resolved": 443,
+      "reviewer_quote": 145,
+      "total": 513
+    },
+    "reference_disagrees": 2,
+    "references": {
+      "E": 564,
+      "J": 27,
+      "P": 3225,
+      "U": 3849
+    },
+    "same": 78,
+    "size": 7665,
+    "smallest": 0,
+    "spacing": {
+      "E": 0,
+      "U": 672,
+      "exact": 2745,
+      "joined": 3,
+      "just_dash": 0,
+      "n": 3417,
+      "near": 0,
+      "printed": 2742,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "spacing_lost": {
+      "E": 0,
+      "U": 0,
+      "exact": 0,
+      "joined": 0,
+      "just_dash": 0,
+      "n": 0,
+      "near": 0,
+      "printed": 0,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "spacing_new": {
+      "E": 0,
+      "U": 0,
+      "exact": 2,
+      "joined": 0,
+      "just_dash": 0,
+      "n": 2,
+      "near": 0,
+      "printed": 2,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "trial": {
+      "E": 0,
+      "U": 672,
+      "exact": 2745,
+      "joined": 3,
+      "just_dash": 0,
+      "mean_paper_pct": 82.6878,
+      "n": 3417,
+      "near": 0,
+      "printed": 2742,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "unchanged_from_parent": 7663,
+    "withdrawn": {
+      "E": 0,
+      "U": 0,
+      "exact": 0,
+      "joined": 0,
+      "just_dash": 0,
+      "n": 0,
+      "near": 0,
+      "printed": 0,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "worse": 0
+  },
+  "new_lines": {
+    "added_paths": {
+      "different": {},
+      "resolved": 66,
+      "reviewer_quote": 0,
+      "total": 66
+    },
+    "added_vs_parent": {
+      "E": 0,
+      "U": 0,
+      "exact": 0,
+      "joined": 0,
+      "just_dash": 0,
+      "n": 0,
+      "near": 0,
+      "printed": 0,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "additional": {
+      "E": 0,
+      "U": 0,
+      "exact": 66,
+      "joined": 0,
+      "just_dash": 0,
+      "n": 66,
+      "near": 0,
+      "printed": 66,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "altered": 0,
+    "base": {
+      "E": 0,
+      "U": 58,
+      "exact": 327,
+      "joined": 9,
+      "just_dash": 0,
+      "mean_paper_pct": 60.1546,
+      "n": 385,
+      "near": 0,
+      "printed": 318,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "better": 47,
+    "by_kind": {
+      "J": {
+        "base": 9,
+        "gamma": 60,
+        "n": 60,
+        "quiet": 51,
+        "trial": 9
+      },
+      "P": {
+        "base": 318,
+        "gamma": 451,
+        "n": 463,
+        "quiet": 326,
+        "trial": 384
+      }
+    },
+    "ci95_pp": [
+      9.325,
+      16.231
+    ],
+    "delta": 66,
+    "delta_pp": 12.6195,
+    "gamma": {
+      "E": 0,
+      "U": 640,
+      "base_only": 3,
+      "exact": 511,
+      "gap": 187,
+      "gap_new_wrong": 0,
+      "gap_recovered": 65,
+      "joined": 60,
+      "just_dash": 3,
+      "mean_paper_pct": 98.033,
+      "n": 1163,
+      "near": 8,
+      "printed": 451,
+      "read_disagreement": 0,
+      "still_held": 122,
+      "trial_only": 4,
+      "wrong": 12
+    },
+    "gamma_flags": {
+      "c": 8,
+      "l": 125,
+      "p": 527,
+      "r": 511
+    },
+    "gamma_k": 523,
+    "gamma_n": 1171,
+    "gamma_papers": 143,
+    "gamma_paths": {
+      "different": {
+        "editor-report > author-comment": 1,
+        "referee-report > author-comment": 25
+      },
+      "resolved": 157,
+      "reviewer_quote": 25,
+      "total": 187
+    },
+    "gamma_uncaught_paths": {
+      "different": {
+        "editor-report > author-comment": 1,
+        "referee-report > author-comment": 25
+      },
+      "resolved": 92,
+      "reviewer_quote": 25,
+      "total": 122
+    },
+    "known": 523,
+    "largest": 4,
+    "lost_vs_parent": {
+      "E": 0,
+      "U": 0,
+      "exact": 0,
+      "joined": 0,
+      "just_dash": 0,
+      "n": 0,
+      "near": 0,
+      "printed": 0,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "papers": 143,
+    "parent": {
+      "E": 0,
+      "U": 58,
+      "exact": 393,
+      "joined": 9,
+      "just_dash": 0,
+      "n": 451,
+      "near": 0,
+      "printed": 384,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "parent_ci": {
+      "better": 47,
+      "ci95_pp": [],
+      "delta": 66,
+      "delta_pp": 12.6195,
+      "largest": 4,
+      "papers": 143,
+      "same": 96,
+      "smallest": 0,
+      "worse": 0
+    },
+    "parent_delta": 66,
+    "quiet": {
+      "E": 0,
+      "U": 147,
+      "base_only": 13,
+      "exact": 377,
+      "gap": 63,
+      "gap_new_wrong": 0,
+      "gap_recovered": 8,
+      "joined": 51,
+      "just_dash": 3,
+      "mean_paper_pct": 69.1649,
+      "n": 527,
+      "near": 0,
+      "printed": 326,
+      "read_disagreement": 0,
+      "still_held": 55,
+      "trial_only": 71,
+      "wrong": 3
+    },
+    "quiet_paths": {
+      "different": {
+        "referee-report > author-comment": 3
+      },
+      "resolved": 37,
+      "reviewer_quote": 3,
+      "total": 63
+    },
+    "reference_disagrees": 0,
+    "references": {
+      "J": 60,
+      "P": 463,
+      "U": 648
+    },
+    "same": 96,
+    "size": 1171,
+    "smallest": 0,
+    "spacing": {
+      "E": 0,
+      "U": 58,
+      "exact": 393,
+      "joined": 9,
+      "just_dash": 0,
+      "n": 451,
+      "near": 0,
+      "printed": 384,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "spacing_lost": {
+      "E": 0,
+      "U": 0,
+      "exact": 0,
+      "joined": 0,
+      "just_dash": 0,
+      "n": 0,
+      "near": 0,
+      "printed": 0,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "spacing_new": {
+      "E": 0,
+      "U": 0,
+      "exact": 0,
+      "joined": 0,
+      "just_dash": 0,
+      "n": 0,
+      "near": 0,
+      "printed": 0,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "trial": {
+      "E": 0,
+      "U": 58,
+      "exact": 393,
+      "joined": 9,
+      "just_dash": 0,
+      "mean_paper_pct": 75.1448,
+      "n": 451,
+      "near": 0,
+      "printed": 384,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "unchanged_from_parent": 1171,
+    "withdrawn": {
+      "E": 0,
+      "U": 0,
+      "exact": 0,
+      "joined": 0,
+      "just_dash": 0,
+      "n": 0,
+      "near": 0,
+      "printed": 0,
+      "read_disagreement": 0,
+      "wrong": 0
+    },
+    "worse": 0
+  }
+}
